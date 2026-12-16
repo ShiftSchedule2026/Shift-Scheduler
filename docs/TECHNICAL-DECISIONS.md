@@ -1,0 +1,139 @@
+# Workforce scheduling — technical decisions
+
+Dec 13, 2026 · @Michael
+
+## Purpose
+
+The product is built in TypeScript end to end, on low-cost managed services hosted in the EU, by two founders each working with their own Claude Code agent in one shared repository. This doc records which tools we use and the rules every change follows, so both agents build the same way.
+
+A choice here changes only when both founders agree. The change is made in this doc first, then in CLAUDE.md, then in code.
+
+The rules below are repeated in CLAUDE.md at the root of the repository, which both agents read before every task.
+
+## Stack
+
+| Area | Tool | Why |
+| --- | --- | --- |
+| Language | TypeScript | One language across web, mobile and API; shared types catch contract breaks at build time |
+| Code layout | One repository: pnpm workspaces and Turborepo | Web, mobile, API and shared packages change together in one pull request |
+| Web app | Next.js (React) | Widely used; Claude Code writes it well |
+| Mobile apps | React Native with Expo | One codebase for iOS and Android; offline storage and push built in |
+| Backend API | NestJS on Node | Fixed module structure keeps two agents' code consistent; serves web and mobile alike |
+| Shared types and validation | Zod | One schema checks data at every boundary and generates the shared types |
+| Database | PostgreSQL on Neon, EU region | Free to start, pay per use after; moving plans is a billing change, not a migration |
+| Tenant isolation | Postgres row-level security | Each company's rows are kept apart by the database, not only by code |
+| Database access | Drizzle ORM | Typed queries and migrations in TypeScript |
+| Background jobs | pg-boss | Reminders, expiry alerts, imports and cover waves run on the same Postgres, no Redis |
+| Sign-in | Better Auth | Open source, runs in our API; phone codes, email codes, two-factor, SSO later; users stay in our database |
+| Email | Resend | Free while building; paid plan from the first pilot |
+| SMS | Plivo | Slightly cheaper than Twilio in the UK; behind one wrapper |
+| Push | Expo push | Free; sends through Apple's and Google's services |
+| File storage | Cloudflare R2 | Licence and qualification documents; S3-compatible |
+| Maps | Mapbox or Google Maps, picked in Release 0 after a pricing check | Site pins and radius; free allowance covers admin use |
+| Calendar sync | Google Calendar API and Microsoft Graph | Worker calendars |
+| Payments | Stripe Billing and Stripe Tax | Per-seat subscriptions and VAT, from Release 6 |
+| Analytics, feature flags, error tracking | PostHog, EU cloud | One free vendor for all three |
+| Hosting | Railway, EU region, backend in Docker. Scheduled jobs run in pg-boss, never the host's cron, and every setting lives in environment variables, so a move to Render or AWS stays about a day's work | Cheap and simple; Docker keeps a later move to AWS short |
+| Code and CI | GitHub and GitHub Actions | Pull requests, reviews and checks |
+| Testing | Vitest and Playwright | Unit and integration tests; end-to-end tests on the web app |
+| Domain and DNS | Cloudflare |  |
+
+Pricing for Cloudflare R2 and the map providers has not been checked yet; confirm both before Release 0 ends.
+
+## Rules every change follows
+
+1. **Vendors behind wrappers.** Email, SMS, push, maps, payments and file storage are each called from one module in the API (`sendEmail`, `sendSms`, `sendPush` and so on). No feature imports a vendor's library. Each wrapper holds the cost limits, logging, retries and a fake mode for tests.
+2. **Every customer row is tenant-scoped.** Every table holding customer data has `company_id`, and a row-level security policy that limits reads and writes to the signed-in user's company. No exceptions, including background jobs.
+3. **Contracts before code.** An API endpoint, a shared type or a database table another lane depends on is merged first as a contract: schema and types only. The other lane builds against it the same day. A change to a merged contract needs both founders' review.
+4. **One ticket, one branch, one pull request.** Branch and commit names carry the ticket ID. Nothing outside the ticket's scope is built; anything found along the way becomes a new ticket.
+5. **Blocked means stop.** If a ticket needs something that does not exist yet, the agent stops and says so. It does not build the missing piece itself.
+6. **The other founder reviews.** Every pull request is reviewed by the founder who did not write it, and merges only when CI passes: types, lint, tests and migrations.
+7. **Time is stored in UTC.** Shifts are shown in the site's time zone. Daylight saving changes are covered by tests.
+8. **Every change to a record is audited.** Writes go through the audit log (SEC-01); nothing approves its own change (SEC-02).
+9. **Words come from labels and resource files.** No user-facing string is typed into a screen; labels follow the company's settings.
+10. **Unfinished work hides behind a feature flag.** Main is always deployable.
+
+## Repository and environments
+
+```
+apps/
+  web/        Next.js web app
+  mobile/     Expo app (from Release 5)
+  api/        NestJS API and background jobs
+packages/
+  contracts/  Zod schemas and shared types: the API contract
+  db/         Drizzle schema, migrations, row-level security policies
+  vendors/    one wrapper per vendor
+  ui/         shared design tokens and components
+docs/
+  PRD.md                  product requirements
+  FEATURE-LIST.md         every feature and its ID
+  SCOPE.md                scope and release plan
+  TECHNICAL-DECISIONS.md  this doc
+  SCHEMA.md               database schema design
+  API-CONVENTIONS.md      API conventions
+  TESTING.md              test plan
+  NOTIFICATIONS.md        notification spec
+  tickets/                one markdown file per ticket
+CLAUDE.md
+```
+
+| Environment | Purpose | Data |
+| --- | --- | --- |
+| Local | Each founder's machine | Seed data; vendors in fake mode |
+| Preview | One per pull request | Seed data; a Neon branch per pull request |
+| Staging | Main branch, always deployed | Seed data; real vendors in test mode |
+| Production | Pilots and customers | Real data; two API instances in one EU region; Neon point-in-time restore plus a nightly encrypted dump to R2 kept 35 days, restore tested every quarter |
+
+Secrets live in the hosting platform's settings, never in the repository.
+
+## Database migrations
+
+Every schema change is a reviewed SQL migration that the code already running in production can still work with, because the database changes before the new code goes live and two people change it in parallel.
+
+1. **Generated, committed, reviewed.** Drizzle Kit generates each migration from `packages/db`; the SQL is committed and reviewed in the pull request like any code. A merged migration is never edited: mistakes are fixed by a new one.
+2. **One per pull request.** Named `<number>_<ticket id>_<what>.sql`. If both founders' branches add one, whoever merges second rebases and regenerates the number.
+3. **Expand, then contract.** A change the running code would trip over is split across releases:
+   1. Add new tables, nullable columns, columns with a default and indexes. Safe at any time.
+   2. Move data with a background job, while the code writes to both old and new for one release.
+   3. Remove or rename the old column in a later release, once no running code reads it.
+
+   A column is never renamed, dropped or made required in the same pull request that stops using it.
+4. **Tenant tables arrive complete.** A new company table ships in one migration with `company_id`, its composite foreign keys, `ENABLE` and `FORCE ROW LEVEL SECURITY` and its policy. CI fails any table without them.
+5. **Big tables.** Indexes on large tables are built `CONCURRENTLY`, in a migration of their own. Backfills run as batched jobs, never inside a migration.
+6. **Tested twice.** CI applies every migration to an empty database and to a Neon branch copied from staging. Each pull request's preview environment runs on its own branch.
+7. **Deploy order.** Migrate first, then deploy code. A failed migration stops the deploy and the old code keeps running on the unchanged schema.
+8. **Forward only.** There are no down migrations. A bad change is fixed by a new migration; lost data comes back from the tested backup.
+9. **CI only.** Production migrations run from CI, never from a laptop.
+
+## Running costs
+
+Building (Releases 0 to 2) costs about $5 to $10 a month, mostly hosting. Pilots cost roughly $40 to $80 a month plus SMS. Fixed costs are the Apple developer account (about $99 a year) and Google Play (about $25 once), both unverified.
+
+| Item | Free allowance | When we start paying |
+| --- | --- | --- |
+| Neon | 100 CU-hours and 1 GB per project a month | Past the allowance: pay per use, no monthly minimum |
+| Railway | Railway Hobby includes $5 of usage | From the first deploy |
+| PostHog | 1M events, 1M flag requests, 100K exceptions a month | Unlikely before launch |
+| Expo | 30 builds a month | If we need faster or more builds |
+| Resend | 3,000 emails a month, 100 a day | First pilot: about $20 a month |
+| Plivo | None | Per message; about $0.05 in the UK, about $0.07 in Ireland |
+| Stripe | No monthly fee | A share of each payment, from Release 6 |
+
+SMS is the cost that grows with every worker. The PRD's notification rules keep it down: SMS codes only on a new device, push and email first, and an SMS allowance in each plan.
+
+SOC 2 tooling and audits are not bought until a customer asks for them. Until then we write the policies, run access reviews and keep evidence ourselves.
+
+Prices checked on 13 December 2026: [Neon](https://neon.com/faqs/free-plan-limits-and-quotas), [PostHog](https://posthog.com/pricing), [Expo](https://expo.dev/pricing), [Resend](https://resend.com/pricing), [Railway](https://blog.railway.com/p/best-cloud-hosting-platforms-2026), [Plivo UK and Twilio](https://ecorpit.com/twilio-vs-plivo-vs-telnyx-sms-pricing-2027/), [Plivo Ireland](https://www.plivo.com/sms/pricing/ie/).
+
+## When to revisit a choice
+
+Postgres and Better Auth are expected to stay for the life of the product. The others are swapped by rewriting one wrapper or moving one deployment.
+
+| Choice | Revisit when |
+| --- | --- |
+| Railway | A customer contract or security review requires AWS or more than one availability zone, monthly uptime falls below 99.9%, hosting costs pass what AWS would cost, or the monthly Railway bill passes Render's flat price for the same services |
+| Neon | A customer requires the database in their own cloud account |
+| Plivo | Delivery or support is poor in the pilots, or SMS spend becomes significant |
+| PostHog error tracking | We need deeper debugging than it gives; then add Sentry |
+| Resend | Email costs rise past alternatives such as Amazon SES |
