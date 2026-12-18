@@ -1,0 +1,1649 @@
+{
+  "$description": "Tier 1. Raw values with no meaning. Components never use these.",
+  "color": {
+    "white": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [1, 0, 0]
+      },
+      "$description": "White. Cards, controls and overlays. Any step from 600 to 950 may sit on it as text."
+    },
+    "blue": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.97, 0.014, 262]
+        },
+        "$description": "Cobalt 50. Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.935, 0.031, 262]
+        },
+        "$description": "Cobalt 100. Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.88, 0.058, 262]
+        },
+        "$description": "Cobalt 200. Stronger pale fill, hover of a 100 fill, or a decorative line. As a background it needs step 700 or darker for text."
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.805, 0.097, 262]
+        },
+        "$description": "Cobalt 300. Decorative line only. Too light for text, icons or control borders on any background."
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.71, 0.15, 262]
+        },
+        "$description": "Cobalt 400. Not for text, icons or control borders on white, 50 or 100."
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.6, 0.19, 262]
+        },
+        "$description": "Cobalt 500. Icons, control borders and bars on white, 50 and 100. Passes 3:1, so never body text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.5, 0.2, 262]
+        },
+        "$description": "Cobalt 600. First text-safe step on white, 50 and 100. Solid fill under white text."
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.44, 0.185, 262]
+        },
+        "$description": "Cobalt 700. Text on white, 50, 100 and 200. Hover or pressed version of a 600 fill."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.375, 0.15, 262]
+        },
+        "$description": "Cobalt 800. Strong text on white, 50, 100 and 200. Pressed solid fill."
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.115, 262]
+        },
+        "$description": "Cobalt 900. Strongest coloured text on white, 50, 100 and 200."
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.235, 0.08, 262]
+        },
+        "$description": "Cobalt 950. Darkest step. Rings and print, on white, 50, 100 and 200."
+      }
+    },
+    "slate": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.97, 0.004, 258]
+        },
+        "$description": "Cool slate 50. Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.935, 0.007, 258]
+        },
+        "$description": "Cool slate 100. Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.88, 0.011, 258]
+        },
+        "$description": "Cool slate 200. Stronger pale fill, hover of a 100 fill, or a decorative line. As a background it needs step 700 or darker for text."
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.805, 0.016, 258]
+        },
+        "$description": "Cool slate 300. Decorative line only. Too light for text, icons or control borders on any background."
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.71, 0.02, 258]
+        },
+        "$description": "Cool slate 400. Not for text, icons or control borders on white, 50 or 100."
+      },
+      "450": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.64, 0.022, 258]
+        },
+        "$description": "Cool slate 450. Slate only. Soft resting border of fields and secondary buttons: the lightest step at 3:1 on white and 50. Fails on 100, so a control on a 100 fill uses 500."
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.6, 0.023, 258]
+        },
+        "$description": "Cool slate 500. Icons, control borders and bars on white, 50 and 100. Passes 3:1, so never body text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.5, 0.025, 258]
+        },
+        "$description": "Cool slate 600. First text-safe step on white, 50 and 100. Solid fill under white text."
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.44, 0.025, 258]
+        },
+        "$description": "Cool slate 700. Text on white, 50, 100 and 200. Hover or pressed version of a 600 fill."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.375, 0.025, 258]
+        },
+        "$description": "Cool slate 800. Strong text on white, 50, 100 and 200. Pressed solid fill."
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.025, 258]
+        },
+        "$description": "Cool slate 900. Strongest coloured text on white, 50, 100 and 200."
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.235, 0.022, 258]
+        },
+        "$description": "Cool slate 950. Darkest step. Rings and print, on white, 50, 100 and 200."
+      }
+    },
+    "green": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.97, 0.02, 152]
+        },
+        "$description": "Green 50. Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.935, 0.045, 152]
+        },
+        "$description": "Green 100. Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.88, 0.08, 152]
+        },
+        "$description": "Green 200. Stronger pale fill, hover of a 100 fill, or a decorative line. As a background it needs step 700 or darker for text."
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.805, 0.12, 152]
+        },
+        "$description": "Green 300. Decorative line only. Too light for text, icons or control borders on any background."
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.71, 0.15, 152]
+        },
+        "$description": "Green 400. Not for text, icons or control borders on white, 50 or 100."
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.6, 0.14, 152]
+        },
+        "$description": "Green 500. Icons, control borders and bars on white, 50 and 100. Passes 3:1, so never body text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.5, 0.12, 152]
+        },
+        "$description": "Green 600. First text-safe step on white, 50 and 100. Solid fill under white text."
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.44, 0.105, 152]
+        },
+        "$description": "Green 700. Text on white, 50, 100 and 200. Hover or pressed version of a 600 fill."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.375, 0.088, 152]
+        },
+        "$description": "Green 800. Strong text on white, 50, 100 and 200. Pressed solid fill."
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.07, 152]
+        },
+        "$description": "Green 900. Strongest coloured text on white, 50, 100 and 200."
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.235, 0.05, 152]
+        },
+        "$description": "Green 950. Darkest step. Rings and print, on white, 50, 100 and 200."
+      }
+    },
+    "amber": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.97, 0.02, 76]
+        },
+        "$description": "Amber 50. Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.935, 0.045, 76]
+        },
+        "$description": "Amber 100. Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.88, 0.085, 76]
+        },
+        "$description": "Amber 200. Stronger pale fill, hover of a 100 fill, or a decorative line. As a background it needs step 700 or darker for text."
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.805, 0.13, 76]
+        },
+        "$description": "Amber 300. Decorative line only. Too light for text, icons or control borders on any background."
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.71, 0.147, 76]
+        },
+        "$description": "Amber 400. Not for text, icons or control borders on white, 50 or 100."
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.6, 0.124, 76]
+        },
+        "$description": "Amber 500. Icons, control borders and bars on white, 50 and 100. Passes 3:1, so never body text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.5, 0.103, 76]
+        },
+        "$description": "Amber 600. First text-safe step on white, 50 and 100. Solid fill under white text."
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.44, 0.091, 76]
+        },
+        "$description": "Amber 700. Text on white, 50, 100 and 200. Hover or pressed version of a 600 fill."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.375, 0.078, 76]
+        },
+        "$description": "Amber 800. Strong text on white, 50, 100 and 200. Pressed solid fill."
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.062, 76]
+        },
+        "$description": "Amber 900. Strongest coloured text on white, 50, 100 and 200."
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.235, 0.045, 76]
+        },
+        "$description": "Amber 950. Darkest step. Rings and print, on white, 50, 100 and 200."
+      }
+    },
+    "red": {
+      "50": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.97, 0.013, 27]
+        },
+        "$description": "Red 50. Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
+      },
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.935, 0.03, 27]
+        },
+        "$description": "Red 100. Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
+      },
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.88, 0.06, 27]
+        },
+        "$description": "Red 200. Stronger pale fill, hover of a 100 fill, or a decorative line. As a background it needs step 700 or darker for text."
+      },
+      "300": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.805, 0.102, 27]
+        },
+        "$description": "Red 300. Decorative line only. Too light for text, icons or control borders on any background."
+      },
+      "400": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.71, 0.165, 27]
+        },
+        "$description": "Red 400. Not for text, icons or control borders on white, 50 or 100."
+      },
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.6, 0.205, 27]
+        },
+        "$description": "Red 500. Icons, control borders and bars on white, 50 and 100. Passes 3:1, so never body text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.5, 0.19, 27]
+        },
+        "$description": "Red 600. First text-safe step on white, 50 and 100. Solid fill under white text."
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.44, 0.17, 27]
+        },
+        "$description": "Red 700. Text on white, 50, 100 and 200. Hover or pressed version of a 600 fill."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.375, 0.14, 27]
+        },
+        "$description": "Red 800. Strong text on white, 50, 100 and 200. Pressed solid fill."
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.31, 0.11, 27]
+        },
+        "$description": "Red 900. Strongest coloured text on white, 50, 100 and 200."
+      },
+      "950": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.235, 0.075, 27]
+        },
+        "$description": "Red 950. Darkest step. Rings and print, on white, 50, 100 and 200."
+      }
+    },
+    "slate-alpha": {
+      "0": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.235, 0.022, 258],
+          "alpha": 0.0
+        },
+        "$description": "Slate 950 at 0% opacity. Fully clear, for a control with no fill. Sits on any background."
+      },
+      "4": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.235, 0.022, 258],
+          "alpha": 0.04
+        },
+        "$description": "Slate 950 at 4% opacity. Shadow colour only. Sits on white, 50 or 100."
+      },
+      "6": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.235, 0.022, 258],
+          "alpha": 0.06
+        },
+        "$description": "Slate 950 at 6% opacity. Shadow colour only. Sits on white, 50 or 100."
+      },
+      "8": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.235, 0.022, 258],
+          "alpha": 0.08
+        },
+        "$description": "Slate 950 at 8% opacity. Shadow colour only. Sits on white, 50 or 100."
+      },
+      "12": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.235, 0.022, 258],
+          "alpha": 0.12
+        },
+        "$description": "Slate 950 at 12% opacity. Shadow colour only. Sits on white, 50 or 100."
+      },
+      "16": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.235, 0.022, 258],
+          "alpha": 0.16
+        },
+        "$description": "Slate 950 at 16% opacity. Shadow colour only. Sits on white, 50 or 100."
+      },
+      "40": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.235, 0.022, 258],
+          "alpha": 0.4
+        },
+        "$description": "Slate 950 at 40% opacity. Scrim over the whole page."
+      }
+    },
+    "teal": {
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.955, 0.022, 190]
+        },
+        "$description": "Teal tint. Background only. Takes teal 800 or slate 900 text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.54, 0.07, 190]
+        },
+        "$description": "Teal dot. A mark, not text. Passes 3:1 on white, slate 50 and 100, blue 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.3, 0.049, 190]
+        },
+        "$description": "Teal text. For use on its own 100 tint, white and slate 50."
+      }
+    },
+    "violet": {
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.955, 0.022, 290]
+        },
+        "$description": "Violet tint. Background only. Takes violet 800 or slate 900 text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.58, 0.241, 290]
+        },
+        "$description": "Violet dot. A mark, not text. Passes 3:1 on white, slate 50 and 100, blue 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.3, 0.085, 290]
+        },
+        "$description": "Violet text. For use on its own 100 tint, white and slate 50."
+      }
+    },
+    "brown": {
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.955, 0.022, 61]
+        },
+        "$description": "Brown tint. Background only. Takes brown 800 or slate 900 text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.36, 0.071, 61]
+        },
+        "$description": "Brown dot. A mark, not text. Passes 3:1 on white, slate 50 and 100, blue 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.3, 0.066, 61]
+        },
+        "$description": "Brown text. For use on its own 100 tint, white and slate 50."
+      }
+    },
+    "magenta": {
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.955, 0.022, 342]
+        },
+        "$description": "Magenta tint. Background only. Takes magenta 800 or slate 900 text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.58, 0.215, 342]
+        },
+        "$description": "Magenta dot. A mark, not text. Passes 3:1 on white, slate 50 and 100, blue 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.3, 0.085, 342]
+        },
+        "$description": "Magenta text. For use on its own 100 tint, white and slate 50."
+      }
+    },
+    "petrol": {
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.955, 0.022, 222]
+        },
+        "$description": "Petrol tint. Background only. Takes petrol 800 or slate 900 text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.38, 0.068, 222]
+        },
+        "$description": "Petrol dot. A mark, not text. Passes 3:1 on white, slate 50 and 100, blue 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.3, 0.053, 222]
+        },
+        "$description": "Petrol text. For use on its own 100 tint, white and slate 50."
+      }
+    },
+    "sky": {
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.955, 0.022, 234]
+        },
+        "$description": "Sky tint. Background only. Takes sky 800 or slate 900 text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.56, 0.113, 234]
+        },
+        "$description": "Sky dot. A mark, not text. Passes 3:1 on white, slate 50 and 100, blue 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.3, 0.06, 234]
+        },
+        "$description": "Sky text. For use on its own 100 tint, white and slate 50."
+      }
+    },
+    "graphite": {
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.955, 0.0, 258]
+        },
+        "$description": "Graphite tint. Background only. Takes graphite 800 or slate 900 text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.46, 0.0, 258]
+        },
+        "$description": "Graphite dot. A mark, not text. Passes 3:1 on white, slate 50 and 100, blue 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.3, 0.0, 258]
+        },
+        "$description": "Graphite text. For use on its own 100 tint, white and slate 50."
+      }
+    },
+    "orchid": {
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.955, 0.022, 316]
+        },
+        "$description": "Orchid tint. Background only. Takes orchid 800 or slate 900 text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.52, 0.208, 316]
+        },
+        "$description": "Orchid dot. A mark, not text. Passes 3:1 on white, slate 50 and 100, blue 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.3, 0.085, 316]
+        },
+        "$description": "Orchid text. For use on its own 100 tint, white and slate 50."
+      }
+    },
+    "plum": {
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.955, 0.022, 358]
+        },
+        "$description": "Plum tint. Background only. Takes plum 800 or slate 900 text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.34, 0.134, 358]
+        },
+        "$description": "Plum dot. A mark, not text. Passes 3:1 on white, slate 50 and 100, blue 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.3, 0.085, 358]
+        },
+        "$description": "Plum text. For use on its own 100 tint, white and slate 50."
+      }
+    },
+    "grape": {
+      "100": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.955, 0.022, 296]
+        },
+        "$description": "Grape tint. Background only. Takes grape 800 or slate 900 text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.34, 0.18, 296]
+        },
+        "$description": "Grape dot. A mark, not text. Passes 3:1 on white, slate 50 and 100, blue 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.3, 0.085, 296]
+        },
+        "$description": "Grape text. For use on its own 100 tint, white and slate 50."
+      }
+    },
+    "google": {
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.566, 0.005, 157.1]
+        },
+        "$description": "Google 500. Stroke of the light Sign in with Google button, exactly as Google publishes it. Nothing else uses it."
+      },
+      "900": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.239, 0, 0]
+        },
+        "$description": "Google 900. Label of the light Sign in with Google button, exactly as Google publishes it. Nothing else uses it."
+      }
+    },
+    "microsoft": {
+      "500": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.64, 0, 0]
+        },
+        "$description": "Microsoft 500. Border of the light Sign in with Microsoft button, exactly as Microsoft publishes it. Nothing else uses it."
+      },
+      "700": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.482, 0, 0]
+        },
+        "$description": "Microsoft 700. Label of the light Sign in with Microsoft button, exactly as Microsoft publishes it. Nothing else uses it."
+      }
+    }
+  },
+  "font-family": {
+    "manrope": {
+      "$type": "fontFamily",
+      "$value": [
+        "Manrope",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "The only typeface. The fallbacks show only while Manrope loads."
+    },
+    "google-sans": {
+      "$type": "fontFamily",
+      "$value": [
+        "Google Sans",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "Google Sans. Only the label of the Sign in with Google button, as Google requires. Self-hosted for the sign-in and sign-up pages only, from Release 1."
+    },
+    "segoe-ui": {
+      "$type": "fontFamily",
+      "$value": [
+        "Segoe UI",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "Segoe UI where the device has it, which is Windows, and the system font elsewhere, as Microsoft's own Fluent 2 does. Only the label of the Sign in with Microsoft button. Never served as a web font."
+    }
+  },
+  "font-weight": {
+    "400": {
+      "$type": "fontWeight",
+      "$value": 400,
+      "$description": "Manrope regular."
+    },
+    "500": {
+      "$type": "fontWeight",
+      "$value": 500,
+      "$description": "Medium, 500. Manrope, and the provider sign-in labels at 500 and 600."
+    },
+    "600": {
+      "$type": "fontWeight",
+      "$value": 600,
+      "$description": "Semibold, 600. Manrope, and the provider sign-in labels at 500 and 600."
+    },
+    "700": {
+      "$type": "fontWeight",
+      "$value": 700,
+      "$description": "Manrope bold."
+    }
+  },
+  "font-size": {
+    "10": {
+      "$type": "dimension",
+      "$value": { "value": 10, "unit": "px" },
+      "$description": "10 px at 100% text size. The web build writes it as 0.625rem so it grows with the reader's text size. Print only."
+    },
+    "11": {
+      "$type": "dimension",
+      "$value": { "value": 11, "unit": "px" },
+      "$description": "11 px at 100% text size. The web build writes it as 0.6875rem so it grows with the reader's text size."
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": { "value": 12, "unit": "px" },
+      "$description": "12 px at 100% text size. The web build writes it as 0.75rem so it grows with the reader's text size."
+    },
+    "13": {
+      "$type": "dimension",
+      "$value": { "value": 13, "unit": "px" },
+      "$description": "13 px at 100% text size. The web build writes it as 0.8125rem so it grows with the reader's text size."
+    },
+    "14": {
+      "$type": "dimension",
+      "$value": { "value": 14, "unit": "px" },
+      "$description": "14 px at 100% text size. The web build writes it as 0.875rem so it grows with the reader's text size."
+    },
+    "15": {
+      "$type": "dimension",
+      "$value": { "value": 15, "unit": "px" },
+      "$description": "15 px at 100% text size. The web build writes it as 0.9375rem so it grows with the reader's text size. Sign in with Microsoft label only."
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": { "value": 16, "unit": "px" },
+      "$description": "16 px at 100% text size. The web build writes it as 1rem so it grows with the reader's text size."
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": { "value": 20, "unit": "px" },
+      "$description": "20 px at 100% text size. The web build writes it as 1.25rem so it grows with the reader's text size."
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": { "value": 24, "unit": "px" },
+      "$description": "24 px at 100% text size. The web build writes it as 1.5rem so it grows with the reader's text size."
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": { "value": 32, "unit": "px" },
+      "$description": "32 px at 100% text size. The web build writes it as 2rem so it grows with the reader's text size."
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": { "value": 40, "unit": "px" },
+      "$description": "40 px at 100% text size. The web build writes it as 2.5rem so it grows with the reader's text size."
+    }
+  },
+  "line-height": {
+    "120": {
+      "$type": "number",
+      "$value": 1.2,
+      "$description": "Line height as a multiple of the type size, 120% rounded."
+    },
+    "123": {
+      "$type": "number",
+      "$value": 1.2308,
+      "$description": "Line height as a multiple of the type size, 123% rounded."
+    },
+    "125": {
+      "$type": "number",
+      "$value": 1.25,
+      "$description": "Line height as a multiple of the type size, 125% rounded."
+    },
+    "133": {
+      "$type": "number",
+      "$value": 1.3333,
+      "$description": "Line height as a multiple of the type size, 133% rounded."
+    },
+    "140": {
+      "$type": "number",
+      "$value": 1.4,
+      "$description": "Line height as a multiple of the type size, 140% rounded."
+    },
+    "143": {
+      "$type": "number",
+      "$value": 1.4286,
+      "$description": "Line height as a multiple of the type size, 143% rounded."
+    },
+    "145": {
+      "$type": "number",
+      "$value": 1.4545,
+      "$description": "Line height as a multiple of the type size, 145% rounded."
+    },
+    "150": {
+      "$type": "number",
+      "$value": 1.5,
+      "$description": "Line height as a multiple of the type size, 150% rounded."
+    },
+    "154": {
+      "$type": "number",
+      "$value": 1.5385,
+      "$description": "Line height as a multiple of the type size, 154% rounded."
+    }
+  },
+  "letter-spacing": {
+    "0": {
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" },
+      "$description": "0 px letter spacing. The web build writes it as rem, as it does type sizes. Body and caption."
+    },
+    "minus-8": {
+      "$type": "dimension",
+      "$value": { "value": -0.08, "unit": "px" },
+      "$description": "-0.08 px letter spacing. The web build writes it as rem, as it does type sizes. Headings and display only."
+    },
+    "minus-20": {
+      "$type": "dimension",
+      "$value": { "value": -0.2, "unit": "px" },
+      "$description": "-0.2 px letter spacing. The web build writes it as rem, as it does type sizes. Headings and display only."
+    },
+    "minus-36": {
+      "$type": "dimension",
+      "$value": { "value": -0.36, "unit": "px" },
+      "$description": "-0.36 px letter spacing. The web build writes it as rem, as it does type sizes. Headings and display only."
+    },
+    "minus-64": {
+      "$type": "dimension",
+      "$value": { "value": -0.64, "unit": "px" },
+      "$description": "-0.64 px letter spacing. The web build writes it as rem, as it does type sizes. Headings and display only."
+    },
+    "minus-80": {
+      "$type": "dimension",
+      "$value": { "value": -0.8, "unit": "px" },
+      "$description": "-0.8 px letter spacing. The web build writes it as rem, as it does type sizes. Headings and display only."
+    }
+  },
+  "space": {
+    "0": {
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" },
+      "$description": "0 px of space."
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": { "value": 2, "unit": "px" },
+      "$description": "2 px of space."
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": { "value": 4, "unit": "px" },
+      "$description": "4 px of space."
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": { "value": 6, "unit": "px" },
+      "$description": "6 px of space."
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": { "value": 8, "unit": "px" },
+      "$description": "8 px of space."
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": { "value": 12, "unit": "px" },
+      "$description": "12 px of space."
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": { "value": 16, "unit": "px" },
+      "$description": "16 px of space."
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": { "value": 20, "unit": "px" },
+      "$description": "20 px of space."
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": { "value": 24, "unit": "px" },
+      "$description": "24 px of space."
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": { "value": 32, "unit": "px" },
+      "$description": "32 px of space."
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": { "value": 40, "unit": "px" },
+      "$description": "40 px of space."
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": { "value": 48, "unit": "px" },
+      "$description": "48 px of space."
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": { "value": 64, "unit": "px" },
+      "$description": "64 px of space."
+    }
+  },
+  "size": {
+    "6": {
+      "$type": "dimension",
+      "$value": { "value": 6, "unit": "px" },
+      "$description": "6 px for a width or height."
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": { "value": 8, "unit": "px" },
+      "$description": "8 px for a width or height."
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": { "value": 16, "unit": "px" },
+      "$description": "16 px for a width or height."
+    },
+    "18": {
+      "$type": "dimension",
+      "$value": { "value": 18, "unit": "px" },
+      "$description": "18 px for a width or height."
+    },
+    "20": {
+      "$type": "dimension",
+      "$value": { "value": 20, "unit": "px" },
+      "$description": "20 px for a width or height."
+    },
+    "24": {
+      "$type": "dimension",
+      "$value": { "value": 24, "unit": "px" },
+      "$description": "24 px for a width or height."
+    },
+    "28": {
+      "$type": "dimension",
+      "$value": { "value": 28, "unit": "px" },
+      "$description": "28 px for a width or height."
+    },
+    "32": {
+      "$type": "dimension",
+      "$value": { "value": 32, "unit": "px" },
+      "$description": "32 px for a width or height."
+    },
+    "36": {
+      "$type": "dimension",
+      "$value": { "value": 36, "unit": "px" },
+      "$description": "36 px for a width or height."
+    },
+    "40": {
+      "$type": "dimension",
+      "$value": { "value": 40, "unit": "px" },
+      "$description": "40 px for a width or height."
+    },
+    "44": {
+      "$type": "dimension",
+      "$value": { "value": 44, "unit": "px" },
+      "$description": "44 px for a width or height."
+    },
+    "48": {
+      "$type": "dimension",
+      "$value": { "value": 48, "unit": "px" },
+      "$description": "48 px for a width or height."
+    },
+    "52": {
+      "$type": "dimension",
+      "$value": { "value": 52, "unit": "px" },
+      "$description": "52 px for a width or height."
+    },
+    "56": {
+      "$type": "dimension",
+      "$value": { "value": 56, "unit": "px" },
+      "$description": "56 px for a width or height."
+    },
+    "60": {
+      "$type": "dimension",
+      "$value": { "value": 60, "unit": "px" },
+      "$description": "60 px for a width or height."
+    },
+    "64": {
+      "$type": "dimension",
+      "$value": { "value": 64, "unit": "px" },
+      "$description": "64 px for a width or height."
+    },
+    "72": {
+      "$type": "dimension",
+      "$value": { "value": 72, "unit": "px" },
+      "$description": "72 px for a width or height."
+    },
+    "76": {
+      "$type": "dimension",
+      "$value": { "value": 76, "unit": "px" },
+      "$description": "76 px for a width or height."
+    },
+    "92": {
+      "$type": "dimension",
+      "$value": { "value": 92, "unit": "px" },
+      "$description": "92 px for a width or height."
+    },
+    "112": {
+      "$type": "dimension",
+      "$value": { "value": 112, "unit": "px" },
+      "$description": "112 px for a width or height."
+    },
+    "120": {
+      "$type": "dimension",
+      "$value": { "value": 120, "unit": "px" },
+      "$description": "120 px for a width or height."
+    },
+    "180": {
+      "$type": "dimension",
+      "$value": { "value": 180, "unit": "px" },
+      "$description": "180 px for a width or height."
+    },
+    "200": {
+      "$type": "dimension",
+      "$value": { "value": 200, "unit": "px" },
+      "$description": "200 px for a width or height."
+    },
+    "224": {
+      "$type": "dimension",
+      "$value": { "value": 224, "unit": "px" },
+      "$description": "224 px for a width or height."
+    },
+    "240": {
+      "$type": "dimension",
+      "$value": { "value": 240, "unit": "px" },
+      "$description": "240 px for a width or height."
+    },
+    "320": {
+      "$type": "dimension",
+      "$value": { "value": 320, "unit": "px" },
+      "$description": "320 px for a width or height."
+    },
+    "360": {
+      "$type": "dimension",
+      "$value": { "value": 360, "unit": "px" },
+      "$description": "360 px for a width or height."
+    },
+    "400": {
+      "$type": "dimension",
+      "$value": { "value": 400, "unit": "px" },
+      "$description": "400 px for a width or height."
+    },
+    "560": {
+      "$type": "dimension",
+      "$value": { "value": 560, "unit": "px" },
+      "$description": "560 px for a width or height."
+    },
+    "640": {
+      "$type": "dimension",
+      "$value": { "value": 640, "unit": "px" },
+      "$description": "640 px for a width or height."
+    },
+    "800": {
+      "$type": "dimension",
+      "$value": { "value": 800, "unit": "px" },
+      "$description": "800 px for a width or height."
+    },
+    "1280": {
+      "$type": "dimension",
+      "$value": { "value": 1280, "unit": "px" },
+      "$description": "1280 px for a width or height."
+    }
+  },
+  "radius": {
+    "0": {
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" },
+      "$description": "0 px corner."
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": { "value": 2, "unit": "px" },
+      "$description": "2 px corner."
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": { "value": 4, "unit": "px" },
+      "$description": "4 px corner."
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": { "value": 6, "unit": "px" },
+      "$description": "6 px corner."
+    },
+    "8": {
+      "$type": "dimension",
+      "$value": { "value": 8, "unit": "px" },
+      "$description": "8 px corner."
+    },
+    "10": {
+      "$type": "dimension",
+      "$value": { "value": 10, "unit": "px" },
+      "$description": "10 px corner."
+    },
+    "12": {
+      "$type": "dimension",
+      "$value": { "value": 12, "unit": "px" },
+      "$description": "12 px corner."
+    },
+    "16": {
+      "$type": "dimension",
+      "$value": { "value": 16, "unit": "px" },
+      "$description": "16 px corner."
+    },
+    "999": {
+      "$type": "dimension",
+      "$value": { "value": 999, "unit": "px" },
+      "$description": "Fully round ends."
+    }
+  },
+  "border-width": {
+    "1": {
+      "$type": "dimension",
+      "$value": { "value": 1, "unit": "px" },
+      "$description": "1 px line."
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": { "value": 2, "unit": "px" },
+      "$description": "2 px line."
+    },
+    "3": {
+      "$type": "dimension",
+      "$value": { "value": 3, "unit": "px" },
+      "$description": "3 px line."
+    }
+  },
+  "border-style": {
+    "solid": {
+      "$type": "strokeStyle",
+      "$value": "solid",
+      "$description": "Unbroken line."
+    },
+    "dashed": {
+      "$type": "strokeStyle",
+      "$value": "dashed",
+      "$description": "Dashed line. Means nobody has confirmed this yet."
+    }
+  },
+  "shadow": {
+    "1": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.slate-alpha.6}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        },
+        {
+          "color": "{color.slate-alpha.8}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 1, "unit": "px" },
+          "blur": { "value": 2, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": "{color.slate-alpha.4}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 8, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$description": "Three light layers: a 1 px ring, then the soft edge of a card."
+    },
+    "2": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.slate-alpha.8}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        },
+        {
+          "color": "{color.slate-alpha.6}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 2, "unit": "px" },
+          "blur": { "value": 4, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": "{color.slate-alpha.12}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 8, "unit": "px" },
+          "blur": { "value": 24, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$description": "Three layers: a 1 px ring for the edge, then two soft layers. Something floating above the page."
+    },
+    "3": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.slate-alpha.8}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        },
+        {
+          "color": "{color.slate-alpha.8}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 4, "unit": "px" },
+          "blur": { "value": 8, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        },
+        {
+          "color": "{color.slate-alpha.16}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 16, "unit": "px" },
+          "blur": { "value": 40, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$description": "Three layers: a 1 px ring for the edge, then two soft layers. Something lifted highest."
+    },
+    "4": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.slate-alpha.8}",
+          "offsetX": { "value": 2, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 6, "unit": "px" },
+          "spread": { "value": 0, "unit": "px" }
+        }
+      ],
+      "$description": "One sideways layer. The edge that content scrolls under."
+    }
+  },
+  "opacity": {
+    "50": {
+      "$type": "number",
+      "$value": 0.5,
+      "$description": "50% opacity."
+    }
+  },
+  "duration": {
+    "0": {
+      "$type": "duration",
+      "$value": { "value": 0, "unit": "ms" },
+      "$description": "0 milliseconds."
+    },
+    "100": {
+      "$type": "duration",
+      "$value": { "value": 100, "unit": "ms" },
+      "$description": "100 milliseconds."
+    },
+    "120": {
+      "$type": "duration",
+      "$value": { "value": 120, "unit": "ms" },
+      "$description": "120 milliseconds."
+    },
+    "160": {
+      "$type": "duration",
+      "$value": { "value": 160, "unit": "ms" },
+      "$description": "160 milliseconds."
+    },
+    "200": {
+      "$type": "duration",
+      "$value": { "value": 200, "unit": "ms" },
+      "$description": "200 milliseconds."
+    },
+    "240": {
+      "$type": "duration",
+      "$value": { "value": 240, "unit": "ms" },
+      "$description": "240 milliseconds."
+    },
+    "280": {
+      "$type": "duration",
+      "$value": { "value": 280, "unit": "ms" },
+      "$description": "280 milliseconds."
+    },
+    "500": {
+      "$type": "duration",
+      "$value": { "value": 500, "unit": "ms" },
+      "$description": "500 milliseconds."
+    },
+    "600": {
+      "$type": "duration",
+      "$value": { "value": 600, "unit": "ms" },
+      "$description": "600 milliseconds."
+    },
+    "1200": {
+      "$type": "duration",
+      "$value": { "value": 1200, "unit": "ms" },
+      "$description": "1200 milliseconds."
+    },
+    "6000": {
+      "$type": "duration",
+      "$value": { "value": 6000, "unit": "ms" },
+      "$description": "6000 milliseconds."
+    }
+  },
+  "curve": {
+    "out": {
+      "$type": "cubicBezier",
+      "$value": [0.23, 1, 0.32, 1],
+      "$description": "Strong ease-out. Starts fast, settles gently."
+    },
+    "in-out": {
+      "$type": "cubicBezier",
+      "$value": [0.77, 0, 0.175, 1],
+      "$description": "Strong ease-in-out. For things already on screen that move from one place to another."
+    },
+    "drawer": {
+      "$type": "cubicBezier",
+      "$value": [0.32, 0.72, 0, 1],
+      "$description": "Ease-out with a long settle, for large sliding surfaces."
+    },
+    "linear": {
+      "$type": "cubicBezier",
+      "$value": [0, 0, 1, 1],
+      "$description": "Constant speed. Spinners and the thin progress line only."
+    }
+  },
+  "scale": {
+    "97": {
+      "$type": "number",
+      "$value": 0.97,
+      "$description": "Scale to 97%."
+    },
+    "98": {
+      "$type": "number",
+      "$value": 0.98,
+      "$description": "Scale to 98%."
+    },
+    "100": {
+      "$type": "number",
+      "$value": 1.0,
+      "$description": "Scale to 100%."
+    },
+    "102": {
+      "$type": "number",
+      "$value": 1.02,
+      "$description": "Scale to 102%."
+    }
+  },
+  "z": {
+    "0": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Stacking order 0."
+    },
+    "1": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Stacking order 1."
+    },
+    "2": {
+      "$type": "number",
+      "$value": 2,
+      "$description": "Stacking order 2."
+    },
+    "10": {
+      "$type": "number",
+      "$value": 10,
+      "$description": "Stacking order 10."
+    },
+    "20": {
+      "$type": "number",
+      "$value": 20,
+      "$description": "Stacking order 20."
+    },
+    "30": {
+      "$type": "number",
+      "$value": 30,
+      "$description": "Stacking order 30."
+    },
+    "40": {
+      "$type": "number",
+      "$value": 40,
+      "$description": "Stacking order 40."
+    },
+    "100": {
+      "$type": "number",
+      "$value": 100,
+      "$description": "Stacking order 100."
+    },
+    "110": {
+      "$type": "number",
+      "$value": 110,
+      "$description": "Stacking order 110."
+    },
+    "200": {
+      "$type": "number",
+      "$value": 200,
+      "$description": "Stacking order 200."
+    },
+    "300": {
+      "$type": "number",
+      "$value": 300,
+      "$description": "Stacking order 300."
+    },
+    "400": {
+      "$type": "number",
+      "$value": 400,
+      "$description": "Stacking order 400."
+    },
+    "450": {
+      "$type": "number",
+      "$value": 450,
+      "$description": "Stacking order 450."
+    },
+    "500": {
+      "$type": "number",
+      "$value": 500,
+      "$description": "Stacking order 500."
+    },
+    "600": {
+      "$type": "number",
+      "$value": 600,
+      "$description": "Stacking order 600."
+    },
+    "700": {
+      "$type": "number",
+      "$value": 700,
+      "$description": "Stacking order 700."
+    }
+  },
+  "breakpoint": {
+    "320": {
+      "$type": "dimension",
+      "$value": { "value": 320, "unit": "px" },
+      "$description": "320 px viewport width."
+    },
+    "640": {
+      "$type": "dimension",
+      "$value": { "value": 640, "unit": "px" },
+      "$description": "640 px viewport width."
+    },
+    "768": {
+      "$type": "dimension",
+      "$value": { "value": 768, "unit": "px" },
+      "$description": "768 px viewport width."
+    },
+    "1152": {
+      "$type": "dimension",
+      "$value": { "value": 1152, "unit": "px" },
+      "$description": "1152 px viewport width."
+    },
+    "1360": {
+      "$type": "dimension",
+      "$value": { "value": 1360, "unit": "px" },
+      "$description": "1360 px viewport width."
+    }
+  },
+  "focus-offset": {
+    "2": {
+      "$type": "dimension",
+      "$value": { "value": 2, "unit": "px" },
+      "$description": "2 px outside an edge."
+    },
+    "minus-4": {
+      "$type": "dimension",
+      "$value": { "value": -4, "unit": "px" },
+      "$description": "4 px inside an edge."
+    }
+  }
+}
