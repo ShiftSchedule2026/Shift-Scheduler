@@ -60,6 +60,66 @@ export default defineConfig(
     },
   },
   {
+    // No code reads the machine's own time zone (R0-24): time maths and display go
+    // through the time module in @app/contracts, always with a site's zone.
+    rules: {
+      'no-restricted-properties': [
+        'error',
+        ...[
+          'getFullYear',
+          'getYear',
+          'getMonth',
+          'getDate',
+          'getDay',
+          'getHours',
+          'getMinutes',
+          'getTimezoneOffset',
+          'setFullYear',
+          'setYear',
+          'setMonth',
+          'setDate',
+          'setHours',
+          'setMinutes',
+          'toDateString',
+          'toTimeString',
+        ].map((property) => ({
+          property,
+          message: "Reads the machine's time zone. Use the time module in @app/contracts.",
+        })),
+      ],
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            "CallExpression[callee.property.name=/^toLocale(Date|Time)?String$/]:not(:has(Property[key.name='timeZone']))",
+          message:
+            'toLocale…String needs an explicit timeZone. Use the time module in @app/contracts.',
+        },
+        {
+          selector:
+            ":matches(NewExpression, CallExpression)[callee.object.name='Intl'][callee.property.name='DateTimeFormat']:not(:has(Property[key.name='timeZone']))",
+          message:
+            'Intl.DateTimeFormat needs an explicit timeZone. Use the time module in @app/contracts.',
+        },
+        {
+          selector: "NewExpression[callee.name='Date'][arguments.length>=2]",
+          message: "new Date(year, month, …) reads the machine's time zone. Use localToInstant.",
+        },
+        {
+          selector:
+            "CallExpression[callee.object.property.name='Now'][callee.property.name='timeZoneId']",
+          message: "Temporal.Now.timeZoneId() reads the machine's time zone.",
+        },
+        {
+          selector:
+            "CallExpression[callee.object.property.name='Now'][callee.property.name=/^(plainDateTimeISO|plainDateISO|plainTimeISO|zonedDateTimeISO)$/][arguments.length=0]",
+          message:
+            "Temporal.Now without a zone reads the machine's time zone; pass the site's zone.",
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.{js,mjs,cjs}'],
     extends: [tseslint.configs.disableTypeChecked],
   },
