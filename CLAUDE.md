@@ -117,6 +117,7 @@ Release: <n>  Epic: <n.n>  Lane: <A|B>  Size: <S|M|L>
 Features: <feature IDs>  PRD: <sections>
 Blocked by: <ticket IDs or none>
 Blocks: <ticket IDs or none>
+Contract first: <optional: what to merge as its own pull request before the implementation>
 
 ## Build
 <2 to 5 lines: what to build>
@@ -127,4 +128,10 @@ Blocks: <ticket IDs or none>
 
 ## Out of scope
 - <what not to build here>
+
+## Decisions needed
+- <optional: a choice the founders must confirm, with a proposal and when>
 ```
+
+A ticket with **Decisions needed** does not settle them itself: the agent raises each one
+with the founder before relying on it, and the pull request records what was decided.
