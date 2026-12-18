@@ -1,0 +1,2907 @@
+{
+  "$description": "Tier 3. Says where a value is used. Components use only these. $value is comfortable density and full motion; $extensions.mode holds the compact, touch and reducedMotion values.",
+  "color": {
+    "surface": {
+      "page": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$description": "Page behind cards, and the side navigation. Takes primary, secondary and link text."
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Wells, tracks and disabled fills. Takes primary and secondary text."
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Cards, the schedule frame, tables. Sits on the page with shadow-raised. Takes every text token."
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Menus, dialogs, panels, sheets and toasts. Sits above the page with shadow-overlay or shadow-dialog."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$description": "A row or item under the pointer, on a raised or overlay surface."
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "A row or item being pressed, on a raised or overlay surface."
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{color.primary.50}",
+        "$description": "A selected row or item, on a raised or overlay surface. It looks almost the same as color-surface-hover, so the second cue carries the state: a check, a bar or a filled icon, never the fill alone."
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$description": "Main text. On raised, overlay, page, sunken, hover, pressed, selected and every status background."
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.neutral.600}",
+        "$description": "Supporting text, help text and placeholders. On raised, overlay, page, sunken and selected. Not on a hovered published shift."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Text of a disabled control, at 3.2:1 or better. On raised, page and sunken. Only for controls that cannot be used."
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "White text on tooltip, primary and danger button backgrounds."
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{color.primary.700}",
+        "$description": "Label of a selected item. On raised, page and selected surfaces."
+      },
+      "error": {
+        "$type": "color",
+        "$value": "{color.danger.600}",
+        "$description": "Error message under a field or beside a control. On raised, overlay and page."
+      },
+      "warning": {
+        "$type": "color",
+        "$value": "{color.warning.700}",
+        "$description": "Warning message under a field. On raised, overlay and page."
+      }
+    },
+    "link": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.primary.600}",
+        "$description": "Link text, always underlined inside a sentence. On raised, overlay and page."
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.primary.700}",
+        "$description": "Link text under the pointer. On raised, overlay and page."
+      },
+      "pressed": {
+        "$type": "color",
+        "$value": "{color.primary.800}",
+        "$description": "Link text being pressed. On raised, overlay and page."
+      }
+    },
+    "icon": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.600}",
+        "$description": "Icons beside text and in icon buttons, and the moving part of the thin progress line. On raised, overlay, page and sunken."
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$description": "Icons that carry the meaning alone. On raised, overlay and page."
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Icon of a disabled control. On raised, page and sunken."
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{color.primary.600}",
+        "$description": "Filled icon of a selected item. On raised, page and selected surfaces."
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "White icon on tooltip, primary and danger backgrounds."
+      }
+    },
+    "border": {
+      "divider": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Line between rows, sections and panel parts, under the page header once the page scrolls, and the handle of a phone sheet. Decorative. On raised, overlay and page."
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{color.primary.600}",
+        "$description": "Two px outline of a selected item. On raised, page and published shifts."
+      },
+      "image": {
+        "$type": "color",
+        "$value": "{color.neutral-alpha.12}",
+        "$description": "One px line inside the edge of a photo, such as an avatar, so a pale photo keeps its edge. On any surface."
+      }
+    },
+    "focus": {
+      "ring": {
+        "$type": "color",
+        "$value": "{color.neutral.950}",
+        "$description": "Outer, dark line of the focus ring. On every surface."
+      },
+      "gap": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Inner, white line of the focus ring. Separates the ring from any control colour."
+      }
+    },
+    "button": {
+      "primary": {
+        "background-default": {
+          "$type": "color",
+          "$value": "{color.primary.600}",
+          "$description": "Primary button fill, under white text. On raised, overlay and page."
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.primary.700}",
+          "$description": "Primary button under the pointer, under white text."
+        },
+        "background-pressed": {
+          "$type": "color",
+          "$value": "{color.primary.800}",
+          "$description": "Primary button being pressed, under white text."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Label and icon on the primary button fills."
+        }
+      },
+      "secondary": {
+        "background-default": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Secondary button fill, white. Also the fill of the Google and Microsoft sign-in buttons. On raised, overlay and page."
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.secondary.50}",
+          "$description": "Secondary button under the pointer. Also the Google and Microsoft sign-in buttons."
+        },
+        "background-pressed": {
+          "$type": "color",
+          "$value": "{color.secondary.100}",
+          "$description": "Secondary button being pressed. Also the Google and Microsoft sign-in buttons."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.secondary.450}",
+          "$description": "Soft slate border of the secondary and bordered icon buttons at rest. 3:1 or better on raised and page."
+        },
+        "border-hover": {
+          "$type": "color",
+          "$value": "{color.secondary.500}",
+          "$description": "Border of the secondary, bordered icon, Google and Microsoft buttons under the pointer and while pressed, and at rest on a neutral 100 fill such as the offline strip. 3:1 or better on their hover and pressed fills and on that fill."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.secondary.900}",
+          "$description": "Label and icon on the secondary button fills."
+        }
+      },
+      "google": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.provider-google.500}",
+          "$description": "Stroke of the Sign in with Google button at rest, as Google sets it. Firmer than the soft slate 450, because Google's rules win. On raised and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.provider-google.900}",
+          "$description": "Label of the Sign in with Google button, as Google sets it. On the secondary button fills."
+        }
+      },
+      "microsoft": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.provider-microsoft.500}",
+          "$description": "Border of the Sign in with Microsoft button at rest, as Microsoft sets it. On raised and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.provider-microsoft.700}",
+          "$description": "Label of the Sign in with Microsoft button, as Microsoft sets it. On the secondary button fills."
+        }
+      },
+      "quiet": {
+        "background-default": {
+          "$type": "color",
+          "$value": "{color.neutral-alpha.0}",
+          "$description": "Quiet and icon buttons at rest: clear, on any surface."
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.secondary.100}",
+          "$description": "Quiet and icon buttons under the pointer. On raised, overlay and page."
+        },
+        "background-pressed": {
+          "$type": "color",
+          "$value": "{color.secondary.200}",
+          "$description": "Quiet and icon buttons being pressed. On raised, overlay and page."
+        },
+        "background-selected": {
+          "$type": "color",
+          "$value": "{color.primary.100}",
+          "$description": "Icon button that is switched on. With a filled icon."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.secondary.800}",
+          "$description": "Label and icon on the quiet button fills."
+        },
+        "text-selected": {
+          "$type": "color",
+          "$value": "{color.primary.700}",
+          "$description": "Label and filled icon on the quiet selected fill."
+        }
+      },
+      "danger": {
+        "background-default": {
+          "$type": "color",
+          "$value": "{color.danger.600}",
+          "$description": "Danger button fill, under white text. On raised and overlay."
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.danger.700}",
+          "$description": "Danger button under the pointer, under white text."
+        },
+        "background-pressed": {
+          "$type": "color",
+          "$value": "{color.danger.800}",
+          "$description": "Danger button being pressed, under white text."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Label and icon on the danger button fills."
+        }
+      },
+      "disabled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.100}",
+          "$description": "Any filled button that cannot be used, and the track of a disabled switch. On raised, overlay and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.500}",
+          "$description": "Label and icon on the disabled button fill."
+        }
+      }
+    },
+    "field": {
+      "background-default": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Inside of a text field, select, checkbox or radio. On raised, overlay and page."
+      },
+      "background-disabled": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Inside of a field that cannot be used."
+      },
+      "background-read-only": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$description": "Inside of a field that can be read and copied but not changed. On raised and overlay."
+      },
+      "border-default": {
+        "$type": "color",
+        "$value": "{color.neutral.450}",
+        "$description": "Soft outline that marks a field, checkbox or radio, editable or read-only. The lightest slate at 3:1 on raised, page and the read-only fill."
+      },
+      "border-hover": {
+        "$type": "color",
+        "$value": "{color.neutral.700}",
+        "$description": "Field outline under the pointer."
+      },
+      "border-active": {
+        "$type": "color",
+        "$value": "{color.primary.600}",
+        "$description": "Field outline while its list or picker is open."
+      },
+      "border-error": {
+        "$type": "color",
+        "$value": "{color.danger.600}",
+        "$description": "Two px field outline when the value is refused. With an icon and a message."
+      },
+      "border-warning": {
+        "$type": "color",
+        "$value": "{color.warning.600}",
+        "$description": "Field outline when the value is allowed with a warning. With an icon and a message."
+      },
+      "border-disabled": {
+        "$type": "color",
+        "$value": "{color.neutral.300}",
+        "$description": "Outline of a disabled field or secondary button. Decorative, because it can't be used."
+      }
+    },
+    "control": {
+      "checked-default": {
+        "$type": "color",
+        "$value": "{color.primary.600}",
+        "$description": "Fill of a ticked checkbox, chosen radio or switch that is on. On raised, overlay and page."
+      },
+      "checked-hover": {
+        "$type": "color",
+        "$value": "{color.primary.700}",
+        "$description": "The same fill under the pointer."
+      },
+      "checked-disabled": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$description": "The same fill when it can't be changed. Decorative."
+      },
+      "mark": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Tick, dash, radio dot or switch thumb, on the checked fill or the switch track."
+      },
+      "track-off": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Switch track when off. 3:1 or better on raised and page."
+      }
+    },
+    "segment": {
+      "track": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Track behind a segmented control. On raised and page."
+      },
+      "thumb": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Selected segment, on the track. With a border, semibold text and a filled icon."
+      },
+      "text-default": {
+        "$type": "color",
+        "$value": "{color.neutral.700}",
+        "$description": "Label of a segment that isn't selected, on the track."
+      }
+    },
+    "tooltip": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$description": "Tooltip fill. On any surface."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Tooltip text, on the tooltip fill."
+      }
+    },
+    "overlay": {
+      "scrim": {
+        "$type": "color",
+        "$value": "{color.neutral-alpha.40}",
+        "$description": "Layer between the page and a dialog or phone sheet."
+      }
+    },
+    "skeleton": {
+      "base": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Placeholder shapes while content loads. On raised."
+      }
+    },
+    "nav": {
+      "item-hover": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Navigation item under the pointer, on the page surface."
+      },
+      "item-selected": {
+        "$type": "color",
+        "$value": "{color.primary.100}",
+        "$description": "Current navigation item, on the page surface. With a bar, a filled icon and semibold text."
+      },
+      "text-default": {
+        "$type": "color",
+        "$value": "{color.neutral.700}",
+        "$description": "Label and icon of a navigation item. On page and item hover."
+      },
+      "text-selected": {
+        "$type": "color",
+        "$value": "{color.primary.800}",
+        "$description": "Label and filled icon of the current item, on its fill."
+      },
+      "marker": {
+        "$type": "color",
+        "$value": "{color.primary.600}",
+        "$description": "Three px bar at the start of the current item."
+      }
+    },
+    "count": {
+      "background-default": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Pill behind a plain count, and the fill of an avatar with initials. On raised and page."
+      },
+      "text-default": {
+        "$type": "color",
+        "$value": "{color.neutral.800}",
+        "$description": "Number in a plain count, and an avatar's initials."
+      },
+      "background-attention": {
+        "$type": "color",
+        "$value": "{color.danger.600}",
+        "$description": "Pill behind a count that needs action. With a name for screen readers."
+      },
+      "text-attention": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Number in a count that needs action."
+      },
+      "unread-dot": {
+        "$type": "color",
+        "$value": "{color.primary.600}",
+        "$description": "Dot beside an unread item. With bolder text and the word Unread for screen readers."
+      }
+    },
+    "status": {
+      "neutral": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.100}",
+          "$description": "Plain state: fill of a badge, and of the offline strip. On raised, overlay and page. Takes this status text or primary text."
+        },
+        "background-subtle": {
+          "$type": "color",
+          "$value": "{color.neutral.50}",
+          "$description": "Plain state: fill of a banner or field check. On raised, overlay and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.700}",
+          "$description": "Plain state: text. On its own two fills, raised and page."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.neutral.300}",
+          "$description": "Plain state: thin line round a banner. Decorative."
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.neutral.600}",
+          "$description": "Plain state: icon. On its own two fills, raised and page."
+        }
+      },
+      "info": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.info.100}",
+          "$description": "Information: fill of a badge. On raised, overlay and page. Takes this status text or primary text."
+        },
+        "background-subtle": {
+          "$type": "color",
+          "$value": "{color.info.50}",
+          "$description": "Information: fill of a banner or field check. On raised, overlay and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.info.700}",
+          "$description": "Information: text. On its own two fills, raised and page."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.info.300}",
+          "$description": "Information: thin line round a banner. Decorative."
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.info.600}",
+          "$description": "Information: icon. On its own two fills, raised and page."
+        }
+      },
+      "success": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.success.100}",
+          "$description": "Success: fill of a badge, and of the offline strip once back online. On raised, overlay and page. Takes this status text or primary text."
+        },
+        "background-subtle": {
+          "$type": "color",
+          "$value": "{color.success.50}",
+          "$description": "Success: fill of a banner or field check. On raised, overlay and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.success.700}",
+          "$description": "Success: text. On its own two fills, raised and page."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.success.300}",
+          "$description": "Success: thin line round a banner. Decorative."
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.success.600}",
+          "$description": "Success: icon. On its own two fills, raised and page."
+        }
+      },
+      "warning": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.warning.100}",
+          "$description": "Warning: fill of a badge. On raised, overlay and page. Takes this status text or primary text."
+        },
+        "background-subtle": {
+          "$type": "color",
+          "$value": "{color.warning.50}",
+          "$description": "Warning: fill of a banner or field check. On raised, overlay and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.warning.700}",
+          "$description": "Warning: text. On its own two fills, raised and page."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.warning.300}",
+          "$description": "Warning: thin line round a banner. Decorative."
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.warning.500}",
+          "$description": "Warning: icon. On its own two fills, raised and page."
+        }
+      },
+      "danger": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.danger.100}",
+          "$description": "Danger: fill of a badge. On raised, overlay and page. Takes this status text or primary text."
+        },
+        "background-subtle": {
+          "$type": "color",
+          "$value": "{color.danger.50}",
+          "$description": "Danger: fill of a banner or field check. On raised, overlay and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.danger.700}",
+          "$description": "Danger: text. On its own two fills, raised and page."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.danger.300}",
+          "$description": "Danger: thin line round a banner. Decorative."
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.danger.600}",
+          "$description": "Danger: icon. On its own two fills, raised and page."
+        }
+      }
+    },
+    "coverage": {
+      "covered": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.success.100}",
+          "$description": "Covered: track behind the coverage bar, and the heat map cell. On raised."
+        },
+        "bar": {
+          "$type": "color",
+          "$value": "{color.success.600}",
+          "$description": "Covered: bar that fills the track to the share of people scheduled. 3:1 or better on its track and on raised."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.success.700}",
+          "$description": "Covered: the word or count. On raised and its own track."
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.success.600}",
+          "$description": "Covered: icon beside the word. On raised and its own track."
+        }
+      },
+      "short": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.warning.100}",
+          "$description": "Short: track behind the coverage bar, and the heat map cell. On raised."
+        },
+        "bar": {
+          "$type": "color",
+          "$value": "{color.warning.500}",
+          "$description": "Short: bar that fills the track to the share of people scheduled. 3:1 or better on its track and on raised."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.warning.700}",
+          "$description": "Short: the word or count. On raised and its own track."
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.warning.500}",
+          "$description": "Short: icon beside the word. On raised and its own track."
+        }
+      },
+      "critical": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.danger.100}",
+          "$description": "Critical: track behind the coverage bar, and the heat map cell. On raised."
+        },
+        "bar": {
+          "$type": "color",
+          "$value": "{color.danger.600}",
+          "$description": "Critical: bar that fills the track to the share of people scheduled. 3:1 or better on its track and on raised."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.danger.700}",
+          "$description": "Critical: the word or count. On raised and its own track."
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.danger.600}",
+          "$description": "Critical: icon beside the word. On raised and its own track."
+        }
+      },
+      "not-measured": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.100}",
+          "$description": "Not measured: track behind the coverage bar, and the heat map cell. On raised."
+        },
+        "bar": {
+          "$type": "color",
+          "$value": "{color.neutral.500}",
+          "$description": "Not measured: hatch lines on the track. 3:1 or better on its track and on raised."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.700}",
+          "$description": "Not measured: the word or count. On raised and its own track."
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.neutral.600}",
+          "$description": "Not measured: icon beside the word. On raised and its own track."
+        }
+      },
+      "not-scheduled": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.neutral.50}",
+          "$description": "Not scheduled yet: track behind the coverage bar, and the heat map cell. On raised."
+        },
+        "bar": {
+          "$type": "color",
+          "$value": "{color.neutral.500}",
+          "$description": "Not scheduled yet: dashed outline of the empty track. 3:1 or better on its track and on raised."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.700}",
+          "$description": "Not scheduled yet: the word or count. On raised and its own track."
+        }
+      }
+    },
+    "shift": {
+      "published": {
+        "background-default": {
+          "$type": "color",
+          "$value": "{color.primary.100}",
+          "$description": "Published shift fill. No outline. On a schedule cell."
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.primary.200}",
+          "$description": "Published shift under the pointer or pressed."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.primary.900}",
+          "$description": "Time on a published shift, both fills."
+        },
+        "text-secondary": {
+          "$type": "color",
+          "$value": "{color.primary.800}",
+          "$description": "Position or worker name on a published shift, both fills."
+        }
+      },
+      "draft": {
+        "background-default": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Draft, changed or removed shift fill: white, always with the dashed outline."
+        },
+        "background-hover": {
+          "$type": "color",
+          "$value": "{color.neutral.50}",
+          "$description": "Draft shift under the pointer or pressed."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.neutral.500}",
+          "$description": "Dashed outline of a shift that is not published. 3:1 or better on white and neutral 50."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.900}",
+          "$description": "Time on a draft or changed shift."
+        },
+        "text-secondary": {
+          "$type": "color",
+          "$value": "{color.neutral.700}",
+          "$description": "Position or worker name on a draft or changed shift."
+        }
+      },
+      "removed": {
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.600}",
+          "$description": "Struck-through text on a removed shift, on the draft fills."
+        }
+      },
+      "locked": {
+        "background": {
+          "$type": "color",
+          "$value": "{color.primary.50}",
+          "$description": "Published shift that has started, so it is locked. On a schedule cell."
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.primary.200}",
+          "$description": "Solid outline of a locked shift. Decorative."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.700}",
+          "$description": "All text and the lock icon on a locked shift."
+        }
+      },
+      "problem": {
+        "text-blocks": {
+          "$type": "color",
+          "$value": "{color.danger.700}",
+          "$description": "Problem word that blocks, on every shift fill."
+        },
+        "icon-blocks": {
+          "$type": "color",
+          "$value": "{color.danger.600}",
+          "$description": "Problem icon that blocks, on every shift fill."
+        },
+        "text-warns": {
+          "$type": "color",
+          "$value": "{color.warning.700}",
+          "$description": "Problem word that warns, on every shift fill."
+        },
+        "icon-warns": {
+          "$type": "color",
+          "$value": "{color.warning.600}",
+          "$description": "Problem icon that warns, on every shift fill."
+        }
+      },
+      "selected": {
+        "border": {
+          "$type": "color",
+          "$value": "{color.primary.600}",
+          "$description": "Two px inner outline of a selected shift, on every shift fill. With a check."
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.primary.600}",
+          "$description": "Filled check on a selected shift, on every shift fill."
+        }
+      }
+    },
+    "schedule": {
+      "day-line": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Thin line between days and between rows, on the raised frame. Decorative."
+      },
+      "header-line": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Line under the sticky day header and beside the sticky name column."
+      },
+      "group-background": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$description": "Group header row, on the raised frame. Takes primary and secondary text."
+      },
+      "today-marker": {
+        "$type": "color",
+        "$value": "{color.primary.600}",
+        "$description": "Round-ended marker behind today's date, under white text."
+      },
+      "today-text": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Today's date, on the marker."
+      },
+      "unavailable-background": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$description": "Part of a cell that can't be scheduled."
+      },
+      "unavailable-hatch": {
+        "$type": "color",
+        "$value": "{color.neutral.300}",
+        "$description": "Hatch lines over that fill. Decorative, always with the word Unavailable or the reason."
+      }
+    },
+    "drag": {
+      "target-background": {
+        "$type": "color",
+        "$value": "{color.primary.50}",
+        "$description": "Cell a shift can be dropped on."
+      },
+      "target-border": {
+        "$type": "color",
+        "$value": "{color.primary.600}",
+        "$description": "Two px solid inner line of the cell that will take the drop."
+      },
+      "invalid-background": {
+        "$type": "color",
+        "$value": "{color.neutral.50}",
+        "$description": "Cell that can't take the shift, under the hatch."
+      },
+      "invalid-hatch": {
+        "$type": "color",
+        "$value": "{color.neutral.300}",
+        "$description": "Hatch over a cell that can't take the shift. With the blocks icon and the reason."
+      },
+      "origin-border": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Dashed outline of the gap a lifted shift leaves behind."
+      },
+      "drop-line": {
+        "$type": "color",
+        "$value": "{color.primary.600}",
+        "$description": "Two px line where a reordered item will land."
+      }
+    },
+    "chart": {
+      "series-main": {
+        "$type": "color",
+        "$value": "{color.primary.600}",
+        "$description": "First or only series. On raised."
+      },
+      "series-compare": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Second series, such as last period. On raised."
+      },
+      "series-extra": {
+        "$type": "color",
+        "$value": "{color.primary.900}",
+        "$description": "Third and last series. On raised."
+      },
+      "area": {
+        "$type": "color",
+        "$value": "{color.primary.100}",
+        "$description": "Fill under a line of the main series. Decorative."
+      },
+      "grid": {
+        "$type": "color",
+        "$value": "{color.neutral.200}",
+        "$description": "Grid lines. Decorative, on raised."
+      },
+      "axis": {
+        "$type": "color",
+        "$value": "{color.neutral.600}",
+        "$description": "Axis text and ticks. On raised."
+      },
+      "target": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$description": "Solid line for a target or contracted amount. Labelled. On raised."
+      }
+    },
+    "print": {
+      "text": {
+        "$type": "color",
+        "$value": "{color.neutral.950}",
+        "$description": "All printed text, on white paper."
+      },
+      "line": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Printed grid lines, solid outline of a published shift and dashed outline of a draft."
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Every printed fill. Paper stays white."
+      }
+    },
+    "position": {
+      "teal": {
+        "dot": {
+          "$type": "color",
+          "$value": "{color.category-teal.600}",
+          "$description": "Teal position dot, always beside the position name. On raised, page, sunken and every shift fill."
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{color.category-teal.100}",
+          "$description": "Teal position tag fill, outside the schedule. On raised and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.category-teal.800}",
+          "$description": "Teal position tag text, on its own fill."
+        }
+      },
+      "violet": {
+        "dot": {
+          "$type": "color",
+          "$value": "{color.category-violet.600}",
+          "$description": "Violet position dot, always beside the position name. On raised, page, sunken and every shift fill."
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{color.category-violet.100}",
+          "$description": "Violet position tag fill, outside the schedule. On raised and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.category-violet.800}",
+          "$description": "Violet position tag text, on its own fill."
+        }
+      },
+      "brown": {
+        "dot": {
+          "$type": "color",
+          "$value": "{color.category-brown.600}",
+          "$description": "Brown position dot, always beside the position name. On raised, page, sunken and every shift fill."
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{color.category-brown.100}",
+          "$description": "Brown position tag fill, outside the schedule. On raised and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.category-brown.800}",
+          "$description": "Brown position tag text, on its own fill."
+        }
+      },
+      "magenta": {
+        "dot": {
+          "$type": "color",
+          "$value": "{color.category-magenta.600}",
+          "$description": "Magenta position dot, always beside the position name. On raised, page, sunken and every shift fill."
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{color.category-magenta.100}",
+          "$description": "Magenta position tag fill, outside the schedule. On raised and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.category-magenta.800}",
+          "$description": "Magenta position tag text, on its own fill."
+        }
+      },
+      "petrol": {
+        "dot": {
+          "$type": "color",
+          "$value": "{color.category-petrol.600}",
+          "$description": "Petrol position dot, always beside the position name. On raised, page, sunken and every shift fill."
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{color.category-petrol.100}",
+          "$description": "Petrol position tag fill, outside the schedule. On raised and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.category-petrol.800}",
+          "$description": "Petrol position tag text, on its own fill."
+        }
+      },
+      "sky": {
+        "dot": {
+          "$type": "color",
+          "$value": "{color.category-sky.600}",
+          "$description": "Sky position dot, always beside the position name. On raised, page, sunken and every shift fill."
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{color.category-sky.100}",
+          "$description": "Sky position tag fill, outside the schedule. On raised and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.category-sky.800}",
+          "$description": "Sky position tag text, on its own fill."
+        }
+      },
+      "graphite": {
+        "dot": {
+          "$type": "color",
+          "$value": "{color.category-graphite.600}",
+          "$description": "Graphite position dot, always beside the position name. On raised, page, sunken and every shift fill."
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{color.category-graphite.100}",
+          "$description": "Graphite position tag fill, outside the schedule. On raised and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.category-graphite.800}",
+          "$description": "Graphite position tag text, on its own fill."
+        }
+      },
+      "orchid": {
+        "dot": {
+          "$type": "color",
+          "$value": "{color.category-orchid.600}",
+          "$description": "Orchid position dot, always beside the position name. On raised, page, sunken and every shift fill."
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{color.category-orchid.100}",
+          "$description": "Orchid position tag fill, outside the schedule. On raised and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.category-orchid.800}",
+          "$description": "Orchid position tag text, on its own fill."
+        }
+      },
+      "plum": {
+        "dot": {
+          "$type": "color",
+          "$value": "{color.category-plum.600}",
+          "$description": "Plum position dot, always beside the position name. On raised, page, sunken and every shift fill."
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{color.category-plum.100}",
+          "$description": "Plum position tag fill, outside the schedule. On raised and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.category-plum.800}",
+          "$description": "Plum position tag text, on its own fill."
+        }
+      },
+      "grape": {
+        "dot": {
+          "$type": "color",
+          "$value": "{color.category-grape.600}",
+          "$description": "Grape position dot, always beside the position name. On raised, page, sunken and every shift fill."
+        },
+        "background": {
+          "$type": "color",
+          "$value": "{color.category-grape.100}",
+          "$description": "Grape position tag fill, outside the schedule. On raised and page."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.category-grape.800}",
+          "$description": "Grape position tag text, on its own fill."
+        }
+      }
+    }
+  },
+  "type": {
+    "display": {
+      "lg": {
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.40}",
+            "fontWeight": "{font-weight.700}",
+            "letterSpacing": "{letter-spacing.minus-80}",
+            "lineHeight": "{line-height.120}"
+          },
+          "$description": "A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-semibold`. Bold."
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.40}",
+            "fontWeight": "{font-weight.600}",
+            "letterSpacing": "{letter-spacing.minus-80}",
+            "lineHeight": "{line-height.120}"
+          },
+          "$description": "A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-semibold`. Semibold."
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.40}",
+            "fontWeight": "{font-weight.500}",
+            "letterSpacing": "{letter-spacing.minus-80}",
+            "lineHeight": "{line-height.120}"
+          },
+          "$description": "A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-semibold`. Medium."
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.40}",
+            "fontWeight": "{font-weight.400}",
+            "letterSpacing": "{letter-spacing.minus-80}",
+            "lineHeight": "{line-height.120}"
+          },
+          "$description": "A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-semibold`. Regular."
+        }
+      },
+      "md": {
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.32}",
+            "fontWeight": "{font-weight.700}",
+            "letterSpacing": "{letter-spacing.minus-64}",
+            "lineHeight": "{line-height.125}"
+          },
+          "$description": "One large figure, such as a dashboard total. Bold."
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.32}",
+            "fontWeight": "{font-weight.600}",
+            "letterSpacing": "{letter-spacing.minus-64}",
+            "lineHeight": "{line-height.125}"
+          },
+          "$description": "One large figure, such as a dashboard total. Semibold."
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.32}",
+            "fontWeight": "{font-weight.500}",
+            "letterSpacing": "{letter-spacing.minus-64}",
+            "lineHeight": "{line-height.125}"
+          },
+          "$description": "One large figure, such as a dashboard total. Medium."
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.32}",
+            "fontWeight": "{font-weight.400}",
+            "letterSpacing": "{letter-spacing.minus-64}",
+            "lineHeight": "{line-height.125}"
+          },
+          "$description": "One large figure, such as a dashboard total. Regular."
+        }
+      }
+    },
+    "heading": {
+      "lg": {
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.24}",
+            "fontWeight": "{font-weight.700}",
+            "letterSpacing": "{letter-spacing.minus-36}",
+            "lineHeight": "{line-height.133}"
+          },
+          "$description": "Page title outside the schedule. Bold."
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.24}",
+            "fontWeight": "{font-weight.600}",
+            "letterSpacing": "{letter-spacing.minus-36}",
+            "lineHeight": "{line-height.133}"
+          },
+          "$description": "Page title outside the schedule. Semibold."
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.24}",
+            "fontWeight": "{font-weight.500}",
+            "letterSpacing": "{letter-spacing.minus-36}",
+            "lineHeight": "{line-height.133}"
+          },
+          "$description": "Page title outside the schedule. Medium."
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.24}",
+            "fontWeight": "{font-weight.400}",
+            "letterSpacing": "{letter-spacing.minus-36}",
+            "lineHeight": "{line-height.133}"
+          },
+          "$description": "Page title outside the schedule. Regular."
+        }
+      },
+      "md": {
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.20}",
+            "fontWeight": "{font-weight.700}",
+            "letterSpacing": "{letter-spacing.minus-20}",
+            "lineHeight": "{line-height.140}"
+          },
+          "$description": "Dialog and panel title, section title, page title on the schedule. Bold."
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.20}",
+            "fontWeight": "{font-weight.600}",
+            "letterSpacing": "{letter-spacing.minus-20}",
+            "lineHeight": "{line-height.140}"
+          },
+          "$description": "Dialog and panel title, section title, page title on the schedule. Semibold."
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.20}",
+            "fontWeight": "{font-weight.500}",
+            "letterSpacing": "{letter-spacing.minus-20}",
+            "lineHeight": "{line-height.140}"
+          },
+          "$description": "Dialog and panel title, section title, page title on the schedule. Medium."
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.20}",
+            "fontWeight": "{font-weight.400}",
+            "letterSpacing": "{letter-spacing.minus-20}",
+            "lineHeight": "{line-height.140}"
+          },
+          "$description": "Dialog and panel title, section title, page title on the schedule. Regular."
+        }
+      },
+      "sm": {
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.16}",
+            "fontWeight": "{font-weight.700}",
+            "letterSpacing": "{letter-spacing.minus-8}",
+            "lineHeight": "{line-height.150}"
+          },
+          "$description": "Card title, empty state title, group title. Bold."
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.16}",
+            "fontWeight": "{font-weight.600}",
+            "letterSpacing": "{letter-spacing.minus-8}",
+            "lineHeight": "{line-height.150}"
+          },
+          "$description": "Card title, empty state title, group title. Semibold."
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.16}",
+            "fontWeight": "{font-weight.500}",
+            "letterSpacing": "{letter-spacing.minus-8}",
+            "lineHeight": "{line-height.150}"
+          },
+          "$description": "Card title, empty state title, group title. Medium."
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.16}",
+            "fontWeight": "{font-weight.400}",
+            "letterSpacing": "{letter-spacing.minus-8}",
+            "lineHeight": "{line-height.150}"
+          },
+          "$description": "Card title, empty state title, group title. Regular."
+        }
+      }
+    },
+    "body": {
+      "lg": {
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.16}",
+            "fontWeight": "{font-weight.700}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.150}"
+          },
+          "$description": "Reading text and phone text. Bold."
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.16}",
+            "fontWeight": "{font-weight.600}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.150}"
+          },
+          "$description": "Reading text and phone text. Semibold."
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.16}",
+            "fontWeight": "{font-weight.500}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.150}"
+          },
+          "$description": "Reading text and phone text. Medium."
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.16}",
+            "fontWeight": "{font-weight.400}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.150}"
+          },
+          "$description": "Reading text and phone text. Regular."
+        }
+      },
+      "md": {
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.14}",
+            "fontWeight": "{font-weight.700}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.143}"
+          },
+          "$description": "Default interface text: buttons, fields, dialogs. Bold.",
+          "$extensions": {
+            "mode": {
+              "touch": {
+                "fontFamily": "{font-family.manrope}",
+                "fontSize": "{font-size.16}",
+                "fontWeight": "{font-weight.700}",
+                "letterSpacing": "{letter-spacing.0}",
+                "lineHeight": "{line-height.150}"
+              }
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.14}",
+            "fontWeight": "{font-weight.600}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.143}"
+          },
+          "$description": "Default interface text: buttons, fields, dialogs. Semibold.",
+          "$extensions": {
+            "mode": {
+              "touch": {
+                "fontFamily": "{font-family.manrope}",
+                "fontSize": "{font-size.16}",
+                "fontWeight": "{font-weight.600}",
+                "letterSpacing": "{letter-spacing.0}",
+                "lineHeight": "{line-height.150}"
+              }
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.14}",
+            "fontWeight": "{font-weight.500}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.143}"
+          },
+          "$description": "Default interface text: buttons, fields, dialogs. Medium.",
+          "$extensions": {
+            "mode": {
+              "touch": {
+                "fontFamily": "{font-family.manrope}",
+                "fontSize": "{font-size.16}",
+                "fontWeight": "{font-weight.500}",
+                "letterSpacing": "{letter-spacing.0}",
+                "lineHeight": "{line-height.150}"
+              }
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.14}",
+            "fontWeight": "{font-weight.400}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.143}"
+          },
+          "$description": "Default interface text: buttons, fields, dialogs. Regular.",
+          "$extensions": {
+            "mode": {
+              "touch": {
+                "fontFamily": "{font-family.manrope}",
+                "fontSize": "{font-size.16}",
+                "fontWeight": "{font-weight.400}",
+                "letterSpacing": "{letter-spacing.0}",
+                "lineHeight": "{line-height.150}"
+              }
+            }
+          }
+        }
+      },
+      "sm": {
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.13}",
+            "fontWeight": "{font-weight.700}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.154}"
+          },
+          "$description": "Dense text: tables, worker names, menus on the schedule. Bold.",
+          "$extensions": {
+            "mode": {
+              "touch": {
+                "fontFamily": "{font-family.manrope}",
+                "fontSize": "{font-size.14}",
+                "fontWeight": "{font-weight.700}",
+                "letterSpacing": "{letter-spacing.0}",
+                "lineHeight": "{line-height.143}"
+              }
+            }
+          }
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.13}",
+            "fontWeight": "{font-weight.600}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.154}"
+          },
+          "$description": "Dense text: tables, worker names, menus on the schedule. Semibold.",
+          "$extensions": {
+            "mode": {
+              "touch": {
+                "fontFamily": "{font-family.manrope}",
+                "fontSize": "{font-size.14}",
+                "fontWeight": "{font-weight.600}",
+                "letterSpacing": "{letter-spacing.0}",
+                "lineHeight": "{line-height.143}"
+              }
+            }
+          }
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.13}",
+            "fontWeight": "{font-weight.500}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.154}"
+          },
+          "$description": "Dense text: tables, worker names, menus on the schedule. Medium.",
+          "$extensions": {
+            "mode": {
+              "touch": {
+                "fontFamily": "{font-family.manrope}",
+                "fontSize": "{font-size.14}",
+                "fontWeight": "{font-weight.500}",
+                "letterSpacing": "{letter-spacing.0}",
+                "lineHeight": "{line-height.143}"
+              }
+            }
+          }
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.13}",
+            "fontWeight": "{font-weight.400}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.154}"
+          },
+          "$description": "Dense text: tables, worker names, menus on the schedule. Regular.",
+          "$extensions": {
+            "mode": {
+              "touch": {
+                "fontFamily": "{font-family.manrope}",
+                "fontSize": "{font-size.14}",
+                "fontWeight": "{font-weight.400}",
+                "letterSpacing": "{letter-spacing.0}",
+                "lineHeight": "{line-height.143}"
+              }
+            }
+          }
+        }
+      }
+    },
+    "caption": {
+      "md": {
+        "bold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.11}",
+            "fontWeight": "{font-weight.700}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.145}"
+          },
+          "$description": "Help text and field messages, badges, support lines, table headers, group and list headings, coverage words, the reason under a disabled button, initials in a small avatar, and phone tab bar labels. The smallest size on screen. Bold."
+        },
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.11}",
+            "fontWeight": "{font-weight.600}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.145}"
+          },
+          "$description": "Help text and field messages, badges, support lines, table headers, group and list headings, coverage words, the reason under a disabled button, initials in a small avatar, and phone tab bar labels. The smallest size on screen. Semibold."
+        },
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.11}",
+            "fontWeight": "{font-weight.500}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.145}"
+          },
+          "$description": "Help text and field messages, badges, support lines, table headers, group and list headings, coverage words, the reason under a disabled button, initials in a small avatar, and phone tab bar labels. The smallest size on screen. Medium."
+        },
+        "regular": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.manrope}",
+            "fontSize": "{font-size.11}",
+            "fontWeight": "{font-weight.400}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.145}"
+          },
+          "$description": "Help text and field messages, badges, support lines, table headers, group and list headings, coverage words, the reason under a disabled button, initials in a small avatar, and phone tab bar labels. The smallest size on screen. Regular."
+        }
+      }
+    },
+    "provider": {
+      "google": {
+        "medium": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.google-sans}",
+            "fontSize": "{font-size.14}",
+            "fontWeight": "{font-weight.500}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.143}"
+          },
+          "$description": "Label of the Sign in with Google button: Google Sans Medium 14/20, as Google requires. Medium only. Same for touch."
+        }
+      },
+      "microsoft": {
+        "semibold": {
+          "$type": "typography",
+          "$value": {
+            "fontFamily": "{font-family.segoe-ui}",
+            "fontSize": "{font-size.15}",
+            "fontWeight": "{font-weight.600}",
+            "letterSpacing": "{letter-spacing.0}",
+            "lineHeight": "{line-height.133}"
+          },
+          "$description": "Label of the Sign in with Microsoft button: Segoe UI Semibold 15, as Microsoft draws it, or the system font where there is no Segoe UI. Semibold only. Same for touch."
+        }
+      }
+    },
+    "schedule": {
+      "time": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font-family.manrope}",
+          "fontSize": "{font-size.13}",
+          "fontWeight": "{font-weight.600}",
+          "letterSpacing": "{letter-spacing.0}",
+          "lineHeight": "{line-height.123}"
+        },
+        "$description": "Time on a shift in 24-hour format. Tabular. Same size for touch, because the day column is fixed."
+      },
+      "time-compact": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font-family.manrope}",
+          "fontSize": "{font-size.12}",
+          "fontWeight": "{font-weight.600}",
+          "letterSpacing": "{letter-spacing.0}",
+          "lineHeight": "{line-height.133}"
+        },
+        "$description": "Time on a shift in 12-hour format, which is longer. Tabular."
+      },
+      "detail": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font-family.manrope}",
+          "fontSize": "{font-size.12}",
+          "fontWeight": "{font-weight.500}",
+          "letterSpacing": "{letter-spacing.0}",
+          "lineHeight": "{line-height.133}"
+        },
+        "$description": "Position, worker or problem word on a shift."
+      }
+    },
+    "print": {
+      "heading": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font-family.manrope}",
+          "fontSize": "{font-size.16}",
+          "fontWeight": "{font-weight.700}",
+          "letterSpacing": "{letter-spacing.0}",
+          "lineHeight": "{line-height.150}"
+        },
+        "$description": "Printed schedule title."
+      },
+      "body": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font-family.manrope}",
+          "fontSize": "{font-size.10}",
+          "fontWeight": "{font-weight.500}",
+          "letterSpacing": "{letter-spacing.0}",
+          "lineHeight": "{line-height.140}"
+        },
+        "$description": "Printed shift and table text. Tabular."
+      }
+    }
+  },
+  "space": {
+    "gap": {
+      "none": {
+        "$type": "dimension",
+        "$value": "{space.0}",
+        "$description": "No gap."
+      },
+      "tiny": {
+        "$type": "dimension",
+        "$value": "{space.2}",
+        "$description": "Between a bar and its label."
+      },
+      "tight": {
+        "$type": "dimension",
+        "$value": "{space.4}",
+        "$description": "Icon to text in small parts. Between stacked shifts. Between a popover and its trigger, and between the characters of a one-time code."
+      },
+      "close": {
+        "$type": "dimension",
+        "$value": "{space.8}",
+        "$description": "Between buttons. Icon to text in rows."
+      },
+      "related": {
+        "$type": "dimension",
+        "$value": "{space.12}",
+        "$description": "Between parts of one group."
+      },
+      "group": {
+        "$type": "dimension",
+        "$value": "{space.16}",
+        "$description": "Between groups inside a card."
+      },
+      "section": {
+        "$type": "dimension",
+        "$value": "{space.24}",
+        "$description": "Between sections on a page."
+      },
+      "region": {
+        "$type": "dimension",
+        "$value": "{space.40}",
+        "$description": "Between the main regions of a form or report."
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": "{space.8}",
+        "$description": "Icon to label inside buttons, fields and menu items.",
+        "$extensions": {
+          "mode": {
+            "compact": "{space.6}",
+            "touch": "{space.8}"
+          }
+        }
+      },
+      "field": {
+        "$type": "dimension",
+        "$value": "{space.6}",
+        "$description": "Label to field, and field to message.",
+        "$extensions": {
+          "mode": {
+            "compact": "{space.4}",
+            "touch": "{space.6}"
+          }
+        }
+      },
+      "form": {
+        "$type": "dimension",
+        "$value": "{space.20}",
+        "$description": "Between two fields in a form.",
+        "$extensions": {
+          "mode": {
+            "compact": "{space.16}",
+            "touch": "{space.20}"
+          }
+        }
+      }
+    },
+    "inset": {
+      "page": {
+        "$type": "dimension",
+        "$value": "{space.24}",
+        "$description": "Page edge to content.",
+        "$extensions": {
+          "mode": {
+            "compact": "{space.16}",
+            "touch": "{space.16}"
+          }
+        }
+      },
+      "card": {
+        "$type": "dimension",
+        "$value": "{space.20}",
+        "$description": "Card or popover edge to content.",
+        "$extensions": {
+          "mode": {
+            "compact": "{space.16}",
+            "touch": "{space.16}"
+          }
+        }
+      },
+      "panel": {
+        "$type": "dimension",
+        "$value": "{space.24}",
+        "$description": "Side panel and phone sheet edge to content.",
+        "$extensions": {
+          "mode": {
+            "compact": "{space.20}",
+            "touch": "{space.16}"
+          }
+        }
+      },
+      "dialog": {
+        "$type": "dimension",
+        "$value": "{space.24}",
+        "$description": "Dialog edge to content.",
+        "$extensions": {
+          "mode": {
+            "touch": "{space.20}"
+          }
+        }
+      },
+      "control": {
+        "$type": "dimension",
+        "$value": "{space.16}",
+        "$description": "Left and right inside a button.",
+        "$extensions": {
+          "mode": {
+            "compact": "{space.12}",
+            "touch": "{space.16}"
+          }
+        }
+      },
+      "control-icon-side": {
+        "$type": "dimension",
+        "$value": "{space.12}",
+        "$description": "Button edge on the side that has an icon.",
+        "$extensions": {
+          "mode": {
+            "compact": "{space.8}",
+            "touch": "{space.12}"
+          }
+        }
+      },
+      "field": {
+        "$type": "dimension",
+        "$value": "{space.12}",
+        "$description": "Left and right inside a field.",
+        "$extensions": {
+          "mode": {
+            "compact": "{space.8}",
+            "touch": "{space.12}"
+          }
+        }
+      },
+      "table-cell": {
+        "$type": "dimension",
+        "$value": "{space.16}",
+        "$description": "Left and right inside a table cell.",
+        "$extensions": {
+          "mode": {
+            "compact": "{space.12}",
+            "touch": "{space.16}"
+          }
+        }
+      },
+      "list-row": {
+        "$type": "dimension",
+        "$value": "{space.16}",
+        "$description": "Left and right inside a list row.",
+        "$extensions": {
+          "mode": {
+            "compact": "{space.12}",
+            "touch": "{space.16}"
+          }
+        }
+      },
+      "menu": {
+        "$type": "dimension",
+        "$value": "{space.4}",
+        "$description": "Menu edge to its items."
+      },
+      "menu-item": {
+        "$type": "dimension",
+        "$value": "{space.12}",
+        "$description": "Left and right inside a menu item.",
+        "$extensions": {
+          "mode": {
+            "compact": "{space.8}",
+            "touch": "{space.16}"
+          }
+        }
+      },
+      "banner": {
+        "$type": "dimension",
+        "$value": "{space.16}",
+        "$description": "Banner edge to content.",
+        "$extensions": {
+          "mode": {
+            "compact": "{space.12}",
+            "touch": "{space.16}"
+          }
+        }
+      },
+      "badge": {
+        "$type": "dimension",
+        "$value": "{space.8}",
+        "$description": "Left and right inside a badge or tag."
+      },
+      "tooltip": {
+        "$type": "dimension",
+        "$value": "{space.8}",
+        "$description": "Tooltip edge to text, all sides."
+      },
+      "shift-x": {
+        "$type": "dimension",
+        "$value": "{space.6}",
+        "$description": "Left and right inside a shift, its outline included."
+      },
+      "shift-y": {
+        "$type": "dimension",
+        "$value": "{space.4}",
+        "$description": "Top and bottom inside a shift, its outline included.",
+        "$extensions": {
+          "mode": {
+            "touch": "{space.8}"
+          }
+        }
+      },
+      "cell": {
+        "$type": "dimension",
+        "$value": "{space.4}",
+        "$description": "Schedule cell edge to its shifts. Holds the focus ring."
+      }
+    }
+  },
+  "size": {
+    "control": {
+      "default": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "Height of buttons, fields, selects and segmented controls.",
+        "$extensions": {
+          "mode": {
+            "compact": "{size.32}",
+            "touch": "{size.44}"
+          }
+        }
+      },
+      "small": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "Height of a control inside a row or banner.",
+        "$extensions": {
+          "mode": {
+            "compact": "{size.28}",
+            "touch": "{size.44}"
+          }
+        }
+      },
+      "target-min": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "Smallest area that takes a click or tap. A smaller mark gets an invisible area around it.",
+        "$extensions": {
+          "mode": {
+            "compact": "{size.24}",
+            "touch": "{size.44}"
+          }
+        }
+      }
+    },
+    "checkbox": {
+      "box": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "Checkbox and radio box, width and height.",
+        "$extensions": {
+          "mode": {
+            "compact": "{size.16}",
+            "touch": "{size.24}"
+          }
+        }
+      }
+    },
+    "switch": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "Switch track width.",
+        "$extensions": {
+          "mode": {
+            "compact": "{size.32}",
+            "touch": "{size.52}"
+          }
+        }
+      },
+      "height": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "Switch track height.",
+        "$extensions": {
+          "mode": {
+            "compact": "{size.20}",
+            "touch": "{size.32}"
+          }
+        }
+      }
+    },
+    "icon": {
+      "small": {
+        "$type": "dimension",
+        "$value": "{size.16}",
+        "$description": "Icon inside a badge, a shift or a caption line. Weight 500, see Iconography."
+      },
+      "default": {
+        "$type": "dimension",
+        "$value": "{size.20}",
+        "$description": "Icon in buttons, fields, menus and navigation.",
+        "$extensions": {
+          "mode": {
+            "touch": "{size.24}"
+          }
+        }
+      },
+      "large": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "Icon in a banner title or phone tab bar."
+      },
+      "display": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "Icon above an empty state title."
+      }
+    },
+    "dot": {
+      "position": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Position dot, width and height."
+      }
+    },
+    "avatar": {
+      "small": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "Avatar in a schedule row or table cell."
+      },
+      "default": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "Avatar in a list row or menu.",
+        "$extensions": {
+          "mode": {
+            "compact": "{size.28}",
+            "touch": "{size.40}"
+          }
+        }
+      },
+      "large": {
+        "$type": "dimension",
+        "$value": "{size.56}",
+        "$description": "Avatar on a profile."
+      }
+    },
+    "row": {
+      "table": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "Table row and its header.",
+        "$extensions": {
+          "mode": {
+            "compact": "{size.36}",
+            "touch": "{size.56}"
+          }
+        }
+      },
+      "list": {
+        "$type": "dimension",
+        "$value": "{size.56}",
+        "$description": "Smallest list row.",
+        "$extensions": {
+          "mode": {
+            "compact": "{size.44}",
+            "touch": "{size.64}"
+          }
+        }
+      },
+      "menu-item": {
+        "$type": "dimension",
+        "$value": "{size.36}",
+        "$description": "Menu and select option.",
+        "$extensions": {
+          "mode": {
+            "compact": "{size.32}",
+            "touch": "{size.48}"
+          }
+        }
+      },
+      "nav-item": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "Navigation item.",
+        "$extensions": {
+          "mode": {
+            "compact": "{size.36}",
+            "touch": "{size.48}"
+          }
+        }
+      },
+      "tab": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "Tab.",
+        "$extensions": {
+          "mode": {
+            "compact": "{size.36}",
+            "touch": "{size.48}"
+          }
+        }
+      }
+    },
+    "schedule": {
+      "name-column": {
+        "$type": "dimension",
+        "$value": "{size.200}",
+        "$description": "Sticky name column."
+      },
+      "day-column-min": {
+        "$type": "dimension",
+        "$value": "{size.120}",
+        "$description": "Narrowest day column. Below this the grid scrolls sideways."
+      },
+      "row-min": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "Schedule row holding one shift, lines included.",
+        "$extensions": {
+          "mode": {
+            "touch": "{size.56}"
+          }
+        }
+      },
+      "row-min-problem": {
+        "$type": "dimension",
+        "$value": "{size.64}",
+        "$description": "Schedule row holding one shift with a problem line.",
+        "$extensions": {
+          "mode": {
+            "touch": "{size.72}"
+          }
+        }
+      },
+      "shift": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "Shift with two lines: time, then position or worker.",
+        "$extensions": {
+          "mode": {
+            "touch": "{size.48}"
+          }
+        }
+      },
+      "shift-problem": {
+        "$type": "dimension",
+        "$value": "{size.56}",
+        "$description": "Shift with a third line for a problem.",
+        "$extensions": {
+          "mode": {
+            "touch": "{size.64}"
+          }
+        }
+      },
+      "shift-month": {
+        "$type": "dimension",
+        "$value": "{size.24}",
+        "$description": "One-line shift in a month cell.",
+        "$extensions": {
+          "mode": {
+            "touch": "{size.44}"
+          }
+        }
+      },
+      "day-header": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "Sticky day header."
+      },
+      "group-header": {
+        "$type": "dimension",
+        "$value": "{size.32}",
+        "$description": "Position or group row.",
+        "$extensions": {
+          "mode": {
+            "touch": "{size.44}"
+          }
+        }
+      },
+      "coverage-strip": {
+        "$type": "dimension",
+        "$value": "{size.28}",
+        "$description": "Coverage strip under a day header. Release 4.",
+        "$extensions": {
+          "mode": {
+            "touch": "{size.44}"
+          }
+        }
+      },
+      "coverage-bar": {
+        "$type": "dimension",
+        "$value": "{size.8}",
+        "$description": "Bar inside the coverage strip."
+      },
+      "hatch-period": {
+        "$type": "dimension",
+        "$value": "{size.6}",
+        "$description": "Repeat of the diagonal hatch: a 1 px line every 6 px. Can't take the shift, and unavailable."
+      },
+      "month-cell-min": {
+        "$type": "dimension",
+        "$value": "{size.112}",
+        "$description": "Smallest month cell height: date and three shifts."
+      },
+      "sticky-group": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "Where a sticky group row stops: day header height."
+      },
+      "sticky-group-coverage": {
+        "$type": "dimension",
+        "$value": "{size.76}",
+        "$description": "The same with the coverage strip added: 48 plus 28, or 48 plus 44 on touch. Release 4.",
+        "$extensions": {
+          "mode": {
+            "touch": "{size.92}"
+          }
+        }
+      }
+    },
+    "layout": {
+      "nav": {
+        "$type": "dimension",
+        "$value": "{size.224}",
+        "$description": "Side navigation, open."
+      },
+      "nav-rail": {
+        "$type": "dimension",
+        "$value": "{size.64}",
+        "$description": "Side navigation, icons only."
+      },
+      "page-header": {
+        "$type": "dimension",
+        "$value": "{size.56}",
+        "$description": "Bar at the top of a page."
+      },
+      "toolbar": {
+        "$type": "dimension",
+        "$value": "{size.48}",
+        "$description": "Filters and view controls under the page header.",
+        "$extensions": {
+          "mode": {
+            "touch": "{size.60}"
+          }
+        }
+      },
+      "tab-bar": {
+        "$type": "dimension",
+        "$value": "{size.56}",
+        "$description": "Phone tab bar, without the safe area below it."
+      },
+      "page-max": {
+        "$type": "dimension",
+        "$value": "{size.1280}",
+        "$description": "Widest content on forms, lists and reports. The schedule has no limit."
+      },
+      "form-max": {
+        "$type": "dimension",
+        "$value": "{size.560}",
+        "$description": "Widest form column."
+      },
+      "text-max": {
+        "$type": "dimension",
+        "$value": "{size.640}",
+        "$description": "Widest paragraph, about 75 characters of body text."
+      }
+    },
+    "dialog": {
+      "small": {
+        "$type": "dimension",
+        "$value": "{size.400}",
+        "$description": "Width of a confirm dialog, and of the signed-out card for sign-in and the second step."
+      },
+      "default": {
+        "$type": "dimension",
+        "$value": "{size.560}",
+        "$description": "Width of a dialog with a form."
+      },
+      "large": {
+        "$type": "dimension",
+        "$value": "{size.800}",
+        "$description": "Width of a dialog with a list, such as the publish summary."
+      }
+    },
+    "panel": {
+      "default": {
+        "$type": "dimension",
+        "$value": "{size.400}",
+        "$description": "Side panel width."
+      },
+      "wide": {
+        "$type": "dimension",
+        "$value": "{size.560}",
+        "$description": "Side panel with two columns of fields."
+      }
+    },
+    "menu": {
+      "min": {
+        "$type": "dimension",
+        "$value": "{size.180}",
+        "$description": "Narrowest menu or popover."
+      },
+      "max": {
+        "$type": "dimension",
+        "$value": "{size.320}",
+        "$description": "Widest menu, select list and popover, and the width of a popover with a form."
+      }
+    },
+    "tooltip": {
+      "max": {
+        "$type": "dimension",
+        "$value": "{size.320}",
+        "$description": "Widest tooltip. Holds the shift summary at 13 px in four lines."
+      }
+    },
+    "toast": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{size.360}",
+        "$description": "Toast width. On a phone it fills the width less the page inset."
+      }
+    }
+  },
+  "radius": {
+    "card": {
+      "$type": "dimension",
+      "$value": "{radius.12}",
+      "$description": "Cards, the schedule frame and tables."
+    },
+    "control": {
+      "$type": "dimension",
+      "$value": "{radius.10}",
+      "$description": "Buttons, fields and segmented controls.",
+      "$extensions": {
+        "mode": {
+          "compact": "{radius.8}",
+          "touch": "{radius.10}"
+        }
+      }
+    },
+    "control-small": {
+      "$type": "dimension",
+      "$value": "{radius.8}",
+      "$description": "Small controls.",
+      "$extensions": {
+        "mode": {
+          "compact": "{radius.6}",
+          "touch": "{radius.10}"
+        }
+      }
+    },
+    "shift": {
+      "$type": "dimension",
+      "$value": "{radius.8}",
+      "$description": "Shift. Equals the frame corner of 12 less the 4 px cell inset, so the corners nest."
+    },
+    "checkbox": {
+      "$type": "dimension",
+      "$value": "{radius.4}",
+      "$description": "Checkbox."
+    },
+    "badge": {
+      "$type": "dimension",
+      "$value": "{radius.6}",
+      "$description": "Status badge."
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "{radius.999}",
+      "$description": "Position tag, count, avatar, radio, switch and today marker."
+    },
+    "menu": {
+      "$type": "dimension",
+      "$value": "{radius.12}",
+      "$description": "Menus, select lists and popovers."
+    },
+    "menu-item": {
+      "$type": "dimension",
+      "$value": "{radius.8}",
+      "$description": "Menu items: menu corner less the menu inset."
+    },
+    "dialog": {
+      "$type": "dimension",
+      "$value": "{radius.16}",
+      "$description": "Dialogs, and the top corners of a phone sheet."
+    },
+    "panel": {
+      "$type": "dimension",
+      "$value": "{radius.16}",
+      "$description": "Inner corners of a side panel."
+    },
+    "banner": {
+      "$type": "dimension",
+      "$value": "{radius.10}",
+      "$description": "Banners, toasts and field checks."
+    },
+    "tooltip": {
+      "$type": "dimension",
+      "$value": "{radius.6}",
+      "$description": "Tooltip."
+    },
+    "coverage-bar": {
+      "$type": "dimension",
+      "$value": "{radius.2}",
+      "$description": "Coverage bar segments."
+    },
+    "inline-focus": {
+      "$type": "dimension",
+      "$value": "{radius.2}",
+      "$description": "Corners on inline text: the focus ring on a link or a sortable column header, and the active part of a time field."
+    }
+  },
+  "border": {
+    "width-hairline": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Day lines, row lines and dividers."
+    },
+    "width-control": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Outline of fields and secondary buttons."
+    },
+    "width-shift": {
+      "$type": "dimension",
+      "$value": "{border-width.1}",
+      "$description": "Dashed outline of a draft."
+    },
+    "width-selected": {
+      "$type": "dimension",
+      "$value": "{border-width.2}",
+      "$description": "Outline of a selected item, inside its edge."
+    },
+    "width-error": {
+      "$type": "dimension",
+      "$value": "{border-width.2}",
+      "$description": "Outline of a field with an error."
+    },
+    "width-focus": {
+      "$type": "dimension",
+      "$value": "{border-width.2}",
+      "$description": "Each line of the focus ring."
+    },
+    "width-marker": {
+      "$type": "dimension",
+      "$value": "{border-width.3}",
+      "$description": "Bar on the current navigation item and under the current tab."
+    },
+    "offset-focus": {
+      "$type": "dimension",
+      "$value": "{focus-offset.2}",
+      "$description": "Space between a control and the dark line. The white line fills it."
+    },
+    "offset-focus-inset": {
+      "$type": "dimension",
+      "$value": "{focus-offset.minus-4}",
+      "$description": "Used where a ring outside would be cut off, such as an empty schedule cell. The dark line sits inside the edge."
+    },
+    "style-confirmed": {
+      "$type": "strokeStyle",
+      "$value": "{border-style.solid}",
+      "$description": "Lines of anything confirmed or published."
+    },
+    "style-unconfirmed": {
+      "$type": "strokeStyle",
+      "$value": "{border-style.dashed}",
+      "$description": "Lines of anything not confirmed yet: drafts, not scheduled yet, estimated figures."
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": "{shadow.1}",
+      "$description": "Cards, the schedule frame and tables, on the page."
+    },
+    "thumb": {
+      "$type": "shadow",
+      "$value": "{shadow.1}",
+      "$description": "Selected segment and switch thumb."
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": "{shadow.2}",
+      "$description": "Menus, select lists, popovers, tooltips and toasts."
+    },
+    "dialog": {
+      "$type": "shadow",
+      "$value": "{shadow.3}",
+      "$description": "Dialogs, side panels and phone sheets."
+    },
+    "dragged": {
+      "$type": "shadow",
+      "$value": "{shadow.3}",
+      "$description": "A shift while it is being dragged."
+    },
+    "sticky-edge": {
+      "$type": "shadow",
+      "$value": "{shadow.4}",
+      "$description": "Right edge of the sticky name column while the grid is scrolled sideways."
+    }
+  },
+  "opacity": {
+    "skeleton-dim": {
+      "$type": "number",
+      "$value": "{opacity.50}",
+      "$description": "Low point of the skeleton pulse. Never over text."
+    }
+  },
+  "duration": {
+    "hover": {
+      "$type": "duration",
+      "$value": "{duration.120}",
+      "$description": "Background or border colour change under the pointer.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.120}"
+        }
+      }
+    },
+    "press": {
+      "$type": "duration",
+      "$value": "{duration.100}",
+      "$description": "Scale on press.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.0}"
+        }
+      }
+    },
+    "menu-open": {
+      "$type": "duration",
+      "$value": "{duration.160}",
+      "$description": "Menu, select list or popover opening.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.100}"
+        }
+      }
+    },
+    "menu-close": {
+      "$type": "duration",
+      "$value": "{duration.120}",
+      "$description": "The same, closing.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.100}"
+        }
+      }
+    },
+    "tooltip-open": {
+      "$type": "duration",
+      "$value": "{duration.120}",
+      "$description": "Tooltip fade.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.100}"
+        }
+      }
+    },
+    "tooltip-delay": {
+      "$type": "duration",
+      "$value": "{duration.500}",
+      "$description": "Wait before the first tooltip. The next one is instant.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.500}"
+        }
+      }
+    },
+    "dialog-open": {
+      "$type": "duration",
+      "$value": "{duration.200}",
+      "$description": "Dialog and scrim opening.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.120}"
+        }
+      }
+    },
+    "dialog-close": {
+      "$type": "duration",
+      "$value": "{duration.160}",
+      "$description": "The same, closing.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.120}"
+        }
+      }
+    },
+    "panel-open": {
+      "$type": "duration",
+      "$value": "{duration.280}",
+      "$description": "Side panel or phone sheet sliding in.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.120}"
+        }
+      }
+    },
+    "panel-close": {
+      "$type": "duration",
+      "$value": "{duration.200}",
+      "$description": "The same, sliding out.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.120}"
+        }
+      }
+    },
+    "toast-enter": {
+      "$type": "duration",
+      "$value": "{duration.240}",
+      "$description": "Toast arriving.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.120}"
+        }
+      }
+    },
+    "toast-exit": {
+      "$type": "duration",
+      "$value": "{duration.160}",
+      "$description": "Toast leaving.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.120}"
+        }
+      }
+    },
+    "toast-visible": {
+      "$type": "duration",
+      "$value": "{duration.6000}",
+      "$description": "How long a toast stays, paused while it is hovered or focused. Also how long the offline strip says it is back online.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.6000}"
+        }
+      }
+    },
+    "toggle": {
+      "$type": "duration",
+      "$value": "{duration.160}",
+      "$description": "Switch thumb and segmented control thumb moving.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.0}"
+        }
+      }
+    },
+    "drag-settle": {
+      "$type": "duration",
+      "$value": "{duration.200}",
+      "$description": "Shift settling into its new cell, or returning.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.0}"
+        }
+      }
+    },
+    "reveal": {
+      "$type": "duration",
+      "$value": "{duration.200}",
+      "$description": "Rows fading in as a group opens.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.120}"
+        }
+      }
+    },
+    "spinner-turn": {
+      "$type": "duration",
+      "$value": "{duration.600}",
+      "$description": "One turn of a spinner, and one pass of the thin progress line.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.1200}"
+        }
+      }
+    },
+    "skeleton-pulse": {
+      "$type": "duration",
+      "$value": "{duration.1200}",
+      "$description": "One pulse of a skeleton. 0 means it stays still.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.0}"
+        }
+      }
+    }
+  },
+  "ease": {
+    "feedback": {
+      "$type": "cubicBezier",
+      "$value": "{curve.out}",
+      "$description": "Hover, press and toggles."
+    },
+    "enter": {
+      "$type": "cubicBezier",
+      "$value": "{curve.out}",
+      "$description": "Anything appearing."
+    },
+    "exit": {
+      "$type": "cubicBezier",
+      "$value": "{curve.out}",
+      "$description": "Anything leaving. Ease-out too, only shorter."
+    },
+    "move": {
+      "$type": "cubicBezier",
+      "$value": "{curve.in-out}",
+      "$description": "Something already on screen changing place."
+    },
+    "slide": {
+      "$type": "cubicBezier",
+      "$value": "{curve.drawer}",
+      "$description": "Side panels and phone sheets."
+    },
+    "constant": {
+      "$type": "cubicBezier",
+      "$value": "{curve.linear}",
+      "$description": "Spinners and the thin progress line."
+    }
+  },
+  "motion": {
+    "scale-press": {
+      "$type": "number",
+      "$value": "{scale.98}",
+      "$description": "Buttons and shifts while pressed.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{scale.100}"
+        }
+      }
+    },
+    "scale-open": {
+      "$type": "number",
+      "$value": "{scale.97}",
+      "$description": "Starting scale of a menu, popover or dialog.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{scale.100}"
+        }
+      }
+    },
+    "scale-dragged": {
+      "$type": "number",
+      "$value": "{scale.102}",
+      "$description": "A shift while it is being dragged.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{scale.100}"
+        }
+      }
+    },
+    "offset-open": {
+      "$type": "dimension",
+      "$value": "{space.4}",
+      "$description": "Distance a menu or popover travels from its trigger as it opens.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{space.0}"
+        }
+      }
+    }
+  },
+  "z": {
+    "grid-cell": {
+      "$type": "number",
+      "$value": "{z.0}",
+      "$description": "Schedule cells."
+    },
+    "grid-shift": {
+      "$type": "number",
+      "$value": "{z.1}",
+      "$description": "Shifts."
+    },
+    "grid-shift-active": {
+      "$type": "number",
+      "$value": "{z.2}",
+      "$description": "Hovered, focused or selected shift, so its ring is never covered."
+    },
+    "grid-group": {
+      "$type": "number",
+      "$value": "{z.10}",
+      "$description": "Sticky group row."
+    },
+    "grid-name-column": {
+      "$type": "number",
+      "$value": "{z.20}",
+      "$description": "Sticky name column."
+    },
+    "grid-day-header": {
+      "$type": "number",
+      "$value": "{z.30}",
+      "$description": "Sticky day header and coverage strip."
+    },
+    "grid-corner": {
+      "$type": "number",
+      "$value": "{z.40}",
+      "$description": "Corner where the name column and day header meet."
+    },
+    "page-header": {
+      "$type": "number",
+      "$value": "{z.100}",
+      "$description": "Page header, toolbar, bulk bar and the offline strip."
+    },
+    "nav": {
+      "$type": "number",
+      "$value": "{z.110}",
+      "$description": "Side navigation and phone tab bar."
+    },
+    "panel": {
+      "$type": "number",
+      "$value": "{z.200}",
+      "$description": "Side panel and its scrim."
+    },
+    "dialog": {
+      "$type": "number",
+      "$value": "{z.300}",
+      "$description": "Dialog, phone sheet and their scrim."
+    },
+    "menu": {
+      "$type": "number",
+      "$value": "{z.400}",
+      "$description": "Menus, select lists and popovers, which can open from a dialog."
+    },
+    "dragged": {
+      "$type": "number",
+      "$value": "{z.450}",
+      "$description": "A shift being dragged."
+    },
+    "toast": {
+      "$type": "number",
+      "$value": "{z.500}",
+      "$description": "Toasts."
+    },
+    "tooltip": {
+      "$type": "number",
+      "$value": "{z.600}",
+      "$description": "Tooltips."
+    },
+    "skip-link": {
+      "$type": "number",
+      "$value": "{z.700}",
+      "$description": "Skip to content link when focused."
+    }
+  },
+  "breakpoint": {
+    "phone": {
+      "$type": "dimension",
+      "$value": "{breakpoint.320}",
+      "$description": "Smallest width supported. One column, phone tab bar, full-screen dialogs."
+    },
+    "form": {
+      "$type": "dimension",
+      "$value": "{breakpoint.640}",
+      "$description": "Dialogs float, forms may use two columns."
+    },
+    "grid": {
+      "$type": "dimension",
+      "$value": "{breakpoint.768}",
+      "$description": "The week grid appears, with sideways scrolling. Navigation becomes a rail."
+    },
+    "week": {
+      "$type": "dimension",
+      "$value": "{breakpoint.1152}",
+      "$description": "All seven days fit beside the rail."
+    },
+    "wide": {
+      "$type": "dimension",
+      "$value": "{breakpoint.1360}",
+      "$description": "All seven days fit beside the open navigation."
+    }
+  }
+}
