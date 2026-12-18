@@ -1,0 +1,10 @@
+# Secret scanning in CI (R0-02.AC4): gitleaks' own rules, plus the vendors it does not know.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "resend-api-key"
+description = "Resend API key"
+regex = '''\b(re_[a-zA-Z0-9]{8}_[a-zA-Z0-9]{16,})\b'''
+entropy = 3
+keywords = ["re_"]

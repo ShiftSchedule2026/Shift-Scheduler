@@ -23,7 +23,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck:root": "tsc --noEmit -p tsconfig.json",
-    "lint:root": "eslint eslint.config.mjs vitest.config.ts tests",
+    "lint:root": "eslint eslint.config.mjs vitest.config.ts tests scripts",
     "test:root": "vitest run"
   },
   "devDependencies": {
