@@ -78,6 +78,7 @@ Every error has the same shape, Problem Details (RFC 9457) as `application/probl
 | 409 | `version_conflict` | The record changed since the caller loaded it |
 | 409 | `idempotency_conflict` | The same idempotency key was reused with a different body |
 | 410 | `invite_expired` | The invite was used, revoked or is past 7 days |
+| 413 | `payload_too_large` | The request body is over 1 MB; files go through signed upload links, never the API body |
 | 422 | `validation_failed` | Fields fail their rules; `issues` lists each field |
 | 422 | `not_eligible` | The worker lacks the position, site or a required qualification |
 | 422 | `rule_breach` | A working-time or company rule blocks the change |

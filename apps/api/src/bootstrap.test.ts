@@ -4,7 +4,7 @@ import { bootstrap, readPort } from './bootstrap.js';
 
 describe('R0-01 API skeleton', () => {
   it('R0-01.AC6 answers GET /health with 200 and {"status":"ok"}', async () => {
-    const app = await bootstrap({ PORT: '0' });
+    const app = await bootstrap({ PORT: '0', WEB_ORIGINS: 'http://localhost:3000' });
     try {
       const response = await fetch(`${await app.getUrl()}/health`);
 
@@ -23,7 +23,7 @@ describe('R0-01 API skeleton', () => {
     expect(() => readPort({ PORT: 'eighty' })).toThrow(/PORT/);
     expect(() => readPort({ PORT: '70000' })).toThrow(/PORT/);
 
-    const app = await bootstrap({ PORT: '0' });
+    const app = await bootstrap({ PORT: '0', WEB_ORIGINS: 'http://localhost:3000' });
     try {
       const port = Number(new URL(await app.getUrl()).port);
       expect(port).toBeGreaterThan(0);

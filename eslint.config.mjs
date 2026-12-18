@@ -2,6 +2,7 @@
 import js from '@eslint/js';
 import comments from '@eslint-community/eslint-plugin-eslint-comments/configs';
 import { defineConfig } from 'eslint/config';
+import security from 'eslint-plugin-security';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
@@ -21,6 +22,25 @@ export default defineConfig(
   js.configs.recommended,
   tseslint.configs.recommendedTypeChecked,
   comments.recommended,
+  // Security static analysis (R0-13.AC11): high-severity findings are errors and
+  // fail `pnpm lint` in CI; the rest stay warnings for a person to judge.
+  security.configs.recommended,
+  {
+    rules: {
+      'security/detect-eval-with-expression': 'error',
+      'security/detect-child-process': 'error',
+      'security/detect-non-literal-require': 'error',
+      'security/detect-unsafe-regex': 'error',
+      'security/detect-buffer-noassert': 'error',
+      'security/detect-new-buffer': 'error',
+      'security/detect-pseudoRandomBytes': 'error',
+      'security/detect-no-csrf-before-method-override': 'error',
+      'security/detect-disable-mustache-escape': 'error',
+      'security/detect-bidi-characters': 'error',
+      // Flags every `obj[key]`; in typed code it is nearly all false positives.
+      'security/detect-object-injection': 'off',
+    },
+  },
   {
     languageOptions: {
       parserOptions: {

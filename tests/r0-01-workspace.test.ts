@@ -265,6 +265,7 @@ describe('R0-01 monorepo skeleton', () => {
     }
     for (const [name, value] of listed) {
       // Only local, non-secret defaults: empty, a port number or a localhost URL.
+      // eslint-disable-next-line security/detect-unsafe-regex -- fixed pattern run on our own .env.example, no untrusted input
       expect(value, name).toMatch(/^$|^\d+$|^https?:\/\/localhost(:\d+)?(\/.*)?$/);
     }
   });

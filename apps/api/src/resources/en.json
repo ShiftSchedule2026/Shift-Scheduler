@@ -1,0 +1,21 @@
+{
+  "problems": {
+    "bad_request": "The request could not be read",
+    "not_signed_in": "You need to sign in",
+    "forbidden": "You do not have permission to do this",
+    "not_found": "Not found",
+    "version_conflict": "This record changed since you opened it",
+    "idempotency_conflict": "This request was already sent with different details",
+    "invite_expired": "This invite has expired",
+    "payload_too_large": "The request is too large",
+    "validation_failed": "Some fields need attention",
+    "not_eligible": "This person cannot work this shift",
+    "rule_breach": "This change breaks a rule",
+    "app_upgrade_required": "Please update the app",
+    "rate_limited": "Too many requests, please try again later",
+    "internal": "Something went wrong on our side"
+  },
+  "validation": {
+    "unknownField": "This field is not allowed"
+  }
+}
