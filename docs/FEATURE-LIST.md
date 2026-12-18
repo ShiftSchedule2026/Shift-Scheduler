@@ -15,7 +15,7 @@ Quality requirements (security, speed, accessibility, PRD section 18) and engine
 | ACC-01 | Self-serve sign-up | Email and password, or Google or Microsoft sign-in, with email verification | 5.1 | MVP |
 | ACC-02 | Setup checklist | Guided steps from sign-up to a first published schedule; each step can be skipped and resumed | 5.1 | MVP |
 | ACC-03 | Free trial | 14 days, every feature, no card | 5.1 | MVP |
-| ACC-04 | Two-factor sign-in | Authenticator app; required for owners, admins and super admins | 5.1 | MVP |
+| ACC-04 | Two-factor sign-in | Emailed code after the password, required for owners, admins and super admins; authenticator app optional for anyone (D34) | 5.1 | MVP |
 | ACC-05 | Company and record codes | A fixed 6-character company code, and a readable code on every record | 4 | MVP |
 | ACC-06 | Access roles | Owner, admin, manager (own sites), worker and client viewer, each with set permissions | 3 | MVP |
 | ACC-07 | Sensitive-data grants | Absence reasons and pay rates are granted to managers separately | 3 | MVP |

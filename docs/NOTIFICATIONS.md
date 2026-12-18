@@ -16,7 +16,7 @@ This spec sets every message the product sends: what triggers it, who gets it, o
 
 Every message names the company, uses the company's labels, shows times in the site's zone and carries nothing sensitive.
 
-1. **Company first.** A push title is always `{company_short}`. Every SMS starts with `{company_short}:`, except sign-in codes and contact-change notices, which belong to the person rather than a company. Emails from a company come from "{company} via {product}". This is how Chidi Okafor tells Harbour Guard from Meadowbrook Care.
+1. **Company first.** A push title is always `{company_short}`. Every SMS starts with `{company_short}:`, except contact-change notices, which belong to the person rather than a company. Emails from a company come from "{company} via {product}". This is how Chidi Okafor tells Harbour Guard from Meadowbrook Care.
 2. **Labels, never fixed words.** Templates use label tokens (section Placeholders), never Worker, Shift, Site and so on. A label appears only as a noun or a base-form verb ("Tap to {L:clock\_in}" gives "Tap to book on"). Never conjugate a label ("booked on") or add an "s" to it; counts use the plural form. Never put "a" or "an" before a label, since the right one depends on the company's word; use "the", "their" or a number instead.
 3. **Site time, no relative words.** Shift times show in the site's time zone with its abbreviation, in the recipient's 12 or 24-hour setting: "Tue 9 Feb, 18:00-06:00 GMT". Never "today", "tonight" or "tomorrow", because a message can be read hours later or in another zone.
 4. **Nothing sensitive.** No push, SMS, email subject or email body contains an absence category, absence note, sensitive time-off type, a worker's free-text note or pay. The message links to the screen, where access grants apply.
@@ -36,7 +36,7 @@ Push arrives in Release 5, but pilots start in Release 2. Until the app ships, e
 
 | Release | Channels in use | Messages that start |
 | --- | --- | --- |
-| 0 Foundation | Email, SMS (sign-in codes only) | MSG-03 |
+| 0 Foundation | Email | MSG-03 |
 | 1 Run a rota | In-app inbox, email; SMS for invites | MSG-01, 04, 07 to 09, 43 to 48 |
 | 2 Change a shift | SMS for urgent messages; preferences and quiet hours | MSG-10 to 16, 21 to 33, 49 |
 | 3 Clock in | No new channel | MSG-34 to 42 |
@@ -102,7 +102,7 @@ The product sends 60 messages, 8 of them urgent. Channels are as from Release 5;
 | --- | --- | --- | --- | --- | --- | --- |
 | MSG-01 | Invite to join | Invited person | Email or SMS, as the admin chooses | No |  | 1 |
 | MSG-02 | Client viewer invite | Client viewer | Email | No |  | 4 |
-| MSG-03 | Sign-in code | Person signing in | SMS for workers; email for managers and admins | No |  | 0 |
+| MSG-03 | Sign-in code, or second-step code after a password | Person signing in | Email (PRD D34: never SMS) | No |  | 0 |
 | MSG-04 | Email or phone number changed | The person, at the old address or number | Email or SMS | No |  | 1 |
 | MSG-05 | App set up on a new phone | Worker, their managers | Push, email | No |  | 5 |
 | MSG-06 | Clock-in paused: phone's face or fingerprint settings changed | Worker, site managers | Push, email | No | Yes | 5 |
@@ -171,7 +171,7 @@ These messages reach people before they use the product, or protect their accoun
 | --- | --- | --- | --- | --- |
 | MSG-01 | — | {company\_short} has invited you to {product} to see your {L:shifts}. Join: {link} (expires {date}) | {company} has invited you to {product} | Invite page: verify email or phone, confirm name |
 | MSG-02 | — | — | {L:Coverage} for {client} shared with you | Client portal sign-up |
-| MSG-03 | — | {code} is your {product} sign-in code. It expires in 10 minutes. Never share it. (new line) @{domain} #{code} | {code} is your {product} sign-in code | Nothing; the code is typed in |
+| MSG-03 | — | — | {code} is your {product} sign-in code | Nothing; the code is typed in |
 | MSG-04 | — | {product}: the mobile number on your account was changed. If this wasn't you, contact your employer now. | Your {product} email address was changed | Account security page |
 | MSG-05 worker | {product} is set up on this phone. Your old phone is signed out. | — | {product} was set up on a new phone | Your devices |
 | MSG-05 managers | {person} set up the app on a new phone. Nothing to do unless you didn't expect it. | — | — | The person's devices |
@@ -182,7 +182,7 @@ Notes:
 
 - MSG-01 goes by the channel the admin picks when inviting. The invite is single-use, bound to that email or number, and expires after 7 days (PRD 5.7). The email ends: "If you weren't expecting this, you can ignore it."
 - MSG-02 says the viewer will see only {client}'s sites.
-- MSG-03's last line, `@{domain} #{code}`, lets phones and browsers fill the code in for the person.
+- MSG-03's email first line reads: "{code} is your {product} sign-in code. It expires in 10 minutes. Never share it." The code also goes in the subject, so it shows in the inbox list without opening the email.
 - MSG-04 goes to the old address or number, so a person whose account was taken over still hears about it.
 - Example, MSG-06 to an officer at Harbour Guard: "Book on is paused: this phone's face or fingerprint settings changed. Ask your supervisor to approve it again."
 
