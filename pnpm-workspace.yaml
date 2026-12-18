@@ -1,0 +1,6 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Refuse to install with a Node or pnpm version outside package.json "engines".
+engineStrict: true
