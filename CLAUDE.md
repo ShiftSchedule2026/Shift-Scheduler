@@ -98,6 +98,26 @@ Do not add a new dependency, vendor or framework without a ticket that says so.
    tested, anything proposed as a new ticket.
 6. The other founder reviews. Merge only when CI is green.
 
+## Sessions and the working copy
+
+Each founder builds in their own clone, one ticket per chat session. These keep
+sessions from stepping on each other.
+
+1. **One ticket per session.** A session works on the ticket it was started with and
+   nothing else. If the founder raises another ticket, say it belongs in a new session.
+2. **Start from an up-to-date main.** Before branching, switch to `main` and pull, so
+   the session builds on the other founder's merged work. If the working copy has
+   uncommitted changes that are not this ticket's, stop and ask; never discard,
+   stash or commit them.
+3. **One checkout, one session.** Two sessions must never share a folder at the same
+   time: a branch switch in one changes the files under the other. A session that runs
+   alongside another works in its own git worktree. If another session may be using
+   this folder, stop and ask.
+4. **End clean.** A session ends with its work committed on the ticket branch, pushed,
+   and a pull request open. If it stopped early (rule 5), push what is done and report
+   what is missing. Then switch the folder back to `main`, so the next session starts
+   from a clean working copy.
+
 ## Definition of done
 
 - Every acceptance criterion in the ticket is met and has a test named with its ID
