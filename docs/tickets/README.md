@@ -1,0 +1,110 @@
+# Tickets
+
+One file per ticket, `<ID>.md`, in the format in CLAUDE.md. Start a chat with "Work on ticket R0-05"; the agent reads the ticket, checks **Blocked by**, and follows CLAUDE.md.
+
+## Release 0: Foundation
+
+28 tickets across the 9 epics in docs/SCOPE.md. Release 0 ships no product features; it builds what every feature stands on. It is done when every exit check in docs/SCOPE.md passes on staging, the Release 0 checklist is ticked, and both founders have each shipped a reviewed change to the web app.
+
+| Ticket | Title | Epic | Lane | Size | Blocked by |
+| --- | --- | --- | --- | --- | --- |
+| [R0-01](R0-01.md) | Monorepo skeleton | 0.1 | A | M | none |
+| [R0-02](R0-02.md) | CI gates on every pull request | 0.1 | B | M | R0-01 |
+| [R0-03](R0-03.md) | Staging and preview environments | 0.1 | B | M | R0-01, R0-02, Railway and Neon accounts |
+| [R0-04](R0-04.md) | Ticket and pull request templates | 0.1 | B | S | R0-01 |
+| [R0-05](R0-05.md) | Database package, roles and migration tooling | 0.2 | A | M | R0-01, R0-02 |
+| [R0-06](R0-06.md) | Tenancy tables: company, company counter, membership | 0.2 | A | M | R0-05 |
+| [R0-07](R0-07.md) | Company context for requests and jobs | 0.2 | A | M | R0-06 |
+| [R0-08](R0-08.md) | Seed data: Harbour Guard Security and Meadowbrook Care | 0.2 | A | S | R0-06, R0-09 |
+| [R0-09](R0-09.md) | Sign-in: accounts, email verification, password reset, sessions | 0.3 | B | L | R0-05, R0-13, R0-21 |
+| [R0-10](R0-10.md) | Sign-in codes by email (MSG-03) | 0.3 | B | M | R0-09, R0-21, R0-22 |
+| [R0-11](R0-11.md) | Second step for owners and admins, and an optional authenticator app | 0.3 | B | M | R0-06, R0-09, R0-10 |
+| [R0-12](R0-12.md) | Web sign-in screens | 0.3 | B | M | R0-08, R0-09, R0-10, R0-11, R0-18, designer's screens |
+| [R0-13](R0-13.md) | API skeleton: errors, validation, logging, rate limits, headers | 0.4 | A | L | R0-01 |
+| [R0-14](R0-14.md) | Contracts package and generated OpenAPI | 0.4 | A | M | R0-13 |
+| [R0-15](R0-15.md) | Company header, permission guard and isolation suites | 0.4 | A | L | R0-07, R0-08, R0-09, R0-11, R0-14 |
+| [R0-16](R0-16.md) | Safe writes: idempotency keys and version conflicts | 0.4 | A | M | R0-15, R0-20 |
+| [R0-17](R0-17.md) | Design tokens and core components | 0.5 | B | L | R0-01, designer's token files |
+| [R0-18](R0-18.md) | Web app shell, resource files and page states | 0.5 | B | M | R0-17 |
+| [R0-19](R0-19.md) | Audit log: append-only, chained, written on every change | 0.6 | B | M | R0-07, R0-13, R0-20 |
+| [R0-20](R0-20.md) | Background jobs with pg-boss | 0.6 | B | M | R0-05, R0-07 |
+| [R0-21](R0-21.md) | Vendor wrappers: base, email (Resend) and SMS (Plivo) | 0.6 | B | M | R0-06, R0-20 |
+| [R0-22](R0-22.md) | Notification pipeline and template renderer | 0.6 | B | L | R0-20, R0-21, R0-23, R0-24 |
+| [R0-23](R0-23.md) | Label engine | 0.7 | A | M | R0-06 |
+| [R0-24](R0-24.md) | Time zone and duration utilities | 0.7 | A | M | R0-01 |
+| [R0-25](R0-25.md) | Error tracking, metrics and alerts | 0.8 | A | M | R0-03, R0-13, R0-18, R0-20, PostHog project |
+| [R0-26](R0-26.md) | Backups and a tested restore | 0.8 | A | M | R0-03, R0-20, R0-21, R2 bucket |
+| [R0-27](R0-27.md) | Uptime monitor, status page and secrets runbook | 0.8 | A | S | R0-03, R0-25, monitor tool picked |
+| [R0-28](R0-28.md) | Product analytics and feature flags | 0.9 | B | S | R0-13, R0-18, PostHog project |
+
+Lane A has 14 tickets and Lane B 14. Epics keep the lanes docs/SCOPE.md gives them; epic 0.1 is "Both", so its tickets are split, with R0-03 in Lane B so Lane B has work while Lane A lays the database.
+
+## Build order
+
+Each step can start once every ticket in the steps before it that it depends on is merged. Tickets in the same step can be built at the same time.
+
+| Step | Lane A | Lane B |
+| --- | --- | --- |
+| 1 | R0-01 | Release 0 checklist: accounts, PostHog, domain; work with the designer on tokens |
+| 2 | R0-13, R0-24 | R0-02, R0-04, R0-17 |
+| 3 | R0-05, R0-14 | R0-03, R0-18 |
+| 4 | R0-06 | R0-28 |
+| 5 | R0-07, R0-23 | (review Lane A; start R0-20 against R0-07's merged contract) |
+| 6 | review Lane B | R0-20 |
+| 7 | R0-25 | R0-19, R0-21 |
+| 8 | R0-26, R0-27 | R0-09, R0-22 |
+| 9 | R0-08 | R0-10 |
+| 10 | review Lane B | R0-11 |
+| 11 | R0-15 | R0-12 |
+| 12 | R0-16 | (review Lane A) |
+
+The longest chain is R0-01, R0-02, R0-05, R0-06, R0-07, R0-20, R0-21, R0-09, R0-10, R0-11, R0-15, R0-16: sign-in needs email, email needs jobs, and jobs need the company context. Merging contracts early (next section) is how both lanes avoid waiting on it.
+
+## Contracts to merge first
+
+These tickets publish an interface the other lane builds against (CLAUDE.md rule 3). Merge the signature, types or migration as its own small pull request before the implementation.
+
+| Ticket | Contract | Used by |
+| --- | --- | --- |
+| R0-07 | `withCompany`, `withPerson` | R0-15, R0-19, R0-20 |
+| R0-15 | Permission catalogue and `@Requires` | Every endpoint |
+| R0-19 | `audit.record(…)` and the `audit_event` migration | Every write |
+| R0-20 | `defineJob`, `enqueue` | R0-16, R0-19, R0-21, R0-22, R0-26 |
+| R0-21 | `sendEmail`, `sendSms` and the `message_log` migration | R0-09, R0-10, R0-22, R0-26 |
+| R0-22 | `notify(…)` and the `notification` migration | R0-10, every Release 1 message |
+
+## Exit checks and the tickets that close them
+
+| Epic | Exit check in docs/SCOPE.md | Closed by |
+| --- | --- | --- |
+| 0.1 | Lint, type check, unit tests and the Pacific/Chatham pass on every pull request; merging needs a passing run and one review; main deploys to staging on its own | R0-02, R0-03, branch protection (checklist) |
+| 0.2 | Migrations build an empty database in CI; a test fails a company table without forced row-level security; no API call can reach another company's data | R0-05, R0-07, R0-15 |
+| 0.3 | Sign up, verify email, sign in with a password or emailed code, complete the owner's emailed second step, reset password, sign out; sign-in rate limited | R0-09, R0-10, R0-11, R0-12 |
+| 0.4 | Every endpoint takes its input schema from packages/contracts; endpoints deny by default | R0-14, R0-15 |
+| 0.5 | App shell and every component work at 360 px and on desktop with no serious accessibility issues | R0-17, R0-18 |
+| 0.6 | A write with no audit entry fails a test; a job runs, retries and fails; a test message arrives by email from the product domain | R0-19, R0-20, R0-22 |
+| 0.7 | Labels in all three forms; time zone tests across daylight saving and in Pacific/Chatham | R0-23, R0-24 |
+| 0.8 | Backup restored and timed; staging error alerts both founders; CI fails on a committed secret; status page live | R0-25, R0-26, R0-27 |
+| 0.9 | Each success-metric event reaches PostHog with no personal data | R0-28 |
+| Team | Both builders have each shipped a reviewed change to the web app | R0-12 or R0-18 (Lane B), and one web change from Lane A, such as the R0-25 web error reporting |
+
+## Decisions needed before the ticket starts
+
+Each is written in its ticket under **Decisions needed**, with a proposal. Both founders confirm in the ticket's pull request, or before it starts where marked.
+
+| Ticket | Decision | When |
+| --- | --- | --- |
+| R0-05 | Postgres major version on Neon | In the pull request |
+| R0-09 | Server sessions instead of NFR-SEC-04's 15-minute tokens; PRD updated to match | Before the ticket starts |
+| R0-09 | Breached-password check as an outside call through a wrapper | In the pull request |
+| R0-14 | OpenAPI generator | In the pull request |
+| R0-16 | New `idempotency_key` table, with a nullable company for sign-up | In the pull request |
+| R0-17 | Styling approach and headless component library | In the pull request |
+| R0-19 | `prev_hash` and `hash` columns on `audit_event` | In the pull request |
+| R0-21 | Nullable company on `message_log` for emailed sign-in codes; SMS sender name | In the pull request |
+| R0-23 | Preset plural and clock-out labels | In the pull request |
+| R0-24 | Date-time library | In the pull request |
+
+## Not in Release 0
+
+Things a reader might expect here, and where they are instead: company sign-up and the setup checklist (Release 1 and 6), Google and Microsoft sign-in (ACC-01, Release 1), the audit log screen and session revoke (Release 1, epic 1.11), sites, positions and every other business table (Release 1), push and the mobile apps (Release 5), the production environment (before the first pilot).

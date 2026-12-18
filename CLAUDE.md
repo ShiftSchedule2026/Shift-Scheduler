@@ -31,7 +31,7 @@ TypeScript everywhere. pnpm workspaces + Turborepo.
 | API and jobs | NestJS on Node — `apps/api`; jobs with pg-boss |
 | Contracts | Zod schemas and types — `packages/contracts` |
 | Database | PostgreSQL (Neon, EU), Drizzle ORM, row-level security — `packages/db` |
-| Sign-in | Better Auth (phone code, email code, 2FA; SSO later) |
+| Sign-in | Better Auth (password or email code; emailed second step for owners and admins, authenticator app optional; no SMS codes; SSO later) |
 | Vendors | `packages/vendors`: Resend (email), Plivo (SMS), Expo push, Cloudflare R2 (files), maps, Stripe |
 | Analytics, flags, errors | PostHog (EU) |
 | Hosting | Railway (EU), backend in Docker |
@@ -117,6 +117,7 @@ Release: <n>  Epic: <n.n>  Lane: <A|B>  Size: <S|M|L>
 Features: <feature IDs>  PRD: <sections>
 Blocked by: <ticket IDs or none>
 Blocks: <ticket IDs or none>
+Contract first: <optional: what to merge as its own pull request before the implementation>
 
 ## Build
 <2 to 5 lines: what to build>
@@ -127,4 +128,10 @@ Blocks: <ticket IDs or none>
 
 ## Out of scope
 - <what not to build here>
+
+## Decisions needed
+- <optional: a choice the founders must confirm, with a proposal and when>
 ```
+
+A ticket with **Decisions needed** does not settle them itself: the agent raises each one
+with the founder before relying on it, and the pull request records what was decided.

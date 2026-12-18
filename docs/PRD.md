@@ -53,6 +53,7 @@ This PRD defines v1 of an independent, multi-tenant workforce scheduling product
 | D31 | Booked by two companies | A person who works for two subscribing companies can be booked by both at overlapping times. Each company sees only its own shifts; clash checks apply within a company. |
 | D32 | SOC 2 audit timing | Until a customer requires a SOC 2 report, compliance work is free work only: written policies, access reviews, a release log and evidence kept in a shared folder. No compliance platform and no audit firm are paid for before then. The product's controls are still built so an audit can start without rework. |
 | D33 | Handover per position | Handover overlap is a per-position setting in minutes, default 0. Handover time is paid to the incoming worker but not counted as hours delivered to the client (sections 5.6 and 12.2). |
+| D34 | Sign-in methods | Everyone signs in with a password or a six-digit code sent to their email. Owners, admins and super admins always add a second step: after their password, a code sent to their email. An authenticator app is optional for anyone who wants it and then replaces the emailed second step. No sign-in codes by SMS. Why: many workers and managers in security and care have little experience with technology, and installing an authenticator app would block them. Cost: removes SMS spend on sign-in; an emailed second step is weaker than an app if the person's email account is taken over. Consequence: every person needs an email address to sign in (Release 1 invites and imports must collect one). Decided 18 December 2026. |
 
 ### Product vocabulary used in this document
 
@@ -281,7 +282,7 @@ A new company goes from sign-up to a published first schedule without help from 
 - The owner signs up with email and password, or Google or Microsoft sign-in, and verifies their email.
 - A setup checklist walks through: company name, country and time zone; industry preset; first site; positions; invite people or import a CSV; first shift template; first schedule. Every step can be skipped and resumed.
 - Trial: 14 days, all features, no card (proposed).
-- Two-factor sign-in (authenticator app) is available to everyone and required for owners, admins and super admins.
+- Sign-in is by password or by a six-digit code sent to the person's email (D34). Owners, admins and super admins always add a second step after their password: a code sent to their email. An authenticator app is optional for anyone and then replaces the emailed second step.
 
 Acceptance criteria:
 
@@ -742,8 +743,7 @@ Workers get push notifications first, SMS for urgent cover and absence alerts, a
 
 SMS is the product's largest running cost, so its use is kept to what needs it:
 
-- Workers get an SMS sign-in code only on a new device or after signing out. On a registered device they stay signed in.
-- Managers and admins sign in with an email code; SMS is their fallback only.
+- Sign-in codes go by email only, never SMS (D34). On a registered device workers stay signed in.
 - Shift alerts, open shifts and reminders go by push and email. SMS is sent only for urgent cover and absence alerts, and in later cover waves when a push has gone unseen.
 - All SMS goes through one sending service in the backend, so the provider can be changed without touching features. Every message is logged with its cost and company, for the SMS spend report.
 
@@ -1083,7 +1083,7 @@ Requirement IDs in this section start with NFR- so they never clash with feature
 | --- | --- | --- |
 | NFR-SEC-01 | Every table carries the company ID. Isolation is enforced twice: database row-level security and a server-side permission check on every request. | Automated suite that changes company, site and record IDs on every endpoint; all must be refused |
 | NFR-SEC-02 | Every access decision is made on the server. The web and mobile apps hold no secrets or service keys, and the database is never reachable from a client. | Review rule; CI scan of built bundles for keys |
-| NFR-SEC-03 | Sign-in: passwords of 12 or more characters checked against known breached passwords; Google and Microsoft sign-in; two-factor required for owners, admins and super admins, and enforceable for everyone by a company setting. | Tests |
+| NFR-SEC-03 | Sign-in: passwords of 12 or more characters checked against known breached passwords; Google and Microsoft sign-in; a second step required for owners, admins and super admins (an emailed code, or an authenticator app if they choose one), and enforceable for everyone by a company setting (D34). | Tests |
 | NFR-SEC-04 | Sessions: access tokens last 15 minutes; refresh tokens rotate and a reused one revokes the whole session; users see their devices and can sign them out; mobile tokens live in the phone's secure store. | Tests |
 | NFR-SEC-05 | Rate limits on sign-in, sign-up, invites, password reset, SMS sends, exports and claims; lockout with back-off; bot protection on public forms. | Load and abuse tests |
 | NFR-SEC-06 | Encryption: TLS 1.2 or later in transit; AES-256 at rest for the database, backups and files; calendar tokens and other third-party credentials encrypted again with a separate key. | Configuration review |

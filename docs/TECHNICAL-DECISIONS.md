@@ -24,7 +24,7 @@ The rules below are repeated in CLAUDE.md at the root of the repository, which b
 | Tenant isolation | Postgres row-level security | Each company's rows are kept apart by the database, not only by code |
 | Database access | Drizzle ORM | Typed queries and migrations in TypeScript |
 | Background jobs | pg-boss | Reminders, expiry alerts, imports and cover waves run on the same Postgres, no Redis |
-| Sign-in | Better Auth | Open source, runs in our API; phone codes, email codes, two-factor, SSO later; users stay in our database |
+| Sign-in | Better Auth | Open source, runs in our API; passwords, email codes, an emailed second step or an optional authenticator app (PRD D34), SSO later; users stay in our database |
 | Email | Resend | Free while building; paid plan from the first pilot |
 | SMS | Plivo | Slightly cheaper than Twilio in the UK; behind one wrapper |
 | Push | Expo push | Free; sends through Apple's and Google's services |
@@ -120,7 +120,7 @@ Building (Releases 0 to 2) costs about $5 to $10 a month, mostly hosting. Pilots
 | Plivo | None | Per message; about $0.05 in the UK, about $0.07 in Ireland |
 | Stripe | No monthly fee | A share of each payment, from Release 6 |
 
-SMS is the cost that grows with every worker. The PRD's notification rules keep it down: SMS codes only on a new device, push and email first, and an SMS allowance in each plan.
+SMS is the cost that grows with every worker. The PRD's notification rules keep it down: no SMS sign-in codes (D34), push and email first, and an SMS allowance in each plan.
 
 SOC 2 tooling and audits are not bought until a customer asks for them. Until then we write the policies, run access reviews and keep evidence ourselves.
 
