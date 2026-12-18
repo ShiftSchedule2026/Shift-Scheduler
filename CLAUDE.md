@@ -93,7 +93,12 @@ Do not add a new dependency, vendor or framework without a ticket that says so.
    `it('SCH-03.AC2 refuses a save from a stale version', …)`. Use the seed people and
    places from `docs/TESTING.md`. A criterion without a test is not done.
 4. Run before opening the pull request: type check, lint, tests, and migrations applied
-   to an empty database. (Exact commands are added here in Release 0.)
+   to an empty database. From the repository root, after `pnpm install`:
+   - Build: `pnpm build`
+   - Type check: `pnpm typecheck`
+   - Lint: `pnpm lint` (and `pnpm format:check` for Prettier)
+   - Tests: `pnpm test`
+   - Migrations on an empty database: command added by R0-05
 5. Pull request description: ticket ID, what changed, how each acceptance criterion is
    tested, anything proposed as a new ticket.
 6. The other founder reviews. Merge only when CI is green.

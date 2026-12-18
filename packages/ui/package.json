@@ -1,0 +1,22 @@
+{
+  "name": "@app/ui",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared design tokens and components.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@app/contracts": "workspace:*"
+  }
+}

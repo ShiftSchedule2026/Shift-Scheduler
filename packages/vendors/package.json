@@ -1,0 +1,22 @@
+{
+  "name": "@app/vendors",
+  "version": "0.0.0",
+  "private": true,
+  "description": "One wrapper per vendor; features never import a vendor SDK directly.",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@app/contracts": "workspace:*"
+  }
+}

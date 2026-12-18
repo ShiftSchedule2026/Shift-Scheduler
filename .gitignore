@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Turborepo cache
+.turbo/
+
+# Test output
+coverage/
+
+# Environment files: only the example is committed
+.env*
+!.env.example
+
+# OS and editor files
+.DS_Store
