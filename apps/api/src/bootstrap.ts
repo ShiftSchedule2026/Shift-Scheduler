@@ -1,7 +1,5 @@
-import 'reflect-metadata';
 import type { INestApplication } from '@nestjs/common';
-import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module.js';
+import { createApp } from './app.js';
 
 type Env = Readonly<Record<string, string | undefined>>;
 
@@ -20,7 +18,7 @@ export function readPort(env: Env): number {
 /** Creates the API and starts listening on the port from `env`. */
 export async function bootstrap(env: Env): Promise<INestApplication> {
   const port = readPort(env);
-  const app = await NestFactory.create(AppModule);
+  const app = await createApp(env);
   await app.listen(port);
   return app;
 }

@@ -1,0 +1,56 @@
+import 'reflect-metadata';
+import { type DynamicModule, Module, type Type } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { AppModule } from './app.module.js';
+import { corsFor, readWebOrigins } from './http/cors.js';
+import { ProblemFilter } from './http/problem.filter.js';
+import { requestContext } from './http/request-context.js';
+import { securityHeaders } from './http/security-headers.js';
+import { JsonLogger, type LogSink } from './logging/logger.js';
+
+type Env = Readonly<Record<string, string | undefined>>;
+
+/** Request bodies above this answer 413; uploads use signed links, never the API body. */
+export const BODY_LIMIT = '1mb';
+
+/** Every endpoint lives under this prefix, except the health check. */
+export const API_PREFIX = 'v1';
+
+export interface CreateAppOptions {
+  /** Extra modules to mount, for tests. */
+  imports?: (Type | DynamicModule)[];
+  /** Where log lines go; stdout by default. */
+  logSink?: LogSink;
+}
+
+/**
+ * Builds the API with the conventions every endpoint inherits: request ids and
+ * JSON logs, security headers, CORS for the web app, a JSON body limit, the
+ * `/v1` prefix and one Problem Details filter. Does not listen.
+ */
+export async function createApp(
+  env: Env,
+  options: CreateAppOptions = {},
+): Promise<NestExpressApplication> {
+  const origins = readWebOrigins(env);
+  const logger = new JsonLogger(options.logSink);
+
+  @Module({ imports: [AppModule, ...(options.imports ?? [])] })
+  class RootModule {}
+
+  const app = await NestFactory.create<NestExpressApplication>(RootModule, {
+    bodyParser: false,
+    logger,
+  });
+
+  app.disable('x-powered-by');
+  app.use(requestContext(logger));
+  app.use(securityHeaders);
+  app.enableCors(corsFor(origins));
+  // Every body is read as JSON, whatever its Content-Type: the API speaks only JSON.
+  app.useBodyParser('json', { limit: BODY_LIMIT, type: () => true });
+  app.setGlobalPrefix(API_PREFIX, { exclude: ['health'] });
+  app.useGlobalFilters(new ProblemFilter(logger));
+  return app;
+}
