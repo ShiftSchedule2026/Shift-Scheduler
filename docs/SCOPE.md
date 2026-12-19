@@ -225,7 +225,7 @@ Setup work outside the tickets. This list is the one place it lives; other docum
 
 | Done | Task | Owner | Needed by |
 | --- | --- | --- | --- |
-| [ ] | Create a GitHub organisation, move the repo into it and turn on branch protection | Michael | Epic 0.1 |
+| [x] | Create a GitHub organisation, move the repo into it and turn on branch protection | Michael | Epic 0.1 |
 | [ ] | Open the Railway and Neon accounts in the EU region, and add the Railway key to GitHub's secrets | Michael | Ticket R0-03 |
 | [ ] | Decide which founder takes Lane A and which takes Lane B | Both founders | Before epic 0.2 starts |
 | [ ] | Pick the product name | Both founders, Michael leads | Before the domain is bought |
