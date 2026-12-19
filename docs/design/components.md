@@ -1,6 +1,6 @@
 # Design system: core components
 
-Version 0.1, 14 December 2026, with sections 44 and 45 and the sign-in additions of 17 December 2026, and the sign-in pass of 18 December 2026 for PRD D34 (sections 1, 5, 36, 39, 44 and 45; the screens are in the sign-in flow spec). 45 components for Release 0 and Release 1, plus the coverage strip, which ships in Release 4. Foundations and the reasons behind them are in [design-system.md](design-system.md).
+Version 0.2, 19 December 2026: the crisp look and a "When to use it" paragraph in every section, after a study of Vercel's Geist (design-system.md decisions 47 to 55). Version 0.1 was 14 December 2026, with sections 44 and 45 and the sign-in additions of 17 December 2026, and the sign-in pass of 18 December 2026 for PRD D34 (sections 1, 5, 36, 39, 44 and 45; the screens are in the sign-in flow spec). 45 components for Release 0 and Release 1, plus the coverage strip, which ships in Release 4. Foundations and the reasons behind them are in [design-system.md](design-system.md).
 
 **Who they serve.** Managers build rotas on a desktop, often against the clock, for sites with up to 200 workers (evidence: PRD 3, 18.3 and 22). Admins set up people, sites and licences on a desktop. Workers check and confirm shifts on their own phone, in a browser until Release 5 (evidence: release plan, epic 1.10). That managers scan for problems first, and that workers look at the phone for a few seconds on the move, are **assumptions** to test with five people from the target market before each flow is built (PRD 22).
 
@@ -26,6 +26,8 @@ Version 0.1, 14 December 2026, with sections 44 and 45 and the sign-in additions
 | Can't be chosen | An option or item that can't be chosen right now is disabled with a reason, shown as its second line or its tooltip and linked with `aria-describedby`. State rows call it "Can't be chosen". "Unavailable" stays the product's word for a person's time off (PRD 8) |
 | Base UI | From `@base-ui/react`. It brings roles, keyboard and focus movement, and no looks |
 
+**When to use it.** Every section says when to use the component and which neighbour to use instead, so the choice is made from the spec and not from memory. Added on 19 December 2026.
+
 **Two kinds of state.** Tables list what changes from the default. A state marked n/a doesn't apply, with the reason.
 
 **API.** Each section ends with an **API.** line: the props and parts the builder writes, named as Base UI names them. Variants are looks only. Behaviour comes from composition. These hold for all of them:
@@ -41,11 +43,14 @@ Version 0.1, 14 December 2026, with sections 44 and 45 and the sign-in additions
 - Sizes are `size="small | default | large"` where a component has them. The side panel keeps `wide`, because it changes only the width and its token says so. Density comes from `data-density`, never a prop.
 - One meaning for each enum prop: `variant` is the look, `level` how serious a rule finding is, `tone` the colour of a count or an empty state, `kind` the shape of the data, `layout` the arrangement, and `state` a record's lifecycle.
 - `open` is only ever the open state of an overlay or a collapsible. The [Open shifts] chip and row variant is `openShift` in code, because Open shift is a renameable term (PRD 4) and its label comes from the company. The shell uses `navOpen`.
+- A component that needs a name asks for it. Where the name is a prop, the types require it, so the code doesn't compile without it: IconButton's `label`, a toast's message, a StatusBadge's text. Where it is a part of a compound component, a lint rule and an axe test check it, because types can't: a Button's text children, a field's `Field.Label` inside `Field.Root` (a search field may use `aria-label` instead, because icon `search` shows what it is), and a Dialog's `Dialog.Title`.
 - Libraries with other names are wrapped: React Aria's `isDisabled`, `isReadOnly`, `isInvalid` and `onChange`, and input-otp's `onChange` and `maxLength`, become the names above.
 
 ## 1. Button
 
 **Purpose and release.** Starts one clear action. Release 0, PRD 22. The Google and Microsoft variants sign a person in with that company's account: Release 1, on the sign-in and sign-up pages, epic 1.1 (ACC-01 in the feature list, PRD 18.1 NFR-SEC-03). PRD D34 moved them out of Release 0, so they aren't on the Release 0 sign-in screens (R0-12, Out of scope). Their spec below is kept as it was for Release 1, apart from the lines PRD D34 changed.
+
+**When to use it.** For an action on this page: saving, publishing, adding, opening a dialog. To go to another page, use Link, except where the way on is the page's one main action, as in Empty state, No permission and Not found: then it looks like a button and renders as a link (`render`). Where an icon alone says it and space is short, use Icon button. For several related actions behind one trigger, use a menu button (Menu). To turn a setting on or off, use Switch, and to switch between two to four views, use Segmented control.
 
 **Anatomy.** Container, optional leading icon, label, optional `keyboard_arrow_down` for a menu button. While busy, icon `progress_activity` takes the place of the leading icon. The Google and Microsoft variants have the company's own mark at the start, the label, and while busy icon `progress_activity` at the end, so the mark never leaves.
 
@@ -54,7 +59,7 @@ Version 0.1, 14 December 2026, with sections 44 and 45 and the sign-in additions
 | Variant | Use | Fill, text, outline |
 |---|---|---|
 | Primary | The main action. One per screen | `color-button-primary-background-default`, `color-button-primary-text`, none |
-| Secondary | Other actions beside it | `color-button-secondary-background-default`, `color-button-secondary-text`, `border-width-control` in `color-button-secondary-border` |
+| Secondary | Other actions beside it | `color-button-secondary-background-default`, `color-button-secondary-text`, `border-width-control` in `color-button-secondary-border`. The outline is a hairline: the label is what shows it is a button (decision 48) |
 | Quiet | Low emphasis, such as Cancel or Discard | `color-button-quiet-background-default`, `color-button-quiet-text`, none |
 | Danger | Confirms something that can't be undone. Only inside a dialog | `color-button-danger-background-default`, `color-button-danger-text`, none |
 
@@ -72,10 +77,10 @@ Version 0.1, 14 December 2026, with sections 44 and 45 and the sign-in additions
 |---|---|---|---|
 | Mark | Google's standard-colour "G", 20 by 20, from Google's official file | Microsoft's four-square logo, 19 by 19, from Microsoft's official file | Never redrawn, recoloured, greyed or swapped for an icon. A brand mark, so it isn't in the icon table |
 | Label | "Sign in with Google" in `type-provider-google-medium`, Google Sans Medium 14/20 | "Sign in with Microsoft" in `type-provider-microsoft-semibold`, Segoe UI Semibold 15, or the system font where the device has no Segoe UI | Not Manrope: each company names its font. Microsoft's own Fluent 2 uses the system font where Segoe UI is missing. Confirmed 18 December 2026 ([Fluent 2 typography](https://fluent2.microsoft.design/typography)) |
-| Colours at rest | White fill, Google's stroke and label colours | White fill, Microsoft's border and label colours | Google's stroke measures 4.53 on white, firmer than our soft slate 450 at 3.36. Google's rule wins. Microsoft's border measures 3.36, as soft as ours |
+| Colours at rest | White fill, Google's stroke and label colours | White fill, Microsoft's border and label colours | Google's stroke measures 4.53 on white, firmer than our hairline at 1.44. Google's rule wins. Microsoft's border measures 3.36, also firmer than ours, and Microsoft's rule wins too |
 | Height | 40 | 41 | Each as its company draws it, at every pointer, not `size-control-default`. On touch an invisible area makes the target 44 high |
 | Insets | 12 from the start edge to the G, 10 from the G to the label, at least 12 after the label | 12 inside the border to the logo, 12 from the logo to the label, at least 12 after the label | Fixed numbers from each company. They don't change with density |
-| Corners | `radius-control` | `radius-control` | Neither company fixes the corners of a custom button. Google's ready-made files come with 4 px corners or as a pill, and Microsoft's are drawn square. 10 keeps the pair in line with the fields and buttons beside them. Our reading, confirmed 18 December 2026 |
+| Corners | `radius-control` | `radius-control` | Neither company fixes the corners of a custom button. Google's ready-made files come with 4 px corners or as a pill, and Microsoft's are drawn square. 6 keeps the pair in line with the fields and buttons beside them. Our reading, confirmed 18 December 2026 |
 | Width | Full width of the form column | The same | Google asks that its button is no less prominent than any other company's, so both get the same width and weight |
 | Label place | Centred in the button, as Google's own wide button places it, and never closer to the G than 10 | Centred, and never closer to the logo than 12 | When centring would break that gap, as with 200% text, the label follows the mark at the gap and wraps |
 
@@ -85,11 +90,11 @@ Version 0.1, 14 December 2026, with sections 44 and 45 and the sign-in additions
 
 | State | Primary | Secondary | Quiet | Danger | Google, Microsoft |
 |---|---|---|---|---|---|
-| Hover | `color-button-primary-background-hover` | `color-button-secondary-background-hover`, border `color-button-secondary-border-hover` | `color-button-quiet-background-hover` | `color-button-danger-background-hover` | As secondary. The mark and label don't change |
+| Hover | `color-button-primary-background-hover` | `color-button-secondary-background-hover`, border `color-button-secondary-border-hover` | `color-button-quiet-background-hover` | `color-button-danger-background-hover` | The secondary hover fill. The border stays `color-button-google-border` or `color-button-microsoft-border`, and the mark and label don't change |
 | Focus | Ring | Ring | Ring | Ring | Ring |
-| Pressed | `color-button-primary-background-pressed` | `color-button-secondary-background-pressed`, border `color-button-secondary-border-hover` | `color-button-quiet-background-pressed` | `color-button-danger-background-pressed` | As secondary |
+| Pressed | `color-button-primary-background-pressed` | `color-button-secondary-background-pressed`, border `color-button-secondary-border-hover` | `color-button-quiet-background-pressed` | `color-button-danger-background-pressed` | The secondary pressed fill. The border stays the company's own |
 | Selected or open | n/a, it acts once | Menu open: pressed fill | Menu open: pressed fill | n/a | n/a, it acts once |
-| Disabled | `color-button-disabled-background`, `color-button-disabled-text` | White fill, `color-button-disabled-text`, `color-field-border-disabled` outline | `color-button-disabled-text`, no fill | As primary | As secondary, but the mark keeps its colours, because neither company allows a grey mark |
+| Disabled | `color-button-disabled-background`, `color-button-disabled-text` | As primary: `color-button-disabled-background`, `color-button-disabled-text`, no outline (decision 54) | `color-button-disabled-text`, no fill | As primary | As secondary, but the mark keeps its colours, because neither company allows a grey mark |
 | Busy | Keeps its width and fill. Spinner, label says what is happening | Same | Same | Same | The mark and label stay. The spinner sits at the end, in the label colour |
 | Error | n/a. The error shows beside the form or in a toast | Same | Same | Same | n/a. The sign-in page says what went wrong, under Behaviour |
 
@@ -103,7 +108,7 @@ Every disabled button gives its reason. Where it shows is under Behaviour.
 |---|---|
 | A form, card, dialog, popover, list or the signed-out card | On a line under the button, `space-gap-field` below it, in `type-caption-md-regular` and `color-text-secondary`, from the button's start edge. Buttons side by side share one line under the row, and buttons in the rows of a list share one line under the list |
 | A bar at the foot of a phone screen, sheet or full-screen dialog | On a line above the button, inside the bar, so it stays in view |
-| A page header, toolbar, bulk bar, banner, offline strip or table cell, where a line would make the bar taller | No line. With a mouse, the button's Tooltip gives the reason on hover and focus. On touch, a tap on the button opens a plain Popover with the reason |
+| A page header, toolbar, bulk bar, banner or table cell, where a line would make the bar taller | No line. With a mouse, the button's Tooltip gives the reason on hover and focus. On touch, a tap on the button opens a plain Popover with the reason |
 | Beside words that already say it, such as a field's message just above | Nothing more. The button points to those words |
 
 Several buttons disabled for one reason, such as being offline, say it once: one line for the group, or the same tooltip on each. Icon buttons use their tooltip and menu items their second line, as their own sections say. The reason appears and goes with the disabled state, with no animation.
@@ -121,7 +126,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Keyboard and screen reader.** Enter or Space. While busy, set `aria-busy="true"` and keep focus on the button. Announce the result in a live region. A disabled button with a reason uses `focusableWhenDisabled`, and points to its reason with `aria-describedby` wherever the reason shows. A reason given in a tooltip is also in visually hidden text, so the button's description holds it without the tooltip. Google and Microsoft: the name is the label, and the mark is hidden from screen readers with an empty text alternative.
 
-**Content limits.** Starts with a verb, 1 to 4 words. A renamed label of 30 letters may push it to two lines. The height grows and the text stays centred. Never shorten it. The Google and Microsoft labels never change. Microsoft allows "Sign in" alone where space is short, but we don't use it, because it would read the same as our own Sign in button.
+**Content limits.** Starts with a verb, 1 to 4 words. The toast that confirms it repeats the verb in the past tense: "Publish 12 [Shifts]", then "12 [Shifts] published". A renamed label of 30 letters may push it to two lines. The height grows and the text stays centred. Never shorten it. The Google and Microsoft labels never change. Microsoft allows "Sign in" alone where space is short, but we don't use it, because it would read the same as our own Sign in button.
 
 **Phone.** 44 high. A form's main button sits in a bar at the bottom, above the safe area, except on a signed-out card, where it stays in the card under its fields (App shell, decision 44). Google and Microsoft: full width, stacked, at their own heights with a 44 high target.
 
@@ -143,9 +148,11 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Purpose and release.** An action whose icon people already know, where a label won't fit. Release 0, PRD 22.
 
+**When to use it.** When the icon alone is widely known (close, more, next week) and space is short, as in a toolbar, a row or a header. Where the icon isn't obvious, use Button with a label. This matters most on a phone, which has no tooltips. To switch something on and off, use the IconToggle below. To go somewhere, use Link.
+
 **Anatomy.** Square container, one icon, optional count, tooltip with its name.
 
-**Variants.** Quiet (default), bordered (in a toolbar, styled as the secondary button: its fills for rest, hover and pressed, and `color-button-secondary-border`, which turns `color-button-secondary-border-hover` on hover and press), with count. A button that switches on and off isn't a variant: it is `IconToggle` (see API), with the same looks and the Selected row below.
+**Variants.** Quiet (default), bordered (in a toolbar, styled as the secondary button: its fills for rest, hover and pressed, and `color-button-secondary-border`, which turns `color-button-secondary-border-hover` on hover and press; disabled, it takes `color-button-disabled-background` and no outline, as Button's secondary does), with count. A button that switches on and off isn't a variant: it is `IconToggle` (see API), with the same looks and the Selected row below.
 
 **Sizes.** Width and height `size-control-default` or `size-control-small`. Icon `size-icon-default`. Corners `radius-control`.
 
@@ -179,6 +186,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 ## 3. Link
 
 **Purpose and release.** Goes somewhere. A button does something. Release 0, PRD 22.
+
+**When to use it.** To go to another page, record or site. To do something on this page, use Button. Where the way on is a page's one main action, it looks like a button and renders as a link (Button, When to use it). The way up from a page is Breadcrumb and back link.
 
 **Anatomy.** Text, and for another site, icon `open_in_new` after it.
 
@@ -215,6 +224,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 ## 4. Form field
 
 **Purpose and release.** The frame round every input: label, help, error. A core component in PRD 22. Release 0.
+
+**When to use it.** Round every input in a form: a text field, select, checkbox or radio group, shift time field or one-time code. A value's own message belongs here. What a scheduling rule found about it goes in Field check, and a message about the whole form or page in a Banner.
 
 **Anatomy.** Label, optional mark, control, then one line below for help or a message. Errors show icon `error`, warnings icon `warning`.
 
@@ -254,6 +265,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Purpose and release.** One line of text. Release 0, PRD 5.1.
 
+**When to use it.** For free text: a name, an email address, a note. Choose from a fixed list with Select, or Combobox when there are more than 10 options. A [shift]'s start, end and length are a Shift time field, a code from an email is a One-time code field, and several lines are the text area variant below.
+
 **Anatomy.** Box, optional leading icon or prefix, text, optional trailing part (clear, show password, unit).
 
 **Variants.** Plain, email, password with a show password toggle (icon `visibility`, outline while the password is hidden and filled while it shows, as every switched-on icon), search (icon `search`, with icon `close` to clear), with prefix or unit, text area (same look, at least three lines, with a count when there is a limit).
@@ -264,7 +277,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 | State | Fill | Outline | Other |
 |---|---|---|---|
-| Default | `color-field-background-default` | `border-width-control`, `color-field-border-default` | Placeholder `color-text-secondary` |
+| Default | `color-field-background-default` | `border-width-control`, `color-field-border-default`, at 3:1, because nothing else shows where the box is. A hairline waits for both founders (decision 49) | Placeholder `color-text-secondary` |
 | Hover | Same | `color-field-border-hover` | |
 | Focus | Same | `color-field-border-active`, plus the ring | |
 | Pressed | n/a, it takes focus | | |
@@ -307,6 +320,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Purpose and release.** Choose from a list. Options that can't be chosen stay visible and say why. Release 0, PRD 5, 5.6 and 6 (SCH-04).
 
+**When to use it.** For a value from a list. Up to 10 options, Select. More than 10, or when people know what they're looking for, Combobox. Two to five options that should all show at once, Radio. To switch between views of the same page, Segmented control, unless the labels are renamed or long, which come back here (Segmented control, Content limits). For actions rather than values, Menu.
+
 **Anatomy.** Field with the value and icon `keyboard_arrow_down`. List with optional search, optional group headings, options. Each option has an optional leading part (position dot or avatar), label, optional second line, and icon `check` when chosen.
 
 **Variants.** Select (up to 10 options), combobox (more than 10, searchable), multiple (chips in the field or "3 positions"), options with a description, options with a reason.
@@ -347,6 +362,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Purpose and release.** Sets start, end and shows the length in one place. Release 1, PRD 6 (SCH-03) and 18.5.
 
+**When to use it.** To set when a [shift] starts and ends and see its length, and from Release 2 a part day of [time off]. A date is chosen in the date picker, which opens in a Popover and is specified in a Release 1 batch (Later). Free text is a Text field.
+
 **Anatomy.** Start field, the word "to", end field, then the length and, when it applies, "next day". One label and one message line for the group.
 
 **Variants.** Start and end. With unpaid break in minutes. From a template, which fills both. Part day, for time off in Release 2.
@@ -385,6 +402,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 ## 8. Checkbox
 
 **Purpose and release.** Pick any number, or agree to one thing. Release 0, PRD 5.
+
+**When to use it.** To pick any number of options, or to agree to one thing. To pick exactly one of two to five, use Radio. A setting that takes effect at once, with no Save, is a Switch. From a long list, use Select's multiple variant.
 
 **Anatomy.** Box, mark, label, optional description.
 
@@ -425,6 +444,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Purpose and release.** Pick exactly one of two to five. Release 0, PRD 5.
 
+**When to use it.** To pick exactly one of two to five options that should all show at once. More than five, use Select. To switch between views of the same thing, use Segmented control. For any number of options, use Checkbox.
+
 **Anatomy.** Circle, dot, label, optional description. A group has a legend.
 
 **Variants.** Plain, with description, as a card (the outline holds the whole option).
@@ -462,6 +483,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 ## 10. Switch
 
 **Purpose and release.** Turns one setting on or off at once, with no Save button. Release 1, PRD 5.
+
+**When to use it.** To turn one setting on or off at once, with no Save button. In a form that is saved with a button, use Checkbox. To choose between views, use Segmented control.
 
 **Anatomy.** Label, optional description, track, thumb.
 
@@ -502,11 +525,13 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Purpose and release.** Switches between two to four views of the same thing. Release 1, PRD 6 (Week and Month, SCH-01).
 
+**When to use it.** To switch between two to four views of the same thing, such as Week and Month. Each label is one word that is never renamed, otherwise use Select (Content limits). To pick a value in a form, use Radio. Parts of one record are Tabs.
+
 **Anatomy.** Track, segments, thumb behind the chosen one. A segment has a label and an optional icon.
 
 **Variants.** Text, icon and text.
 
-**Sizes.** Height `size-control-default`, with the thumb `space-gap-tiny` inside the track on every side. Track `radius-control`. Thumb the track's corner less its inset (`radius-control` less `space-gap-tiny`: 8, 6, 8), so the corners nest, and any hover or pressed fill on a segment takes the same corner. Label `type-body-md-medium`, sides `space-inset-field`. Segments share one width.
+**Sizes.** Height `size-control-default`, with the thumb `space-gap-tiny` inside the track on every side. Track `radius-control`. Thumb the track's corner less its inset (`radius-control` less `space-gap-tiny`: 4 at every density), so the corners nest, and any hover or pressed fill on a segment takes the same corner. Label `type-body-md-medium`, sides `space-inset-field`. Segments share one width.
 
 **States.**
 
@@ -538,6 +563,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 ## 12. Status badge
 
 **Purpose and release.** A state in an icon and a word. Release 0, PRD 18.6 NFR-A11Y-03.
+
+**When to use it.** For the state of one record, in a list, table or header. A count belongs to Icon button or Navigation item, a position is a Position tag, and a message that asks for action is a Banner or a Field check. It is never pressed: if it must be, it is a button. The icon always stays, so colour never carries the state alone (PRD 18.6 NFR-A11Y-03).
 
 **Anatomy.** Container, icon, word.
 
@@ -573,6 +600,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Purpose and release.** Shows a position by colour and name. Release 1, PRD 5.6 and 6 (SET-06, SCH-02).
 
+**When to use it.** Wherever a [position] stands alone as a label, outside a sentence or a line of details: the dot and name, together. A state is a Status badge, and a person is Person.
+
 **Anatomy.** Dot, name.
 
 **Variants.** Plain (dot and name, used in the schedule, tables and lists), tinted (with a pill fill, for a set of positions on a profile), archived (hollow dot and the word "Archived").
@@ -606,6 +635,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 ## 14. Person
 
 **Purpose and release.** A person's avatar and name, always together. Release 1, PRD 5.7.
+
+**When to use it.** Wherever a person stands alone as a label, outside a sentence or a line of details: the avatar and name, together. Several people in a small space take the stack variant. A position is a Position tag.
 
 **Anatomy.** Avatar (photo or initials), name, optional second line.
 
@@ -644,6 +675,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 ## 15. Shift time
 
 **Purpose and release.** Shows when a shift is, always the same way. Every screen, email and PDF uses it. Release 0, PRD 18.5 (NFR-TIME-01, NFR-TIME-02).
+
+**When to use it.** Every time a [shift]'s time is shown, on screen, in an email or in a PDF, so it always reads the same way. To change a time, use Shift time field.
 
 **Anatomy.** Day, start, en dash, end, next-day mark, time zone, length. Parts switch off by variant.
 
@@ -688,6 +721,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 ## 16. Shift chip
 
 **Purpose and release.** One shift, readable at a glance. The most important component here. Release 1, PRD 6 and 22 (SCH-01, 02, 05, 08, 11, 16).
+
+**When to use it.** One [shift] inside the schedule grid, and in the day list from "4 more". Outside the grid, a [shift] in a list is a List row, which is also the chip's phone version, and in a table a Table row.
 
 **One signal per message.** Nothing borrows another's signal.
 
@@ -788,6 +823,8 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **Purpose and release.** Names the person and sums up their week. Release 1, PRD 6 (SCH-14).
 
+**When to use it.** At the start of each row of the schedule grid: a [worker], the [Open shifts] row or a group. Elsewhere a person is Person, and in a list a List row.
+
 **Anatomy.** Small avatar, name, support line, optional problem icon.
 
 **Variants.** Worker. [Open shifts] (no avatar, "4 to fill"), `openShift` in code. Group (position dot and name, a count, icon `keyboard_arrow_down` when open or icon `chevron_right` when closed).
@@ -828,6 +865,8 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **Purpose and release.** Names the day and sums it up. Release 1, PRD 6 (SCH-14).
 
+**When to use it.** At the top of each day of the schedule grid, at the top of a month cell, and as the date heading of a day's list on a phone. People needed against people scheduled sit under it in the Coverage strip, from Release 4.
+
 **Anatomy.** Day and date, count of unpublished changes, hours for the day. From Release 4, the coverage strip under them.
 
 **Variants.** Week column, month cell (date only, at the top), list heading on a phone (full date).
@@ -864,6 +903,8 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 ## 19. Schedule grid cell
 
 **Purpose and release.** One person on one day. Holds shifts and takes drops. Release 1, PRD 6 (SCH-01, 03, 08, 09).
+
+**When to use it.** One [worker], or the [Open shifts] row, on one day of the grid. It holds Shift chips and takes drops, and is used only inside the Schedule grid frame.
 
 **Anatomy.** Cell, stack of chips, add button, texture for time that can't be used.
 
@@ -905,6 +946,8 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 ## 20. Schedule grid frame
 
 **Purpose and release.** Holds the week or month for one site: sticky names, sticky days, scrolling, states. Release 1, PRD 6 (SCH-01, 02) and 18.3 NFR-PERF-01.
+
+**When to use it.** The week or month of one [site], from `breakpoint-grid` up. Below it the grid isn't shown. A [worker]'s phone shows [shifts] as List rows, and what managers see there waits for both founders (App shell). Records to compare are Table row and header.
 
 **Anatomy.** Corner, day headers, [Open shifts] row (sticky, always first), group rows, worker rows, scroll area.
 
@@ -959,6 +1002,8 @@ Set `aria-rowcount` and `aria-rowindex`, because only visible rows exist. The fo
 
 **Purpose and release.** Shows people needed against people scheduled, under each day. **Release 4** (SCH-13, COV-01, COV-02), designed now because PRD 22 names it a core component. Build nothing for it before Release 4. The day header and the sticky offsets already allow for its height.
 
+**When to use it.** Under each day header, to compare people needed with people scheduled, from Release 4 only. Build nothing for it before then. Until then, the Day header shows only the day's hours and unpublished changes.
+
 **Anatomy.** Bar split into the day's time windows, then icon and word. Opens to a list by position.
 
 ```
@@ -1009,6 +1054,8 @@ Mon 14                96 h
 
 **Purpose and release.** One record on a phone or in a panel. A core component in PRD 22. Release 0.
 
+**When to use it.** One record in a list on a phone or in a panel, and the phone version of a table row and a shift chip. To compare many records from `breakpoint-form` up, use Table row and header. A device the person is signed in on is a Session row.
+
 **Anatomy.** Optional leading part (avatar or dot), title, second line, optional third line for a badge or problem, trailing part (text, count, or icon `chevron_right`).
 
 **Variants.** Shift, person, site, message, selectable (checkbox first).
@@ -1049,6 +1096,8 @@ Mon 14                96 h
 ## 23. Table row and header
 
 **Purpose and release.** Dense records to compare and act on. Release 1, PRD 5.7 and 22.
+
+**When to use it.** Dense records to compare and act on, from `breakpoint-form` up. Below it, each row becomes a List row. A week of [shifts] is the Schedule grid frame.
 
 **Anatomy.** Header cells (label, sort icon), rows, cells, optional checkbox column, optional actions cell at the end with icon `more_vert`.
 
@@ -1091,6 +1140,8 @@ Mon 14                96 h
 ## 24. Banner
 
 **Purpose and release.** A message about the whole page or panel that stays until it is fixed or closed. A core component in PRD 22. Release 0.
+
+**When to use it.** For a message about the whole page or panel that stays. About one field, use the field's own message or a Field check. For something that just happened, use Toast, unless it leaves something to look at or fix, as a finished import does (Success). For a decision that must come first, use Dialog. For being offline, the Offline strip says it, and the Offline variant here is only for inside a dialog or phone sheet (decision 30).
 
 **Anatomy.** Icon, title, optional text, optional action, optional close button.
 
@@ -1138,6 +1189,8 @@ Mon 14                96 h
 
 **Purpose and release.** Confirms something that has just happened, with Undo where it can be undone. Release 1, PRD 6 (SCH-12).
 
+**When to use it.** To confirm something that just happened, which people can also see elsewhere. Never for a field error, which stays on the field (Form field), and never for a failure that must stay on screen until it is fixed, which is a Banner. A decision that must come first is a Dialog.
+
 **Anatomy.** Icon, one sentence, optional Undo or action, close button.
 
 **Variants.** Done (icon `check_circle`), with Undo, working (icon `progress_activity`), failed (icon `error`).
@@ -1160,7 +1213,7 @@ Mon 14                96 h
 
 **Keyboard and screen reader.** A polite live region, and focus never moves. F6 moves to the toasts and back. Swiping away always has the close button as a twin.
 
-**Content limits.** One sentence of up to 80 characters. A renamed label can wrap it to two lines.
+**Content limits.** One sentence of up to 80 characters. A renamed label can wrap it to two lines. When a button caused it, it repeats the button's verb in the past tense: "Publish 12 [Shifts]", then "12 [Shifts] published".
 
 **Phone.** Never covers the tab bar or the main button.
 
@@ -1172,7 +1225,9 @@ Mon 14                96 h
 
 ## 26. Field check
 
-**Purpose and release.** Says what a rule found, beside the field that caused it. Two levels: blocks and warns. Release 1, PRD 5.6 and 6 (SCH-04, SET-07, SET-08).
+**Purpose and release.** Says what a rule found, beside the field that caused it. Three levels: blocks, warns and guides. Release 1, PRD 5.6 and 6 (SCH-04, SET-07, SET-08).
+
+**When to use it.** For what a scheduling rule found about a value, beside the field that caused it, at three levels: blocks, warns and guides. A value in the wrong format, such as an email with no @, is the field's own message (Form field). A message about the whole page is a Banner.
 
 **Anatomy.** Tinted box, icon, level word, what was found, optional fix.
 
@@ -1225,6 +1280,8 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Purpose and release.** Says why nothing is here and what to do. A core component in PRD 22. Release 0.
 
+**When to use it.** When a list, table, schedule or panel has nothing to show. When the person may not open the page at all, use No permission. When a record doesn't exist, Not found. When the whole page failed to load, Error state. One main action, and an optional second as a link or secondary button.
+
 **Anatomy.** Optional icon, title, one sentence, one action, optional second action.
 
 **Variants.** First use, no match (names the filter), all done, can't add (no permission), failed.
@@ -1237,7 +1294,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Keyboard and screen reader.** The title is a heading at the right level. After a filter, announce "No results" politely and keep focus on the filter.
 
-**Content limits.** Title up to 6 words. One sentence.
+**Content limits.** Title up to 6 words. One sentence. A typed search is quoted in curly quotes, "No [workers] match “Tom”". A chosen filter is named without quotes.
 
 **Phone.** Same. The action is full width.
 
@@ -1258,6 +1315,8 @@ Without colour the two main levels still differ by icon shape and by the first w
 ## 28. Skeleton
 
 **Purpose and release.** Holds the shape of content while it loads. Release 0, PRD 22.
+
+**When to use it.** While content arrives for the first time, in the shape it will take. Content already on screen that is refreshing stays, with the thin progress line. A button's own wait is its busy state (Button). A list, table or panel that fails becomes Empty state's failed variant, and a whole page Error state.
 
 **Anatomy.** Blocks in the place of text, avatars and chips.
 
@@ -1295,6 +1354,8 @@ Without colour the two main levels still differ by icon shape and by the first w
 ## 29. Dialog
 
 **Purpose and release.** A short decision that must be made before going on. Release 0, PRD 22.
+
+**When to use it.** For a short decision that blocks the way on. To edit one record while the week stays in view, use Side panel. On a phone, to choose between a few actions, use Action sheet. For a message that stays, use Banner. To confirm something already done, use Toast.
 
 **Anatomy.** Scrim, box, title, text or form, actions, close button.
 
@@ -1338,6 +1399,8 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Purpose and release.** Reads or edits one record while the page stays visible. Release 1, PRD 6 (SCH-03).
 
+**When to use it.** To read or edit one record while the page stays in view, such as a [shift] beside the week. A short decision that must come first is a Dialog. Below `breakpoint-grid` it becomes a full-height sheet (Phone).
+
 **Anatomy.** Header (title, close, optional menu), scrolling content, footer with actions.
 
 **Variants.** Read, edit, wide.
@@ -1374,6 +1437,8 @@ Without colour the two main levels still differ by icon shape and by the first w
 ## 31. Menu
 
 **Purpose and release.** A list of actions for one thing. Release 0, PRD 6 (SCH-09).
+
+**When to use it.** For a list of actions on one thing, from a button or a right click on a [shift]. To choose a value, use Select. On a phone, the same actions open as an Action sheet.
 
 **Anatomy.** Box, items (icon, label, optional shortcut, optional second line), dividers, optional heading.
 
@@ -1425,6 +1490,8 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Purpose and release.** The same actions as a menu, within thumb reach. A core component in PRD 22. Release 1, PRD 19 (SCH-09).
 
+**When to use it.** With touch, for the actions a Menu holds with a mouse, a short choice, or a short form, within thumb reach. With a mouse, use Menu or Popover.
+
 **Anatomy.** Scrim, sheet, handle, title with the thing it acts on, items, Cancel apart from them.
 
 **Variants.** Actions, choice (with a check), with a short form.
@@ -1461,6 +1528,8 @@ Without colour the two main levels still differ by icon shape and by the first w
 ## 33. Tabs
 
 **Purpose and release.** Parts of one record. Release 0, PRD 22.
+
+**When to use it.** To split one record into parts. To switch between views of the same thing, use Segmented control. To go to another place, use Navigation item.
 
 **Anatomy.** Row of tabs, bar under the current one, panel.
 
@@ -1500,6 +1569,8 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Purpose and release.** A name or a full text, on hover and focus. Release 0, PRD 18.6.
 
+**When to use it.** To name an icon button or rail item, give a disabled control's reason, sum up a [shift], or show shortened text in full, on hover and focus. Never for anything a phone user needs, because phones have no tooltips: that goes in help text, the panel or a Popover.
+
 **Anatomy.** Box and text. No arrow.
 
 **Variants.** Name of an icon button, full text of something shortened, shift summary (up to four lines).
@@ -1531,6 +1602,8 @@ Without colour the two main levels still differ by icon shape and by the first w
 ## 35. Navigation item
 
 **Purpose and release.** One place to go, and where you are now. Release 0, PRD 22.
+
+**When to use it.** For one place to go in the app, in the side navigation, the rail or the phone tab bar. Parts of one record are Tabs, and the way up from a page is Breadcrumb and back link.
 
 **Anatomy.** Bar at the start when current, icon, label, optional count.
 
@@ -1571,6 +1644,8 @@ Without colour the two main levels still differ by icon shape and by the first w
 ## 36. App shell
 
 **Purpose and release.** The frame every page sits in: navigation, page header, banners and the page itself, and a plain frame for the pages before sign-in. Release 0, epic 0.5 ("web app shell, responsive down to phone size"), PRD 3 and 22, ACC-06.
+
+**When to use it.** Round every page: the signed-in frame with navigation, and the plain frame for the pages before sign-in.
 
 **Anatomy.** Skip link. Offline strip, only when offline. Navigation: company row with the navigation toggle, main items, a Settings group, account button. Main column: page header (breadcrumb or back link, title, up to three actions), optional toolbar, banner slot, page content. On a phone: page header, content, phone tab bar. Signed out: one centred card, no navigation.
 
@@ -1679,6 +1754,8 @@ The signed-out frame is the same at every width, apart from where the card sits 
 
 **Purpose and release.** Says where a page sits and gives the way up. Release 0, PRD 22 ("every screen makes obvious what this is").
 
+**When to use it.** On a page below the top level, to show where it sits and give the way up. A place at the top level is a Navigation item, and a way somewhere from inside a sentence is a Link.
+
 **Anatomy.** Trail: the pages above this one as links, each followed by a "/" separator, then the page title. The title is the page's level 1 heading, not part of the trail. Back link: icon `arrow_back` and the name of the page above.
 
 **Variants.**
@@ -1726,6 +1803,8 @@ The signed-out frame is the same at every width, apart from where the card sits 
 
 **Purpose and release.** Small extra content beside the control that opened it: a reason, a short list or a short form. Release 0, PRD 22. Used by the date picker (Release 1), the reason a place can't take a [shift] when tapped on touch (PRD 19), the day's full list from "4 more" in month view (Release 1, SCH-01, decision 34), and the coverage list (Release 4).
 
+**When to use it.** For small extra content beside the control that opened it: a reason, a short list or a short form. A name or shortened text on hover is a Tooltip, and a list of actions is a Menu. A decision that must come first, or more than three fields, is a Dialog, and a whole record is a Side panel. Below `breakpoint-form` it opens as a sheet (Phone).
+
 **Anatomy.** Box, optional title, content, optional actions, optional close button. No arrow.
 
 **Variants.**
@@ -1736,8 +1815,6 @@ The signed-out frame is the same at every width, apart from where the card sits 
 | With form | Up to three fields and one main action | Only while nothing has been typed |
 
 One look, so there are no variants in code. With form is a content choice. The sheet is how any popover opens below `breakpoint-form` (Phone), not a choice either.
-
-Choosing: a name or a full text on hover is a Tooltip. A list of actions is a Menu. A decision, or more than three fields, is a Dialog. A whole record is a Side panel.
 
 **Sizes.** Width fits the content, from `size-menu-min` to `size-menu-max`. With a form it is `size-menu-max`. Inset `space-inset-card`. Corners `radius-menu`. Title `type-body-md-semibold`, text `type-body-md-regular`, `space-gap-related` between parts. Actions at the end, small buttons of `size-control-small`, `space-gap-close` apart, the main one last. Close button: quiet icon button of `size-control-small` with icon `close`, in the top end corner. Sits `space-gap-tight` from its trigger. Never taller than the space beside the trigger: the content scrolls and the title and actions stay.
 
@@ -1781,6 +1858,8 @@ Choosing: a name or a full text on hover is a Tooltip. A list of actions is a Me
 ## 39. One-time code field
 
 **Purpose and release.** Takes the 6-digit code emailed in MSG-03, to sign in with a code alone or as the second step after a password. Release 0, epic 0.3, ACC-04, PRD D34, PRD 5.1, PRD 18.1 NFR-SEC-03 and NFR-SEC-05, R0-10, R0-11 and R0-12. The screens it sits on are in the sign-in flow spec. The code from an authenticator app and backup codes are not designed: the designer proposes removing them (a scope change of 18 December 2026). Until both founders approve it, PRD D34, R0-11 and R0-12 still ask for them.
+
+**When to use it.** Only for the 6-digit code emailed in MSG-03. Other numbers and codes, such as a company code, go in a Text field.
 
 **Anatomy.** Label, one box that holds the whole code with its digits evenly spaced in two groups of three, help line and message line. No separate box for each digit. On a sign-in card it sits under the card's title and a line that names the address (section 36). Under the card's main button, a group headed "Didn't get it?" holds "Send a new code" and a status line, as the flow spec sets out in its section 4.1.
 
@@ -1864,6 +1943,8 @@ Choosing: a name or a full text on hover is a Tooltip. A list of actions is a Me
 
 **Purpose and release.** Says that content didn't load and gives the way back. Release 0, PRD 22: the error state every screen needs, and the rule that errors never reveal internals.
 
+**When to use it.** When a page, or a region of one, didn't load. A list, table or panel that failed uses Empty state's failed variant, which follows the copy here. A refused form value shows on its field. Being offline is the Offline strip, and a page never opened on this device also shows this component's offline variant.
+
 **Anatomy.** Icon, title, one or two sentences, one action, and an optional reference line with a copy button.
 
 **Variants.**
@@ -1930,6 +2011,8 @@ Not this component: an action that failed, such as a save or a publish, which is
 
 **Purpose and release.** Tells a signed-in person that their role can't open a part of the product, and gives a way on. Release 0, PRD 3 (the permission matrix) and PRD 22, ACC-06, and SEC-02 for actions on a person's own record.
 
+**When to use it.** When the person's role can't open a part of the product, such as Settings. An address that holds a record or [site] they can't see is Not found, so it never says whether it exists. An action the role never has isn't shown (Left out). One they can take for others but not on their own record is disabled with its reason (Own record).
+
 **Anatomy.** Page: icon `lock_person`, title, who can open it, who is signed in, one main action and one quiet action. Inline: the control or setting stays, in its read-only or disabled state, with the reason beside it.
 
 **Variants.**
@@ -1993,6 +2076,8 @@ Only the page is a component (see API). Left out, Locked setting and Own record 
 
 **Purpose and release.** Says that a page or record isn't available, without saying whether it exists. Release 0, PRD 3 (a manager scoped to Site A who opens a Site B link gets a not-found page, sees no Site B data, and the attempt is logged), PRD 18.1 NFR-SEC-01, PRD 22.
 
+**When to use it.** When a page or record isn't available, whether it doesn't exist or the person may not see it, so the page never says which. A role that can't open a whole part of the product gets No permission.
+
 **Anatomy.** Icon `link_off`, title, one or two sentences, one action. An extra line for people who belong to more than one company.
 
 **Variants.**
@@ -2052,6 +2137,8 @@ An address opened before sign-in goes to sign-in first, then here if it still is
 
 **Purpose and release.** Says, across the top of every page, that the connection is gone and how old the page on screen is. Release 0, PRD 22 (the offline state every screen needs). Release 1 uses it most, for workers on a phone's browser (epic 1.10).
 
+**When to use it.** Whenever the connection is gone, across the top of every page. It is the only offline message on a page (decision 30). Inside a dialog or phone sheet, where the scrim hides it, the Banner's Offline variant says it.
+
 **Anatomy.** Full-width strip: icon, one sentence, one small button.
 
 **Variants.**
@@ -2074,7 +2161,7 @@ An address opened before sign-in goes to sign-in first, then here if it still is
 | Checking | The button is busy: "Checking". If still offline, the text stays and "Still offline" is announced |
 | Back online | `color-status-success-background`, icon `check_circle` in `color-status-success-icon`, text `color-status-success-text`. No button. The page refreshes itself, as its own refreshing state, with the thin progress line (Skeleton). The strip closes after `duration-toast-visible` |
 | Closed | Gone. Content moves up at once |
-| Button hover, focus, pressed, busy | As Button, secondary. On this fill its border at rest is `color-button-secondary-border-hover`, because slate 450 is under 3:1 on neutral 100 |
+| Button hover, focus, pressed, busy | As Button, secondary. On this fill its outline at rest is `color-button-secondary-border-hover`, because the resting hairline disappears on neutral 100 |
 | Loading | n/a. Each page shows its own loading |
 | Empty | n/a. It shows only when there is something to say |
 | Error | It is the error for the connection itself. A single request that fails shows where it failed: Toast, Banner, Field check or Error state |
@@ -2116,6 +2203,8 @@ An address opened before sign-in goes to sign-in first, then here if it still is
 ## 44. Session row
 
 **Purpose and release.** One device or browser where the person is signed in, with a way to sign it out from here. Release 1, epic 1.11: PRD 18.1 NFR-SEC-04, "users see their devices and can sign them out". R0-12 lists the session list and "sign out other devices" as out of scope for Release 0. A device signed out here is signed out within 1 minute, the time SEC-03 in the feature list sets for removed access.
+
+**When to use it.** For one device or browser in the list of where the person is signed in, from Release 1. Other records in a list are List rows.
 
 **Anatomy.** Device icon, title (browser and system), a "This device" badge on the session in use, a second line (approximate place, and when it was last used), and a "Sign out" button at the end. A message line appears under the second line if signing out fails. The rows sit in a list inside one card on Your account, the page the account menu opens (App shell), under the card's title and one line of help.
 
@@ -2192,6 +2281,8 @@ Not designed here: phone app sessions, which arrive with the apps in Release 5 a
 ## 45. Email message
 
 **Purpose and release.** An email the product sends to one person, saying what happened or what to do, in a layout that every email client shows the same way. Release 0, epic 0.3, sent through the notification pipeline from epic 0.6: MSG-03, the sign-in code and the second-step code (PRD D34, R0-10 AC1, R0-11 AC1, NOTIFICATIONS.md), and the account emails R0-09 sends, which are to confirm an email address, to say an address already has an account, and to reset a password (PRD 21 A17, PRD 18.1 NFR-SEC-05). NOTIFICATIONS.md words none of those three, so their wording here is a proposal for the founders until it does. Release 1 builds the rest on this layout (PRD 11, and NOT-03 in the feature list).
+
+**When to use it.** For every email the product sends to one person, in a layout every email client shows the same way. What the app shows on screen uses Banner, Toast and the other components.
 
 **Anatomy.**
 
@@ -2453,4 +2544,4 @@ The pages around these emails are the signed-out cards in the flow spec, with th
 
 Out of scope here, in Release 1 batches: the rest of the components the designer's research lists, such as the phone tab bar, company switcher, site switcher, period navigator, filter bar, date picker, bulk bar, publish summary, change row and shift editor, and the Release 1 emails on the Email message layout: invites (epic 1.4), schedule published or changed (1.8) and licence reminders (1.12). The email to confirm an email address is now Release 0, under R0-09 AC1, as a proposal in section 45. "Sign out of all other devices" is Release 1, epic 1.11, with the session list (section 44), because R0-12's Out of scope places it there. With sections 44 and 45, every component the designer's research marks for Release 0 has a spec here.
 
-Not in the PRD or the feature list, so not designed. Each needs both founders and a short written record before it is built: emails when a password is changed and when a new device signs in; admins seeing and ending another person's sessions; dark versions of the Google and Microsoft buttons, which wait for dark mode.
+Not in the PRD or the feature list, so not designed. Each needs both founders and a short written record before it is built: a typed-name confirmation for a delete that can't be undone and reaches many records, seen in Vercel's Geist on 19 December 2026; emails when a password is changed and when a new device signs in; admins seeing and ending another person's sessions; dark versions of the Google and Microsoft buttons, which wait for dark mode.

@@ -1,6 +1,6 @@
 # Design system
 
-The web app's design language, version 0.1: written 14 December 2026 and updated 18 December 2026. It is the designer's work for the Release 0 design track (epic 0.5 in [SCOPE.md](../SCOPE.md)), and R0-17 builds `packages/ui` from it.
+The web app's design language, version 0.2: written 14 December 2026, updated 18 December 2026, and reworked 19 December 2026 towards a crisper look after a study of Vercel's Geist (decisions 47 to 55 in design-system.md). It is the designer's work for the Release 0 design track (epic 0.5 in [SCOPE.md](../SCOPE.md)), and R0-17 builds `packages/ui` from it.
 
 | File | What it holds |
 |---|---|

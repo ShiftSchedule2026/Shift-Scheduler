@@ -41,7 +41,7 @@
     "text": {
       "primary": {
         "$type": "color",
-        "$value": "{color.neutral.900}",
+        "$value": "{color.neutral.950}",
         "$description": "Main text. On raised, overlay, page, sunken, hover, pressed, selected and every status background."
       },
       "secondary": {
@@ -100,7 +100,7 @@
       },
       "strong": {
         "$type": "color",
-        "$value": "{color.neutral.900}",
+        "$value": "{color.neutral.950}",
         "$description": "Icons that carry the meaning alone. On raised, overlay and page."
       },
       "disabled": {
@@ -189,17 +189,17 @@
         },
         "border": {
           "$type": "color",
-          "$value": "{color.secondary.450}",
-          "$description": "Soft slate border of the secondary and bordered icon buttons at rest. 3:1 or better on raised and page."
+          "$value": "{color.secondary.200}",
+          "$description": "Hairline outline of the secondary and bordered icon buttons at rest. Decorative: the label or icon is what shows it is a button (WCAG 1.4.11, Boundaries). On raised, overlay, page and the subtle status fills."
         },
         "border-hover": {
           "$type": "color",
-          "$value": "{color.secondary.500}",
-          "$description": "Border of the secondary, bordered icon, Google and Microsoft buttons under the pointer and while pressed, and at rest on a neutral 100 fill such as the offline strip. 3:1 or better on their hover and pressed fills and on that fill."
+          "$value": "{color.secondary.400}",
+          "$description": "Outline of the secondary and bordered icon buttons under the pointer and while pressed, and at rest on a neutral 100 fill such as the offline strip. Firmer than the resting hairline, so hover shows even where the hover fill matches the page. Decorative like the resting one. The Google and Microsoft buttons keep their own border."
         },
         "text": {
           "$type": "color",
-          "$value": "{color.secondary.900}",
+          "$value": "{color.secondary.950}",
           "$description": "Label and icon on the secondary button fills."
         }
       },
@@ -207,7 +207,7 @@
         "border": {
           "$type": "color",
           "$value": "{color.provider-google.500}",
-          "$description": "Stroke of the Sign in with Google button at rest, as Google sets it. Firmer than the soft slate 450, because Google's rules win. On raised and page."
+          "$description": "Stroke of the Sign in with Google button at rest, as Google sets it. Firmer than our hairline, because Google's rules win. On raised and page."
         },
         "text": {
           "$type": "color",
@@ -285,7 +285,7 @@
         "background": {
           "$type": "color",
           "$value": "{color.neutral.100}",
-          "$description": "Any filled button that cannot be used, and the track of a disabled switch. On raised, overlay and page."
+          "$description": "Any button with a fill or outline that cannot be used, secondary included, and the track of a disabled switch. On raised, overlay, page and banner tints. Its label sits on this fill, so the tint under it changes no contrast."
         },
         "text": {
           "$type": "color",
@@ -313,7 +313,7 @@
       "border-default": {
         "$type": "color",
         "$value": "{color.neutral.450}",
-        "$description": "Soft outline that marks a field, checkbox or radio, editable or read-only. The lightest slate at 3:1 on raised, page and the read-only fill."
+        "$description": "Outline that marks a field, checkbox or radio, editable or read-only. The lightest slate at 3:1 on raised, page and the read-only fill. A hairline for text fields waits for both founders (a proposed scope change of 19 Dec 2026); checkboxes and radios stay at 3:1 either way."
       },
       "border-hover": {
         "$type": "color",
@@ -338,7 +338,7 @@
       "border-disabled": {
         "$type": "color",
         "$value": "{color.neutral.300}",
-        "$description": "Outline of a disabled field or secondary button. Decorative, because it can't be used."
+        "$description": "Outline of a disabled field, checkbox or radio, and of a disabled switch's track when off. Decorative, because it can't be used."
       }
     },
     "control": {
@@ -388,7 +388,7 @@
     "tooltip": {
       "background": {
         "$type": "color",
-        "$value": "{color.neutral.900}",
+        "$value": "{color.neutral.950}",
         "$description": "Tooltip fill. On any surface."
       },
       "text": {
@@ -750,7 +750,7 @@
         },
         "text": {
           "$type": "color",
-          "$value": "{color.neutral.900}",
+          "$value": "{color.neutral.950}",
           "$description": "Time on a draft or changed shift."
         },
         "text-secondary": {
@@ -2362,25 +2362,13 @@
     },
     "control": {
       "$type": "dimension",
-      "$value": "{radius.10}",
-      "$description": "Buttons, fields and segmented controls.",
-      "$extensions": {
-        "mode": {
-          "compact": "{radius.8}",
-          "touch": "{radius.10}"
-        }
-      }
+      "$value": "{radius.6}",
+      "$description": "Buttons, fields and segmented controls."
     },
     "control-small": {
       "$type": "dimension",
-      "$value": "{radius.8}",
-      "$description": "Small controls.",
-      "$extensions": {
-        "mode": {
-          "compact": "{radius.6}",
-          "touch": "{radius.10}"
-        }
-      }
+      "$value": "{radius.6}",
+      "$description": "Small controls. The same as radius-control since 19 Dec 2026, kept so small controls can change alone."
     },
     "shift": {
       "$type": "dimension",
@@ -2414,17 +2402,17 @@
     },
     "dialog": {
       "$type": "dimension",
-      "$value": "{radius.16}",
+      "$value": "{radius.12}",
       "$description": "Dialogs, and the top corners of a phone sheet."
     },
     "panel": {
       "$type": "dimension",
-      "$value": "{radius.16}",
+      "$value": "{radius.12}",
       "$description": "Inner corners of a side panel."
     },
     "banner": {
       "$type": "dimension",
-      "$value": "{radius.10}",
+      "$value": "{radius.6}",
       "$description": "Banners, toasts and field checks."
     },
     "tooltip": {
@@ -2523,7 +2511,7 @@
     },
     "dragged": {
       "$type": "shadow",
-      "$value": "{shadow.3}",
+      "$value": "{shadow.5}",
       "$description": "A shift while it is being dragged."
     },
     "sticky-edge": {

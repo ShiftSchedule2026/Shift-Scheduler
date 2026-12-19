@@ -104,97 +104,97 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.97, 0.004, 258]
+          "components": [0.97, 0.0008, 258]
         },
-        "$description": "Cool slate 50. Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
+        "$description": "Slate 50. Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
       },
       "100": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.935, 0.007, 258]
+          "components": [0.935, 0.0014, 258]
         },
-        "$description": "Cool slate 100. Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
+        "$description": "Slate 100. Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
       },
       "200": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.88, 0.011, 258]
+          "components": [0.88, 0.0022, 258]
         },
-        "$description": "Cool slate 200. Stronger pale fill, hover of a 100 fill, or a decorative line. As a background it needs step 700 or darker for text."
+        "$description": "Slate 200. Stronger pale fill, hover of a 100 fill, or a decorative line. As a background it needs step 700 or darker for text."
       },
       "300": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.805, 0.016, 258]
+          "components": [0.805, 0.0032, 258]
         },
-        "$description": "Cool slate 300. Decorative line only. Too light for text, icons or control borders on any background."
+        "$description": "Slate 300. Decorative line only. Too light for text, icons or control borders on any background."
       },
       "400": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.71, 0.02, 258]
+          "components": [0.71, 0.004, 258]
         },
-        "$description": "Cool slate 400. Not for text, icons or control borders on white, 50 or 100."
+        "$description": "Slate 400. Not for text, icons or control borders on white, 50 or 100."
       },
       "450": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.64, 0.022, 258]
+          "components": [0.64, 0.0044, 258]
         },
-        "$description": "Cool slate 450. Slate only. Soft resting border of fields and secondary buttons: the lightest step at 3:1 on white and 50. Fails on 100, so a control on a 100 fill uses 500."
+        "$description": "Slate 450. Slate only. Outline of fields, checkboxes and radios at rest: the lightest step at 3:1 on white and 50. Fails on 100, so a control on a 100 fill uses 500."
       },
       "500": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.6, 0.023, 258]
+          "components": [0.6, 0.0046, 258]
         },
-        "$description": "Cool slate 500. Icons, control borders and bars on white, 50 and 100. Passes 3:1, so never body text."
+        "$description": "Slate 500. Icons, control borders and bars on white, 50 and 100. Passes 3:1, so never body text."
       },
       "600": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.5, 0.025, 258]
+          "components": [0.5, 0.005, 258]
         },
-        "$description": "Cool slate 600. First text-safe step on white, 50 and 100. Solid fill under white text."
+        "$description": "Slate 600. First text-safe step on white, 50 and 100. Solid fill under white text."
       },
       "700": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.44, 0.025, 258]
+          "components": [0.44, 0.005, 258]
         },
-        "$description": "Cool slate 700. Text on white, 50, 100 and 200. Hover or pressed version of a 600 fill."
+        "$description": "Slate 700. Text on white, 50, 100 and 200. Hover or pressed version of a 600 fill."
       },
       "800": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.375, 0.025, 258]
+          "components": [0.375, 0.005, 258]
         },
-        "$description": "Cool slate 800. Strong text on white, 50, 100 and 200. Pressed solid fill."
+        "$description": "Slate 800. Strong text on white, 50, 100 and 200. Pressed solid fill."
       },
       "900": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.31, 0.025, 258]
+          "components": [0.31, 0.005, 258]
         },
-        "$description": "Cool slate 900. Strongest coloured text on white, 50, 100 and 200."
+        "$description": "Slate 900. Strongest coloured text on white, 50, 100 and 200."
       },
       "950": {
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.235, 0.022, 258]
+          "components": [0.235, 0.0044, 258]
         },
-        "$description": "Cool slate 950. Darkest step. Rings and print, on white, 50, 100 and 200."
+        "$description": "Slate 950. Darkest step. Rings and print, on white, 50, 100 and 200. Slate 950 is also the main text colour, since 19 Dec 2026."
       }
     },
     "green": {
@@ -472,7 +472,7 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.235, 0.022, 258],
+          "components": [0.235, 0.0044, 258],
           "alpha": 0.0
         },
         "$description": "Slate 950 at 0% opacity. Fully clear, for a control with no fill. Sits on any background."
@@ -481,7 +481,7 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.235, 0.022, 258],
+          "components": [0.235, 0.0044, 258],
           "alpha": 0.04
         },
         "$description": "Slate 950 at 4% opacity. Shadow colour only. Sits on white, 50 or 100."
@@ -490,7 +490,7 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.235, 0.022, 258],
+          "components": [0.235, 0.0044, 258],
           "alpha": 0.06
         },
         "$description": "Slate 950 at 6% opacity. Shadow colour only. Sits on white, 50 or 100."
@@ -499,7 +499,7 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.235, 0.022, 258],
+          "components": [0.235, 0.0044, 258],
           "alpha": 0.08
         },
         "$description": "Slate 950 at 8% opacity. Shadow colour only. Sits on white, 50 or 100."
@@ -508,7 +508,7 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.235, 0.022, 258],
+          "components": [0.235, 0.0044, 258],
           "alpha": 0.12
         },
         "$description": "Slate 950 at 12% opacity. Shadow colour only. Sits on white, 50 or 100."
@@ -517,7 +517,7 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.235, 0.022, 258],
+          "components": [0.235, 0.0044, 258],
           "alpha": 0.16
         },
         "$description": "Slate 950 at 16% opacity. Shadow colour only. Sits on white, 50 or 100."
@@ -526,7 +526,7 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.235, 0.022, 258],
+          "components": [0.235, 0.0044, 258],
           "alpha": 0.4
         },
         "$description": "Slate 950 at 40% opacity. Scrim over the whole page."
@@ -1271,20 +1271,10 @@
       "$value": { "value": 8, "unit": "px" },
       "$description": "8 px corner."
     },
-    "10": {
-      "$type": "dimension",
-      "$value": { "value": 10, "unit": "px" },
-      "$description": "10 px corner."
-    },
     "12": {
       "$type": "dimension",
       "$value": { "value": 12, "unit": "px" },
       "$description": "12 px corner."
-    },
-    "16": {
-      "$type": "dimension",
-      "$value": { "value": 16, "unit": "px" },
-      "$description": "16 px corner."
     },
     "999": {
       "$type": "dimension",
@@ -1326,28 +1316,21 @@
       "$type": "shadow",
       "$value": [
         {
-          "color": "{color.slate-alpha.6}",
+          "color": "{color.slate-alpha.8}",
           "offsetX": { "value": 0, "unit": "px" },
           "offsetY": { "value": 0, "unit": "px" },
           "blur": { "value": 0, "unit": "px" },
           "spread": { "value": 1, "unit": "px" }
         },
         {
-          "color": "{color.slate-alpha.8}",
+          "color": "{color.slate-alpha.4}",
           "offsetX": { "value": 0, "unit": "px" },
           "offsetY": { "value": 1, "unit": "px" },
           "blur": { "value": 2, "unit": "px" },
           "spread": { "value": 0, "unit": "px" }
-        },
-        {
-          "color": "{color.slate-alpha.4}",
-          "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 2, "unit": "px" },
-          "blur": { "value": 8, "unit": "px" },
-          "spread": { "value": 0, "unit": "px" }
         }
       ],
-      "$description": "Three light layers: a 1 px ring, then the soft edge of a card."
+      "$description": "Two layers: a 1 px hairline ring, then a barely there drop. Something resting on the page."
     },
     "2": {
       "$type": "shadow",
@@ -1360,23 +1343,57 @@
           "spread": { "value": 1, "unit": "px" }
         },
         {
+          "color": "{color.slate-alpha.4}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 4, "unit": "px" },
+          "blur": { "value": 8, "unit": "px" },
+          "spread": { "value": -4, "unit": "px" }
+        },
+        {
           "color": "{color.slate-alpha.6}",
           "offsetX": { "value": 0, "unit": "px" },
-          "offsetY": { "value": 2, "unit": "px" },
-          "blur": { "value": 4, "unit": "px" },
+          "offsetY": { "value": 16, "unit": "px" },
+          "blur": { "value": 24, "unit": "px" },
+          "spread": { "value": -8, "unit": "px" }
+        }
+      ],
+      "$description": "Three layers: a 1 px hairline ring, then two faint drops pulled in by their spread. Something floating above the page."
+    },
+    "3": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.slate-alpha.8}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 0, "unit": "px" },
+          "spread": { "value": 1, "unit": "px" }
+        },
+        {
+          "color": "{color.slate-alpha.6}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 0, "unit": "px" },
+          "blur": { "value": 16, "unit": "px" },
           "spread": { "value": 0, "unit": "px" }
         },
         {
-          "color": "{color.slate-alpha.12}",
+          "color": "{color.slate-alpha.4}",
           "offsetX": { "value": 0, "unit": "px" },
           "offsetY": { "value": 8, "unit": "px" },
-          "blur": { "value": 24, "unit": "px" },
-          "spread": { "value": 0, "unit": "px" }
+          "blur": { "value": 16, "unit": "px" },
+          "spread": { "value": -4, "unit": "px" }
+        },
+        {
+          "color": "{color.slate-alpha.6}",
+          "offsetX": { "value": 0, "unit": "px" },
+          "offsetY": { "value": 24, "unit": "px" },
+          "blur": { "value": 32, "unit": "px" },
+          "spread": { "value": -8, "unit": "px" }
         }
       ],
-      "$description": "Three layers: a 1 px ring for the edge, then two soft layers. Something floating above the page."
+      "$description": "Four layers: a 1 px hairline ring, an even soft layer so every edge holds over the grid, then two faint drops pulled in by their spread. Something lifted highest that stays still: dialogs, side panels and sheets."
     },
-    "3": {
+    "5": {
       "$type": "shadow",
       "$value": [
         {
@@ -1401,7 +1418,7 @@
           "spread": { "value": 0, "unit": "px" }
         }
       ],
-      "$description": "Three layers: a 1 px ring for the edge, then two soft layers. Something lifted highest."
+      "$description": "Three layers: a 1 px ring, then two firm soft layers. Something held under the pointer, which has to look lifted off the grid."
     },
     "4": {
       "$type": "shadow",
