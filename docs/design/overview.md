@@ -31,7 +31,7 @@ Security contractors and residential care providers use this product to decide w
 1. **Show what's live and what isn't.** A published shift is solid pale blue, `color-shift-published-background-default`. Anything unpublished is white with a dashed outline, `color-shift-draft-border`. Never use either look for anything else.
 2. **One signal, one meaning.** The fill says published or draft, the dot says position, and an icon with a word says there's a problem. A position colour such as `color-position-teal-dot` never marks a status, and `color-status-danger-icon` never marks a position.
 3. **Say it without colour.** Every state also has a word, an icon or a shape. Selected means `color-border-selected` plus a check. Short cover means `color-coverage-short-bar` plus a part-filled bar and the word Short. Print it in black and white to check.
-4. **Fit the week, keep it soft.** Rounded corners and light shadows belong to the frame (`radius-card`, `shadow-raised`). Inside it, space is for shifts: rows are `size-schedule-row-min` high and lines are one pixel of `color-schedule-day-line`. Fourteen workers fit in a 1440 by 900 window.
+4. **Fit the week, keep it crisp.** Small corners and a hairline edge belong to the frame (`radius-card`, `shadow-raised`). Inside it, space is for shifts: rows are `size-schedule-row-min` high and lines are one pixel of `color-schedule-day-line`. Fourteen workers fit in a 1440 by 900 window.
 5. **Refuse with a reason.** When something can't be done, say why in the same place, and offer the fix if there is one. Use `color-status-danger-text` for what blocks and `color-status-warning-text` for what warns. An option that isn't possible stays visible in `color-text-secondary` with its reason under it.
 
 ## Voice and copy
@@ -63,8 +63,8 @@ Write like a good shift supervisor: calm, exact, and quick to say what to do nex
 
 - **Colour.** Cobalt is the only bright colour. It marks what is published, what is selected, what to do next and, in the schedule header, today's date. Slate does everything quiet: text, lines, secondary buttons. Green, amber and red belong to status and coverage. Ten position hues stay in their own family. The one exception is the pair of sign-in buttons, where the Google and Microsoft marks keep their owners' colours.
 - **Type.** Manrope throughout, except the labels of the Google and Microsoft sign-in buttons, which use the fonts those companies require. Manrope is 14 px for controls, 13 for dense text, 12 on shifts and 11 for captions, the smallest. Times, hours and counts use tabular numbers so they line up.
-- **Surfaces.** White cards on pale slate, with four depths: page, raised, overlay and dragged. No cards inside cards.
-- **Shape.** Corners nest: 12 for the frame, 8 for a shift inside it. Controls are 10, or 8 in compact.
+- **Surfaces.** White cards on a near-white page, edged by a hairline, with four depths: page, raised, overlay and dragged. No cards inside cards.
+- **Shape.** Corners nest: 12 for the frame, 8 for a shift inside it. Controls are 6 at every density, and menus, cards and dialogs 12.
 - **Lines.** One pixel between days and rows. Dashes mean not confirmed. Hatching means it can't be scheduled or can't be measured. Nothing else uses either.
 - **Focus.** A dark ring with a white gap, so it shows on white, on pale blue and on cobalt, and is never mistaken for selection.
 - **Motion.** Fast and small, always ease-out when it answers a click, all under 300 ms. Nothing animates from the keyboard.

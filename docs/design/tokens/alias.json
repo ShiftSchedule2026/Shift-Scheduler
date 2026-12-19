@@ -35,7 +35,7 @@
       "450": {
         "$type": "color",
         "$value": "{color.slate.450}",
-        "$description": "Neutral. Text, lines, surfaces and icons. Step 450: Slate only. Soft resting border of fields and secondary buttons: the lightest step at 3:1 on white and 50. Fails on 100, so a control on a 100 fill uses 500."
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 450: Slate only. Outline of fields, checkboxes and radios at rest: the lightest step at 3:1 on white and 50. Fails on 100, so a control on a 100 fill uses 500."
       },
       "500": {
         "$type": "color",
@@ -154,7 +154,7 @@
       "450": {
         "$type": "color",
         "$value": "{color.slate.450}",
-        "$description": "Secondary. Secondary buttons. Step 450: Slate only. Soft resting border of fields and secondary buttons: the lightest step at 3:1 on white and 50. Fails on 100, so a control on a 100 fill uses 500."
+        "$description": "Secondary. Secondary buttons. Step 450: Slate only. Outline of fields, checkboxes and radios at rest: the lightest step at 3:1 on white and 50. Fails on 100, so a control on a 100 fill uses 500."
       },
       "500": {
         "$type": "color",
