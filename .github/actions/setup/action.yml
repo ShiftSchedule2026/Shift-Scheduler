@@ -1,0 +1,24 @@
+name: Setup
+description: Node and pnpm from the repository's pinned versions, install from the lockfile, restore the Turborepo cache.
+
+inputs:
+  turbo-cache-key:
+    description: Separates Turborepo caches of jobs that run the same tasks differently.
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    # pnpm's version comes from "packageManager" in package.json.
+    - uses: pnpm/action-setup@v6
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash
+    - uses: actions/cache@v6
+      with:
+        path: .turbo/cache
+        key: turbo-${{ runner.os }}-${{ github.job }}${{ inputs.turbo-cache-key }}-${{ github.sha }}
+        restore-keys: turbo-${{ runner.os }}-${{ github.job }}${{ inputs.turbo-cache-key }}-
