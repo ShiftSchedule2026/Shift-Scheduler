@@ -24,7 +24,7 @@ The rules below are repeated in CLAUDE.md at the root of the repository, which b
 | Tenant isolation | Postgres row-level security | Each company's rows are kept apart by the database, not only by code |
 | Database access | Drizzle ORM | Typed queries and migrations in TypeScript |
 | Background jobs | pg-boss | Reminders, expiry alerts, imports and cover waves run on the same Postgres, no Redis |
-| Sign-in | Better Auth | Open source, runs in our API; passwords, email codes, an emailed second step or an optional authenticator app (PRD D34), SSO later; users stay in our database |
+| Sign-in | Better Auth | Open source, runs in our API; passwords, email codes and an emailed second step (PRD D34), no authenticator app (PRD D35), SSO later; users stay in our database |
 | Email | Resend | Free while building; paid plan from the first pilot |
 | SMS | Plivo | Slightly cheaper than Twilio in the UK; behind one wrapper |
 | Push | Expo push | Free; sends through Apple's and Google's services |
