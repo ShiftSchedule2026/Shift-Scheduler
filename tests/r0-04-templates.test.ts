@@ -1,7 +1,6 @@
 import { readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { readText, repoRoot } from './helpers.js';
+import { readText } from './helpers.js';
 
 const founders = ['@ShiftSchedule2026', '@hermers'];
 
@@ -93,7 +92,8 @@ describe('R0-04 Ticket and pull request templates', () => {
   });
 
   describe('R0-04.AC5 every ticket has its header lines and criteria named for it', () => {
-    const tickets = readdirSync(join(repoRoot, 'docs/tickets')).filter(
+    // A literal path (the root Vitest runs from the repository root) keeps the fs lint rule quiet.
+    const tickets = readdirSync('docs/tickets').filter(
       (name) => name.endsWith('.md') && name !== 'TEMPLATE.md' && name !== 'README.md',
     );
 
