@@ -18,7 +18,7 @@ One file per ticket, `<ID>.md`, in the format in CLAUDE.md. Start a chat with "W
 | [R0-08](R0-08.md) | Seed data: Harbour Guard Security and Meadowbrook Care | 0.2 | A | S | R0-06, R0-09 |
 | [R0-09](R0-09.md) | Sign-in: accounts, email verification, password reset, sessions | 0.3 | B | L | R0-05, R0-13, R0-21 |
 | [R0-10](R0-10.md) | Sign-in codes by email (MSG-03) | 0.3 | B | M | R0-09, R0-21, R0-22 |
-| [R0-11](R0-11.md) | Second step for owners and admins, and an optional authenticator app | 0.3 | B | M | R0-06, R0-09, R0-10 |
+| [R0-11](R0-11.md) | Second step for owners and admins | 0.3 | B | M | R0-06, R0-09, R0-10 |
 | [R0-12](R0-12.md) | Web sign-in screens | 0.3 | B | M | R0-08, R0-09, R0-10, R0-11, R0-18, designer's screens |
 | [R0-13](R0-13.md) | API skeleton: errors, validation, logging, rate limits, headers | 0.4 | A | L | R0-01 |
 | [R0-14](R0-14.md) | Contracts package and generated OpenAPI | 0.4 | A | M | R0-13 |
