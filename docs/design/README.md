@@ -1,6 +1,6 @@
 # Design system
 
-The web app's design language, version 0.2: written 14 December 2026, updated 18 December 2026, and reworked 19 December 2026 towards a crisper look after a study of Vercel's Geist (decisions 47 to 55 in design-system.md). It is the designer's work for the Release 0 design track (epic 0.5 in [SCOPE.md](../SCOPE.md)), and R0-17 builds `packages/ui` from it.
+The web app's design language, version 0.2: written 14 December 2026, updated 18 December 2026, reworked 19 December 2026 towards a crisper look after a study of Vercel's Geist (decisions 47 to 55 in design-system.md), and updated 20 December 2026 with the sign-in pages: the six-box code field, the signed-out frame with its day panel, the links on the sign-in cards and avatar initials drawn by CSS (decisions 56 to 58). It is the designer's work for the Release 0 design track (epic 0.5 in [SCOPE.md](../SCOPE.md)), and R0-17 builds `packages/ui` from it.
 
 | File | What it holds |
 |---|---|
@@ -19,9 +19,8 @@ The web app's design language, version 0.2: written 14 December 2026, updated 18
 
 ## Not settled yet
 
-- **Sign-in.** components.md's sign-in parts (sections 1, 5, 36, 39, 44 and 45) and decisions 35 and 40 to 46 were written for sign-in without the optional authenticator app and its backup codes, a scope change proposed on 18 December 2026. Until both founders approve it, PRD D34, R0-11 and R0-12 win where they differ.
-- **The sign-in flow spec.** The screens, strings and keys that these files call "the sign-in flow spec" follow in their own pull request, after that decision.
-- **Another proposed scope change, of 14 December 2026.** It covers the frame for managers, admins and owners below 768 px, changing an email address, and the approximate place on a session row. It also waits for both founders.
+- **The sign-in flow spec.** The screens, strings and keys that these files call "the sign-in flow spec" follow in their own pull request.
+- **A proposed scope change, of 14 December 2026.** It covers the frame for managers, admins and owners below 768 px, changing an email address, and the approximate place on a session row. It also waits for both founders.
 - **Email wording.** Every account email beyond MSG-03's subject and first line is a proposal until NOTIFICATIONS.md words it.
 
 ## Changing it

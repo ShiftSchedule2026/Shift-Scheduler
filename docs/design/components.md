@@ -660,7 +660,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Behaviour.** Initials are the first letters of the first and last name. One name gives one letter. Non-Latin names use their first character.
 
-**Keyboard and screen reader.** The avatar is hidden, because the name is beside it.
+**Keyboard and screen reader.** The avatar is hidden, because the name is beside it. Its initials are drawn by CSS from a `data-initials` attribute, not written as text, so they act like the photo they stand in for: they never become part of a control's visible label, which keeps a name such as the account button's "Niamh Kelly, account" matching what's on screen (WCAG 2.5.3), and they aren't selected or copied with the name.
 
 **Content limits.** Names wrap to two lines, and shorten in tables and the schedule with the full name in a tooltip.
 
@@ -670,7 +670,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Builds on.** Base UI Avatar. We add initials, the second line and the stack.
 
-**API.** `<Person name initials src secondary size="small | default | large" status="active | deactivated | invited | unknown">`. The avatar is on Base UI Avatar (Root, Image, and Fallback with `delay`, so a failed photo shows initials with no flash). A stack is `<PersonStack people max={2}>`. One `status` enum replaces separate booleans.
+**API.** `<Person name initials src secondary size="small | default | large" status="active | deactivated | invited | unknown">`. The avatar is on Base UI Avatar (Root, Image, and Fallback with `delay`, so a failed photo shows initials with no flash). The Fallback carries the initials as `data-initials` and has no text of its own. A stack is `<PersonStack people max={2}>`. One `status` enum replaces separate booleans.
 
 ## 15. Shift time
 
@@ -1647,7 +1647,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **When to use it.** Round every page: the signed-in frame with navigation, and the plain frame for the pages before sign-in.
 
-**Anatomy.** Skip link. Offline strip, only when offline. Navigation: company row with the navigation toggle, main items, a Settings group, account button. Main column: page header (breadcrumb or back link, title, up to three actions), optional toolbar, banner slot, page content. On a phone: page header, content, phone tab bar. Signed out: one centred card, no navigation.
+**Anatomy.** Skip link. Offline strip, only when offline. Navigation: company row with the navigation toggle, main items, a Settings group, account button. Main column: page header (breadcrumb or back link, title, up to three actions), optional toolbar, banner slot, page content. On a phone: page header, content, phone tab bar. Signed out: no navigation. From `breakpoint-grid` of the frame's own width, the day panel on the start side and the form bare on the page beside it; below that, a band on top and the form under it (decision 57).
 
 ```
 [ Offline strip, only when offline, full width                         ]
@@ -1674,7 +1674,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 | `breakpoint-grid` to `breakpoint-wide` | Rail | Rail |
 | Below `breakpoint-grid` | Not designed yet. The designer chose the worker's phone frame with the staff's own tabs ([Schedule] as a week agenda, Inbox, [Workers], More). Waits for both founders to approve a proposed scope change of 14 December 2026 | Page header and phone tab bar |
 
-The signed-out frame is the same at every width, apart from where the card sits (Sizes).
+The signed-out frame splits at `breakpoint-grid` of its own width, not the window's: it is a size container, so a preview behaves as the app does (Sizes).
 
 **Sizes.**
 
@@ -1687,8 +1687,10 @@ The signed-out frame is the same at every width, apart from where the card sits 
 | Toolbar | `size-layout-toolbar`. The page decides what it holds |
 | Content | `space-inset-page` at the sides and the bottom, nothing above. Forms, lists and reports stop at `size-layout-page-max`, from the same left edge as the page header. The schedule takes the full width |
 | Phone, worker | Page header as above, with `space-inset-page` sides. The tab bar's place is `size-layout-tab-bar` plus the safe area, and the content keeps that much space free at its foot |
-| Signed out | `color-surface-page`. One card on `color-surface-raised`, `radius-card`, `shadow-raised`, inset `space-inset-dialog`, `size-dialog-small` wide, centred, `space-gap-region` from the top. Below `breakpoint-form` the card fills the width less `space-inset-page` on each side and sits `space-inset-page` from the top instead of `space-gap-region`, so the field and the main button stay above the on-screen keyboard (decision 44). The card opens with its title, the page's level 1 heading, in `type-heading-lg-semibold`. An optional line sits under it, `space-gap-close` below, in `type-body-md-regular` and `color-text-secondary`. An email address in the line can break after its "@" or after a hyphen: it is written with a `<wbr>` after the "@", and `overflow-wrap: anywhere` breaks inside a part only when that part is still too wide. Then `space-gap-section` to the first banner, field or button. A banner has `space-gap-section` after it too. Fields sit `space-gap-form` apart, measured from one field's help or message line to the next label, and the last field has `space-gap-section` before the main button. Then `space-gap-group` to the optional second group: its heading in `type-body-md-semibold`, the help line `space-gap-close` below in `type-body-md-regular` and `color-text-secondary`, the secondary button `space-gap-related` below that, and the status line `space-gap-field` under the button, looking as Button's reason line. Then `space-gap-group` to the links, standalone and stacked with no gap. The sign-in flow spec draws it (section 4.1). Not `type-display-lg-semibold`: at 40 px a title wraps after about 14 characters in the card's 352 px column, and display type is for a headline outside a card (decision 19) |
-| Skip link | Hidden until it has focus. Then a small secondary button, `space-gap-close` from the top and start edges, at `z-skip-link` |
+| Signed out, from `breakpoint-grid` | `color-surface-page`. Two columns, 2 parts to 3. The panel, on the start side: `color-surface-raised`, inset `space-inset-dialog`, a `border-width-hairline` line in `color-border-divider` on its end side, its parts `space-gap-section` apart: the top row, the day, the promise. The form sits bare on the page, centred in its column with `space-gap-region` round it: no surface, radius or shadow, `size-dialog-small` wide. It opens with its title, the page's level 1 heading, in `type-display-lg-semibold`, which decision 19 allows now the form is not in a card. An optional line sits under it, `space-gap-close` below, in `type-body-md-regular` and `color-text-secondary`. Everything after the title, and the line, stops at `size-dialog-small` less `space-gap-region` twice (320), from the same start edge; only the title runs to 400. An email address in the line can break after its "@" or after a hyphen: it is written with a `<wbr>` after the "@", and `overflow-wrap: anywhere` breaks inside a part only when that part is still too wide. Then `space-gap-section` to the first banner, field or button. A banner has `space-gap-section` after it too. Fields sit `space-gap-form` apart, measured from one field's help or message line to the next label, and the last field has `space-gap-section` before the main button. Then `space-gap-group` to the optional second group: its heading in `type-body-md-semibold`, the help line `space-gap-close` below in `type-body-md-regular` and `color-text-secondary`, the secondary button `space-gap-related` below that, and the status line `space-gap-field` under the button, looking as Button's reason line. Then `space-gap-group` to the links, standalone and stacked with no gap, and `space-gap-group` to the optional quiet line: a lead-in in `type-body-md-regular` and `color-text-secondary` with one inline link. A second quiet line sits `space-gap-close` below the first, so the two read as one group. The sign-in flow spec draws it (section 4.1) |
+| Signed out, below `breakpoint-grid` | The band on top, `color-surface-raised`, inset `space-gap-related` by `space-inset-page`, with a `border-width-hairline` line in `color-border-divider` along its bottom: the top row, then the strip `space-gap-related` below. The form sits `space-inset-page` under the band, full width less `space-inset-page` on each side, up to `size-dialog-small` and centred, so the fields stay above the on-screen keyboard (decision 44). Its title is `type-heading-lg-semibold`. The rest is as from `breakpoint-grid`, at full width. On a card with a field, except the first step's email card, the band drops its strip (`compact`), so the fields, and on a one-field card the main button, stay above the keyboard. On a card with two fields, on a code step and after an error, the main button may sit under the keyboard line (decision 44, accepted 20 Dec 2026) |
+| Signed out, the day | The top row: the product's mark in `type-body-md-medium` at the start, the device's local time at the end in `type-body-sm-regular`, `color-text-secondary` and tabular figures, as "Sun 20 Dec, 19:04" in en-GB, changing on the minute. In the panel, the day fills the space left: hours 00:00 to 24:00 every 3 hours down the start side in `type-caption-md-regular`, each with a `border-width-hairline` line in `color-border-divider`; three lanes of sample shifts, each on its position's background colour with a hairline ring of its dot colour at 16%, `radius-shift`, and its times in `type-caption-md-medium` in its text colour; and a now line, `border-width-hairline` in `color-border-selected`, with a dot at its start and the time at its end in `type-caption-md-semibold` and `color-text-selected`. The shifts are fixed decoration, the same for everyone, in five position colours (teal, petrol, violet, magenta, brown), with no names and none of the renameable terms. In the band's strip the same day runs sideways: each shift a bar `space-gap-tight` high in its dot colour, `radius-coverage-bar`, and the now line a `border-width-selected` mark. Under the day in the panel, the promise in `type-heading-lg-semibold`, at most 18 characters a line |
+| Signed out, the error before sign-in | `plain`: no panel and no band. The form column alone, `space-gap-region` from the top || Skip link | Hidden until it has focus. Then a small secondary button, `space-gap-close` from the top and start edges, at `z-skip-link` |
 | Layers | Navigation `z-nav`, page header `z-page-header`. Panels, dialogs, menus and toasts keep their own |
 
 **States.**
@@ -1724,13 +1726,13 @@ The signed-out frame is the same at every width, apart from where the card sits 
 - No product name or logo appears anywhere yet, because the product has none (overview.md).
 - The page's `<html>` carries `lang` from the person's language setting (PRD 18.7), `en-GB` until there are others, so screen readers pick the right voice and browsers spell-check and hyphenate in British English.
 - The viewport tag is `width=device-width, initial-scale=1`, never with `maximum-scale` or `user-scalable=no`, so people can always zoom.
-- Every signed-out card has a title that names its step, and the document title is that title alone. Focus goes to the title when a card opens, except on a card whose one task is the emailed code (SI-2 and SI-4 in the flow spec), where it goes straight to the code box: it is the only thing to do there, and phones offer the number pad, and the code where they can, once the box has focus (section 39).
+- Every signed-out card has a title that names its step, and the document title is that title alone, except SI-1: its heading asks "What’s your email?" and its document title stays "Sign in" (`auth.start.title`). Focus goes to the title when a card opens, except on a card whose one task is the emailed code (SI-2 and SI-4 in the flow spec), where it goes straight to the code box: it is the only thing to do there, and phones offer the number pad, and the code where they can, once the box has focus (section 39).
 - On a signed-out card, a field's own error sits under the field. A message about the whole card (a 401 on email and password, too many tries, a request that didn't go through, signed out, password changed) is one Banner under the card's line, above the fields, with no stripe on its leading edge. The most serious shows; there is never more than one.
 - The main button stays in the card under its fields on a phone too. It doesn't move to a bar at the foot of the screen (Button, Phone), because the keyboard would cover the bar and each card holds one short task (decision 44).
 - No "Keep me signed in" box, and no copy that promises how long a session lasts: session lengths are open (PRD 18.1 NFR-SEC-04).
 - Signed-out pages don't load analytics (R0-28 AC6) and send no referrer (`Referrer-Policy: no-referrer`, as R0-13 AC7 sets for the API). A code or a token never sits in an address a person might share: a link's token is taken out of the address bar as soon as the page opens.
 
-**Keyboard and screen reader.** Tab order: skip link, the offline strip's action, navigation, page header, toolbar, content. The navigation is a `<nav>` named "Main". The page header and content sit inside `<main>`, so "Skip to content" lands on the page title. F6 and Shift with F6 move between the navigation, the page and, when open, the side panel and the toasts. The toggle's name says what it will do, and its tooltip matches. The account button is a menu button named "Niamh Kelly, account" in both states. The person's name comes first because it is the text a person sees beside the avatar in the open navigation, so speech input works by saying it (WCAG 2.5.3). "Account" says what the menu holds. In the rail every item keeps its label as its name.
+**Keyboard and screen reader.** Tab order: skip link, the offline strip's action, navigation, page header, toolbar, content. The navigation is a `<nav>` named "Main". The page header and content sit inside `<main>`, so "Skip to content" lands on the page title. F6 and Shift with F6 move between the navigation, the page and, when open, the side panel and the toasts. The toggle's name says what it will do, and its tooltip matches. The account button is a menu button named "Niamh Kelly, account" in both states. The person's name comes first because it is the text a person sees beside the avatar in the open navigation, so speech input works by saying it (WCAG 2.5.3). The avatar's initials are drawn by CSS (Person, section 14), so the name holds all of the button's visible text. "Account" says what the menu holds. In the rail every item keeps its label as its name.
 
 **Content limits.** The company name wraps to as many lines as it needs and the row grows. It is never shortened. Navigation labels follow Navigation item: two lines open, tooltips in the rail. The page title wraps to two lines and the header grows. Draw the navigation with a 3-letter label, "Spa", and a 30-letter one, "Night residential care workers". The navigation shows plurals, so this replaces design-system.md's singular test string, "Senior residential care worker", which is also 30 letters.
 
@@ -1743,12 +1745,12 @@ The signed-out frame is the same at every width, apart from where the card sits 
 - Staff navigation for an admin: "[Schedule]", "[Workers]", "[Sites]", "Licences", "Inbox", then "Settings". Worker: "[Schedule]", "Inbox", "Profile".
 - Account menu: "Niamh Kelly", "niamh.kelly@harbourgate.example", "Harbour Guard Security", then "Your account", "Sign out".
 - Sign-in page after the system signed someone out: info Banner "You were signed out. Sign in again to carry on."
-- Signed-out card titles: "Sign in". "Check your email", with the line "To keep your account safe, we've sent a 6-digit code to niamh.kelly@harbourgate.example." "Sign in with your password". "Create your account". "Reset your password". "Choose a new password". "Your account is ready". Every string, with its key, is in the flow spec, section 12.
+- Signed-out card titles: "What’s your email?", with the line "We’ll send you a sign-in code." and the document title "Sign in". "Check your email", with the line "To keep your account safe, we've sent a 6-digit code to niamh.kelly@harbourgate.example." "Sign in with your password". "Create your account". "Reset your password". "Choose a new password". "Your account is ready". Every string, with its key, is in the flow spec, section 12.
 - Document title: "Docklands Main Gate, Harbour Guard Security".
 
-**Builds on.** Our own CSS grid, holding Navigation item, Icon button, Tooltip, Menu, the Person avatar, Skeleton, Banner, Breadcrumb and back link, and Offline strip. No new library.
+**Builds on.** Our own CSS grid and a size container for the signed-out frame, holding the position colours from Position tag (section 13), Navigation item, Icon button, Tooltip, Menu, the Person avatar, Skeleton, Banner, Breadcrumb and back link, and Offline strip. No new library.
 
-**API.** Compound: `<AppShell.Root variant="staff | worker | signedOut" navOpen defaultNavOpen onNavOpenChange(open)>`, with `<AppShell.Nav>`, `<AppShell.Header title actions breadcrumb>`, `<AppShell.Toolbar>`, `<AppShell.Banners>`, `<AppShell.Content>` and `<AppShell.TabBar>`. The skip link and the offline strip are built in.
+**API.** Compound: `<AppShell.Root variant="staff | worker | signedOut" navOpen defaultNavOpen onNavOpenChange(open)>`, and for `signedOut`, `plain` (the error before sign-in: no panel, no band) and `compact` (a card with a field, except the first step's: no strip in the band), with `<AppShell.Nav>`, `<AppShell.Header title actions breadcrumb>`, `<AppShell.Toolbar>`, `<AppShell.Banners>`, `<AppShell.Content>` and `<AppShell.TabBar>`. The skip link and the offline strip are built in.
 
 ## 37. Breadcrumb and back link
 
@@ -1857,38 +1859,38 @@ One look, so there are no variants in code. With form is a content choice. The s
 
 ## 39. One-time code field
 
-**Purpose and release.** Takes the 6-digit code emailed in MSG-03, to sign in with a code alone or as the second step after a password. Release 0, epic 0.3, ACC-04, PRD D34, PRD 5.1, PRD 18.1 NFR-SEC-03 and NFR-SEC-05, R0-10, R0-11 and R0-12. The screens it sits on are in the sign-in flow spec. The code from an authenticator app and backup codes are not designed: the designer proposes removing them (a scope change of 18 December 2026). Until both founders approve it, PRD D34, R0-11 and R0-12 still ask for them.
+**Purpose and release.** Takes the 6-digit code emailed in MSG-03, to sign in with a code alone or as the second step after a password. Release 0, epic 0.3, ACC-04, PRD D34, PRD 5.1, PRD 18.1 NFR-SEC-03 and NFR-SEC-05, R0-10, R0-11 and R0-12. The screens it sits on are in the sign-in flow spec. The code from an authenticator app and backup codes are not designed: the app is removed (PRD D35, 20 December 2026).
 
 **When to use it.** Only for the 6-digit code emailed in MSG-03. Other numbers and codes, such as a company code, go in a Text field.
 
-**Anatomy.** Label, one box that holds the whole code with its digits evenly spaced in two groups of three, help line and message line. No separate box for each digit. On a sign-in card it sits under the card's title and a line that names the address (section 36). Under the card's main button, a group headed "Didn't get it?" holds "Send a new code" and a status line, as the flow spec sets out in its section 4.1.
+**Anatomy.** Label, six boxes in two groups of three, help line and message line (decision 56). One real input lies over the boxes and holds the whole code, so it types, pastes and autofills as one field. On a sign-in card it sits under the card's title and a line that names the address (section 36). Under the card's main button, a group headed "Didn't get it?" holds "Send a new code" and a status line, as the flow spec sets out in its section 4.1.
 
 **Variants.** One kind of code, used on two cards that differ only in their messages (Example copy):
 
 | Variant | Where | Holds | Keyboard and autofill |
 |---|---|---|---|
-| Sign-in code | SI-2, after "Email me a code" | 6 digits, shown as two groups of three. Works for 10 minutes, once. A new code replaces the old one, and 5 wrong tries stop it working (R0-10 AC2) | `inputmode="numeric"`, `pattern="[0-9]*"`, `autocomplete="one-time-code"`, `name="code"`. Checked by itself when the 6th digit arrives, as Behaviour sets out (decision 40) |
+| Sign-in code | SI-2, after "Send code" | 6 digits, shown as two groups of three. Works for 10 minutes, once. A new code replaces the old one, and 5 wrong tries stop it working (R0-10 AC2) | `inputmode="numeric"`, `pattern="[0-9]*"`, `autocomplete="one-time-code"`, `name="code"`. Checked by itself when the 6th digit arrives, as Behaviour sets out (decision 40) |
 | Second-step code | SI-4, after a right password (R0-11 AC1) | The same. A code issued for one purpose is refused for the other (R0-10 AC3) | The same |
 
-**Sizes.** The box is a Text field: height `size-control-default` (40, 32, 44), sides `space-inset-field`, corners `radius-control`, full width of its form column. Digits `type-body-lg-medium`, each centred in a place 1 em wide (16 px at 100% text size), so they line up and grow with the text. `space-gap-tight` between places and `space-gap-related` between the two groups. The caret is a 1 px line as tall as the text. Label, help and message as Form field.
+**Sizes.** Each box is square, `size-control-default` high and wide (40; 44 on touch), with `radius-control` corners and Text field's outline and fill. Boxes sit `space-gap-close` apart and the two groups `space-gap-group` apart, so the row is 288 wide (312 on touch) and starts at the column's start edge. Where the column is narrower, as on a 360 phone (288), the boxes narrow evenly and keep their height. Digits `type-heading-md-medium` (20), centred, tabular. The caret is a 1 px line as tall as a digit. Label, help and message as Form field.
 
 **States.**
 
 | State | What changes |
 |---|---|
-| Default, empty | As Text field. No dots, dashes or placeholder in the box: the help line gives the format |
-| Hover | Outline `color-field-border-hover` |
-| Focus | Outline `color-field-border-active` and the ring. The caret shows in the next empty place |
-| Partly filled | The digits so far, nothing checked yet |
-| Busy, checking | Box read-only with a small spinner at its end, as Text field busy. The button is busy. Typing waits |
-| Wrong code | `border-width-error` outline in `color-field-border-error`. The message in `color-text-error` with icon `error`. The whole code is selected, so typing replaces it |
+| Default, empty | Six empty boxes with Text field's outline. No dots, dashes or placeholder: the help line gives the format |
+| Hover | Every box's outline `color-field-border-hover`, because the whole row is one target |
+| Focus | The box that takes the next digit takes `color-field-border-active` and the ring: the first box while the whole code is selected, because the next digit replaces it, and the last once all 6 are in. The other boxes keep their outline. The caret shows in that box while it's empty |
+| Partly filled | The digits so far, one to a box, nothing checked yet |
+| Busy, checking | Every box read-only (`color-field-background-read-only`). The button is busy and shows the spinner, right under the boxes. Typing waits |
+| Wrong code | Every box takes the `border-width-error` outline in `color-field-border-error`. The message in `color-text-error` with icon `error`. The whole code is selected, and the filled boxes show it in `color-surface-selected`, so typing replaces it |
 | Code expired | Older than 10 minutes. On the second step it looks as Wrong code, with its own message. On the sign-in card it isn't told apart from a wrong code (Behaviour) |
-| Code stopped working | 5 wrong tries on this code (R0-10 AC2). Box and button disabled: `color-field-background-disabled`, `color-field-border-disabled`, digits `color-text-disabled`. The message says the code has stopped working, and "Send a new code" becomes the card's primary button. A new code opens the box again at once, with no wait, unless asking for codes hits its own limit (the card's Banner) |
-| Too many requests | The server answers `429` with `Retry-After` (R0-10 AC4, R0-12 AC5), and the card's danger Banner gives how long and the clock time, never a countdown (decision 42). When too many codes were asked for, only "Send a new code" is disabled, pointing to the Banner: the box still works, because the last code may still be good. If checking codes is ever limited too (the flow spec's question 12), box and button are disabled as Code stopped working, the button points to the Banner, and the box opens again at that time without a reload |
-| Sign-in timed out | Second step only: the step between password and code ran out of time. Box disabled, the message says so, and "Sign in again" links to the sign-in page |
+| Code stopped working | 5 wrong tries on this code (R0-10 AC2). Boxes and button disabled: `color-field-background-disabled`, `color-field-border-disabled`, digits `color-text-disabled`. The disabled outline wins over the error one. The message says the code has stopped working, and "Send a new code" becomes the card's primary button. A new code opens the boxes again at once, with no wait, unless asking for codes hits its own limit (the card's Banner) |
+| Too many requests | The server answers `429` with `Retry-After` (R0-10 AC4, R0-12 AC5), and the card's danger Banner gives how long and the clock time, never a countdown (decision 42). When too many codes were asked for, only "Send a new code" is disabled, pointing to the Banner: the boxes still work, because the last code may still be good. If checking codes is ever limited too (the flow spec's question 12), boxes and button are disabled as Code stopped working, the button points to the Banner, and the boxes open again at that time without a reload |
+| Sign-in timed out | Second step only: the step between password and code ran out of time. Boxes disabled, the message says so, and "Sign in again" links to the sign-in page |
 | Check failed | The server didn't answer. The code stays, the message asks to try again, and the button works |
-| Offline | The box still takes typing, and no code starts a check by itself. The button is disabled, and the message says you're offline and to enter the code once back. That message is the button's reason, so nothing repeats under the button (Button) |
-| Loading | n/a. The box arrives with its page, and a code being checked is Busy, checking |
+| Offline | The field still takes typing, and no code starts a check by itself. The button is disabled, and the message says you're offline and to enter the code once back. That message is the button's reason, so nothing repeats under the button (Button) |
+| Loading | n/a. The field arrives with its page, and a code being checked is Busy, checking |
 | Empty | The default state |
 | No permission | n/a. Everyone signing in can enter their own code |
 | Disabled | As Code stopped working, or Too many requests when checking is limited, with the message or the Banner saying why |
@@ -1896,26 +1898,26 @@ One look, so there are no variants in code. With form is a content choice. The s
 
 **Behaviour.**
 
-- Typing a digit moves to the next place. Backspace removes the last one. Arrow keys move the caret. Anything but a digit is ignored.
-- A pasted or autofilled code fills the box at once. The box takes the first group of 6 digits in what was pasted, with one space or hyphen allowed between the third and fourth, so "123 456", "123-456" and the whole subject line "482913 is your {product} sign-in code" all work (decision 46). If there is no such group, nothing is entered.
+- Typing a digit fills the next box. Backspace empties the last one. Arrow keys move between boxes. Anything but a digit is ignored.
+- A pasted or autofilled code fills the boxes at once. The field takes the first group of 6 digits in what was pasted, with one space or hyphen allowed between the third and fourth, so "123 456", "123-456" and the whole subject line "482913 is your {product} sign-in code" all work (decision 46). If there is no such group, nothing is entered.
 - The try limit is 5 (R0-10 AC2), so decision 35's first case holds: the code is checked as soon as the 6th digit arrives, typed, pasted or filled (decision 40). An automatic check of a wrong code counts as one try, the same as a press.
   - Only when the code box is the form's only field. A form with another field, such as the email field shown after a reload lost the address, checks on the button or Enter.
   - The help line says beforehand what happens (WCAG 3.2.2), and the button stays for people who would rather press it.
 - Too many wrong codes ends one way (decision 41): the code stops working after 5 wrong tries, and the way on is a new code, at once. Asking for codes too often gets a `429`, and the card's Banner shows the wait from `Retry-After`. Neither counts down.
 - On the sign-in card, a wrong, expired, replaced or second-step code, and a code typed for an address with no account, all get the same message, so the card never says whether an account exists (R0-10 AC3, AC5, decision 43). After 5 wrong tries the code stops working for an address with no account too. On the second step the person has given the right password, so wrong and expired can each say so.
-- A new code replaces the old one: the box empties, keeps focus, and the status line says when the new code was sent and that only the newest works.
-- After a wrong code, focus stays in the box with the code selected.
+- A new code replaces the old one: the boxes empty, the field keeps focus, and the status line says when the new code was sent and that only the newest works.
+- After a wrong code, focus stays in the field with the code selected.
 - The code is never stored, logged, sent to analytics or shown again (PRD 18.1 SEC-12, R0-10 AC8), and never goes in the page's address.
-- When a card whose one task is a code opens, focus goes straight to the box, not to the card's title (section 36). The title is still the page's level 1 heading and its document title.
+- When a card whose one task is a code opens, focus goes straight to the code field, not to the card's title (section 36). The title is still the page's level 1 heading and its document title.
 - Autofill of emailed codes is patchy and not tested on devices yet: Safari can offer a code from Apple Mail, and Chrome can offer one from Gmail when the person has turned that on (flow spec section 11). The design works for typing and paste first, which is why the help line says the code is at the start of the email's subject.
 - Whenever the button is disabled, the message line or the card's Banner is its reason, and the button points to it.
 - The caret blinks once a second, as the browser's own does, and stays still with reduced motion.
 
-**Keyboard and screen reader.** One real input with a real `<label>`, so a screen reader hears one field and the code as one value, never six fields. Help and message are linked with `aria-describedby`, and an error sets `aria-invalid="true"`. Messages arrive in a polite live region, as Form field. When the box opens again after Too many requests, "You can try again now." is announced politely. input-otp's invisible input is the element a phone measures, so its text must compute to 16 px or more on touch: check it in the build.
+**Keyboard and screen reader.** One real input with a real `<label>`, so a screen reader hears one field and the code as one value, never six fields. Help and message are linked with `aria-describedby`, and an error sets `aria-invalid="true"`. Messages arrive in a polite live region, as Form field. When the boxes open again after Too many requests, "You can try again now." is announced politely. input-otp's invisible input is the element a phone measures, so its text must compute to 16 px or more on touch: check it in the build.
 
 **Content limits.** Label 1 to 6 words. Help up to two lines. Messages up to two lines, never shortened. The code never wraps. The line under the card's title wraps, and a long email address can break after its "@" or after a hyphen (section 36).
 
-**Phone.** Full width, 44 high, with the number keypad. 16 px text, so iOS doesn't zoom. iOS and Android offer the code from the keyboard where they can.
+**Phone.** The row fills the column: on a 360 phone the boxes are 44 high and about 40 wide. The number keypad opens on a tap anywhere on the row. 16 px text, so iOS doesn't zoom. iOS and Android offer the code from the keyboard where they can.
 
 **Example copy.** Every string, with its key, is in the flow spec, section 12. The wait follows decision 42.
 
@@ -1935,7 +1937,7 @@ One look, so there are no variants in code. With form is a content choice. The s
 | Button | Sign in. Busy: "Checking code" | Same |
 | New code sent | New code sent at 09:14. Only the newest code works. | Same |
 
-**Builds on.** input-otp, inside Base UI Field and our Form field. Its slots are drawn with no outlines inside one container that carries the Text field outline, and that container takes the focus styles while the input inside has focus. Our paste rule runs in input-otp's paste handling. We add the single-box look, the grouping and every state.
+**Builds on.** input-otp, inside Base UI Field and our Form field. Each of its six slots is drawn as a box with Text field's outline, and the slot input-otp marks active takes the focus styles. Its invisible input lies over the whole row. Our paste rule runs in input-otp's paste handling. We add the boxes, the grouping and every state. Never six separate inputs: they break paste, autofill and the screen reader's single field.
 
 **API.** `<OneTimeCode autoCheck value defaultValue onValueChange(value) onComplete(code) disabled readOnly invalid busy>`, inside Field. It wraps input-otp and maps its `onChange` and `maxLength`, which is always 6. `onComplete` fires only when `autoCheck` is on, which the form sets when the code box is its only field. With one kind of code left, there is no `kind` prop: the card passes its own messages, as it does for every field.
 
@@ -1955,7 +1957,7 @@ One look, so there are no variants in code. With form is a content choice. The s
 | Whole page | The page's main content didn't load. The app shell, page header and filters stay | icon `error` in `color-status-danger-icon` |
 | With reference | Either of the above, after a second failure, or at once when the server reports a fault on its side. Adds the reference and "Copy reference" | As its base |
 | Offline, not loaded yet | A page never opened on this device, while offline | icon `wifi_off` in `color-icon-default` |
-| Before sign-in | The app can't load the session or the person's places, so it shows in the signed-out frame of the app shell | icon `error` in `color-status-danger-icon` |
+| Before sign-in | The app can't load the session or the person's places, so it shows in the signed-out frame of the app shell, without the day panel or the band (`plain`): the person may already be signed in | icon `error` in `color-status-danger-icon` |
 
 Not this component: an action that failed, such as a save or a publish, which is Toast, Banner danger, Dialog failed or Field check "Check failed". A record that is missing or not the person's to see, which is Not found. A place the role can't open, which is No permission.
 
