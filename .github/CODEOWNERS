@@ -1,0 +1,11 @@
+# Both founders are requested on changes that need a person's approval (PRD 22, How Claude builds, rule 4).
+# GitHub skips the author, so the other founder is the one asked. Every rule names both founders:
+# the last matching rule wins, so a rule naming only one would drop the other.
+
+/CLAUDE.md @ShiftSchedule2026 @hermers
+/docs/ @ShiftSchedule2026 @hermers
+/packages/contracts/ @ShiftSchedule2026 @hermers
+/packages/db/migrations/ @ShiftSchedule2026 @hermers
+# Sign-in and permission code, wherever it lives.
+auth/ @ShiftSchedule2026 @hermers
+permissions/ @ShiftSchedule2026 @hermers
