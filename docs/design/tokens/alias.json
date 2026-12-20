@@ -1,0 +1,630 @@
+{
+  "$description": "Tier 2, colour only. Gives a scale its role. Components never use these.",
+  "color": {
+    "neutral": {
+      "0": {
+        "$type": "color",
+        "$value": "{color.white}",
+        "$description": "Neutral 0, white. Cards, controls and overlays. Any role at 600 or darker may sit on it as text."
+      },
+      "50": {
+        "$type": "color",
+        "$value": "{color.slate.50}",
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 50: Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.slate.100}",
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 100: Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.slate.200}",
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 200: Stronger pale fill, hover of a 100 fill, or a decorative line. As a background it needs step 700 or darker for text."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.slate.300}",
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 300: Decorative line only. Too light for text, icons or control borders on any background."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{color.slate.400}",
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 400: Not for text, icons or control borders on white, 50 or 100."
+      },
+      "450": {
+        "$type": "color",
+        "$value": "{color.slate.450}",
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 450: Slate only. Outline of fields, checkboxes and radios at rest: the lightest step at 3:1 on white and 50. Fails on 100, so a control on a 100 fill uses 500."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{color.slate.500}",
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 500: Icons, control borders and bars on white, 50 and 100. Passes 3:1, so never body text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.slate.600}",
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 600: First text-safe step on white, 50 and 100. Solid fill under white text."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.slate.700}",
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 700: Text on white, 50, 100 and 200. Hover or pressed version of a 600 fill."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.slate.800}",
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 800: Strong text on white, 50, 100 and 200. Pressed solid fill."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.slate.900}",
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 900: Strongest coloured text on white, 50, 100 and 200."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{color.slate.950}",
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 950: Darkest step. Rings and print, on white, 50, 100 and 200."
+      }
+    },
+    "primary": {
+      "50": {
+        "$type": "color",
+        "$value": "{color.blue.50}",
+        "$description": "Primary. Main actions, selection and published shifts. Step 50: Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.blue.100}",
+        "$description": "Primary. Main actions, selection and published shifts. Step 100: Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.blue.200}",
+        "$description": "Primary. Main actions, selection and published shifts. Step 200: Stronger pale fill, hover of a 100 fill, or a decorative line. As a background it needs step 700 or darker for text."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.blue.300}",
+        "$description": "Primary. Main actions, selection and published shifts. Step 300: Decorative line only. Too light for text, icons or control borders on any background."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{color.blue.400}",
+        "$description": "Primary. Main actions, selection and published shifts. Step 400: Not for text, icons or control borders on white, 50 or 100."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{color.blue.500}",
+        "$description": "Primary. Main actions, selection and published shifts. Step 500: Icons, control borders and bars on white, 50 and 100. Passes 3:1, so never body text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.blue.600}",
+        "$description": "Primary. Main actions, selection and published shifts. Step 600: First text-safe step on white, 50 and 100. Solid fill under white text."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.blue.700}",
+        "$description": "Primary. Main actions, selection and published shifts. Step 700: Text on white, 50, 100 and 200. Hover or pressed version of a 600 fill."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.blue.800}",
+        "$description": "Primary. Main actions, selection and published shifts. Step 800: Strong text on white, 50, 100 and 200. Pressed solid fill."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.blue.900}",
+        "$description": "Primary. Main actions, selection and published shifts. Step 900: Strongest coloured text on white, 50, 100 and 200."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{color.blue.950}",
+        "$description": "Primary. Main actions, selection and published shifts. Step 950: Darkest step. Rings and print, on white, 50, 100 and 200."
+      }
+    },
+    "secondary": {
+      "50": {
+        "$type": "color",
+        "$value": "{color.slate.50}",
+        "$description": "Secondary. Secondary buttons. Step 50: Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.slate.100}",
+        "$description": "Secondary. Secondary buttons. Step 100: Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.slate.200}",
+        "$description": "Secondary. Secondary buttons. Step 200: Stronger pale fill, hover of a 100 fill, or a decorative line. As a background it needs step 700 or darker for text."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.slate.300}",
+        "$description": "Secondary. Secondary buttons. Step 300: Decorative line only. Too light for text, icons or control borders on any background."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{color.slate.400}",
+        "$description": "Secondary. Secondary buttons. Step 400: Not for text, icons or control borders on white, 50 or 100."
+      },
+      "450": {
+        "$type": "color",
+        "$value": "{color.slate.450}",
+        "$description": "Secondary. Secondary buttons. Step 450: Slate only. Outline of fields, checkboxes and radios at rest: the lightest step at 3:1 on white and 50. Fails on 100, so a control on a 100 fill uses 500."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{color.slate.500}",
+        "$description": "Secondary. Secondary buttons. Step 500: Icons, control borders and bars on white, 50 and 100. Passes 3:1, so never body text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.slate.600}",
+        "$description": "Secondary. Secondary buttons. Step 600: First text-safe step on white, 50 and 100. Solid fill under white text."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.slate.700}",
+        "$description": "Secondary. Secondary buttons. Step 700: Text on white, 50, 100 and 200. Hover or pressed version of a 600 fill."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.slate.800}",
+        "$description": "Secondary. Secondary buttons. Step 800: Strong text on white, 50, 100 and 200. Pressed solid fill."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.slate.900}",
+        "$description": "Secondary. Secondary buttons. Step 900: Strongest coloured text on white, 50, 100 and 200."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{color.slate.950}",
+        "$description": "Secondary. Secondary buttons. Step 950: Darkest step. Rings and print, on white, 50, 100 and 200."
+      }
+    },
+    "success": {
+      "50": {
+        "$type": "color",
+        "$value": "{color.green.50}",
+        "$description": "Success. Covered and done. Step 50: Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.green.100}",
+        "$description": "Success. Covered and done. Step 100: Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.green.200}",
+        "$description": "Success. Covered and done. Step 200: Stronger pale fill, hover of a 100 fill, or a decorative line. As a background it needs step 700 or darker for text."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.green.300}",
+        "$description": "Success. Covered and done. Step 300: Decorative line only. Too light for text, icons or control borders on any background."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{color.green.400}",
+        "$description": "Success. Covered and done. Step 400: Not for text, icons or control borders on white, 50 or 100."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{color.green.500}",
+        "$description": "Success. Covered and done. Step 500: Icons, control borders and bars on white, 50 and 100. Passes 3:1, so never body text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.green.600}",
+        "$description": "Success. Covered and done. Step 600: First text-safe step on white, 50 and 100. Solid fill under white text."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.green.700}",
+        "$description": "Success. Covered and done. Step 700: Text on white, 50, 100 and 200. Hover or pressed version of a 600 fill."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.green.800}",
+        "$description": "Success. Covered and done. Step 800: Strong text on white, 50, 100 and 200. Pressed solid fill."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.green.900}",
+        "$description": "Success. Covered and done. Step 900: Strongest coloured text on white, 50, 100 and 200."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{color.green.950}",
+        "$description": "Success. Covered and done. Step 950: Darkest step. Rings and print, on white, 50, 100 and 200."
+      }
+    },
+    "warning": {
+      "50": {
+        "$type": "color",
+        "$value": "{color.amber.50}",
+        "$description": "Warning. Short and needs a look. Step 50: Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.amber.100}",
+        "$description": "Warning. Short and needs a look. Step 100: Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.amber.200}",
+        "$description": "Warning. Short and needs a look. Step 200: Stronger pale fill, hover of a 100 fill, or a decorative line. As a background it needs step 700 or darker for text."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.amber.300}",
+        "$description": "Warning. Short and needs a look. Step 300: Decorative line only. Too light for text, icons or control borders on any background."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{color.amber.400}",
+        "$description": "Warning. Short and needs a look. Step 400: Not for text, icons or control borders on white, 50 or 100."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{color.amber.500}",
+        "$description": "Warning. Short and needs a look. Step 500: Icons, control borders and bars on white, 50 and 100. Passes 3:1, so never body text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.amber.600}",
+        "$description": "Warning. Short and needs a look. Step 600: First text-safe step on white, 50 and 100. Solid fill under white text."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.amber.700}",
+        "$description": "Warning. Short and needs a look. Step 700: Text on white, 50, 100 and 200. Hover or pressed version of a 600 fill."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.amber.800}",
+        "$description": "Warning. Short and needs a look. Step 800: Strong text on white, 50, 100 and 200. Pressed solid fill."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.amber.900}",
+        "$description": "Warning. Short and needs a look. Step 900: Strongest coloured text on white, 50, 100 and 200."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{color.amber.950}",
+        "$description": "Warning. Short and needs a look. Step 950: Darkest step. Rings and print, on white, 50, 100 and 200."
+      }
+    },
+    "danger": {
+      "50": {
+        "$type": "color",
+        "$value": "{color.red.50}",
+        "$description": "Danger. Critical, blocked and destructive. Step 50: Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.red.100}",
+        "$description": "Danger. Critical, blocked and destructive. Step 100: Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.red.200}",
+        "$description": "Danger. Critical, blocked and destructive. Step 200: Stronger pale fill, hover of a 100 fill, or a decorative line. As a background it needs step 700 or darker for text."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.red.300}",
+        "$description": "Danger. Critical, blocked and destructive. Step 300: Decorative line only. Too light for text, icons or control borders on any background."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{color.red.400}",
+        "$description": "Danger. Critical, blocked and destructive. Step 400: Not for text, icons or control borders on white, 50 or 100."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{color.red.500}",
+        "$description": "Danger. Critical, blocked and destructive. Step 500: Icons, control borders and bars on white, 50 and 100. Passes 3:1, so never body text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.red.600}",
+        "$description": "Danger. Critical, blocked and destructive. Step 600: First text-safe step on white, 50 and 100. Solid fill under white text."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$description": "Danger. Critical, blocked and destructive. Step 700: Text on white, 50, 100 and 200. Hover or pressed version of a 600 fill."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.red.800}",
+        "$description": "Danger. Critical, blocked and destructive. Step 800: Strong text on white, 50, 100 and 200. Pressed solid fill."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.red.900}",
+        "$description": "Danger. Critical, blocked and destructive. Step 900: Strongest coloured text on white, 50, 100 and 200."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{color.red.950}",
+        "$description": "Danger. Critical, blocked and destructive. Step 950: Darkest step. Rings and print, on white, 50, 100 and 200."
+      }
+    },
+    "info": {
+      "50": {
+        "$type": "color",
+        "$value": "{color.blue.50}",
+        "$description": "Information. Same hue as primary today, kept apart so it can change. Step 50: Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
+      },
+      "100": {
+        "$type": "color",
+        "$value": "{color.blue.100}",
+        "$description": "Information. Same hue as primary today, kept apart so it can change. Step 100: Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
+      },
+      "200": {
+        "$type": "color",
+        "$value": "{color.blue.200}",
+        "$description": "Information. Same hue as primary today, kept apart so it can change. Step 200: Stronger pale fill, hover of a 100 fill, or a decorative line. As a background it needs step 700 or darker for text."
+      },
+      "300": {
+        "$type": "color",
+        "$value": "{color.blue.300}",
+        "$description": "Information. Same hue as primary today, kept apart so it can change. Step 300: Decorative line only. Too light for text, icons or control borders on any background."
+      },
+      "400": {
+        "$type": "color",
+        "$value": "{color.blue.400}",
+        "$description": "Information. Same hue as primary today, kept apart so it can change. Step 400: Not for text, icons or control borders on white, 50 or 100."
+      },
+      "500": {
+        "$type": "color",
+        "$value": "{color.blue.500}",
+        "$description": "Information. Same hue as primary today, kept apart so it can change. Step 500: Icons, control borders and bars on white, 50 and 100. Passes 3:1, so never body text."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.blue.600}",
+        "$description": "Information. Same hue as primary today, kept apart so it can change. Step 600: First text-safe step on white, 50 and 100. Solid fill under white text."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.blue.700}",
+        "$description": "Information. Same hue as primary today, kept apart so it can change. Step 700: Text on white, 50, 100 and 200. Hover or pressed version of a 600 fill."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.blue.800}",
+        "$description": "Information. Same hue as primary today, kept apart so it can change. Step 800: Strong text on white, 50, 100 and 200. Pressed solid fill."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.blue.900}",
+        "$description": "Information. Same hue as primary today, kept apart so it can change. Step 900: Strongest coloured text on white, 50, 100 and 200."
+      },
+      "950": {
+        "$type": "color",
+        "$value": "{color.blue.950}",
+        "$description": "Information. Same hue as primary today, kept apart so it can change. Step 950: Darkest step. Rings and print, on white, 50, 100 and 200."
+      }
+    },
+    "neutral-alpha": {
+      "0": {
+        "$type": "color",
+        "$value": "{color.slate-alpha.0}",
+        "$description": "Neutral, fully clear. For a control with no fill, on any background."
+      },
+      "12": {
+        "$type": "color",
+        "$value": "{color.slate-alpha.12}",
+        "$description": "Neutral at 12%. The line inside the edge of a photo."
+      },
+      "40": {
+        "$type": "color",
+        "$value": "{color.slate-alpha.40}",
+        "$description": "Neutral at 40%. Scrim over any page."
+      }
+    },
+    "category-teal": {
+      "100": {
+        "$type": "color",
+        "$value": "{color.teal.100}",
+        "$description": "Category teal: tint, a background only."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.teal.600}",
+        "$description": "Category teal: dot, a mark on white, neutral 50 and 100, and primary 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.teal.800}",
+        "$description": "Category teal: text, on its own tint, white and neutral 50."
+      }
+    },
+    "category-violet": {
+      "100": {
+        "$type": "color",
+        "$value": "{color.violet.100}",
+        "$description": "Category violet: tint, a background only."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.violet.600}",
+        "$description": "Category violet: dot, a mark on white, neutral 50 and 100, and primary 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.violet.800}",
+        "$description": "Category violet: text, on its own tint, white and neutral 50."
+      }
+    },
+    "category-brown": {
+      "100": {
+        "$type": "color",
+        "$value": "{color.brown.100}",
+        "$description": "Category brown: tint, a background only."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.brown.600}",
+        "$description": "Category brown: dot, a mark on white, neutral 50 and 100, and primary 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.brown.800}",
+        "$description": "Category brown: text, on its own tint, white and neutral 50."
+      }
+    },
+    "category-magenta": {
+      "100": {
+        "$type": "color",
+        "$value": "{color.magenta.100}",
+        "$description": "Category magenta: tint, a background only."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.magenta.600}",
+        "$description": "Category magenta: dot, a mark on white, neutral 50 and 100, and primary 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.magenta.800}",
+        "$description": "Category magenta: text, on its own tint, white and neutral 50."
+      }
+    },
+    "category-petrol": {
+      "100": {
+        "$type": "color",
+        "$value": "{color.petrol.100}",
+        "$description": "Category petrol: tint, a background only."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.petrol.600}",
+        "$description": "Category petrol: dot, a mark on white, neutral 50 and 100, and primary 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.petrol.800}",
+        "$description": "Category petrol: text, on its own tint, white and neutral 50."
+      }
+    },
+    "category-sky": {
+      "100": {
+        "$type": "color",
+        "$value": "{color.sky.100}",
+        "$description": "Category sky: tint, a background only."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.sky.600}",
+        "$description": "Category sky: dot, a mark on white, neutral 50 and 100, and primary 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.sky.800}",
+        "$description": "Category sky: text, on its own tint, white and neutral 50."
+      }
+    },
+    "category-graphite": {
+      "100": {
+        "$type": "color",
+        "$value": "{color.graphite.100}",
+        "$description": "Category graphite: tint, a background only."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.graphite.600}",
+        "$description": "Category graphite: dot, a mark on white, neutral 50 and 100, and primary 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.graphite.800}",
+        "$description": "Category graphite: text, on its own tint, white and neutral 50."
+      }
+    },
+    "category-orchid": {
+      "100": {
+        "$type": "color",
+        "$value": "{color.orchid.100}",
+        "$description": "Category orchid: tint, a background only."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.orchid.600}",
+        "$description": "Category orchid: dot, a mark on white, neutral 50 and 100, and primary 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.orchid.800}",
+        "$description": "Category orchid: text, on its own tint, white and neutral 50."
+      }
+    },
+    "category-plum": {
+      "100": {
+        "$type": "color",
+        "$value": "{color.plum.100}",
+        "$description": "Category plum: tint, a background only."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.plum.600}",
+        "$description": "Category plum: dot, a mark on white, neutral 50 and 100, and primary 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.plum.800}",
+        "$description": "Category plum: text, on its own tint, white and neutral 50."
+      }
+    },
+    "category-grape": {
+      "100": {
+        "$type": "color",
+        "$value": "{color.grape.100}",
+        "$description": "Category grape: tint, a background only."
+      },
+      "600": {
+        "$type": "color",
+        "$value": "{color.grape.600}",
+        "$description": "Category grape: dot, a mark on white, neutral 50 and 100, and primary 50, 100 and 200."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.grape.800}",
+        "$description": "Category grape: text, on its own tint, white and neutral 50."
+      }
+    },
+    "provider-google": {
+      "500": {
+        "$type": "color",
+        "$value": "{color.google.500}",
+        "$description": "Provider Google, step 500. Only for the Google sign-in button, on white."
+      },
+      "900": {
+        "$type": "color",
+        "$value": "{color.google.900}",
+        "$description": "Provider Google, step 900. Only for the Google sign-in button, on white."
+      }
+    },
+    "provider-microsoft": {
+      "500": {
+        "$type": "color",
+        "$value": "{color.microsoft.500}",
+        "$description": "Provider Microsoft, step 500. Only for the Microsoft sign-in button, on white."
+      },
+      "700": {
+        "$type": "color",
+        "$value": "{color.microsoft.700}",
+        "$description": "Provider Microsoft, step 700. Only for the Microsoft sign-in button, on white."
+      }
+    }
+  }
+}
