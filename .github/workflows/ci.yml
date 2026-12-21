@@ -74,6 +74,17 @@ jobs:
         run: pnpm db:migrate
       - run: pnpm test
 
+  # The web app in a real browser: the component catalogue, with accessibility checks (R0-17).
+  browser:
+    name: browser
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm --filter @app/web exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+
   # After adding the contract-migration label or an approval, re-run this job: it reads both live.
   migration-safety:
     name: migration-safety
