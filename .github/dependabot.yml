@@ -6,6 +6,11 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # TypeScript 7 drops the compiler API that typescript-eslint and our repository
+      # tests use (PR #8); moving to it needs its own ticket.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
       production:
         dependency-type: production
