@@ -28,7 +28,7 @@ The database itself keeps companies apart: a query that forgets its company filt
 ### How it works
 
 1. Each API request opens a transaction and sets `app.person_id` and `app.company_id` with `set_config(..., true)`, after checking the person has an active membership in that company.
-2. Every company table has `ENABLE` and `FORCE ROW LEVEL SECURITY` and one policy: `company_id = current_setting('app.company_id', true)::uuid`, for both reading and writing. If the setting is missing, the comparison is null and no rows match.
+2. Every company table has `ENABLE` and `FORCE ROW LEVEL SECURITY` and one policy: `company_id = nullif(current_setting('app.company_id', true), '')::uuid`, for both reading and writing. If the setting is missing, the comparison is null and no rows match. `nullif` is needed because the setting turns into an empty string, not null, once a connection has served a company.
 3. The API connects as `app_api`, which does not own the tables, so the policies apply to it. Migrations run as `app_owner`.
 4. Background jobs carry `company_id` in their payload and set it before touching data. A job that covers every company, such as the nightly expiry scan, loops one company at a time.
 5. A CI test lists every table with a `company_id` column and fails if one lacks the policy or `FORCE`.
@@ -437,7 +437,7 @@ The database enforces the rules that would be most expensive to get wrong; every
 
 ## Open questions for ticket 0.2
 
-- [ ] Confirm the Neon Postgres version and that `btree_gist` is available. Without it, the clash rule moves from the database into the API.
+- [x] Confirm the Neon Postgres version and that `btree_gist` is available. Decided in R0-05: Postgres 18, Neon's default for new projects, which offers `btree_gist` 1.8 ([Neon extensions](https://neon.com/docs/extensions/pg-extensions), checked 21 December 2026). The clash rule stays in the database.
 - [ ] Copy the shift lifecycle state names exactly from PRD section 6 into the `shift.state` check.
 - [ ] Undo of the last 20 draft actions: recommended in the web app, replaying the reverse API call, so the database needs nothing new. Confirm with the Release 1 design.
 - [x] One person working for two subscribing companies can be booked by both at the same time; each company sees only its own shifts. Decided: allowed (PRD D31); the clash rule applies within one company only.

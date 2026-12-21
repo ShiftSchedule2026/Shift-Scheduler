@@ -225,8 +225,8 @@ describe('R0-01 monorepo skeleton', () => {
     expect(ignored('.env.example')).toBe(false);
   });
 
-  it('R0-01.AC8 .env.example lists every variable the apps read, with no real values', () => {
-    const example = readText('.env.example');
+  it('R0-01.AC8 the example env files list every variable the apps and migrations read, with no real values', () => {
+    const example = `${readText('.env.example')}\n${readText('.env.migrate.example')}`;
     const listed = new Map(
       example
         .split('\n')
@@ -263,17 +263,25 @@ describe('R0-01 monorepo skeleton', () => {
     for (const name of read) {
       expect(listed.has(name), name).toBe(true);
     }
+    // Only local, non-secret defaults: empty, a port number, a localhost URL or the Compose database.
+    const localDefaults = [
+      /^$/,
+      /^\d+$/,
+      /^http:\/\/localhost:\d+$/,
+      /^postgres:\/\/\w+:\w+@localhost:\d+\/\w+$/,
+    ];
     for (const [name, value] of listed) {
-      // Only local, non-secret defaults: empty, a port number or a localhost URL.
-      // eslint-disable-next-line security/detect-unsafe-regex -- fixed pattern run on our own .env.example, no untrusted input
-      expect(value, name).toMatch(/^$|^\d+$|^https?:\/\/localhost(:\d+)?(\/.*)?$/);
+      expect(
+        localDefaults.some((pattern) => pattern.test(value)),
+        name,
+      ).toBe(true);
     }
   });
 
   it('R0-01.AC9 CLAUDE.md lists the exact commands and the README says how to install and run each app', () => {
     const claude = readText('CLAUDE.md');
     expect(claude).not.toContain('(Exact commands are added here in Release 0.)');
-    for (const command of ['pnpm typecheck', 'pnpm lint', 'pnpm test', 'added by R0-05']) {
+    for (const command of ['pnpm typecheck', 'pnpm lint', 'pnpm test', 'pnpm db:migrate']) {
       expect(claude, command).toContain(command);
     }
 

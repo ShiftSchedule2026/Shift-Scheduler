@@ -66,9 +66,9 @@ describe('R0-02 CI gates on every pull request', () => {
     expect(instant.getHours()).toBe(hourInZone);
   });
 
-  it('R0-02.AC3 tests get Postgres 16 through DATABASE_URL', () => {
+  it('R0-02.AC3 tests get the Neon version of Postgres through DATABASE_URL', () => {
     const test = job('test');
-    expect(test).toMatch(/services:\n {6}postgres:\n {8}image: postgres:16\n/);
+    expect(test).toMatch(/services:\n {6}postgres:\n {8}image: postgres:18\n/);
     expect(test).toContain('DATABASE_URL: postgres://');
     expect(
       readJson<{ globalPassThroughEnv?: string[] }>('turbo.json').globalPassThroughEnv,
