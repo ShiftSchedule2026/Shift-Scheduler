@@ -109,7 +109,7 @@ Every disabled button gives its reason. Where it shows is under Behaviour.
 
 | Where the button sits | Where its reason shows |
 |---|---|
-| A form, card, dialog, popover, list or the signed-out card | On a line under the button, `space-gap-field` below it, in `type-caption-md-regular` (`type-body-sm-regular` on a signed-out card, decision 69) and `color-text-secondary`, from the button's start edge. Buttons side by side share one line under the row, and buttons in the rows of a list share one line under the list |
+| A form, card, dialog, popover, list or the signed-out card | On a line under the button, `space-gap-field` below it, in `type-body-sm-regular` (decision 71) and `color-text-secondary`, from the button's start edge. Buttons side by side share one line under the row, and buttons in the rows of a list share one line under the list |
 | A bar at the foot of a phone screen, sheet or full-screen dialog | On a line above the button, inside the bar, so it stays in view |
 | A page header, toolbar, bulk bar, banner or table cell, where a line would make the bar taller | No line. With a mouse, the button's Tooltip gives the reason on hover and focus. On touch, a tap on the button opens a plain Popover with the reason |
 | Beside words that already say it, such as a field's message just above | Nothing more. The button points to those words |
@@ -234,7 +234,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Variants.** Label above (default). Label at the side, for setting rows. Group, with a `<legend>` over several controls.
 
-**Sizes.** Label to control `space-gap-field`. Control to message the same. Between fields `space-gap-form`. Label `type-body-md-medium`, help and message `type-caption-md-regular`, or `type-body-sm-regular` on a signed-out card (decisions 67 and 69). Icon `size-icon-small`, centred on the message's first line. Form column up to `size-layout-form-max`.
+**Sizes.** Label to control `space-gap-field`. Control to message the same. Between fields `space-gap-form`. Label `type-body-md-medium`, help and message `type-body-sm-regular` (decision 71). Icon `size-icon-small`, centred on the message's first line. Form column up to `size-layout-form-max`.
 
 **States.**
 
@@ -412,7 +412,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Variants.** Plain, with description, group, "select all" with a mixed state, box alone in a table row.
 
-**Sizes.** Box `size-checkbox-box` (20, 16, 24), `radius-checkbox`. Label `type-body-md-regular`, `space-gap-close` after the box. The box is centred on the first line. The label is part of the target.
+**Sizes.** Box `size-checkbox-box` (20, 16, 24), `radius-checkbox`. Label `type-body-md-regular`, description `type-body-sm-regular` (decision 71), `space-gap-close` after the box. The box is centred on the first line. The label is part of the target.
 
 **States.**
 
@@ -453,7 +453,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Variants.** Plain, with description, as a card (the outline holds the whole option).
 
-**Sizes.** Circle `size-checkbox-box`, `radius-pill`, with a dot 40% as wide. Card inset `space-inset-card`, `radius-control`. Options `space-gap-close` apart, cards `space-gap-related`.
+**Sizes.** Circle `size-checkbox-box`, `radius-pill`, with a dot 40% as wide. Description `type-body-sm-regular` (decision 71). Card inset `space-inset-card`, `radius-control`. Options `space-gap-close` apart, cards `space-gap-related`.
 
 **States.**
 
@@ -493,7 +493,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Variants.** Plain, with description. A switch set by the company or by the person's role is read-only, a state, not a variant.
 
-**Sizes.** Track `size-switch-width` by `size-switch-height` (40 by 24, 32 by 20, 52 by 32). Thumb is the track height less 4, `radius-pill`, `shadow-thumb`. Label on the left, switch on the right, centred on the first line.
+**Sizes.** Track `size-switch-width` by `size-switch-height` (40 by 24, 32 by 20, 52 by 32). Thumb is the track height less 4, `radius-pill`, `shadow-thumb`. Label on the left, switch on the right, centred on the first line. Description `type-body-sm-regular` (decision 71).
 
 **States.**
 
