@@ -17,6 +17,7 @@ coverage/
 # Environment files: only the example is committed
 .env*
 !.env.example
+!.env.migrate.example
 
 # OS and editor files
 .DS_Store

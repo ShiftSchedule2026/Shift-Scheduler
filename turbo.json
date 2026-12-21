@@ -1,11 +1,11 @@
 {
   "$schema": "https://turborepo.com/schema.json",
   "globalEnv": ["TZ"],
-  "globalPassThroughEnv": ["DATABASE_URL"],
+  "globalPassThroughEnv": ["DATABASE_URL", "DATABASE_AUTH_URL"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".next/**", "!.next/cache/**"]
+      "outputs": ["dist/**", "openapi.json", ".next/**", "!.next/cache/**"]
     },
     "typecheck": {
       "dependsOn": ["^build"]
@@ -15,6 +15,11 @@
     },
     "test": {
       "dependsOn": ["^build"]
+    },
+    "@app/db#test": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "passThroughEnv": ["DATABASE_ADMIN_URL", "DATABASE_MIGRATE_URL"]
     },
     "dev": {
       "dependsOn": ["^build"],

@@ -5,6 +5,11 @@ import { defineConfig } from 'eslint/config';
 import security from 'eslint-plugin-security';
 import tseslint from 'typescript-eslint';
 
+// `pg` and every part of Drizzle that can open a connection.
+const databaseClient = String.raw`^(pg($|\u002F)|drizzle-orm\u002F(?!pg-core$))`;
+const useWithCompany =
+  'Only packages/db connects to the database. Use withCompany or withPerson from @app/db.';
+
 export default defineConfig(
   {
     ignores: [
@@ -116,6 +121,21 @@ export default defineConfig(
           message:
             "Temporal.Now without a zone reads the machine's time zone; pass the site's zone.",
         },
+        // No dynamic import of the database client either; packages/db itself has none (R0-07).
+        {
+          selector: `ImportExpression[source.value=/${databaseClient}/]`,
+          message: useWithCompany,
+        },
+      ],
+    },
+  },
+  {
+    // Every query runs through withCompany or withPerson, which set the company (R0-07).
+    ignores: ['packages/db/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { patterns: [{ regex: databaseClient, message: useWithCompany }] },
       ],
     },
   },

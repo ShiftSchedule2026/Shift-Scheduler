@@ -1,3 +1,5 @@
 pnpm-lock.yaml
 docs/
 CLAUDE.md
+packages/db/migrations/
+apps/api/openapi.json

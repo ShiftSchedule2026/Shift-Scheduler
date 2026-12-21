@@ -16,6 +16,7 @@
     "internal": "Something went wrong on our side"
   },
   "validation": {
-    "unknownField": "This field is not allowed"
+    "unknownField": "This field is not allowed",
+    "cursor": "This page link no longer works. Go back to the first page"
   }
 }

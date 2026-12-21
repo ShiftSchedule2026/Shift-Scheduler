@@ -1,4 +1,38 @@
+export {
+  type ListQuery,
+  type Money,
+  daySchema,
+  idSchema,
+  instantSchema,
+  listQuerySchema,
+  listResponseSchema,
+  moneySchema,
+} from './common.js';
+export {
+  type AccessRole,
+  type CompanyLabels,
+  type CompanySettings,
+  type CompanyStatus,
+  type IndustryPreset,
+  type LabelTerm,
+  type MembershipStatus,
+  type RecordPrefix,
+  accessRoleSchema,
+  accessRoles,
+  companyLabelsSchema,
+  companySettingsSchema,
+  companyStatuses,
+  companyStatusSchema,
+  industryPresetSchema,
+  industryPresets,
+  labelTerms,
+  membershipStatuses,
+  membershipStatusSchema,
+  recordPrefixes,
+  recordPrefixSchema,
+} from './company.js';
 export { type HealthResponse, healthResponseSchema } from './health.js';
+export { type LabelForm, label, labelPresets, saveLabelsSchema } from './labels.js';
 export {
   type Problem,
   type ProblemCode,

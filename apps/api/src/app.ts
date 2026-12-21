@@ -6,6 +6,8 @@ import { AppModule } from './app.module.js';
 import { corsFor, readWebOrigins } from './http/cors.js';
 import { ProblemFilter } from './http/problem.filter.js';
 import { requestContext } from './http/request-context.js';
+import { ResponseCheck } from './http/response-check.js';
+import { API_PREFIX, UNPREFIXED } from './http/routes.js';
 import { securityHeaders } from './http/security-headers.js';
 import { JsonLogger, type LogSink } from './logging/logger.js';
 
@@ -13,9 +15,6 @@ type Env = Readonly<Record<string, string | undefined>>;
 
 /** Request bodies above this answer 413; uploads use signed links, never the API body. */
 export const BODY_LIMIT = '1mb';
-
-/** Every endpoint lives under this prefix, except the health check. */
-export const API_PREFIX = 'v1';
 
 export interface CreateAppOptions {
   /** Extra modules to mount, for tests. */
@@ -27,7 +26,7 @@ export interface CreateAppOptions {
 /**
  * Builds the API with the conventions every endpoint inherits: request ids and
  * JSON logs, security headers, CORS for the web app, a JSON body limit, the
- * `/v1` prefix and one Problem Details filter. Does not listen.
+ * `/v1` prefix, one Problem Details filter and one response check. Does not listen.
  */
 export async function createApp(
   env: Env,
@@ -50,7 +49,8 @@ export async function createApp(
   app.enableCors(corsFor(origins));
   // Every body is read as JSON, whatever its Content-Type: the API speaks only JSON.
   app.useBodyParser('json', { limit: BODY_LIMIT, type: () => true });
-  app.setGlobalPrefix(API_PREFIX, { exclude: ['health'] });
+  app.setGlobalPrefix(API_PREFIX, { exclude: [...UNPREFIXED] });
   app.useGlobalFilters(new ProblemFilter(logger));
+  app.useGlobalInterceptors(new ResponseCheck(logger));
   return app;
 }

@@ -19,7 +19,7 @@ The rules below are repeated in CLAUDE.md at the root of the repository, which b
 | Web app | Next.js (React) | Widely used; Claude Code writes it well |
 | Mobile apps | React Native with Expo | One codebase for iOS and Android; offline storage and push built in |
 | Backend API | NestJS on Node | Fixed module structure keeps two agents' code consistent; serves web and mobile alike |
-| Shared types and validation | Zod | One schema checks data at every boundary and generates the shared types |
+| Shared types and validation | Zod | One schema checks data at every boundary, and generates the shared types and the OpenAPI document (`z.toJSONSchema`, no separate generator) |
 | Database | PostgreSQL on Neon, EU region | Free to start, pay per use after; moving plans is a billing change, not a migration |
 | Tenant isolation | Postgres row-level security | Each company's rows are kept apart by the database, not only by code |
 | Database access | Drizzle ORM | Typed queries and migrations in TypeScript |
@@ -45,7 +45,7 @@ Pricing for Cloudflare R2 and the map providers has not been checked yet. Both c
 1. **Vendors behind wrappers.** Email, SMS, push, maps, payments and file storage are each called from one module in the API (`sendEmail`, `sendSms`, `sendPush` and so on). No feature imports a vendor's library. Each wrapper holds the cost limits, logging, retries and a fake mode for tests.
 2. **Every customer row is tenant-scoped.** Every table holding customer data has `company_id`, and a row-level security policy that limits reads and writes to the signed-in user's company. No exceptions, including background jobs.
 3. **Contracts before code.** An API endpoint, a shared type or a database table another lane depends on is merged first as a contract: schema and types only. The other lane builds against it the same day. A change to a merged contract needs both founders' review.
-4. **One ticket, one branch, one pull request.** Branch and commit names carry the ticket ID. Nothing outside the ticket's scope is built; anything found along the way becomes a new ticket.
+4. **One ticket, one branch, one pull request.** Branch and commit names carry the ticket ID. The exception is a contract merged first, whose branch leaves the ID out (`docs/tickets/README.md`, Contracts to merge first). Nothing outside the ticket's scope is built; anything found along the way becomes a new ticket.
 5. **Blocked means stop.** If a ticket needs something that does not exist yet, the agent stops and says so. It does not build the missing piece itself.
 6. **The other founder reviews.** Every pull request is reviewed by the founder who did not write it, and merges only when CI passes: types, lint, tests and migrations.
 7. **Time is stored in UTC.** Shifts are shown in the site's time zone. Daylight saving changes are covered by tests.

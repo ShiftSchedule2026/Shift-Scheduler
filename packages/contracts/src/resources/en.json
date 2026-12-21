@@ -1,0 +1,8 @@
+{
+  "labels": {
+    "tooLong": "Use 30 characters or fewer",
+    "notPlainText": "Use letters, numbers and symbols only",
+    "duplicate": "Another term already uses this name",
+    "reserved": "This word is used by the system. Choose another"
+  }
+}

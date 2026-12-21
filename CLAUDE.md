@@ -82,25 +82,30 @@ Do not add a new dependency, vendor or framework without a ticket that says so.
     `docs/TECHNICAL-DECISIONS.md`.
 13. **Follow the API conventions.** Problem Details errors with a stable `code`,
     cursor paging, `version` on every editable record, `Idempotency-Key` on creating and
-    sending calls. See `docs/API-CONVENTIONS.md`.
+    sending calls. Every endpoint declares its schemas with `@Endpoint`. See
+    `docs/API-CONVENTIONS.md`.
 
 ## Working on a ticket
 
 1. Read `docs/tickets/<ID>.md`. Check **Blocked by**: each blocker must be merged, or at
    least its contract. If not, stop (rule 5).
 2. Branch: `<ID>-short-name` (e.g. `SCH-03-shift-form`). Commits start with the ID.
+   A contract merged first (rule 3) uses `contract-<short-name>`, with no ID: CI demands a
+   test for every criterion of a ticket named in the branch.
 3. Write the failing test for each acceptance criterion first, named with its ID:
    `it('SCH-03.AC2 refuses a save from a stale version', …)`. Use the seed people and
    places from `docs/TESTING.md`. A criterion without a test is not done.
 4. Run before opening the pull request: type check, lint, tests, and migrations applied
    to an empty database. From the repository root, after `pnpm install`:
-   - Build: `pnpm build`
+   - Build: `pnpm build` (also writes `apps/api/openapi.json`; commit it when it changes)
    - Type check: `pnpm typecheck`
    - Lint: `pnpm lint` (and `pnpm format:check` for Prettier)
    - Tests: `pnpm test`
-   - Migrations on an empty database: command added by R0-05
+   - Migrations on an empty database: `pnpm db:migrate` (setup in `packages/db/README.md`)
 5. Pull request description: ticket ID, what changed, how each acceptance criterion is
-   tested, anything proposed as a new ticket.
+   tested, anything proposed as a new ticket. A decision made along the way also updates the
+   document it changes and every ticket it affects, in the same pull request: the other
+   founder's agent reads those, not old pull requests.
 6. The other founder reviews. Merge only when CI is green.
 
 ## Sessions and the working copy

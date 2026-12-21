@@ -36,3 +36,22 @@ describe('R0-01 API skeleton', () => {
     expectTypeOf<HealthResponse>().toEqualTypeOf<{ status: 'ok' }>();
   });
 });
+
+describe('R0-05 database addresses', () => {
+  it.each(['DATABASE_MIGRATE_URL', 'DATABASE_ADMIN_URL'])(
+    'R0-05.AC9 the API refuses to start when it is given %s, without printing its value',
+    async (name) => {
+      const env = {
+        PORT: '0',
+        WEB_ORIGINS: 'http://localhost:3000',
+        [name]: 'postgres://x:secret@y',
+      };
+      const failure = await bootstrap(env).then(
+        () => 'started',
+        (error: unknown) => String(error),
+      );
+      expect(failure).toContain(name);
+      expect(failure).not.toContain('secret');
+    },
+  );
+});

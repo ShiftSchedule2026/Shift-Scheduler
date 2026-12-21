@@ -15,8 +15,18 @@ export function readPort(env: Env): number {
   return port;
 }
 
+/** The API runs under row-level security, so it never holds an address that could step around it. */
+function refuseMigrationAddresses(env: Env): void {
+  for (const name of ['DATABASE_MIGRATE_URL', 'DATABASE_ADMIN_URL']) {
+    if (env[name] !== undefined) {
+      throw new Error(`${name} is for migrations only and must not be set for the API.`);
+    }
+  }
+}
+
 /** Creates the API and starts listening on the port from `env`. */
 export async function bootstrap(env: Env): Promise<INestApplication> {
+  refuseMigrationAddresses(env);
   const port = readPort(env);
   const app = await createApp(env);
   await app.listen(port);
