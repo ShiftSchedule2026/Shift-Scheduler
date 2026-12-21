@@ -97,11 +97,11 @@ describe.skipIf(!adminUrl && !process.env['CI'])('R0-05 database', () => {
     owner = await connect(env['DATABASE_MIGRATE_URL']);
     api = await connect(env['DATABASE_URL']);
 
-    const [before, after] = await Promise.all([
-      generateDrizzleJson({}),
-      generateDrizzleJson({ sampleTable }),
-    ]);
-    await owner.query(addForceRls((await generateMigration(before, after)).join('\n')));
+    // Drizzle Kit's own types for a snapshot need a zod it does not install.
+    const before: unknown = generateDrizzleJson({});
+    const after: unknown = generateDrizzleJson({ sampleTable });
+    const generate = generateMigration as (from: unknown, to: unknown) => Promise<string[]>;
+    await owner.query(addForceRls((await generate(before, after)).join('\n')));
     await owner.query('grant select, insert, update, delete on r0_05_sample to app_api');
   });
 
