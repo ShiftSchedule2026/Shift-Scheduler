@@ -211,7 +211,7 @@ Companies rename a fixed list of terms; the database and logic never change.
 - Renameable terms: company, client, site, position, worker, manager, shift, open shift, schedule, availability, time off, clock in, clock out, coverage, contract.
 - Each term stores a singular, a plural and a short form (e.g. Wellbeing Specialist / Wellbeing Specialists / WBS). Up to 30 characters each.
 - Labels apply everywhere: screens, push, SMS, email, calendar event titles, CSV headers and PDFs.
-- Not renameable: states such as Draft, Published, Pending, Approved, and access role names. This keeps support and help content usable.
+- Not renameable: states such as Draft, Published, Pending, Approved, and access role names. This keeps support and help content usable. No label may equal one of these words, except that the manager term may be called Manager and the worker term Worker, as in Appendix B.
 - Industry presets set labels at sign-up (Appendix B). An empty label falls back to the default.
 
 Acceptance criteria:
@@ -1516,6 +1516,19 @@ Labels set by each preset. Companies can rename any of them afterwards (section 
 | Open shift | Open shift | Open shift | Open shift | Vacant shift | Uncovered duty | Vacant shift | Open shift |
 | Clock in | Clock in | Clock in | Clock in | Sign in | Book on | Start shift | Clock in |
 | Coverage | Coverage | Coverage | Coverage | Staffing | Post coverage | Site coverage | Coverage |
+
+Plural and clock-out values, pending confirmation by both founders (R0-23). The other four presets get theirs with ACC-10.
+
+| Term | General | Care and healthcare | Security |
+| --- | --- | --- | --- |
+| Worker, plural | Employees | Staff members | Officers |
+| Manager, plural | Managers | Shift leads | Supervisors |
+| Site, plural | Locations | Units | Sites |
+| Shift, plural | Shifts | Shifts | Duties |
+| Open shift, plural | Open shifts | Vacant shifts | Uncovered duties |
+| Clock out | Clock out | Sign out | Book off |
+
+The remaining terms are the same in these three presets: Company, Companies; Client, Clients; Position, Positions; Schedule, Schedules; Contract, Contracts. Availability, time off, clock in, clock out and coverage use one word for the singular and the plural. A company with no labels set gets the General values.
 
 Other defaults set by each preset:
 
