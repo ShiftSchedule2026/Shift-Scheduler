@@ -23,6 +23,7 @@ You need the Node version in `.nvmrc` and the pnpm version in `package.json`
 ```bash
 pnpm install
 cp .env.example .env
+cp .env.migrate.example .env.migrate
 ```
 
 `.env.example` lists every environment variable the apps read. Keep real values in `.env`,
@@ -57,6 +58,17 @@ pnpm --filter @app/web start
 ```
 
 `pnpm dev` starts both apps together.
+
+## Database
+
+A local Postgres in Docker, then every migration:
+
+```bash
+docker compose up -d --wait
+pnpm db:migrate
+```
+
+Roles, addresses and how to add a migration are in `packages/db/README.md`.
 
 ## Checks
 

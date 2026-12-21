@@ -98,7 +98,7 @@ Do not add a new dependency, vendor or framework without a ticket that says so.
    - Type check: `pnpm typecheck`
    - Lint: `pnpm lint` (and `pnpm format:check` for Prettier)
    - Tests: `pnpm test`
-   - Migrations on an empty database: command added by R0-05
+   - Migrations on an empty database: `pnpm db:migrate` (setup in `packages/db/README.md`)
 5. Pull request description: ticket ID, what changed, how each acceptance criterion is
    tested, anything proposed as a new ticket.
 6. The other founder reviews. Merge only when CI is green.

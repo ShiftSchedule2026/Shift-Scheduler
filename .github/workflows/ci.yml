@@ -48,7 +48,7 @@ jobs:
         tz: ['UTC', 'Pacific/Chatham']
     services:
       postgres:
-        image: postgres:16
+        image: postgres:18
         env:
           POSTGRES_PASSWORD: postgres
         ports: ['5432:5432']
@@ -56,15 +56,45 @@ jobs:
           --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
     env:
       TZ: ${{ matrix.tz }}
-      # Throwaway database inside the run; not a secret.
-      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      # Throwaway database inside the run, no real passwords. `pnpm db:migrate` creates the app_ roles.
+      DATABASE_ADMIN_URL: postgres://postgres:postgres@localhost:5432/postgres
+      DATABASE_MIGRATE_URL: postgres://app_owner:app_owner@localhost:5432/postgres
+      DATABASE_URL: postgres://app_api:app_api@localhost:5432/postgres
+      DATABASE_AUTH_URL: postgres://app_auth:app_auth@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
         with:
           turbo-cache-key: test-${{ matrix.tz }}
       - uses: ./.github/actions/gitleaks
+      - name: Apply every migration to the empty database
+        run: pnpm db:migrate
       - run: pnpm test
+
+  # After adding the contract-migration label or an approval, re-run this job: it reads both live.
+  migration-safety:
+    name: migration-safety
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Read the label and approvals
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PULL: ${{ github.event.pull_request.number }}
+        run: gh pr view "$PULL" --json author,headRefOid,labels,reviews > "$RUNNER_TEMP/pull.json"
+      - env:
+          BASE: ${{ github.base_ref }}
+        run: node scripts/check-migrations.ts "origin/$BASE" "$RUNNER_TEMP/pull.json"
 
   secret-scan:
     name: secret-scan

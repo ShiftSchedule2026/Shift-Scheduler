@@ -1,0 +1,63 @@
+# @app/db
+
+Drizzle schema, migrations and row-level security. The rules are in `docs/SCHEMA.md`
+(Conventions, Tenancy and access) and `docs/TECHNICAL-DECISIONS.md` (Database migrations).
+
+Neon Postgres version: **18**. CI and `compose.yaml` use the same major version. Chosen in
+R0-05 (21 December 2026): it is Neon's default for new projects, in both EU regions, with
+`btree_gist` 1.8. Create the staging project with it; changing the major version later means a
+new Neon project and a data copy.
+
+## Addresses
+
+| Variable               | Signs in as        | Used by                                               |
+| ---------------------- | ------------------ | ----------------------------------------------------- |
+| `DATABASE_URL`         | `app_api`          | The API and jobs. Owns nothing, so policies apply     |
+| `DATABASE_AUTH_URL`    | `app_auth`         | The sign-in module only                               |
+| `DATABASE_MIGRATE_URL` | `app_owner`        | `pnpm db:migrate`. Owns the tables                    |
+| `DATABASE_ADMIN_URL`   | the server's admin | `pnpm db:migrate`, once per database, to create roles |
+
+The API refuses to start when either of the last two is set. Locally they live in
+`.env.migrate`, which only `pnpm db:migrate` reads.
+
+## Migrate
+
+`pnpm db:migrate` applies every migration that has not run yet; a second run changes nothing.
+
+On a new database, set all four addresses. The run creates each missing role with the password
+in its address, then migrates as `app_owner`. After that, leave `DATABASE_ADMIN_URL` out. It
+never changes an existing role, so change a password with `ALTER ROLE … PASSWORD`.
+
+On Neon:
+
+- `DATABASE_ADMIN_URL` is the project's own `neondb_owner`. Do not create the `app_` roles in
+  the Neon console: roles made there join `neon_superuser`, which can read past the policies.
+- Use the direct address, not the pooled one, for both migration addresses.
+
+## Add a migration
+
+1. Define the table with `companyTable()` and export it from `src/schema.ts`. It brings the
+   standard columns, `company_id`, `unique (company_id, id)`, row-level security and the policy.
+2. `pnpm db:generate <ticket id>_<what>`, such as `pnpm db:generate R0-06_tenancy_tables`. It
+   also adds `FORCE ROW LEVEL SECURITY`, which Drizzle Kit cannot. Add `--custom` for an empty
+   migration to write by hand.
+3. Add a `GRANT` for `app_api` or `app_auth`: neither can use a new table without one.
+4. Review the SQL and commit it with the `meta` files.
+
+If the other founder's migration merges first, delete yours with its `meta` changes, rebase and
+generate again. Do not just change its number: Drizzle skips a migration older than the last
+one applied.
+
+CI fails a migration that drops or renames a table or column, or makes a column required. When
+that is the planned last step, add the `contract-migration` label, get the other founder's
+approval on the latest commit, and re-run the `migration-safety` check.
+
+## Tests
+
+Database tests run when `DATABASE_ADMIN_URL` and the other three are set, and always in CI:
+
+```bash
+set -a; . ./.env; . ./.env.migrate; set +a; pnpm --filter @app/db test
+```
+
+They create their own database and drop it afterwards.
