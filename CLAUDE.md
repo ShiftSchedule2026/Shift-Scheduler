@@ -89,6 +89,8 @@ Do not add a new dependency, vendor or framework without a ticket that says so.
 1. Read `docs/tickets/<ID>.md`. Check **Blocked by**: each blocker must be merged, or at
    least its contract. If not, stop (rule 5).
 2. Branch: `<ID>-short-name` (e.g. `SCH-03-shift-form`). Commits start with the ID.
+   A contract merged first (rule 3) uses `contract-<short-name>`, with no ID: CI demands a
+   test for every criterion of a ticket named in the branch.
 3. Write the failing test for each acceptance criterion first, named with its ID:
    `it('SCH-03.AC2 refuses a save from a stale version', …)`. Use the seed people and
    places from `docs/TESTING.md`. A criterion without a test is not done.
