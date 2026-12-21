@@ -330,6 +330,52 @@ describe('R0-13 API skeleton', () => {
     ).toMatchObject({ msg: 'request', path: '/v1/nothing-here', status: 404 });
   });
 
+  it('R0-13.AC5 keeps IP addresses out of the logs, whichever header a proxy puts them in', async () => {
+    const { url, logs } = await start();
+    const addresses = ['10.1.2.3', '203.0.113.7', '2001:db8::7', '2001:db8:0:1:2:3:4:7', '::1'];
+
+    for (const address of addresses) {
+      const headers = {
+        'x-real-ip': address,
+        'x-forwarded-for': `${address}, 198.51.100.9`,
+        forwarded: `for="[${address}]:4711";proto=https`,
+        'x-header-nobody-listed': address,
+        'user-agent': `probe/1.2 (${address})`,
+      };
+      expect((await fetch(`${url}/health`, { headers })).status).toBe(200);
+      const body = JSON.stringify({ headers, text: `connect ECONNREFUSED ${address}:5432` });
+      expect((await postJson(`${url}/v1/things/echo-error`, body, headers)).status).toBe(500);
+    }
+
+    await waitForLogs();
+    const captured = logs.join('\n');
+    expect(captured).toContain('could not save');
+    expect(captured).toContain('connect ECONNREFUSED');
+    for (const address of [...addresses, '198.51.100.9']) {
+      expect(captured).not.toContain(address);
+    }
+  });
+
+  it('R0-13.AC5 logs only the headers on the allow-list', async () => {
+    const { url, logs } = await start();
+    const kept = {
+      'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) Chrome/126.0.0.0 Safari/537.36',
+      origin: WEB_ORIGIN,
+      'content-type': 'application/json',
+    };
+    await postJson(`${url}/v1/things`, '{"name":"a","count":1}', {
+      ...kept,
+      referer: `${WEB_ORIGIN}/people/pat`,
+      'x-header-nobody-listed': 'anything',
+    });
+
+    await waitForLogs();
+    const line = logs
+      .map((entry) => JSON.parse(entry) as Record<string, unknown>)
+      .find((entry) => entry['msg'] === 'request');
+    expect(line?.['headers']).toEqual({ ...kept, 'content-length': '22' });
+  });
+
   it('R0-13.AC5 keeps passwords, tokens, emails, phone numbers and coordinates out of the logs', async () => {
     const { url, logs } = await start();
     const secrets = {
