@@ -10,6 +10,59 @@ const databaseClient = String.raw`^(pg($|\u002F)|drizzle-orm\u002F(?!pg-core$))`
 const useWithCompany =
   'Only packages/db connects to the database. Use withCompany or withPerson from @app/db.';
 
+// Refused everywhere: the machine's time zone (R0-24) and a dynamic import of the database client.
+const restrictedSyntax = [
+  {
+    selector:
+      "CallExpression[callee.property.name=/^toLocale(Date|Time)?String$/]:not(:has(Property[key.name='timeZone']))",
+    message: 'toLocale…String needs an explicit timeZone. Use the time module in @app/contracts.',
+  },
+  {
+    selector:
+      ":matches(NewExpression, CallExpression)[callee.object.name='Intl'][callee.property.name='DateTimeFormat']:not(:has(Property[key.name='timeZone']))",
+    message:
+      'Intl.DateTimeFormat needs an explicit timeZone. Use the time module in @app/contracts.',
+  },
+  {
+    selector: "NewExpression[callee.name='Date'][arguments.length>=2]",
+    message: "new Date(year, month, …) reads the machine's time zone. Use localToInstant.",
+  },
+  {
+    selector:
+      "CallExpression[callee.object.property.name='Now'][callee.property.name='timeZoneId']",
+    message: "Temporal.Now.timeZoneId() reads the machine's time zone.",
+  },
+  {
+    selector:
+      "CallExpression[callee.object.property.name='Now'][callee.property.name=/^(plainDateTimeISO|plainDateISO|plainTimeISO|zonedDateTimeISO)$/][arguments.length=0]",
+    message: "Temporal.Now without a zone reads the machine's time zone; pass the site's zone.",
+  },
+  // No dynamic import of the database client either; packages/db itself has none (R0-07).
+  {
+    selector: `ImportExpression[source.value=/${databaseClient}/]`,
+    message: useWithCompany,
+  },
+];
+
+// Components take every colour, size and font from a design token (R0-17).
+const rawStyle = String.raw`#([0-9a-fA-F]{3,4}){1,2}(?![\w-])|\d(px|rem|em)\b|\b(rgba?|hsla?|oklch|oklab)\u0028`;
+const useToken =
+  'Raw colours and sizes are not allowed. Use a token from docs/design/tokens, such as bg-surface-raised or p-(--space-inset-card).';
+const rawStyles = [
+  { selector: `Literal[value=/${rawStyle}/]`, message: useToken },
+  { selector: `TemplateElement[value.raw=/${rawStyle}/]`, message: useToken },
+];
+
+// Components take their words as props (CLAUDE.md rule 8, R0-17).
+const typedWords = [
+  { selector: 'JSXText[value=/[A-Za-z]/]', message: 'Take this text as a prop.' },
+  {
+    selector:
+      'JSXAttribute[name.name=/^(aria-label|aria-description|title|alt|placeholder)$/] > Literal',
+    message: 'Take this text as a prop.',
+  },
+];
+
 export default defineConfig(
   {
     ignores: [
@@ -92,41 +145,7 @@ export default defineConfig(
           message: "Reads the machine's time zone. Use the time module in @app/contracts.",
         })),
       ],
-      'no-restricted-syntax': [
-        'error',
-        {
-          selector:
-            "CallExpression[callee.property.name=/^toLocale(Date|Time)?String$/]:not(:has(Property[key.name='timeZone']))",
-          message:
-            'toLocale…String needs an explicit timeZone. Use the time module in @app/contracts.',
-        },
-        {
-          selector:
-            ":matches(NewExpression, CallExpression)[callee.object.name='Intl'][callee.property.name='DateTimeFormat']:not(:has(Property[key.name='timeZone']))",
-          message:
-            'Intl.DateTimeFormat needs an explicit timeZone. Use the time module in @app/contracts.',
-        },
-        {
-          selector: "NewExpression[callee.name='Date'][arguments.length>=2]",
-          message: "new Date(year, month, …) reads the machine's time zone. Use localToInstant.",
-        },
-        {
-          selector:
-            "CallExpression[callee.object.property.name='Now'][callee.property.name='timeZoneId']",
-          message: "Temporal.Now.timeZoneId() reads the machine's time zone.",
-        },
-        {
-          selector:
-            "CallExpression[callee.object.property.name='Now'][callee.property.name=/^(plainDateTimeISO|plainDateISO|plainTimeISO|zonedDateTimeISO)$/][arguments.length=0]",
-          message:
-            "Temporal.Now without a zone reads the machine's time zone; pass the site's zone.",
-        },
-        // No dynamic import of the database client either; packages/db itself has none (R0-07).
-        {
-          selector: `ImportExpression[source.value=/${databaseClient}/]`,
-          message: useWithCompany,
-        },
-      ],
+      'no-restricted-syntax': ['error', ...restrictedSyntax],
     },
   },
   {
@@ -137,6 +156,16 @@ export default defineConfig(
         'error',
         { patterns: [{ regex: databaseClient, message: useWithCompany }] },
       ],
+    },
+  },
+  {
+    files: ['packages/ui/src/**/*.tsx', 'apps/web/**/*.tsx'],
+    rules: { 'no-restricted-syntax': ['error', ...restrictedSyntax, ...rawStyles] },
+  },
+  {
+    files: ['packages/ui/src/**/*.tsx'],
+    rules: {
+      'no-restricted-syntax': ['error', ...restrictedSyntax, ...rawStyles, ...typedWords],
     },
   },
   {

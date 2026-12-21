@@ -1,0 +1,185 @@
+/* The design system's styles. A web app imports this once: @import '@app/ui/styles.css'.
+   Tailwind's own colours, sizes and fonts are left out on purpose: only the designer's tokens
+   (tokens.css, generated at build) make classes. */
+@layer theme, base, components, utilities;
+@import './tokens.css';
+@import 'tailwindcss/preflight' layer(base);
+@import 'tailwindcss/utilities' layer(utilities);
+@source './**/*.js';
+
+@layer theme {
+  /* Sizes that components.md gives as plain numbers and the token files have no name for yet. */
+  @theme static {
+    /* The only bare number that makes a class: inset-0, min-w-0. */
+    --spacing-0: 0px;
+    --size-button-min: 4rem;
+    --size-empty-state-max: 25rem;
+    --size-badge: 1.5rem;
+    --size-sheet-handle-width: 2.25rem;
+    --size-sheet-handle-height: 0.25rem;
+    --size-list-max: 18rem;
+    --space-list-row-y: 10px;
+    --space-banner-y: 12px;
+    --space-toast-edge: 16px;
+    /* Where a fade starts or ends. */
+    --opacity-hidden: 0;
+    /* Below this a shift shows the short form of a problem: "Licence", not "Licence expired". */
+    --container-shift-full: 9.25rem;
+  }
+
+  [data-density='compact'] {
+    --size-badge: 1.25rem;
+  }
+}
+
+@font-face {
+  font-family: Manrope;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./fonts/manrope-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+@font-face {
+  font-family: Manrope;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./fonts/manrope-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Arial scaled to Manrope's own metrics, so nothing moves when Manrope arrives. */
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial');
+  size-adjust: 103.19%;
+  ascent-override: 103.31%;
+  descent-override: 29.07%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  :root {
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    color: var(--color-text-primary);
+    background-color: var(--color-surface-page);
+  }
+
+  :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled, [aria-disabled='true']),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  /* Anything started from the keyboard happens at once. */
+  [data-keyboard],
+  [data-keyboard] * {
+    transition: none !important;
+  }
+}
+
+/* The focus ring: a light line touching the control, then a dark one. Shadows vanish in high
+   contrast mode, so the outline takes over there. */
+@utility focus-ring-shape {
+  box-shadow:
+    0 0 0 var(--border-width-focus) var(--color-focus-gap),
+    0 0 0 calc(var(--border-width-focus) * 2) var(--color-focus-ring);
+  outline: var(--border-width-focus) solid transparent;
+  outline-offset: var(--border-offset-focus);
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    @apply focus-ring-shape;
+  }
+}
+
+@utility focus-ring-inside {
+  &:focus-visible {
+    outline: var(--border-width-focus) solid var(--color-focus-ring);
+    outline-offset: var(--border-offset-focus-inset);
+  }
+}
+
+/* A field's box takes the ring when the input inside it has focus. */
+@utility focus-ring-within {
+  &:has(input:focus-visible) {
+    @apply focus-ring-shape;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A spinner waits before it shows, so quick work never flashes one. */
+@utility spinner {
+  animation:
+    spinner-turn var(--duration-spinner-turn) var(--ease-constant) infinite,
+    spinner-wait 300ms step-end;
+}
+
+@utility spinner-late {
+  animation:
+    spinner-turn var(--duration-spinner-turn) var(--ease-constant) infinite,
+    spinner-wait 1s step-end;
+}
+
+@utility skeleton-pulse {
+  animation: skeleton-pulse var(--duration-skeleton-pulse) var(--ease-move) infinite alternate;
+}
+
+@utility hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    currentcolor 0 var(--border-width-hairline),
+    transparent var(--border-width-hairline) var(--size-schedule-hatch-period)
+  );
+}
+
+@keyframes spinner-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes spinner-wait {
+  from {
+    visibility: hidden;
+  }
+}
+
+@keyframes skeleton-pulse {
+  to {
+    opacity: var(--opacity-skeleton-dim);
+  }
+}
+
+/* Sonner draws and moves the toasts; these set its times to ours. */
+[data-sonner-toaster] {
+  --width: min(var(--size-toast-width), 100%);
+  z-index: var(--z-toast) !important;
+}
+
+[data-sonner-toast] {
+  transition-duration: var(--duration-toast-enter) !important;
+  transition-timing-function: var(--ease-enter) !important;
+}
+
+[data-sonner-toast][data-removed='true'] {
+  transition-duration: var(--duration-toast-exit) !important;
+  transition-timing-function: var(--ease-exit) !important;
+}

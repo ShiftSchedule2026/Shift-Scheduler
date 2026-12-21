@@ -26,7 +26,7 @@ TypeScript everywhere. pnpm workspaces + Turborepo.
 
 | Part | Tool |
 | --- | --- |
-| Web | Next.js (React) — `apps/web` |
+| Web | Next.js (React) — `apps/web`; components in `packages/ui`, styled with Tailwind CSS from the design tokens |
 | Mobile | React Native + Expo — `apps/mobile` (from Release 5) |
 | API and jobs | NestJS on Node — `apps/api`; jobs with pg-boss |
 | Contracts | Zod schemas and types — `packages/contracts` |
@@ -101,6 +101,7 @@ Do not add a new dependency, vendor or framework without a ticket that says so.
    - Type check: `pnpm typecheck`
    - Lint: `pnpm lint` (and `pnpm format:check` for Prettier)
    - Tests: `pnpm test`
+   - Browser tests, when `apps/web` or `packages/ui` changes: `pnpm test:e2e` (uses Chrome)
    - Migrations on an empty database: `pnpm db:migrate` (setup in `packages/db/README.md`)
 5. Pull request description: ticket ID, what changed, how each acceptance criterion is
    tested, anything proposed as a new ticket. A decision made along the way also updates the

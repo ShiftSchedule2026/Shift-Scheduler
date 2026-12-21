@@ -35,6 +35,7 @@ The rules below are repeated in CLAUDE.md at the root of the repository, which b
 | Analytics, feature flags, error tracking | PostHog, EU cloud | One free vendor for all three |
 | Hosting | Railway, EU region, backend in Docker. Scheduled jobs run in pg-boss, never the host's cron, and every setting lives in environment variables, so a move to Render or AWS stays about a day's work | Cheap and simple; Docker keeps a later move to AWS short |
 | Code and CI | GitHub and GitHub Actions | Pull requests, reviews and checks |
+| Web styling and components | Tailwind CSS with only the designer's tokens in its theme; Base UI and Sonner under our own components in `packages/ui` (R0-17) | One look from one set of values; keyboard and screen-reader behaviour comes tested |
 | Testing | Vitest and Playwright | Unit and integration tests; end-to-end tests on the web app |
 | Domain and DNS | Cloudflare |  |
 
