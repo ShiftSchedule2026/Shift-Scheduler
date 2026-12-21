@@ -1,0 +1,78 @@
+import { randomUUID } from 'node:crypto';
+import { companySettingsSchema } from '@app/contracts';
+import { insertCompany, membership, newId, type WithCompany } from '../src/index.js';
+
+const settings = companySettingsSchema.parse({ labels: {}, flags: {} });
+
+export const harbourGuard = {
+  id: newId(),
+  name: 'Harbour Guard Security',
+  country: 'IE',
+  timeZone: 'Europe/Dublin',
+  locale: 'en-IE',
+  industryPreset: 'security',
+  status: 'active',
+  settings,
+} as const;
+
+export const meadowbrookCare = {
+  id: newId(),
+  name: 'Meadowbrook Care',
+  country: 'GB',
+  timeZone: 'Europe/London',
+  locale: 'en-GB',
+  industryPreset: 'care',
+  status: 'active',
+  settings,
+} as const;
+
+/** Chidi Okafor's login: he works for both companies. */
+export const chidi = newId();
+
+type NewMembership = typeof membership.$inferInsert;
+
+/** A worker at Harbour Guard, unless `values` say otherwise. */
+export const person = (values: Partial<NewMembership> = {}): NewMembership => ({
+  companyId: harbourGuard.id,
+  code: `K7QX3M-PE-${randomUUID()}`,
+  status: 'active',
+  accessRole: 'worker',
+  givenName: 'Sean',
+  familyName: 'Murphy',
+  language: 'en',
+  ...values,
+});
+
+/**
+ * Harbour Guard and Meadowbrook, each with at least one row in every company table. A ticket
+ * that adds a company table adds rows here: R0-07.AC1 fails until both companies have some.
+ */
+export async function createTwoCompanies(withCompany: WithCompany): Promise<void> {
+  const chidiOkafor = { personId: chidi, givenName: 'Chidi', familyName: 'Okafor' };
+  await withCompany({ companyId: harbourGuard.id, personId: null }, async (tx) => {
+    await insertCompany(tx, harbourGuard, () => 'K7QX3M');
+    await tx.insert(membership).values([
+      person({
+        accessRole: 'owner',
+        givenName: 'Niamh',
+        familyName: 'Kelly',
+        personId: newId(),
+        email: 'niamh.kelly@example.com',
+      }),
+      person(chidiOkafor),
+    ]);
+  });
+  await withCompany({ companyId: meadowbrookCare.id, personId: null }, async (tx) => {
+    await insertCompany(tx, meadowbrookCare);
+    await tx.insert(membership).values([
+      person({
+        companyId: meadowbrookCare.id,
+        accessRole: 'owner',
+        givenName: 'Margaret',
+        familyName: 'Hughes',
+        personId: newId(),
+      }),
+      person({ companyId: meadowbrookCare.id, ...chidiOkafor }),
+    ]);
+  });
+}

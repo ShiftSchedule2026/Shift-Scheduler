@@ -1,16 +1,15 @@
-import { randomUUID } from 'node:crypto';
 import {
-  companySettingsSchema,
   companyStatuses,
   industryPresets,
   membershipStatuses,
   accessRoles,
   recordPrefixes,
 } from '@app/contracts';
-import { eq, sql } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { type Client, Pool } from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { companyContext } from './company-context.js';
 import {
   company,
   companyCounter,
@@ -22,6 +21,13 @@ import {
   type Transaction,
 } from './index.js';
 import { createTestDatabase, noDatabase, rows } from '../test/test-database.js';
+import {
+  chidi,
+  createTwoCompanies,
+  harbourGuard,
+  meadowbrookCare,
+  person,
+} from '../test/two-companies.js';
 
 describe('R0-06 company codes', () => {
   it('R0-06.AC8 makes 10,000 codes of 6 characters with no look-alikes', () => {
@@ -113,54 +119,22 @@ describe.skipIf(noDatabase)('R0-06 tenancy tables', () => {
   let database: Awaited<ReturnType<typeof createTestDatabase>>;
   let admin: Client;
   let pool: Pool;
+  let context: ReturnType<typeof companyContext>;
 
-  const [harbour, meadowbrook] = [newId(), newId()];
-  const chidi = newId();
-  const settings = companySettingsSchema.parse({ labels: {}, flags: {} });
-  const harbourGuard = {
-    id: harbour,
-    name: 'Harbour Guard Security',
-    country: 'IE',
-    timeZone: 'Europe/Dublin',
-    locale: 'en-IE',
-    industryPreset: 'security',
-    status: 'active',
-    settings,
-  } as const;
-  const meadowbrookCare = {
-    id: meadowbrook,
-    name: 'Meadowbrook Care',
-    country: 'GB',
-    timeZone: 'Europe/London',
-    locale: 'en-GB',
-    industryPreset: 'care',
-    status: 'active',
-    settings,
-  } as const;
+  const { id: harbour } = harbourGuard;
+  const { id: meadowbrook } = meadowbrookCare;
 
-  /** A transaction as `app_api` with the given settings, as R0-07's withCompany will do it. */
+  /** Work as `app_api`: in a company, as a person who has not chosen one, or as neither. */
   function as<T>(
     who: { company?: string; person?: string },
     work: (tx: Transaction) => Promise<T>,
   ): Promise<T> {
-    return drizzle(pool).transaction(async (tx) => {
-      await tx.execute(sql`select set_config('app.company_id', ${who.company ?? ''}, true),
-                                  set_config('app.person_id', ${who.person ?? ''}, true)`);
-      return work(tx);
-    });
+    if (who.company) {
+      return context.withCompany({ companyId: who.company, personId: who.person ?? null }, work);
+    }
+    if (who.person) return context.withPerson({ personId: who.person }, work);
+    return drizzle(pool).transaction(work);
   }
-
-  type NewMembership = typeof membership.$inferInsert;
-  const person = (values: Partial<NewMembership> = {}): NewMembership => ({
-    companyId: harbour,
-    code: `K7QX3M-PE-${randomUUID()}`,
-    status: 'active',
-    accessRole: 'worker',
-    givenName: 'Sean',
-    familyName: 'Murphy',
-    language: 'en',
-    ...values,
-  });
 
   /** Runs the work and undoes it, so tests do not see each other's rows. */
   async function undone(company: string, work: (tx: Transaction) => Promise<void>): Promise<void> {
@@ -178,33 +152,8 @@ describe.skipIf(noDatabase)('R0-06 tenancy tables', () => {
     admin = await database.connect(database.env['DATABASE_ADMIN_URL']);
     pool = new Pool({ connectionString: database.env['DATABASE_URL'], max: 10 });
 
-    const chidiOkafor = { personId: chidi, givenName: 'Chidi', familyName: 'Okafor' };
-    await as({ company: harbour }, async (tx) => {
-      await insertCompany(tx, harbourGuard, () => 'K7QX3M');
-      await tx.insert(membership).values([
-        person({
-          accessRole: 'owner',
-          givenName: 'Niamh',
-          familyName: 'Kelly',
-          personId: newId(),
-          email: 'niamh.kelly@example.com',
-        }),
-        person(chidiOkafor),
-      ]);
-    });
-    await as({ company: meadowbrook }, async (tx) => {
-      await insertCompany(tx, meadowbrookCare);
-      await tx.insert(membership).values([
-        person({
-          companyId: meadowbrook,
-          accessRole: 'owner',
-          givenName: 'Margaret',
-          familyName: 'Hughes',
-          personId: newId(),
-        }),
-        person({ companyId: meadowbrook, ...chidiOkafor }),
-      ]);
-    });
+    context = companyContext(pool);
+    await createTwoCompanies(context.withCompany);
   });
 
   afterAll(async () => {
