@@ -25,7 +25,7 @@ import { decodeCursor, encodeCursor } from './http/cursor.js';
 import { Endpoint } from './http/endpoint.js';
 import { openApiDocument } from './http/openapi.js';
 import { listRoutes } from './http/routes.js';
-import { failOnMismatch } from './test-setup.js';
+import { failOnMismatch, neverLimited } from './test-setup.js';
 
 const thingId = '0190a8c0-1111-7000-8000-000000000001';
 const thingSchema = z.object({ id: idSchema, name: z.string(), notes: z.string().nullable() });
@@ -85,7 +85,7 @@ async function start(...imports: (typeof ThingsModule)[]) {
   const logs: string[] = [];
   app = await createApp(
     { WEB_ORIGINS: 'https://app.example.test' },
-    { imports, logSink: (line) => logs.push(line) },
+    { imports, logSink: (line) => logs.push(line), countHit: neverLimited },
   );
   await app.listen(0);
   return { app, url: await app.getUrl(), logs };

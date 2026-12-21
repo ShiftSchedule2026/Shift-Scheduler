@@ -60,7 +60,7 @@ function requireUuid(name: string, value: string): void {
  * For a lost connection, which Neon causes when it closes idle ones. With no listener the event
  * ends the process. The query in progress, if any, reports the loss itself.
  */
-const ignoreLostConnection = () => undefined;
+export const ignoreLostConnection = () => undefined;
 
 /** `withCompany` and `withPerson` on the given pool. Only tests need one of their own. */
 export function companyContext(pool: Pool): { withCompany: WithCompany; withPerson: WithPerson } {
@@ -145,19 +145,22 @@ async function run<T>(
   }
 }
 
-let shared: ReturnType<typeof companyContext> | undefined;
+let pool: Pool | undefined;
 
 /** Connects to `DATABASE_URL` on first use, so importing this package needs no database. */
-function sharedContext(): ReturnType<typeof companyContext> {
-  if (shared) return shared;
+export function sharedPool(): Pool {
+  if (pool) return pool;
   const connectionString = process.env['DATABASE_URL'];
   // Without this, pg would quietly try a local database.
   if (!connectionString) throw new Error('DATABASE_URL is not set. See packages/db/README.md.');
   // Idle connections do not keep a finished script running.
-  const pool = new Pool({ connectionString, allowExitOnIdle: true });
-  shared = companyContext(pool);
-  return shared;
+  pool = new Pool({ connectionString, allowExitOnIdle: true });
+  return pool;
 }
+
+let shared: ReturnType<typeof companyContext> | undefined;
+
+const sharedContext = () => (shared ??= companyContext(sharedPool()));
 
 export const withCompany: WithCompany = async (ctx, fn) => sharedContext().withCompany(ctx, fn);
 export const withPerson: WithPerson = async (ctx, fn) => sharedContext().withPerson(ctx, fn);

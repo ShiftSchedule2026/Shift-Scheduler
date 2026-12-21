@@ -15,6 +15,13 @@
       "when": 1797831997648,
       "tag": "0001_R0-06_tenancy_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797841529452,
+      "tag": "0002_R0-13_rate_limit",
+      "breakpoints": true
     }
   ]
 }

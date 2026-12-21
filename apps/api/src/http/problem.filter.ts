@@ -41,6 +41,8 @@ export class ProblemFilter implements ExceptionFilter {
     res.statusCode = problem.status;
     res.setHeader('Content-Type', 'application/problem+json; charset=utf-8');
     res.setHeader('Content-Length', Buffer.byteLength(body));
+    const { retryAfterSeconds } = problem.options;
+    if (retryAfterSeconds !== undefined) res.setHeader('Retry-After', retryAfterSeconds);
     res.end(body);
   }
 }
