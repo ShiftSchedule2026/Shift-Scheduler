@@ -30,6 +30,40 @@ function droppedFields(input: unknown, output: unknown, path: PropertyKey[] = []
 }
 
 /**
+ * Checks a value against its schema: one issue per field, unknown fields included. `data` is the
+ * value as the schema gives it back, without the unknown fields; absent when the value fails.
+ */
+export function checkSchema<S extends z.ZodType>(
+  schema: S,
+  value: unknown,
+): { issues: ProblemIssue[]; data?: z.output<S> } {
+  const result = schema.safeParse(value);
+  const issues: ProblemIssue[] = [];
+  const seen = new Set<string>();
+  const add = (field: string, message: string) => {
+    if (seen.has(field)) return;
+    seen.add(field);
+    issues.push({ field, message });
+  };
+
+  if (result.success) {
+    for (const field of droppedFields(value, result.data)) {
+      add(field, messages.validation.unknownField);
+    }
+    return { issues, data: result.data };
+  }
+  for (const issue of result.error.issues) {
+    if (issue.code === 'unrecognized_keys') {
+      for (const key of issue.keys)
+        add(fieldOf([...issue.path, key]), messages.validation.unknownField);
+    } else {
+      add(fieldOf(issue.path), issue.message);
+    }
+  }
+  return { issues };
+}
+
+/**
  * Validates a body, query or params with its Zod schema. A body that fails
  * answers `422 validation_failed`; a query or path parameter of the wrong
  * shape answers `400 bad_request`. Either way `issues` has one entry per field,
@@ -39,33 +73,12 @@ export class ZodValidationPipe<S extends z.ZodType> implements PipeTransform<unk
   constructor(private readonly schema: S) {}
 
   transform(value: unknown, metadata: ArgumentMetadata): z.output<S> {
-    const result = this.schema.safeParse(value);
-    const issues: ProblemIssue[] = [];
-    const seen = new Set<string>();
-    const add = (field: string, message: string) => {
-      if (seen.has(field)) return;
-      seen.add(field);
-      issues.push({ field, message });
-    };
-
-    if (result.success) {
-      for (const field of droppedFields(value, result.data)) {
-        add(field, messages.validation.unknownField);
-      }
-      if (issues.length === 0) return result.data;
-    } else {
-      for (const issue of result.error.issues) {
-        if (issue.code === 'unrecognized_keys') {
-          for (const key of issue.keys)
-            add(fieldOf([...issue.path, key]), messages.validation.unknownField);
-        } else {
-          add(fieldOf(issue.path), issue.message);
-        }
-      }
+    const { issues, data } = checkSchema(this.schema, value);
+    if (issues.length > 0) {
+      throw new ApiProblem(metadata.type === 'body' ? 'validation_failed' : 'bad_request', {
+        issues,
+      });
     }
-
-    throw new ApiProblem(metadata.type === 'body' ? 'validation_failed' : 'bad_request', {
-      issues,
-    });
+    return data as z.output<S>;
   }
 }

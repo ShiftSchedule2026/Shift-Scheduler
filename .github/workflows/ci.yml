@@ -26,6 +26,9 @@ jobs:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
       - run: pnpm typecheck
+      # The committed OpenAPI document is the one the schemas give, so a review sees every change.
+      - run: pnpm build --filter=@app/api
+      - run: git diff --exit-code -- apps/api/openapi.json
 
   lint:
     name: lint
