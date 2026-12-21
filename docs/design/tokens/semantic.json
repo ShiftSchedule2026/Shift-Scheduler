@@ -2742,6 +2742,16 @@
           "reducedMotion": "{duration.120}"
         }
       }
+    },
+    "day-now": {
+      "$type": "duration",
+      "$value": "{duration.280}",
+      "$description": "The now line running down the signed-out day to the time, once, as the first page of a visit opens.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.0}"
+        }
+      }
     }
   },
   "ease": {
