@@ -33,6 +33,7 @@ interface CorsOptions {
   credentials: boolean;
   methods?: string[];
   maxAge?: number;
+  exposedHeaders?: string[];
 }
 
 /**
@@ -52,6 +53,8 @@ export function corsFor(origins: readonly string[]) {
         credentials: true,
         methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
         maxAge: 600,
+        // Browsers hide this one from the web app unless it is named.
+        exposedHeaders: ['Retry-After'],
       });
     } else {
       callback(null, { origin: false, credentials: false });

@@ -38,6 +38,8 @@ const people = await withCompany({ companyId, personId }, (tx) => tx.select().fr
   either undoes both. Any other nesting is refused.
 - To create a company, pass its new id to `withCompany` and call `insertCompany` inside.
 - `await` every query. One sent after the call has ended is refused.
+- `countHit` is the one exception: it counts calls for the API's rate limits in `rate_limit`, which
+  has no company.
 
 ## Migrate
 
@@ -81,4 +83,6 @@ Database tests run when `DATABASE_ADMIN_URL` and the other three are set, and al
 set -a; . ./.env; . ./.env.migrate; set +a; pnpm --filter @app/db test
 ```
 
-They create their own database and drop it afterwards.
+They create their own database and drop it afterwards. The API's database tests
+(`pnpm --filter @app/api test`) do the same with the same four addresses. Run `pnpm db:migrate`
+once first, so the roles exist.

@@ -10,5 +10,6 @@ export {
   withPerson,
 } from './company-context.js';
 export { companyTable } from './company-table.js';
+export { type CountHit, countHit } from './count-hit.js';
 export { newId } from './id.js';
 export { company, companyCounter, membership } from './schema.js';

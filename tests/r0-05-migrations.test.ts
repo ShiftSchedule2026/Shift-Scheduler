@@ -226,7 +226,7 @@ describe('R0-05 migration rules', () => {
       /^DATABASE_MIGRATE_URL=postgres:\/\/app_owner:/m,
     );
 
-    // Turborepo hands the migration addresses to the database package's tests and nothing else.
+    // Turborepo hands the migration addresses only to tests that create a database of their own.
     const turbo = readJson<{
       globalPassThroughEnv: string[];
       tasks: Record<string, { passThroughEnv?: string[] }>;
@@ -235,6 +235,6 @@ describe('R0-05 migration rules', () => {
     const receivers = Object.entries(turbo.tasks)
       .filter(([, task]) => task.passThroughEnv?.includes('DATABASE_MIGRATE_URL'))
       .map(([name]) => name);
-    expect(receivers).toEqual(['@app/db#test']);
+    expect(receivers).toEqual(['@app/api#test', '@app/db#test']);
   });
 });

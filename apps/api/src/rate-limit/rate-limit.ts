@@ -1,0 +1,52 @@
+import type { IncomingMessage } from 'node:http';
+import type { CountHit } from '@app/db';
+import type { CanActivate, ExecutionContext } from '@nestjs/common';
+import { Reflector } from '@nestjs/core';
+import { ApiProblem } from '../http/problem.js';
+import { type RateLimitClass, rateLimits } from './limits.js';
+
+/** Who a call counts against: the person when signed in, their IP address otherwise. */
+export type Caller = { personId: string } | { ip: string };
+
+/** Counts one call, and throws `429 rate_limited` once the caller is over the class's limit. */
+export type LimitRate = (name: RateLimitClass, caller: Caller) => Promise<void>;
+
+export function rateLimiter(countHit: CountHit): LimitRate {
+  return async (name, caller) => {
+    const limit = rateLimits[name];
+    const { hits, secondsLeft } = await countHit({
+      class: name,
+      subject: 'personId' in caller ? `person:${caller.personId}` : `ip:${caller.ip}`,
+      windowSeconds: limit.seconds,
+    });
+    if (hits > limit.hits) throw new ApiProblem('rate_limited', { retryAfterSeconds: secondsLeft });
+  };
+}
+
+/**
+ * The rate-limit class of an endpoint, or of a whole controller; `default` without one. `none`
+ * is only for `/health`: the hosting platform calls it all the time, and it must answer without
+ * the database.
+ */
+export const RateLimit = Reflector.createDecorator<RateLimitClass | 'none'>();
+
+/** Limits every endpoint by its class. R0-15 passes the signed-in person in place of the IP. */
+export class RateLimitGuard implements CanActivate {
+  private readonly reflector = new Reflector();
+
+  constructor(
+    private readonly limitRate: LimitRate,
+    private readonly clientIp: (req: IncomingMessage) => string,
+  ) {}
+
+  async canActivate(context: ExecutionContext): Promise<boolean> {
+    const name =
+      this.reflector.getAllAndOverride(RateLimit, [context.getHandler(), context.getClass()]) ??
+      'default';
+    if (name !== 'none') {
+      const req = context.switchToHttp().getRequest<IncomingMessage>();
+      await this.limitRate(name, { ip: this.clientIp(req) });
+    }
+    return true;
+  }
+}
