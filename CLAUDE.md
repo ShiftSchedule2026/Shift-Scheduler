@@ -100,7 +100,9 @@ Do not add a new dependency, vendor or framework without a ticket that says so.
    - Tests: `pnpm test`
    - Migrations on an empty database: `pnpm db:migrate` (setup in `packages/db/README.md`)
 5. Pull request description: ticket ID, what changed, how each acceptance criterion is
-   tested, anything proposed as a new ticket.
+   tested, anything proposed as a new ticket. A decision made along the way also updates the
+   document it changes and every ticket it affects, in the same pull request: the other
+   founder's agent reads those, not old pull requests.
 6. The other founder reviews. Merge only when CI is green.
 
 ## Sessions and the working copy
