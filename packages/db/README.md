@@ -20,6 +20,25 @@ new Neon project and a data copy.
 The API refuses to start when either of the last two is set. Locally they live in
 `.env.migrate`, which only `pnpm db:migrate` reads.
 
+## Read and write
+
+Every query runs inside one of two functions. Lint refuses the database client anywhere else.
+
+```ts
+import { membership, withCompany } from '@app/db';
+
+const people = await withCompany({ companyId, personId }, (tx) => tx.select().from(membership));
+```
+
+- `withCompany` reaches only that company's rows, in one transaction. It does not check that the
+  person belongs to the company: the caller does. A background job passes `personId: null`.
+- `withPerson({ personId }, fn)` is for calls made before a company is chosen. It reads that
+  person's own memberships and nothing else.
+- A call for the same company and person inside another joins its transaction, and an error in
+  either undoes both. Any other nesting is refused.
+- To create a company, pass its new id to `withCompany` and call `insertCompany` inside.
+- `await` every query. One sent after the call has ended is refused.
+
 ## Migrate
 
 `pnpm db:migrate` applies every migration that has not run yet; a second run changes nothing.
@@ -42,7 +61,9 @@ On Neon:
    also adds `FORCE ROW LEVEL SECURITY`, which Drizzle Kit cannot. Add `--custom` for an empty
    migration to write by hand.
 3. Add a `GRANT` for `app_api` or `app_auth`: neither can use a new table without one.
-4. Review the SQL and commit it with the `meta` files.
+4. For a new company table, add rows for both companies to `test/two-companies.ts`. The
+   isolation test fails until they are there.
+5. Review the SQL and commit it with the `meta` files.
 
 If the other founder's migration merges first, delete yours with its `meta` changes, rebase and
 generate again. Do not just change its number: Drizzle skips a migration older than the last

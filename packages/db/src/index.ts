@@ -1,11 +1,13 @@
 export { insertCompany, newCompanyCode, nextRecordCode } from './codes.js';
 export { archivedAt, createdAt, createdBy, id, updatedAt, versionColumn } from './columns.js';
-export type {
-  CompanyContext,
-  PersonContext,
-  Transaction,
-  WithCompany,
-  WithPerson,
+export {
+  type CompanyContext,
+  type PersonContext,
+  type Transaction,
+  type WithCompany,
+  withCompany,
+  type WithPerson,
+  withPerson,
 } from './company-context.js';
 export { companyTable } from './company-table.js';
 export { newId } from './id.js';
