@@ -7,6 +7,16 @@
         "$value": "{color.neutral.50}",
         "$description": "Page behind cards, and the side navigation. Takes primary, secondary and link text."
       },
+      "signed-out": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Page behind the signed-out cards: sign in, create an account, reset a password. White, so the form is the plainest thing on the screen. Takes every text token."
+      },
+      "signed-out-panel": {
+        "$type": "color",
+        "$value": "{color.primary.25}",
+        "$description": "The day panel beside a signed-out card. The palest blue. Takes primary, secondary and selected text."
+      },
       "sunken": {
         "$type": "color",
         "$value": "{color.neutral.100}",
@@ -124,6 +134,11 @@
         "$type": "color",
         "$value": "{color.neutral.200}",
         "$description": "Line between rows, sections and panel parts, under the page header once the page scrolls, and the handle of a phone sheet. Decorative. On raised, overlay and page."
+      },
+      "signed-out-panel": {
+        "$type": "color",
+        "$value": "{color.neutral-alpha.8}",
+        "$description": "Line between the signed-out day panel and the form. Decorative, and as soft as a hairline on white. Slate at low opacity, so it picks up the panel's blue."
       },
       "selected": {
         "$type": "color",
@@ -2707,6 +2722,26 @@
           "reducedMotion": "{duration.0}"
         }
       }
+    },
+    "code-right": {
+      "$type": "duration",
+      "$value": "{duration.240}",
+      "$description": "How long a right code stays green before the next page. Nothing moves in it, so it stays with reduced motion.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.240}"
+        }
+      }
+    },
+    "card-change": {
+      "$type": "duration",
+      "$value": "{duration.200}",
+      "$description": "One signed-out card giving way to the next.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.120}"
+        }
+      }
     }
   },
   "ease": {
@@ -2776,6 +2811,16 @@
       "$type": "dimension",
       "$value": "{space.4}",
       "$description": "Distance a menu or popover travels from its trigger as it opens.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{space.0}"
+        }
+      }
+    },
+    "offset-card": {
+      "$type": "dimension",
+      "$value": "{space.12}",
+      "$description": "Distance a signed-out card travels as it arrives. It leaves by half of it.",
       "$extensions": {
         "mode": {
           "reducedMotion": "{space.0}"

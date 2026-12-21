@@ -97,6 +97,14 @@
           "components": [0.235, 0.08, 262]
         },
         "$description": "Cobalt 950. Darkest step. Rings and print, on white, 50, 100 and 200."
+      },
+      "25": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.982, 0.0084, 262]
+        },
+        "$description": "Cobalt 25. Cobalt 50 at 60% on white, drawn solid. Cobalt only, and a background only: the signed-out day panel."
       }
     },
     "slate": {

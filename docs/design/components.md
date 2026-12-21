@@ -62,6 +62,9 @@ Version 0.2, 19 December 2026: the crisp look and a "When to use it" paragraph i
 | Secondary | Other actions beside it | `color-button-secondary-background-default`, `color-button-secondary-text`, `border-width-control` in `color-button-secondary-border`. The outline is a hairline: the label is what shows it is a button (decision 48) |
 | Quiet | Low emphasis, such as Cancel or Discard | `color-button-quiet-background-default`, `color-button-quiet-text`, none |
 | Danger | Confirms something that can't be undone. Only inside a dialog | `color-button-danger-background-default`, `color-button-danger-text`, none |
+| Inline | An action inside a sentence, such as "Send a new code" in a code card's quiet line (section 36). Never on its own line | No fill and no outline. Text as Link in a sentence: `color-link-default`, underlined 0.09 em, 0.2 em below (decision 59) |
+
+**Inline.** It does something, so it is a `<button>`, but it reads as part of the sentence, in the sentence's own type. Hover, focus and pressed are Link's: `color-link-hover` with the underline at 0.15 em, the ring with `radius-inline-focus` corners, `color-link-pressed`, and no press scale. Disabled: `color-text-disabled`, no underline, its reason where the card already says it (the Banner, the field's message or the offline strip). Busy: the label changes to what is happening ("Sending…") with no spinner, and keeps its width. Its status line, if it has one, sits `space-gap-field` under the sentence, looking as the reason line. When what it did failed, the same line says so in `color-text-error` with icon `error` (decision 64). It wraps as one piece: when the sentence runs out of room, the whole label moves to the next line. Inside a sentence it is exempt from target size, as a link is.
 
 **Menu buttons and provider buttons.** Not variants. A menu button is a Menu trigger drawn as a secondary or quiet button, and the two provider buttons are their own component, `ProviderButton` (see API). Their looks:
 
@@ -142,7 +145,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Builds on.** Base UI Button. We add variants, the busy state, the width lock and all looks. Google and Microsoft: the same Base UI Button with our own markup, each mark from the company's official file, and each label font. No Google or Microsoft script on the page, and the sign-in is a redirect from our server.
 
-**API.** `<Button variant="primary | secondary | quiet | danger" size="default | small" busy disabled disabledReason focusableWhenDisabled render>`. Children: an optional leading `<Icon>`, the label, an optional trailing `<Icon>`. The component sets `data-icon-start` or `data-icon-end` for the shorter inset, so there are no `leftIcon` or `rightIcon` props. A menu button is `<Menu.Trigger render={<Button variant="secondary" />}>`, not a variant. Sign in with Google and Microsoft are `<ProviderButton provider="google | microsoft" busy disabled disabledReason focusableWhenDisabled>`, with their fixed label, mark, font and height.
+**API.** `<Button variant="primary | secondary | quiet | danger | inline" size="default | small" busy disabled disabledReason focusableWhenDisabled render>`. Children: an optional leading `<Icon>`, the label, an optional trailing `<Icon>`. The component sets `data-icon-start` or `data-icon-end` for the shorter inset, so there are no `leftIcon` or `rightIcon` props. A menu button is `<Menu.Trigger render={<Button variant="secondary" />}>`, not a variant. Sign in with Google and Microsoft are `<ProviderButton provider="google | microsoft" busy disabled disabledReason focusableWhenDisabled>`, with their fixed label, mark, font and height.
 
 ## 2. Icon button
 
@@ -191,7 +194,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Anatomy.** Text, and for another site, icon `open_in_new` after it.
 
-**Variants.** In a sentence (underlined), standalone (underlined on hover and focus), quiet (a record name in a table, in `color-text-primary`, underlined on hover). A new tab isn't a variant: a link to another site that opens in a new tab adds icon `open_in_new` by itself (see API).
+**Variants.** In a sentence (underlined, except in the signed-out corner, App shell), standalone (underlined on hover and focus), quiet (a record name in a table, in `color-text-primary`, underlined on hover). A new tab isn't a variant: a link to another site that opens in a new tab adds icon `open_in_new` by itself (see API).
 
 **Sizes.** Follows the text around it. A standalone link has a target of `size-control-target-min` high. Icon `size-icon-small`.
 
@@ -1171,7 +1174,7 @@ Mon 14                96 h
 
 **Keyboard and screen reader.** `role="status"`, or `role="alert"` for danger that appears while working. Focus doesn't move to it. The close button is named "Close: " and the title.
 
-**Content limits.** Title up to 60 characters. Text up to two lines. One action, two at most.
+**Content limits.** Title up to 60 characters. Text up to two lines. One action, two at most. On a signed-out card the whole message, title and text together, takes two lines at most from 360 wide (decision 61).
 
 **Phone.** Full width, with the action under the text.
 
@@ -1647,7 +1650,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **When to use it.** Round every page: the signed-in frame with navigation, and the plain frame for the pages before sign-in.
 
-**Anatomy.** Skip link. Offline strip, only when offline. Navigation: company row with the navigation toggle, main items, a Settings group, account button. Main column: page header (breadcrumb or back link, title, up to three actions), optional toolbar, banner slot, page content. On a phone: page header, content, phone tab bar. Signed out: no navigation. From `breakpoint-grid` of the frame's own width, the day panel on the start side and the form bare on the page beside it; below that, a band on top and the form under it (decision 57).
+**Anatomy.** Skip link. Offline strip, only when offline. Navigation: company row with the navigation toggle, main items, a Settings group, account button. Main column: page header (breadcrumb or back link, title, up to three actions), optional toolbar, banner slot, page content. On a phone: page header, content, phone tab bar. Signed out: no navigation. From `breakpoint-grid` of the frame's own width, the day panel on the start side and the form bare on the page beside it; below that, the form alone. One other way in, when the card has one, sits in the top end corner (decisions 57 and 61).
 
 ```
 [ Offline strip, only when offline, full width                         ]
@@ -1664,7 +1667,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 |---|---|---|---|
 | Staff | Owner, admin, manager | Frame in Release 0, items arrive with their features in Release 1 | Navigation lists only the places the role can open (epic 0.4). Owners, admins and managers who hold a position also get "My [shifts]" after [Schedule], which opens the worker's views (decision 32) |
 | Worker | Worker | Release 1, epic 1.10 | Three items: [Schedule], Inbox, Profile |
-| Signed out | Anyone not signed in | Release 0, epic 0.3 | No navigation. The sign-in, second step, sign-up, password reset and "Your account is ready" cards (PRD D34, R0-12, flow in the sign-in flow spec), invites, and errors before sign-in |
+| Signed out | Anyone not signed in | Release 0, epic 0.3 | No navigation. The sign-in, sign-up, code, password reset and "Your account is ready" cards (R0-12, decision 62, flow in the sign-in flow spec), invites, and errors before sign-in |
 | Client viewer | Client viewer | Release 4 | Not designed here. The client portal frame comes with its features (PRD 12.4) |
 | Platform admin | Platform super admin | Release 6 | Not designed here, nor the support-session banner (PRD 17) |
 
@@ -1687,10 +1690,12 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 | Toolbar | `size-layout-toolbar`. The page decides what it holds |
 | Content | `space-inset-page` at the sides and the bottom, nothing above. Forms, lists and reports stop at `size-layout-page-max`, from the same left edge as the page header. The schedule takes the full width |
 | Phone, worker | Page header as above, with `space-inset-page` sides. The tab bar's place is `size-layout-tab-bar` plus the safe area, and the content keeps that much space free at its foot |
-| Signed out, from `breakpoint-grid` | `color-surface-page`. Two columns, 2 parts to 3. The panel, on the start side: `color-surface-raised`, inset `space-inset-dialog`, a `border-width-hairline` line in `color-border-divider` on its end side, its parts `space-gap-section` apart: the top row, the day, the promise. The form sits bare on the page, centred in its column with `space-gap-region` round it: no surface, radius or shadow, `size-dialog-small` wide. It opens with its title, the page's level 1 heading, in `type-display-lg-semibold`, which decision 19 allows now the form is not in a card. An optional line sits under it, `space-gap-close` below, in `type-body-md-regular` and `color-text-secondary`. Everything after the title, and the line, stops at `size-dialog-small` less `space-gap-region` twice (320), from the same start edge; only the title runs to 400. An email address in the line can break after its "@" or after a hyphen: it is written with a `<wbr>` after the "@", and `overflow-wrap: anywhere` breaks inside a part only when that part is still too wide. Then `space-gap-section` to the first banner, field or button. A banner has `space-gap-section` after it too. Fields sit `space-gap-form` apart, measured from one field's help or message line to the next label, and the last field has `space-gap-section` before the main button. Then `space-gap-group` to the optional second group: its heading in `type-body-md-semibold`, the help line `space-gap-close` below in `type-body-md-regular` and `color-text-secondary`, the secondary button `space-gap-related` below that, and the status line `space-gap-field` under the button, looking as Button's reason line. Then `space-gap-group` to the links, standalone and stacked with no gap, and `space-gap-group` to the optional quiet line: a lead-in in `type-body-md-regular` and `color-text-secondary` with one inline link. A second quiet line sits `space-gap-close` below the first, so the two read as one group. The sign-in flow spec draws it (section 4.1) |
-| Signed out, below `breakpoint-grid` | The band on top, `color-surface-raised`, inset `space-gap-related` by `space-inset-page`, with a `border-width-hairline` line in `color-border-divider` along its bottom: the top row, then the strip `space-gap-related` below. The form sits `space-inset-page` under the band, full width less `space-inset-page` on each side, up to `size-dialog-small` and centred, so the fields stay above the on-screen keyboard (decision 44). Its title is `type-heading-lg-semibold`. The rest is as from `breakpoint-grid`, at full width. On a card with a field, except the first step's email card, the band drops its strip (`compact`), so the fields, and on a one-field card the main button, stay above the keyboard. On a card with two fields, on a code step and after an error, the main button may sit under the keyboard line (decision 44, accepted 20 Dec 2026) |
-| Signed out, the day | The top row: the product's mark in `type-body-md-medium` at the start, the device's local time at the end in `type-body-sm-regular`, `color-text-secondary` and tabular figures, as "Sun 20 Dec, 19:04" in en-GB, changing on the minute. In the panel, the day fills the space left: hours 00:00 to 24:00 every 3 hours down the start side in `type-caption-md-regular`, each with a `border-width-hairline` line in `color-border-divider`; three lanes of sample shifts, each on its position's background colour with a hairline ring of its dot colour at 16%, `radius-shift`, and its times in `type-caption-md-medium` in its text colour; and a now line, `border-width-hairline` in `color-border-selected`, with a dot at its start and the time at its end in `type-caption-md-semibold` and `color-text-selected`. The shifts are fixed decoration, the same for everyone, in five position colours (teal, petrol, violet, magenta, brown), with no names and none of the renameable terms. In the band's strip the same day runs sideways: each shift a bar `space-gap-tight` high in its dot colour, `radius-coverage-bar`, and the now line a `border-width-selected` mark. Under the day in the panel, the promise in `type-heading-lg-semibold`, at most 18 characters a line |
-| Signed out, the error before sign-in | `plain`: no panel and no band. The form column alone, `space-gap-region` from the top || Skip link | Hidden until it has focus. Then a small secondary button, `space-gap-close` from the top and start edges, at `z-skip-link` |
+| Signed out, from `breakpoint-grid` | `color-surface-signed-out`. Two columns, 2 parts to 3. The panel, on the start side: `color-surface-signed-out-panel`, inset `space-inset-dialog`, a `border-width-hairline` line in `color-border-signed-out-panel` on its end side, its parts `space-gap-section` apart: the top row, the day, the promise. The form sits bare on the page, in the middle of its column across and down, with at least `space-gap-region` round it: no surface, radius or shadow, `size-dialog-small` less `space-gap-section` twice (352) wide. Its place is worked out when the card opens and when the height that can be seen changes, then held, so a message that arrives later pushes down and nothing a person is reading moves up (decision 61). It opens with its title, the page's level 1 heading, in `type-display-lg-semibold`, which decision 19 allows now the form is not in a card. An optional line sits under it, `space-gap-close` below, in `type-body-md-regular` and `color-text-secondary`. Only the title runs past the column, to `size-dialog-small` (400), from the same start edge. An email address in the line stays in one piece, moving to the next line when it doesn't fit. One over 40 characters would cost a phone a line and push the code boxes under the keyboard, so it breaks after its "@" or after a hyphen: it is written with a `<wbr>` after the "@", and `overflow-wrap: anywhere` breaks inside a part only when that part is still too wide. Lines and messages wrap so none ends on one stray word (`text-wrap`). Then `space-gap-section` to the first banner, field or button. A banner has `space-gap-section` after it too. Fields sit `space-gap-form` apart, measured from one field's help or message line to the next label, and the last field has `space-gap-section` before the main button. A link about a field, such as "Forgot your password?", sits `space-gap-field` under it, standalone, with the same `space-gap-section` before the button, measured from its words. Then `space-gap-group` to the links, standalone and stacked with no gap, and `space-gap-group` to the optional quiet line: a lead-in in `type-body-md-regular` and `color-text-secondary` with one inline link, or one inline button (section 1, Inline) when it does something, such as "Didn't get it? Check your spam folder. Send a new code". The link or button wraps as one piece, so its label is never split across lines. A status line for that button sits `space-gap-field` under the quiet line, looking as Button's reason line. A second quiet line sits `space-gap-close` below the first, so the two read as one group. An email address in a line is set in `type-body-md-medium` and `color-text-primary`, so the person can check it at a glance. The sign-in flow spec draws it (section 4.1) |
+| Signed out, below `breakpoint-grid` | No panel and nothing on top. The form alone, in the middle of what can be seen, full width less `space-inset-page` on each side, up to `size-dialog-small`. When a keyboard takes part of the height, the form moves to the middle of what is left over `duration-card-change`, or to the top when it doesn't fit, so every field stays above the keyboard (decision 44). Its title is `type-heading-lg-semibold`. The rest is as from `breakpoint-grid`, at full width |
+| Signed out, the corner | One line at most, in the top end corner: a lead-in in `type-body-md-regular` and `color-text-secondary` with one link, to signing up or signing in. The link is `type-body-md-medium` with no underline at rest and one on hover and focus: the weight is its second cue beside the colour (WCAG 1.4.1). From `breakpoint-grid` it is level with the panel's top row, `space-inset-dialog` from the edges; below, `space-inset-page` from the side, in a row `size-control-target-min` high, `space-gap-close` from the top. The link's target is `size-control-target-min` high at both. It wraps, balanced, when it doesn't fit (two lines at 320), and the form never starts closer than `space-gap-tight` under its row. In the page it comes before the form. When the next card has the same line it stays put; a different one fades in once the old one has gone (decision 61) |
+| Signed out, the day | The top row: the product's mark in `type-body-md-medium` at the start, the device's local time at the end in `type-body-sm-regular`, `color-text-secondary` and tabular figures, as "Sun 20 Dec, 19:04" in en-GB, changing on the minute. The day fills the space left: hours 00:00 to 24:00 every 3 hours down the start side in `type-caption-md-regular`, each with a `border-width-hairline` line in `color-border-divider`; three lanes of sample shifts, each on its position's background colour with a hairline ring of its dot colour at 16%, `radius-shift`, and its times in `type-caption-md-medium` in its text colour; and a now line, `border-width-hairline` in `color-border-selected`, with a dot at its start and the time at its end in `type-caption-md-semibold` and `color-text-selected`. The shifts are fixed decoration, the same for everyone, in five position colours (teal, petrol, violet, magenta, brown), with no names and none of the renameable terms. Under the day, the promise in `type-heading-lg-semibold`, at most 18 characters a line |
+| Signed out, the error before sign-in | `plain`: no panel. The form column alone, in the middle |
+| Skip link | Hidden until it has focus. Then a small secondary button, `space-gap-close` from the top and start edges, at `z-skip-link` |
 | Layers | Navigation `z-nav`, page header `z-page-header`. Panels, dialogs, menus and toasts keep their own |
 
 **States.**
@@ -1726,8 +1731,9 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 - No product name or logo appears anywhere yet, because the product has none (overview.md).
 - The page's `<html>` carries `lang` from the person's language setting (PRD 18.7), `en-GB` until there are others, so screen readers pick the right voice and browsers spell-check and hyphenate in British English.
 - The viewport tag is `width=device-width, initial-scale=1`, never with `maximum-scale` or `user-scalable=no`, so people can always zoom.
-- Every signed-out card has a title that names its step, and the document title is that title alone, except SI-1: its heading asks "What’s your email?" and its document title stays "Sign in" (`auth.start.title`). Focus goes to the title when a card opens, except on a card whose one task is the emailed code (SI-2 and SI-4 in the flow spec), where it goes straight to the code box: it is the only thing to do there, and phones offer the number pad, and the code where they can, once the box has focus (section 39).
-- On a signed-out card, a field's own error sits under the field. A message about the whole card (a 401 on email and password, too many tries, a request that didn't go through, signed out, password changed) is one Banner under the card's line, above the fields, with no stripe on its leading edge. The most serious shows; there is never more than one.
+- Every signed-out card has a title that names its step, and the document title is that title alone. Focus goes to the title when a card opens, except on a card whose one task is the emailed code (SI-2, SU-2 and PW-2 in the flow spec), where it goes straight to the code box: it is the only thing to do there, and phones offer the number pad, and the code where they can, once the box has focus (section 39).
+- One signed-out card gives way to the next over `duration-card-change`, and the frame stays. Going on, the new card arrives from the end side; going back, from the start side, each by `motion-offset-card`. The title, the full-width button and an email field that both cards have slide to their new place, so the eye keeps them; everything else fades in. Focus moves at once, and the next card takes typing and clicks from its first frame. With reduced motion the card only fades (decision 60).
+- On a signed-out card, a field's own error sits under the field. A message about the whole card (a 401 on email and password, too many tries, a request that didn't go through, signed out, password changed) is one Banner under the card's line, above the fields, with no stripe on its leading edge. The most serious shows; there is never more than one. The one exception is "Send a new code": when it fails, the line under that button says so (section 39).
 - The main button stays in the card under its fields on a phone too. It doesn't move to a bar at the foot of the screen (Button, Phone), because the keyboard would cover the bar and each card holds one short task (decision 44).
 - No "Keep me signed in" box, and no copy that promises how long a session lasts: session lengths are open (PRD 18.1 NFR-SEC-04).
 - Signed-out pages don't load analytics (R0-28 AC6) and send no referrer (`Referrer-Policy: no-referrer`, as R0-13 AC7 sets for the API). A code or a token never sits in an address a person might share: a link's token is taken out of the address bar as soon as the page opens.
@@ -1745,12 +1751,12 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 - Staff navigation for an admin: "[Schedule]", "[Workers]", "[Sites]", "Licences", "Inbox", then "Settings". Worker: "[Schedule]", "Inbox", "Profile".
 - Account menu: "Niamh Kelly", "niamh.kelly@harbourgate.example", "Harbour Guard Security", then "Your account", "Sign out".
 - Sign-in page after the system signed someone out: info Banner "You were signed out. Sign in again to carry on."
-- Signed-out card titles: "What’s your email?", with the line "We’ll send you a sign-in code." and the document title "Sign in". "Check your email", with the line "To keep your account safe, we've sent a 6-digit code to niamh.kelly@harbourgate.example." "Sign in with your password". "Create your account". "Reset your password". "Choose a new password". "Your account is ready". Every string, with its key, is in the flow spec, section 12.
+- Signed-out card titles: "Sign in". "Check your email", with the line "We've sent a code to niamh.kelly@harbourgate.example to check it's you." "Create your account". "Reset your password". "Choose a new password". "Your account is ready". Every string, with its key, is in the flow spec, section 12.
 - Document title: "Docklands Main Gate, Harbour Guard Security".
 
 **Builds on.** Our own CSS grid and a size container for the signed-out frame, holding the position colours from Position tag (section 13), Navigation item, Icon button, Tooltip, Menu, the Person avatar, Skeleton, Banner, Breadcrumb and back link, and Offline strip. No new library.
 
-**API.** Compound: `<AppShell.Root variant="staff | worker | signedOut" navOpen defaultNavOpen onNavOpenChange(open)>`, and for `signedOut`, `plain` (the error before sign-in: no panel, no band) and `compact` (a card with a field, except the first step's: no strip in the band), with `<AppShell.Nav>`, `<AppShell.Header title actions breadcrumb>`, `<AppShell.Toolbar>`, `<AppShell.Banners>`, `<AppShell.Content>` and `<AppShell.TabBar>`. The skip link and the offline strip are built in.
+**API.** Compound: `<AppShell.Root variant="staff | worker | signedOut" navOpen defaultNavOpen onNavOpenChange(open)>`, and for `signedOut`, `plain` (the error before sign-in: no panel) and `corner` (the one other way in), with `<AppShell.Nav>`, `<AppShell.Header title actions breadcrumb>`, `<AppShell.Toolbar>`, `<AppShell.Banners>`, `<AppShell.Content>` and `<AppShell.TabBar>`. The skip link and the offline strip are built in.
 
 ## 37. Breadcrumb and back link
 
@@ -1859,20 +1865,21 @@ One look, so there are no variants in code. With form is a content choice. The s
 
 ## 39. One-time code field
 
-**Purpose and release.** Takes the 6-digit code emailed in MSG-03, to sign in with a code alone or as the second step after a password. Release 0, epic 0.3, ACC-04, PRD D34, PRD 5.1, PRD 18.1 NFR-SEC-03 and NFR-SEC-05, R0-10, R0-11 and R0-12. The screens it sits on are in the sign-in flow spec. The code from an authenticator app and backup codes are not designed: the app is removed (PRD D35, 20 December 2026).
+**Purpose and release.** Takes a 6-digit code from an email: after a right password on a device the product doesn't know, to finish signing up, and to choose a new password (decision 62, waiting for both founders). Release 0, epic 0.3, ACC-04, PRD D34, PRD 5.1, PRD 18.1 NFR-SEC-03 and NFR-SEC-05, R0-10, R0-11 and R0-12. The screens it sits on are in the sign-in flow spec. The code from an authenticator app and backup codes are not designed: the app is removed (PRD D35, 20 December 2026).
 
-**When to use it.** Only for the 6-digit code emailed in MSG-03. Other numbers and codes, such as a company code, go in a Text field.
+**When to use it.** Only for the 6-digit codes in MSG-03 and the sign-up and password reset emails (section 45). Other numbers and codes, such as a company code, go in a Text field.
 
-**Anatomy.** Label, six boxes in two groups of three, help line and message line (decision 56). One real input lies over the boxes and holds the whole code, so it types, pastes and autofills as one field. On a sign-in card it sits under the card's title and a line that names the address (section 36). Under the card's main button, a group headed "Didn't get it?" holds "Send a new code" and a status line, as the flow spec sets out in its section 4.1.
+**Anatomy.** Label, six boxes in two groups of three, help line and message line (decision 56). One real input lies over the boxes and holds the whole code, so it types, pastes and autofills as one field. On a sign-in card it sits under the card's title and a line that names the address (section 36). Under the card's main button and its link, a quiet line says "Didn't get it? Check your spam folder." and ends in the inline button "Send a new code", with a status line under it, as the flow spec sets out in its section 4.1.
 
-**Variants.** One kind of code, used on two cards that differ only in their messages (Example copy):
+**Variants.** One kind of code, used on three cards that differ only in their words and in how much a failed code says (Example copy):
 
 | Variant | Where | Holds | Keyboard and autofill |
 |---|---|---|---|
-| Sign-in code | SI-2, after "Send code" | 6 digits, shown as two groups of three. Works for 10 minutes, once. A new code replaces the old one, and 5 wrong tries stop it working (R0-10 AC2) | `inputmode="numeric"`, `pattern="[0-9]*"`, `autocomplete="one-time-code"`, `name="code"`. Checked by itself when the 6th digit arrives, as Behaviour sets out (decision 40) |
-| Second-step code | SI-4, after a right password (R0-11 AC1) | The same. A code issued for one purpose is refused for the other (R0-10 AC3) | The same |
+| Sign-in code | SI-2, after a right password on a device the product doesn't know (MSG-03) | 6 digits, shown as two groups of three. Works for 10 minutes, once. A new code replaces the old one, and 5 wrong tries stop it working (R0-10 AC2) | `inputmode="numeric"`, `pattern="[0-9]*"`, `autocomplete="one-time-code"`, `name="code"`. Checked by itself when the 6th digit arrives, as Behaviour sets out (decision 40) |
+| Sign-up code | SU-2, after "Create account" | The same. A code issued for one purpose is refused for the others (R0-10 AC3) | The same |
+| Password reset code | PW-2, after "Send code" | The same | The same |
 
-**Sizes.** Each box is square, `size-control-default` high and wide (40; 44 on touch), with `radius-control` corners and Text field's outline and fill. Boxes sit `space-gap-close` apart and the two groups `space-gap-group` apart, so the row is 288 wide (312 on touch) and starts at the column's start edge. Where the column is narrower, as on a 360 phone (288), the boxes narrow evenly and keep their height. Digits `type-heading-md-medium` (20), centred, tabular. The caret is a 1 px line as tall as a digit. Label, help and message as Form field.
+**Sizes.** The row fills its column, so the boxes share both edges with the fields and the button (decision 60). Boxes sit `space-gap-close` apart and the two groups `space-gap-group` apart, and the boxes share what is left: about 51 in the 352 column of a signed-out card. Each is square, never lower than `size-control-default` (40; 44 on touch) and never taller than 52, with `radius-control` corners and Text field's outline and fill. So on a 320 phone they are 40 wide and 44 high. Digits `type-heading-lg-medium` (24), centred, tabular. The caret is a 1 px line as tall as a digit. Label, help and message as Form field.
 
 **States.**
 
@@ -1881,13 +1888,15 @@ One look, so there are no variants in code. With form is a content choice. The s
 | Default, empty | Six empty boxes with Text field's outline. No dots, dashes or placeholder: the help line gives the format |
 | Hover | Every box's outline `color-field-border-hover`, because the whole row is one target |
 | Focus | The box that takes the next digit takes `color-field-border-active` and the ring: the first box while the whole code is selected, because the next digit replaces it, and the last once all 6 are in. The other boxes keep their outline. The caret shows in that box while it's empty |
-| Partly filled | The digits so far, one to a box, nothing checked yet |
-| Busy, checking | Every box read-only (`color-field-background-read-only`). The button is busy and shows the spinner, right under the boxes. Typing waits |
-| Wrong code | Every box takes the `border-width-error` outline in `color-field-border-error`. The message in `color-text-error` with icon `error`. The whole code is selected, and the filled boxes show it in `color-surface-selected`, so typing replaces it |
-| Code expired | Older than 10 minutes. On the second step it looks as Wrong code, with its own message. On the sign-in card it isn't told apart from a wrong code (Behaviour) |
-| Code stopped working | 5 wrong tries on this code (R0-10 AC2). Boxes and button disabled: `color-field-background-disabled`, `color-field-border-disabled`, digits `color-text-disabled`. The disabled outline wins over the error one. The message says the code has stopped working, and "Send a new code" becomes the card's primary button. A new code opens the boxes again at once, with no wait, unless asking for codes hits its own limit (the card's Banner) |
-| Too many requests | The server answers `429` with `Retry-After` (R0-10 AC4, R0-12 AC5), and the card's danger Banner gives how long and the clock time, never a countdown (decision 42). When too many codes were asked for, only "Send a new code" is disabled, pointing to the Banner: the boxes still work, because the last code may still be good. If checking codes is ever limited too (the flow spec's question 12), boxes and button are disabled as Code stopped working, the button points to the Banner, and the boxes open again at that time without a reload |
-| Sign-in timed out | Second step only: the step between password and code ran out of time. Boxes disabled, the message says so, and "Sign in again" links to the sign-in page |
+| Partly filled | The digits so far, one to a box, nothing checked yet. The outline that marks the next box moves on with each digit, at once |
+| Busy, checking | Started by the sixth digit or by the button, it looks the same (decision 63). The boxes stay where they are and turn read-only (`color-field-background-read-only`, over `duration-hover`), and the button shows its spinner and busy wording as Button does, after 300 ms. The last box keeps the focus and the ring. Typing waits |
+| Right code | All six boxes turn green where they stand, over `duration-hover`: `color-status-success-background-subtle`, outline `color-status-success-icon`, digits `color-status-success-text`. They stay so for `duration-code-right`, the button still busy. Then the next page |
+| Wrong code | All six boxes turn red at once, and nothing moves: the `border-width-error` outline in `color-field-border-error`, the first box's too, which has the focus and the ring. The message in `color-text-error` with icon `error`. The whole code is selected, so typing replaces it. The filled boxes keep `color-status-danger-background-subtle` with digits in `color-status-danger-text` instead of the selected fill, because the blue of a selection next to a red outline reads as two messages (decision 60) |
+| Code expired | Older than 10 minutes. Looks as Wrong code. SI-2 says it has expired; SU-2 and PW-2 don't tell it apart from a wrong code (Behaviour) |
+| Code stopped working | 5 wrong tries on this code (R0-10 AC2). Boxes disabled: `color-field-background-disabled`, `color-field-border-disabled`, digits `color-text-disabled`. The disabled outline wins over the error one. The message says the code has stopped working, the card's main button becomes "Send a new code" and takes the focus, and the quiet line with the inline one hides, so there is one way on. A new code opens the boxes again at once, with no wait, unless asking for codes hits its own limit (Too many requests) |
+| Too many requests | The server answers `429` with `Retry-After` (R0-10 AC4, R0-12 AC5), and the card says how long and the clock time, never a countdown (decision 42). When too many codes were asked for, it says so in the line under "Send a new code", as Code not sent, and only that button is disabled, pointing to the line: the boxes still work, because the last code may still be good. If checking codes is ever limited too (the flow spec's question 12), boxes and button are disabled as Code stopped working, the button points to the Banner, and the boxes open again at that time without a reload |
+| Code not sent | "Send a new code" didn't go through. The line under it says so, `type-caption-md-regular` in `color-text-error` with icon `error` (`.ws-reason--error`). Nothing above the button moves, and the last code still works (decision 64). When the main button is "Send a new code", the line goes under that one |
+| Sign-in timed out | SI-2 only: the step between password and code ran out of time. Boxes disabled, the message says so, and "Sign in again" links to the sign-in page |
 | Check failed | The server didn't answer. The code stays, the message asks to try again, and the button works |
 | Offline | The field still takes typing, and no code starts a check by itself. The button is disabled, and the message says you're offline and to enter the code once back. That message is the button's reason, so nothing repeats under the button (Button) |
 | Loading | n/a. The field arrives with its page, and a code being checked is Busy, checking |
@@ -1898,44 +1907,52 @@ One look, so there are no variants in code. With form is a content choice. The s
 
 **Behaviour.**
 
-- Typing a digit fills the next box. Backspace empties the last one. Arrow keys move between boxes. Anything but a digit is ignored.
+- Nothing in the field moves (decision 63). A digit is in its box the moment it's typed, and a pasted or filled code all at once. Checking, right and wrong change colour only.
+- The line under the boxes always keeps at least the help line's room (`data-hold` on `.ws-field__msg`), and no message takes more lines than the help does, so nothing under the boxes moves when one replaces the other.
+- A check the sixth digit started is announced politely with the busy wording, because the focus is in the field and the button's new words aren't read out.
+- With reduced motion it all looks the same, because nothing here moves: the green stays for `duration-code-right` too.
+- Checking again after an error clears the error first, so the answer never lands on top of it. A press on the main button or on "Send a new code" leaves the focus in the field, so a phone's keyboard stays up and the card doesn't move.
+- An answer that comes before the button's spinner has shown keeps it from showing.
+- Backspace empties the last box. Arrow keys move between boxes. Anything but a digit is ignored.
 - A pasted or autofilled code fills the boxes at once. The field takes the first group of 6 digits in what was pasted, with one space or hyphen allowed between the third and fourth, so "123 456", "123-456" and the whole subject line "482913 is your {product} sign-in code" all work (decision 46). If there is no such group, nothing is entered.
 - The try limit is 5 (R0-10 AC2), so decision 35's first case holds: the code is checked as soon as the 6th digit arrives, typed, pasted or filled (decision 40). An automatic check of a wrong code counts as one try, the same as a press.
-  - Only when the code box is the form's only field. A form with another field, such as the email field shown after a reload lost the address, checks on the button or Enter.
+  - Only when the code box is the form's only field. A form with another field checks on the button or Enter.
   - The help line says beforehand what happens (WCAG 3.2.2), and the button stays for people who would rather press it.
-- Too many wrong codes ends one way (decision 41): the code stops working after 5 wrong tries, and the way on is a new code, at once. Asking for codes too often gets a `429`, and the card's Banner shows the wait from `Retry-After`. Neither counts down.
-- On the sign-in card, a wrong, expired, replaced or second-step code, and a code typed for an address with no account, all get the same message, so the card never says whether an account exists (R0-10 AC3, AC5, decision 43). After 5 wrong tries the code stops working for an address with no account too. On the second step the person has given the right password, so wrong and expired can each say so.
+- Too many wrong codes ends one way (decision 41): the code stops working after 5 wrong tries, and the way on is a new code, at once. Asking for codes too often gets a `429`, and the line under "Send a new code" gives the wait from `Retry-After`. Neither counts down.
+- On SU-2 and PW-2, a wrong, expired or replaced code, a code for another purpose, and a code typed for an address that was sent none all get the same message, so the card never says whether an account exists (R0-10 AC3, AC5, decision 43). After 5 wrong tries the code stops working there too, whether or not one was sent. On SI-2 the person has given the right password, so wrong and expired can each say so.
 - A new code replaces the old one: the boxes empty, the field keeps focus, and the status line says when the new code was sent and that only the newest works.
 - After a wrong code, focus stays in the field with the code selected.
 - The code is never stored, logged, sent to analytics or shown again (PRD 18.1 SEC-12, R0-10 AC8), and never goes in the page's address.
 - When a card whose one task is a code opens, focus goes straight to the code field, not to the card's title (section 36). The title is still the page's level 1 heading and its document title.
 - Autofill of emailed codes is patchy and not tested on devices yet: Safari can offer a code from Apple Mail, and Chrome can offer one from Gmail when the person has turned that on (flow spec section 11). The design works for typing and paste first, which is why the help line says the code is at the start of the email's subject.
-- Whenever the button is disabled, the message line or the card's Banner is its reason, and the button points to it.
+- Whenever a button is disabled, the field's message line, the line under the button or the card's Banner is its reason, and the button points to it.
 - The caret blinks once a second, as the browser's own does, and stays still with reduced motion.
 
 **Keyboard and screen reader.** One real input with a real `<label>`, so a screen reader hears one field and the code as one value, never six fields. Help and message are linked with `aria-describedby`, and an error sets `aria-invalid="true"`. Messages arrive in a polite live region, as Form field. When the boxes open again after Too many requests, "You can try again now." is announced politely. input-otp's invisible input is the element a phone measures, so its text must compute to 16 px or more on touch: check it in the build.
 
-**Content limits.** Label 1 to 6 words. Help up to two lines. Messages up to two lines, never shortened. The code never wraps. The line under the card's title wraps, and a long email address can break after its "@" or after a hyphen (section 36).
+**Content limits.** Label 1 to 6 words. Help up to two lines. Messages up to two lines, never shortened. The code never wraps. The line under the card's title wraps, and an email address stays in one piece when it fits a line (section 36).
 
-**Phone.** The row fills the column: on a 360 phone the boxes are 44 high and about 40 wide. The number keypad opens on a tap anywhere on the row. 16 px text, so iOS doesn't zoom. iOS and Android offer the code from the keyboard where they can.
+**Phone.** The row fills the column: on a 360 phone the boxes are about 47 square. The number keypad opens on a tap anywhere on the row. 16 px text, so iOS doesn't zoom. iOS and Android offer the code from the keyboard where they can.
 
 **Example copy.** Every string, with its key, is in the flow spec, section 12. The wait follows decision 42.
 
-| Part | Sign-in code (SI-2) | Second step (SI-4) |
-|---|---|---|
-| Card title | Check your email | Check your email |
-| Line under the title | If niamh.kelly@harbourgate.example has an account, we've emailed it a 6-digit code. | To keep your account safe, we've sent a 6-digit code to niamh.kelly@harbourgate.example. |
-| Label | Code from the email | Code from the email |
-| Help | 6 digits, at the start of the email's subject. We check it once all 6 are in. | Same |
-| Wrong | That code didn't work. Use the code in the newest email, or send a new code. | That code didn't work. Use the code in the newest email. |
-| Expired | As Wrong | That code has expired. Codes work for 10 minutes. Send a new code. |
-| Stopped working | That code has stopped working after 5 wrong tries. Send a new code. | Same |
-| Too many codes asked for | Banner "You've asked for several codes", then "You can ask for a new code in 12 minutes, at 09:17." | Same |
-| Timed out | n/a | This sign-in timed out. Sign in again. |
-| Check failed | We couldn't check the code. Try again. | Same |
-| Offline | You're offline. Once you're back, enter the code again. | Same |
-| Button | Sign in. Busy: "Checking code" | Same |
-| New code sent | New code sent at 09:14. Only the newest code works. | Same |
+| Part | Signing in (SI-2) | Signing up (SU-2) | Forgotten password (PW-2) |
+|---|---|---|---|
+| Card title | Check your email | Same | Same |
+| Line under the title | We've sent a code to niamh.kelly@harbourgate.example to check it's you. | We've sent an email to niamh.kelly@harbourgate.example. Enter the code in it to finish signing up. | If niamh.kelly@harbourgate.example has an account, we've sent it a code. |
+| Label | Code from the email | Same | Same |
+| Help | It's at the start of the email's subject. We check it once all 6 are in. | Same | Same |
+| Quiet line | Didn't get it? Check your spam folder. Send a new code | Same | Same |
+| Wrong | That code didn't work. Use the code in the newest email. | That code didn't work. Use the newest code, or send a new one. | As SU-2 |
+| Expired | That code has expired. Send a new code. | As Wrong | As Wrong |
+| Stopped working | That code stopped working after 5 wrong tries. The button under it says "Send a new code" and has the focus | Same | Same |
+| Too many codes asked for | Under "Send a new code": You've asked for several codes. Ask again in 12 minutes, at 09:17. | Same | Same |
+| Code not sent | Under "Send a new code": That didn't go through. Check your connection, then try again. | Same | Same |
+| Timed out | This sign-in timed out. Sign in again. | n/a | n/a |
+| Check failed | We couldn't check the code. Try again. | Same | Same |
+| Offline | You're offline. Once you're back, enter the code again. | Same | Same |
+| Button | Sign in. Busy: "Checking code" | Finish signing up. Busy the same | Continue. Busy the same |
+| New code sent | New code sent at 09:14. Only the newest code works. | Same | Same |
 
 **Builds on.** input-otp, inside Base UI Field and our Form field. Each of its six slots is drawn as a box with Text field's outline, and the slot input-otp marks active takes the focus styles. Its invisible input lies over the whole row. Our paste rule runs in input-otp's paste handling. We add the boxes, the grouping and every state. Never six separate inputs: they break paste, autofill and the screen reader's single field.
 
@@ -1957,7 +1974,7 @@ One look, so there are no variants in code. With form is a content choice. The s
 | Whole page | The page's main content didn't load. The app shell, page header and filters stay | icon `error` in `color-status-danger-icon` |
 | With reference | Either of the above, after a second failure, or at once when the server reports a fault on its side. Adds the reference and "Copy reference" | As its base |
 | Offline, not loaded yet | A page never opened on this device, while offline | icon `wifi_off` in `color-icon-default` |
-| Before sign-in | The app can't load the session or the person's places, so it shows in the signed-out frame of the app shell, without the day panel or the band (`plain`): the person may already be signed in | icon `error` in `color-status-danger-icon` |
+| Before sign-in | The app can't load the session or the person's places, so it shows in the signed-out frame of the app shell, without the day panel (`plain`): the person may already be signed in | icon `error` in `color-status-danger-icon` |
 
 Not this component: an action that failed, such as a save or a publish, which is Toast, Banner danger, Dialog failed or Field check "Check failed". A record that is missing or not the person's to see, which is Not found. A place the role can't open, which is No permission.
 
@@ -2282,7 +2299,7 @@ Not designed here: phone app sessions, which arrive with the apps in Release 5 a
 
 ## 45. Email message
 
-**Purpose and release.** An email the product sends to one person, saying what happened or what to do, in a layout that every email client shows the same way. Release 0, epic 0.3, sent through the notification pipeline from epic 0.6: MSG-03, the sign-in code and the second-step code (PRD D34, R0-10 AC1, R0-11 AC1, NOTIFICATIONS.md), and the account emails R0-09 sends, which are to confirm an email address, to say an address already has an account, and to reset a password (PRD 21 A17, PRD 18.1 NFR-SEC-05). NOTIFICATIONS.md words none of those three, so their wording here is a proposal for the founders until it does. Release 1 builds the rest on this layout (PRD 11, and NOT-03 in the feature list).
+**Purpose and release.** An email the product sends to one person, saying what happened or what to do, in a layout that every email client shows the same way. Release 0, epic 0.3, sent through the notification pipeline from epic 0.6: MSG-03, the sign-in code (PRD D34, R0-10 AC1, NOTIFICATIONS.md), and the account emails around it: the sign-up code, the password reset code, and one that says an address already has an account (R0-09, PRD 21 A17, PRD 18.1 NFR-SEC-05). Sign-up and reset sent links until 21 December 2026, when the designer chose codes (decision 62, waiting for both founders). NOTIFICATIONS.md words none of those three, so their wording here is a proposal for the founders until it does. Release 1 builds the rest on this layout (PRD 11, and NOT-03 in the feature list).
 
 **When to use it.** For every email the product sends to one person, in a layout every email client shows the same way. What the app shows on screen uses Banner, Toast and the other components.
 
@@ -2308,8 +2325,8 @@ Plain-text version of all of it
 
 | Variant | Use | Parts | Release |
 |---|---|---|---|
-| Code | A code to type in on the page the person already has open. Nothing to press | First line, the code, safety line. No title, button or link line, because MSG-03 opens nothing (NOTIFICATIONS.md) | Release 0: MSG-03 |
-| Action | One thing to do, through one link | Title, text, button, link line, safety line | Release 0: reset your password, confirm your email address, you already have an account, and, only if the founders choose option A for owners and admins who ask for a code (the sign-in flow spec, section 8), use your password to sign in. All proposals. Release 1: invites (epic 1.4) |
+| Code | A code to type in on the page the person already has open. Nothing to press | First line, the code, safety line. No title, button or link line, because a code email opens nothing (NOTIFICATIONS.md, MSG-03) | Release 0: MSG-03, the sign-up code and the reset code |
+| Action | One thing to do, through one link | Title, text, button, link line, safety line | Release 0: you already have an account, a proposal. Release 1: invites (epic 1.4) |
 | Notice | Something that happened, with nothing to do unless it wasn't the person | Title, text, details, safety line. No button | None in Release 0: every candidate waits for an answer, under "Which emails" |
 | Company | About a company's [schedule], [sites] or [workers] | The company's name in the header, details, and a list of changes | Release 1, epics 1.8 and 1.12. Not designed here. The layout keeps room for the name, the details and a list |
 
@@ -2317,11 +2334,10 @@ Plain-text version of all of it
 
 | Email | Variant | Source | Release | Status |
 |---|---|---|---|---|
-| Sign-in code, and the second-step code after a password (MSG-03) | Code | NOTIFICATIONS.md MSG-03, R0-10 AC1, R0-11 AC1. Works 10 minutes, once | 0, epic 0.3 | Subject and first line word for word from NOTIFICATIONS.md. The rest is a proposal, below |
-| Confirm your email address | Action | R0-09 AC1, ACC-01: the link works once, for 24 hours | 0, epic 0.3 | Proposal below |
+| Sign-in code, after a right password on a new device (MSG-03) | Code | NOTIFICATIONS.md MSG-03, R0-10 AC1, R0-11 AC1. Works 10 minutes, once | 0, epic 0.3 | Subject and first line word for word from NOTIFICATIONS.md. The rest is a proposal, below |
+| Sign-up code | Code | R0-09 AC1, ACC-01, as a code under decision 62. Works 10 minutes, once | 0, epic 0.3 | Proposal below |
+| Password reset code | Code | PRD 21 A17, R0-09 AC5, as a code under decision 62. Works 10 minutes, once. PRD 18.1 NFR-SEC-05: rate limited | 0, epic 0.3 | Proposal below |
 | You already have an account | Action | R0-09 AC3, PRD 5.1: "An email already registered is offered sign-in" | 0, epic 0.3 | Proposal below |
-| Reset your password | Action | PRD 21 A17, R0-09 AC5: single use, 30 minutes. PRD 18.1 NFR-SEC-05: rate limited | 0, epic 0.3 | Written below. A proposal until NOTIFICATIONS.md words it |
-| Use your password to sign in | Action | Only with option A for owners and admins who ask for a code (the sign-in flow spec, section 8) | 0, only if the founders choose option A | Proposal below |
 | Your email address was changed, sent to the old address | Notice | PRD 21 A17, MSG-04 | Release 1, epic 1.1. Waits for both founders, on the proposed scope change of 14 December 2026 | Release 1 batch |
 | An admin reset your sign-in | Notice | R0-11, Out of scope: an admin reset, built with people management in Release 1. Also the proposed scope change of 14 December 2026 | Release 1, once both founders agree | Not designed |
 | Your password was changed, a new device signed in | Notice | Not in the PRD | None | On the Later line |
@@ -2358,9 +2374,7 @@ Plain-text version of all of it
 | Forced dark | Clients such as Gmail's phone apps and Outlook recolour it. It stays readable: all text is live text, the button is a solid block with a contrasting label, the card keeps its outline, and no meaning rests on colour alone. We send no dark version, because the product has none yet (design-system.md, Later list) |
 | Narrow screen | Below 600 px the column fills the screen less 16 at each side, the button fills the card's width where the client allows it, and the link line wraps anywhere |
 | Plain text | The plain-text version, which every email carries |
-| Link opened in time | The page it opens, such as "Choose a new password" |
 | Code expired, used or replaced | Never handled in the email. The code card says so (One-time code field) |
-| Link expired, used or replaced | Never handled in the email. The page it opens says the link doesn't work any more and offers a new one, in the same words for all three, so it never reveals which (Example copy) |
 | Not delivered | The pipeline retries without sending twice (PRD 18.4 NFR-INT-02). The page that asked for it says what to do if nothing arrives. Admins see delivery states from Release 1 (NOT-07) |
 | Hover, focus, pressed | The client draws these, if at all. We set none, because most clients strip them |
 | Loading, empty | n/a. An email arrives whole, and is only sent when it has something to say |
@@ -2371,11 +2385,12 @@ Plain-text version of all of it
 **Behaviour.**
 
 - One email per request (PRD 11). Asking again sends a new one.
-- Security: it never holds a password, a code that can be used again, or a link that signs anyone in. Whether the confirmation link signs the person in is open for the founders and engineering (flow spec, question 3); if it does, it works once, for 24 hours, and never skips a second step. The reset link only opens "Choose a new password". After saving, the person signs in as usual, with the second step where PRD D34 asks for it, and every other session ends (PRD 21 A17). The link works once, for 30 minutes (PRD 21 A17). It is long and random, sent only in this email and never logged (PRD 18.1 SEC-12).
-- MSG-03 is one email for the sign-in code and the second-step code. Its subject and first line are the same for both. Only the safety line changes with the purpose (Example copy), because a second-step code means someone has just used the password. It has no button and no link to sign in: the code is typed in (NOTIFICATIONS.md, Opens). The code never goes in a link.
+- Security: it never holds a password, a code that can be used again, or a link that signs anyone in. No account email carries a token: the one button there is, in "You already have an account", opens the plain sign-in page. Codes are never logged (PRD 18.1 SEC-12) and never go in a link.
+- A code is good for the step it was sent for and refused for the other two (R0-10 AC3), so the subject and first line say which it is: sign-in, sign-up or password reset. The three share a layout, and only those words, the safety line and the footer change. The code is typed in on the page the person already has open.
+- After a password reset every other session ends and every other device is forgotten (PRD 21 A17).
 - Signing up with an address that already has an account sends "You already have an account" to that address, and the page shows the same "Check your email" card as any sign-up, so it never shows which addresses have accounts (R0-09 AC3).
-- An address with no account gets no email. The page that asked says the same thing either way, so it never shows which addresses have accounts. From Release 1, an account that signs in only with Google or Microsoft gets the reset email as usual, and the link adds a password, so the person has a second way in. The email adds one line after its text: "You can also keep signing in with Google.", with "Microsoft" where that applies.
-- Time: sign-in emails give a length of time, "works for 30 minutes", never a clock time, because a login belongs to no site and so has no site time zone. Release 1 emails that name a [shift] give the site's time with its zone, as PRD 11 says.
+- An address with no account gets no email. The page that asked says the same thing either way, so it never shows which addresses have accounts. From Release 1, an account that signs in only with Google or Microsoft gets the reset email as usual, and choosing one adds a password, so the person has a second way in. The email adds one line after its text: "You can also keep signing in with Google.", with "Microsoft" where that applies.
+- Time: sign-in emails give a length of time, "expires in 10 minutes", never a clock time, because a login belongs to no site and so has no site time zone. Release 1 emails that name a [shift] give the site's time with its zone, as PRD 11 says.
 - Links are full https addresses on the product's own domain. No link shorteners and no click-tracking redirects, so the address in the link line is where it really goes.
 - Sender and header: the product's name, as text, read from one setting and never written into the templates. NOTIFICATIONS.md Email layout rule 1 sends account messages from "{product}". Its rule 3 puts the company's name in the header, but an account message belongs to no company, so the header here is the product's name: a proposal. The product has no name yet, so until the founders choose one, emails go only to the team. The From address is on the product's own domain. Replies go nowhere for now, and the footer says "Replies to this address aren't read." until there is a support inbox, when replies go there instead. Company emails in Release 1 put the company's name in the header, and their From line is decided with that batch.
 - The subject says what the email is for. Subjects never name absence reasons, time-off types or pay (PRD 21 A21).
@@ -2398,7 +2413,7 @@ Shared by every account email:
 | `email.common.linkLine` | If the button doesn't work, copy this link into your browser: |
 | `email.common.noReply` | Replies to this address aren't read. |
 
-MSG-03, the sign-in code and the second-step code (Code):
+MSG-03, the sign-in code (Code):
 
 | Part | Key | Copy |
 |---|---|---|
@@ -2406,11 +2421,10 @@ MSG-03, the sign-in code and the second-step code (Code):
 | Preview text | `email.msg03.preview` | It expires in 10 minutes. Never share it. The first line's own words, so the inbox line doesn't repeat the code |
 | First line | `email.msg03.firstLine` | {code} is your {product} sign-in code. It expires in 10 minutes. Never share it. From NOTIFICATIONS.md |
 | The code | | 482913 |
-| Safety line, sign-in code | `email.msg03.safetySignIn` | Didn't ask for a code? Someone may have typed your email address by mistake. You can ignore this email. |
-| Safety line, second step | `email.msg03.safetySecondStep` | Didn't just enter your password? Someone else may know it. Reset your password now. "Reset your password" links to the page that asks for a reset link, with no token in it. That changes MSG-03's Opens, so it waits for the founders (question 8) |
+| Safety line | `email.msg03.safety` | Didn't just enter your password? Someone else may know it. Reset your password now. "Reset your password" (`email.msg03.safetyLink`) links to the page that asks for a reset code, with no token in it. That changes MSG-03's Opens, so it waits for the founders (question 8) |
 | Footer | `email.msg03.footer` | You got this email because someone asked to sign in to {product} with this address. You can't turn these emails off, because they keep your account safe. Then `email.common.noReply` |
 
-Plain-text version, second step:
+Plain-text version:
 
 ```
 482913 is your {product} sign-in code. It expires in 10 minutes. Never share it.
@@ -2423,20 +2437,30 @@ https://app.example/password/forgot
 You got this email because someone asked to sign in to {product} with this address. You can't turn these emails off, because they keep your account safe. Replies to this address aren't read.
 ```
 
-The sign-in code's plain text is the same, with its own safety line and no link.
-
-Confirm your email address (Action):
+The sign-up code (Code):
 
 | Part | Key | Copy |
 |---|---|---|
-| Subject | `email.confirm.subject` | Confirm your email address for {product} |
-| Preview text | `email.confirm.preview` | Open the link within 24 hours to finish setting up your account. |
-| Title | `email.confirm.title` | Confirm your email address |
-| Text | `email.confirm.text` | You created a {product} account with margaret.hughes@meadowbrook.example. Confirm it's your address with the button below. The link works once, for 24 hours. |
-| Button | `email.confirm.button` | Confirm email address |
-| Link line | `email.common.linkLine` | Then the link, written out |
-| Safety line | `email.confirm.safety` | Didn't create an account? You can ignore this email. Nothing happens unless the link is opened. |
-| Footer | `email.confirm.footer` | You got this email because someone created a {product} account with this address. Then `email.common.noReply` |
+| Subject | `email.signUpCode.subject` | {code} is your {product} sign-up code |
+| Preview text | `email.signUpCode.preview` | It expires in 10 minutes. Never share it. |
+| First line | `email.signUpCode.firstLine` | {code} is your {product} sign-up code. It expires in 10 minutes. Never share it. |
+| The code | | 482913 |
+| Safety line | `email.signUpCode.safety` | Didn't create an account? You can ignore this email. Nothing happens unless the code is used. |
+| Footer | `email.signUpCode.footer` | You got this email because someone created a {product} account with this address. Then `email.common.noReply` |
+
+The password reset code (Code):
+
+| Part | Key | Copy |
+|---|---|---|
+| Subject | `email.resetCode.subject` | {code} is your {product} password reset code |
+| Preview text | `email.resetCode.preview` | It expires in 10 minutes. Never share it. |
+| First line | `email.resetCode.firstLine` | {code} is your {product} password reset code. It expires in 10 minutes. Never share it. |
+| The code | | 482913 |
+| Safety line | `email.resetCode.safety` | Didn't ask for this? You can ignore this email, and your password won't change. |
+| Line for an account with only Google or Microsoft, from Release 1 | `email.resetCode.providerLine` | You can also keep signing in with Google. The same with "Microsoft". It sits after the code, and only in that case |
+| Footer | `email.resetCode.footer` | You got this email because someone asked to reset the password for this account on the sign-in page. Then `email.common.noReply` |
+
+Their plain-text versions follow MSG-03's, with their own words and no link.
 
 You already have an account (Action):
 
@@ -2451,31 +2475,7 @@ You already have an account (Action):
 | Safety line | `email.registered.safety` | Wasn't you? You can ignore this email. Your account hasn't changed. |
 | Footer | `email.registered.footer` | You got this email because someone tried to create a {product} account with this address. Then `email.common.noReply` |
 
-Use your password to sign in (Action, only with option A for owners and admins who ask for a code):
-
-| Part | Key | Copy |
-|---|---|---|
-| Subject | `email.usePassword.subject` | Sign in to {product} with your password |
-| Preview text | `email.usePassword.preview` | Your account needs your password first, then a code. |
-| Title | `email.usePassword.title` | Sign in with your password |
-| Text | `email.usePassword.text` | Someone asked for a sign-in code for niamh.kelly@harbourgate.example. Your account needs your password first, then a code, to keep it safe, so we haven't sent a code. |
-| Button | `email.usePassword.button` | Sign in with your password. It opens the password card, with no address or token in the link |
-| Link line | `email.common.linkLine` | Then the link, written out |
-| Safety line | `email.usePassword.safety` | Didn't ask to sign in? You can ignore this email. Your account hasn't changed. |
-| Footer | `email.usePassword.footer` | You got this email because someone asked to sign in to {product} with this address. Then `email.common.noReply` |
-
-Plain-text versions of these three, the same words in the same order, with the button and the link line as one sentence and the link on its own line:
-
-```
-Confirm your email address
-
-You created a {product} account with margaret.hughes@meadowbrook.example. Confirm it's your address with this link. It works once, for 24 hours:
-https://app.example/email/confirm/example-only
-
-Didn't create an account? You can ignore this email. Nothing happens unless the link is opened.
-
-You got this email because someone created a {product} account with this address. Replies to this address aren't read.
-```
+Its plain-text version has the same words in the same order, with the button and the link line as one sentence and the link on its own line:
 
 ```
 You already have an account
@@ -2490,60 +2490,12 @@ Wasn't you? You can ignore this email. Your account hasn't changed.
 You got this email because someone tried to create a {product} account with this address. Replies to this address aren't read.
 ```
 
-```
-Sign in with your password
-
-Someone asked for a sign-in code for niamh.kelly@harbourgate.example. Your account needs your password first, then a code, to keep it safe, so we haven't sent a code.
-
-Use this link to sign in with your password:
-https://app.example/sign-in/password
-
-Didn't ask to sign in? You can ignore this email. Your account hasn't changed.
-
-You got this email because someone asked to sign in to {product} with this address. Replies to this address aren't read.
-```
-
-Reset your password (Action):
-
-| Part | Key | Copy |
-|---|---|---|
-| Subject | `email.reset.subject` | Reset your password |
-| Preview text | `email.reset.preview` | Use the link within 30 minutes to choose a new password. |
-| Title | `email.reset.title` | Reset your password |
-| Text | `email.reset.text` | We got a request to reset the password for the account that uses margaret.hughes@meadowbrook.example. Then, as a second paragraph: Choose a new password with the button below. The link works once, for 30 minutes. |
-| Button | `email.reset.button` | Choose a new password |
-| Link line | `email.common.linkLine` | Then https://app.example/password/new/example-only. Shortened for this example: a real link holds a long random token, so on a phone it breaks across lines |
-| Safety line | `email.reset.safety` | Didn't ask for this? You can ignore this email, and your password won't change. |
-| Line for an account with only Google or Microsoft, from Release 1 | `email.reset.providerLine` | You can also keep signing in with Google. The same with "Microsoft". It sits after the text, and only in that case |
-| Footer | `email.reset.footer` | You got this email because someone asked to reset the password for this account on the sign-in page. Then `email.common.noReply` |
-
-Plain-text version:
-
-```
-Reset your password
-
-We got a request to reset the password for the account that uses margaret.hughes@meadowbrook.example.
-
-Choose a new password with this link. It works once, for 30 minutes:
-https://app.example/password/new/example-only
-
-Didn't ask for this? You can ignore this email, and your password won't change.
-
-You got this email because someone asked to reset the password for this account on the sign-in page. Replies to this address aren't read.
-```
-
-The pages around these emails are the signed-out cards in the flow spec, with their keys in its section 12. For the reset email:
-
-| Page | Copy |
-|---|---|
-| After asking, whatever the address | Title "Check your email". Text "If an account uses ana@harbourgate.example, we've sent it a link to reset the password. The link works for 30 minutes. If nothing arrives in a few minutes, check your spam folder or ask again." |
-| A link that doesn't work | Title "This link doesn't work any more". Text "Reset links work once, for 30 minutes. Ask for a new one." Button "Ask for a new link" |
-| After saving the new password | The password sign-in card, with a success Banner: "Password changed. Every other device is signed out. Sign in with your new password." |
+The pages around these emails are the code cards in the flow spec (SI-2, SU-2 and PW-2), with their keys in its section 12.
 
 **Builds on.** Nothing in the web app. The product's email service renders and sends it through the notification pipeline (epic 0.6). That service must take layout tables with inline styles, send a plain-text part with every email, and send with open and click tracking off. Its template build reads the token files. No front-end library.
 
 ## Later
 
-Out of scope here, in Release 1 batches: the rest of the components the designer's research lists, such as the phone tab bar, company switcher, site switcher, period navigator, filter bar, date picker, bulk bar, publish summary, change row and shift editor, and the Release 1 emails on the Email message layout: invites (epic 1.4), schedule published or changed (1.8) and licence reminders (1.12). The email to confirm an email address is now Release 0, under R0-09 AC1, as a proposal in section 45. "Sign out of all other devices" is Release 1, epic 1.11, with the session list (section 44), because R0-12's Out of scope places it there. With sections 44 and 45, every component the designer's research marks for Release 0 has a spec here.
+Out of scope here, in Release 1 batches: the rest of the components the designer's research lists, such as the phone tab bar, company switcher, site switcher, period navigator, filter bar, date picker, bulk bar, publish summary, change row and shift editor, and the Release 1 emails on the Email message layout: invites (epic 1.4), schedule published or changed (1.8) and licence reminders (1.12). The sign-up code is Release 0, under R0-09 AC1, as a proposal in section 45. "Sign out of all other devices" is Release 1, epic 1.11, with the session list (section 44), because R0-12's Out of scope places it there. With sections 44 and 45, every component the designer's research marks for Release 0 has a spec here.
 
 Not in the PRD or the feature list, so not designed. Each needs both founders and a short written record before it is built: a typed-name confirmation for a delete that can't be undone and reaches many records, seen in Vercel's Geist on 19 December 2026; emails when a password is changed and when a new device signs in; admins seeing and ending another person's sessions; dark versions of the Google and Microsoft buttons, which wait for dark mode.
