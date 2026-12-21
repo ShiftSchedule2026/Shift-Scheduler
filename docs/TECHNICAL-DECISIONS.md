@@ -19,7 +19,7 @@ The rules below are repeated in CLAUDE.md at the root of the repository, which b
 | Web app | Next.js (React) | Widely used; Claude Code writes it well |
 | Mobile apps | React Native with Expo | One codebase for iOS and Android; offline storage and push built in |
 | Backend API | NestJS on Node | Fixed module structure keeps two agents' code consistent; serves web and mobile alike |
-| Shared types and validation | Zod | One schema checks data at every boundary and generates the shared types |
+| Shared types and validation | Zod | One schema checks data at every boundary, and generates the shared types and the OpenAPI document (`z.toJSONSchema`, no separate generator) |
 | Database | PostgreSQL on Neon, EU region | Free to start, pay per use after; moving plans is a billing change, not a migration |
 | Tenant isolation | Postgres row-level security | Each company's rows are kept apart by the database, not only by code |
 | Database access | Drizzle ORM | Typed queries and migrations in TypeScript |

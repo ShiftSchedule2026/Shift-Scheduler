@@ -82,7 +82,8 @@ Do not add a new dependency, vendor or framework without a ticket that says so.
     `docs/TECHNICAL-DECISIONS.md`.
 13. **Follow the API conventions.** Problem Details errors with a stable `code`,
     cursor paging, `version` on every editable record, `Idempotency-Key` on creating and
-    sending calls. See `docs/API-CONVENTIONS.md`.
+    sending calls. Every endpoint declares its schemas with `@Endpoint`. See
+    `docs/API-CONVENTIONS.md`.
 
 ## Working on a ticket
 
@@ -96,7 +97,7 @@ Do not add a new dependency, vendor or framework without a ticket that says so.
    places from `docs/TESTING.md`. A criterion without a test is not done.
 4. Run before opening the pull request: type check, lint, tests, and migrations applied
    to an empty database. From the repository root, after `pnpm install`:
-   - Build: `pnpm build`
+   - Build: `pnpm build` (also writes `apps/api/openapi.json`; commit it when it changes)
    - Type check: `pnpm typecheck`
    - Lint: `pnpm lint` (and `pnpm format:check` for Prettier)
    - Tests: `pnpm test`
