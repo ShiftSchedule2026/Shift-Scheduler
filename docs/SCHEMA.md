@@ -15,7 +15,7 @@ The schema is PostgreSQL, written in Drizzle in `packages/db`, with row-level se
 | Time | Instants are `timestamptz`, stored in UTC. Calendar days are `date`. Sites hold an IANA time zone (`Europe/Dublin`); shift times are converted at the edge, never stored as local time. |
 | States and kinds | `text` with a check constraint, mirrored by a Zod enum in `packages/contracts`. Not Postgres enum types, which cannot drop a value. |
 | Standard columns | `created_at`, `updated_at`, `created_by` (person id) on every table. `version integer` on records edited by more than one person, for conflict checks. |
-| Archiving | Records that other records point at (site, client, position, membership) are archived with `archived_at`, never deleted. Plain deletes are allowed only for drafts nobody has seen and for erasure requests. |
+| Archiving | Records that other records point at (site, client, position) are archived with `archived_at`, never deleted. A membership is deactivated with `deactivated_at` instead. Plain deletes are allowed only for drafts nobody has seen and for erasure requests. |
 | Effective dating | Contracts, staffing requirements and rule sets get a new row per change with `effective_from date`. Past rows are never edited. |
 | Settings | Small company settings live in `company.settings jsonb`, validated by a Zod schema. Anything that needs history, scope or its own permissions gets a table. |
 | Money | Integer minor units plus a currency code (`pay_rate_minor`, `currency`). Never floating point. |
@@ -39,7 +39,7 @@ The database itself keeps companies apart: a query that forgets its company filt
 | --- | --- | --- |
 | Company tables | Almost all: `site`, `shift`, `membership`, `audit_event` and the rest | Only rows of the company set for the request |
 | Login identity | `person`, `auth_session`, `auth_account`, `auth_verification` (Better Auth) | Only the sign-in module, as its own role `app_auth`, granted these tables alone. Holds no company data: a person's name, email and phone as a company knows them live on that company's `membership`. |
-| A person's own memberships | `membership` | Its company, as above, or the person themselves (`person_id = app.person_id`), so they can list their companies before choosing one |
+| A person's own memberships | `membership` | Its company, as above, or, while no company is set, the person themselves (`person_id = app.person_id`), read only, so they can list their companies before choosing one |
 | Invites being accepted | `invite` | Company rows as normal; accepting a link goes through one database function that checks the token and creates the membership |
 | Platform | `plan`, `platform_staff`, `support_access_grant`, `company_health` | Platform role only, through the `/platform` API. Staff work inside a company only through a granted, time-limited, audited support session (PRD section 17), using the same company policies |
 

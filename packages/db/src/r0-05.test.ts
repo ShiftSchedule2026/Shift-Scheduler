@@ -6,13 +6,13 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateDrizzleJson, generateMigration } from 'drizzle-kit/api';
 import { text } from 'drizzle-orm/pg-core';
-import { Client, type QueryResultRow } from 'pg';
+import type { Client } from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { addForceRls } from './force-rls.js';
 import { archivedAt, companyTable, newId, versionColumn } from './index.js';
 import { migrateDatabase } from './migrate.js';
+import { createTestDatabase, inDatabase, noDatabase, rows } from '../test/test-database.js';
 
-const adminUrl = process.env['DATABASE_ADMIN_URL'];
 const migrationsFolder = fileURLToPath(new URL('../migrations', import.meta.url));
 const builtMigrate = new URL('../dist/migrate.js', import.meta.url).href;
 
@@ -58,44 +58,19 @@ const sampleTable = companyTable('r0_05_sample', {
   archivedAt: archivedAt(),
 });
 
-// CI must have the database; a laptop without one skips these.
-describe.skipIf(!adminUrl && !process.env['CI'])('R0-05 database', () => {
-  const database = `r0_05_${randomUUID().slice(0, 8)}`;
-  const open: Client[] = [];
+describe.skipIf(noDatabase)('R0-05 database', () => {
+  let database: Awaited<ReturnType<typeof createTestDatabase>>;
   let env: Record<string, string>;
   let admin: Client;
   let owner: Client;
   let api: Client;
 
-  const inDatabase = (url: string | undefined, name: string) => {
-    const result = new URL(url ?? '');
-    result.pathname = `/${name}`;
-    return result.href;
-  };
-
-  async function connect(url: string | undefined): Promise<Client> {
-    const client = new Client({ connectionString: url });
-    await client.connect();
-    open.push(client);
-    return client;
-  }
-
-  async function rows<T extends QueryResultRow>(client: Client, sql: string): Promise<T[]> {
-    return (await client.query<T>(sql)).rows;
-  }
-
   beforeAll(async () => {
-    const server = await connect(adminUrl);
-    await server.query(`create database ${database}`);
-    env = Object.fromEntries(
-      ['DATABASE_ADMIN_URL', 'DATABASE_MIGRATE_URL', 'DATABASE_URL', 'DATABASE_AUTH_URL'].map(
-        (name) => [name, inDatabase(process.env[name], database)],
-      ),
-    );
-    await migrateDatabase(env);
-    admin = await connect(env['DATABASE_ADMIN_URL']);
-    owner = await connect(env['DATABASE_MIGRATE_URL']);
-    api = await connect(env['DATABASE_URL']);
+    database = await createTestDatabase('r0_05');
+    env = database.env;
+    admin = await database.connect(env['DATABASE_ADMIN_URL']);
+    owner = await database.connect(env['DATABASE_MIGRATE_URL']);
+    api = await database.connect(env['DATABASE_URL']);
 
     // Drizzle Kit's own types for a snapshot need a zod it does not install.
     const before: unknown = generateDrizzleJson({});
@@ -105,12 +80,7 @@ describe.skipIf(!adminUrl && !process.env['CI'])('R0-05 database', () => {
     await owner.query('grant select, insert, update, delete on r0_05_sample to app_api');
   });
 
-  afterAll(async () => {
-    const [server, ...others] = open;
-    await Promise.all(others.map((client) => client.end()));
-    await server?.query(`drop database if exists ${database}`);
-    await server?.end();
-  });
+  afterAll(() => database.drop());
 
   /** Everything a migration could change, passwords included. */
   const snapshot = async () =>
@@ -208,10 +178,10 @@ describe.skipIf(!adminUrl && !process.env['CI'])('R0-05 database', () => {
   });
 
   it('R0-05.AC8 migrates as the owner Neon gives a project, who is not a superuser', async () => {
-    const [name, password] = [`${database}_neon`, randomUUID()];
-    const server = open[0];
-    await server?.query(`create role ${name} login createdb createrole password '${password}'`);
-    await server?.query(`create database ${name} owner ${name}`);
+    const [name, password] = [`${database.name}_neon`, randomUUID()];
+    const { server } = database;
+    await server.query(`create role ${name} login createdb createrole password '${password}'`);
+    await server.query(`create database ${name} owner ${name}`);
     try {
       const neon = Object.fromEntries(
         Object.entries(env).map(([key, url]) => [key, inDatabase(url, name)]),
@@ -221,8 +191,8 @@ describe.skipIf(!adminUrl && !process.env['CI'])('R0-05 database', () => {
       neonOwner.password = password;
       await migrateDatabase({ ...neon, DATABASE_ADMIN_URL: neonOwner.href });
     } finally {
-      await server?.query(`drop database ${name}`);
-      await server?.query(`drop role ${name}`);
+      await server.query(`drop database ${name}`);
+      await server.query(`drop role ${name}`);
     }
   });
 
@@ -303,6 +273,11 @@ describe.skipIf(!adminUrl && !process.env['CI'])('R0-05 database', () => {
     for (const client of [api, owner]) {
       await client.query('begin');
       await client.query("select set_config('app.company_id', $1, true)", [harbour]);
+      await client.query(
+        `insert into company (id, code, name, country, time_zone, locale, industry_preset, status, settings)
+         values ($1, 'K7QX3M', 'Harbour Guard Security', 'IE', 'Europe/Dublin', 'en-IE', 'security', 'active', '{}')`,
+        [harbour],
+      );
       await client.query(insert, [newId(), harbour, 'Docklands Main Gate']);
       expect(await rows(client, 'select name from r0_05_sample')).toEqual([
         { name: 'Docklands Main Gate' },
@@ -318,7 +293,7 @@ describe.skipIf(!adminUrl && !process.env['CI'])('R0-05 database', () => {
   });
 
   it('R0-05.AC9 the three addresses sign in as three different roles', async () => {
-    const auth = await connect(env['DATABASE_AUTH_URL']);
+    const auth = await database.connect(env['DATABASE_AUTH_URL']);
     const who = async (client: Client) =>
       (await rows<{ current_user: string }>(client, 'select current_user'))[0]?.current_user;
     expect([await who(api), await who(auth), await who(owner)]).toEqual([

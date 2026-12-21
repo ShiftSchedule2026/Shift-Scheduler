@@ -1,4 +1,5 @@
-import { integer, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { sql } from 'drizzle-orm';
+import { type AnyPgColumn, check, integer, timestamp, uuid } from 'drizzle-orm/pg-core';
 import { newId } from './id.js';
 
 /** Primary key, generated in the API so records can also be created offline. */
@@ -21,3 +22,7 @@ export const versionColumn = () => integer('version').notNull().default(1);
 
 /** For records others point at: archived, never deleted. */
 export const archivedAt = () => timestamp('archived_at', { withTimezone: true });
+
+/** Refuses a value that is not in the column's list, which comes from `@app/contracts`. */
+export const oneOf = (name: string, column: AnyPgColumn, values: readonly string[]) =>
+  check(name, sql`${column} in (${sql.raw(values.map((value) => `'${value}'`).join(', '))})`);

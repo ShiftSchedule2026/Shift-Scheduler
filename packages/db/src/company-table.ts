@@ -5,13 +5,14 @@ import {
   pgPolicy,
   pgTable,
   unique,
-  uuid,
 } from 'drizzle-orm/pg-core';
 import { createdAt, createdBy, id, updatedAt } from './columns.js';
+import { companyId } from './company.js';
+import { currentCompany } from './row-security.js';
 
 const standardColumns = () => ({
   id: id(),
-  companyId: uuid('company_id').notNull(),
+  companyId: companyId(),
   createdAt: createdAt(),
   updatedAt: updatedAt(),
   createdBy: createdBy(),
@@ -36,10 +37,7 @@ export function companyTable<
   const allColumns: Columns & StandardColumns = { ...columns, ...standardColumns() };
   return pgTable(name, allColumns, (table) => [
     unique().on(table.companyId, table.id),
-    // The setting is an empty string, not null, once a connection has served a company.
-    pgPolicy(`${name}_company`, {
-      using: sql`company_id = nullif(current_setting('app.company_id', true), '')::uuid`,
-    }),
+    pgPolicy(`${name}_company`, { using: sql`company_id = ${currentCompany}` }),
     ...constraints(table),
   ]);
 }
