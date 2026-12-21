@@ -227,7 +227,7 @@ Setup work outside the tickets. This list is the one place it lives; other docum
 | --- | --- | --- | --- |
 | [x] | Create a GitHub organisation, move the repo into it and turn on branch protection | Michael | Epic 0.1 |
 | [ ] | Open the Railway and Neon accounts in the EU region, and add the Railway key to GitHub's secrets | Michael | Ticket R0-03 |
-| [ ] | Decide which founder takes Lane A and which takes Lane B | Both founders | Before epic 0.2 starts |
+| [x] | Decide which founder takes Lane A and which takes Lane B: Lane A is `ShiftSchedule2026`, Lane B is `hermers` (GitHub accounts) | Both founders | Before epic 0.2 starts |
 | [ ] | Pick the product name | Both founders, Michael leads | Before the domain is bought |
 | [ ] | Buy the product domain and set up its DNS in Cloudflare | Michael | Before epic 0.6 |
 | [ ] | Verify the domain in Resend so email can be sent from it | Lane B builder | Epic 0.6 |
@@ -332,7 +332,7 @@ Decided on 11 December 2026: the target market is security contractors and resid
 - [x] Both founders agree the Release 1 cut of 47 features.
 - [x] Each founder gives 12 hours a week, 24 in total.
 - [ ] Name the design partner: a security contractor or care provider that will run a shadow rota on Release 1.
-- [ ] Lane A owns the core of scheduling, Lane B everything around it (decided). Track owners: design, the co-founder; compliance and go to market, Michael (decided). Still open: which founder takes which lane, on the Release 0 checklist.
+- [x] Lane A owns the core of scheduling, Lane B everything around it (decided). Track owners: design, the co-founder; compliance and go to market, Michael (decided). Which founder takes which lane is on the Release 0 checklist (decided).
 - [x] Confirm the working-time rules engine belongs in Release 2.
 - [ ] Sign the founders' agreement.
 - [ ] Draft the pilot agreement and data processing agreement before pilots sign, and decide then whether a lawyer reviews them.
