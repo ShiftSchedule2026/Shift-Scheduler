@@ -36,14 +36,14 @@ Rules that apply everywhere:
 
 | Topic | Rule |
 | --- | --- |
-| Field names | camelCase in JSON (`startsAt`, `workerProfileId`); the database stays snake\_case and the mapping lives in one layer |
+| Field names | camelCase in JSON (`startsAt`, `workerProfileId`); the database stays snake\_case and the mapping lives in one layer. That layer maps columns, not what is inside a JSON column, so keys in `company.settings` are camelCase in the database too. One exception: the label terms, below |
 | Instants | ISO 8601 in UTC with a `Z`: `2027-03-28T00:30:00Z`. The server never sends local times |
 | Time zone | Records tied to a place carry `timeZone` (`Europe/Dublin`); apps convert for display. Local wall-clock times appear only where the user typed them, such as template start times (`"07:00"`) |
 | Days | `YYYY-MM-DD`, for calendar days such as expiry dates and pay periods |
 | Ids | UUID strings. Readable codes come back as `code` for display only |
 | Money | Integer minor units with a currency: `{ "amountMinor": 1550, "currency": "EUR" }` |
 | Empty values | `null`, never an empty string or a missing key, for fields the record has |
-| Labels | The API returns stored values; apps apply the company's labels. Server-written text (emails, SMS, PDFs, exports) applies them itself |
+| Labels | The API returns stored values; apps apply the company's labels. Server-written text (emails, SMS, PDFs, exports) applies them itself. In `settings.labels` each key is a term, such as `open_shift`. A term is a name from a fixed list, like the state `past_due`, so it is spelled the same in the database, the API and the `{L:open_shift}` tokens of NOTIFICATIONS.md, and is never converted |
 | Single record | The record itself, no wrapper: `{ "id": "…", "code": "K7QX3M-SH-000482", … }` |
 | Lists | `{ "data": [ … ], "nextCursor": "…" }`. `nextCursor` is null on the last page |
 | Paging | Cursor-based: `?limit=50&cursor=…`. Default 50, maximum 200. No page numbers, which skip or repeat rows when the schedule changes underneath |
