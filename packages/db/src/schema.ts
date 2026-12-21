@@ -1,2 +1,4 @@
-// Every table Drizzle Kit generates migrations from. The first ones arrive with R0-06.
-export {};
+// Every table Drizzle Kit generates migrations from.
+export { company } from './company.js';
+export { companyCounter } from './company-counter.js';
+export { membership } from './membership.js';

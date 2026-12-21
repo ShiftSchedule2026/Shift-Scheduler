@@ -1,3 +1,22 @@
+export {
+  type AccessRole,
+  type CompanySettings,
+  type CompanyStatus,
+  type IndustryPreset,
+  type MembershipStatus,
+  type RecordPrefix,
+  accessRoleSchema,
+  accessRoles,
+  companySettingsSchema,
+  companyStatuses,
+  companyStatusSchema,
+  industryPresetSchema,
+  industryPresets,
+  membershipStatuses,
+  membershipStatusSchema,
+  recordPrefixes,
+  recordPrefixSchema,
+} from './company.js';
 export { type HealthResponse, healthResponseSchema } from './health.js';
 export {
   type Problem,
