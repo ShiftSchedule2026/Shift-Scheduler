@@ -80,7 +80,7 @@ Templates use two kinds of token: data tokens filled from the record, and label 
 | `{code}` | Six-digit sign-in code | 482913 |
 | `{link}` | Deep link, web link or short link to the screen | {domain}/s/Ab3dE7Gh |
 
-Label tokens are written `{L:term}`. Lower case gives the label in lower case, a capital first letter gives sentence case, and a final "s" gives the plural form. Words in capitals, such as WBS, are never lowered.
+Label tokens are written `{L:term}`. Lower case gives the label in lower case, a capital first letter raises the label's first letter and leaves the rest as the company typed it ("Wellbeing Specialist"), and a final "s" gives the plural form. Words in capitals, such as WBS, are never lowered.
 
 | Token | Harbour Guard | Meadowbrook Care |
 | --- | --- | --- |
@@ -92,7 +92,7 @@ Label tokens are written `{L:term}`. Lower case gives the label in lower case, a
 | `{L:clock_in}`, `{L:clock_out}` | book on, book off | sign in, sign out |
 | `{L:schedule}` | schedule | schedule |
 
-The other labels follow the same pattern: `{L:client}`, `{L:position}`, `{L:availability}`, `{L:time_off}`, `{L:coverage}`, `{L:contract}`. The clock-out labels and plurals shown here are the presets' expected values; Appendix B of the PRD lists only singulars and clock-in.
+The other labels follow the same pattern: `{L:client}`, `{L:position}`, `{L:availability}`, `{L:time_off}`, `{L:coverage}`, `{L:contract}`. The clock-out labels and plurals shown here are pending confirmation, as is their table in Appendix B of the PRD.
 
 ## Event catalogue
 
@@ -449,5 +449,5 @@ These apply across all messages; tests are named with these IDs. Each message's 
 - [ ] Collect then rank: how long managers get to confirm before the top pick is assigned automatically (MSG-13).
 - [ ] A daily digest of requests for managers, instead of one email each, for v1.1.
 - [ ] SMS sender name: the product name (proposed) or each company's name. Sender names can't receive replies, and some countries require them to be registered.
-- [ ] Preset values for clock-out and plural labels (book off, sign out, duties). PRD Appendix B lists only singulars and clock-in.
+- [ ] Confirm the preset values for clock-out and plural labels (book off, sign out, duties). R0-23 uses the values now in PRD Appendix B, marked as pending there.
 - [ ] US English for companies in the US, or UK English everywhere at launch.

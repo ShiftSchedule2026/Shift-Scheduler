@@ -1631,7 +1631,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Keyboard and screen reader.** Links in a `<nav>` named "Main". The current one has `aria-current="page"`. The count is part of the name: "Inbox, 3 unread". A "Skip to content" link comes first, at `z-skip-link`.
 
-**Content limits.** Labels wrap to two lines in the open version. The rail has only tooltips. The tab bar uses a label's short form if the plural is over 10 letters.
+**Content limits.** Labels wrap to two lines in the open version. The rail has only tooltips. The tab bar uses a label's short form if the plural is over 10 letters. The label renderer has no short form yet: the ticket that builds the tab bar adds it and decides what an empty one shows (R0-23).
 
 **Phone.** Tab bar for workers: [Schedule], Inbox, Profile. Managers need their own set, which depends on the open question about phones.
 
