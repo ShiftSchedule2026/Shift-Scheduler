@@ -1,12 +1,9 @@
 import { randomInt } from 'node:crypto';
 import { type RecordPrefix, recordPrefixes } from '@app/contracts';
 import { and, eq, sql } from 'drizzle-orm';
-import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { company } from './company.js';
+import type { Transaction } from './company-context.js';
 import { companyCounter } from './company-counter.js';
-
-/** An open transaction with the company already set. */
-export type Transaction = Parameters<Parameters<NodePgDatabase['transaction']>[0]>[0];
 
 /** No 0, O, 1, I or L, which people misread (PRD 4). */
 const codeAlphabet = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';

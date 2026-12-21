@@ -62,7 +62,7 @@ The longest chain is R0-01, R0-02, R0-05, R0-06, R0-07, R0-20, R0-21, R0-09, R0-
 
 ## Contracts to merge first
 
-These tickets publish an interface the other lane builds against (CLAUDE.md rule 3). Merge the signature, types or migration as its own small pull request before the implementation.
+These tickets publish an interface the other lane builds against (CLAUDE.md rule 3). Merge the signature, types or migration as its own small pull request before the implementation. Name its branch `contract-<short-name>`, without the ticket ID: CI demands a test for every criterion of a ticket named in the branch, and a contract has nothing to test yet. The ID goes in the commit and the pull request title.
 
 | Ticket | Contract | Used by |
 | --- | --- | --- |

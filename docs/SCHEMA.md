@@ -30,8 +30,9 @@ The database itself keeps companies apart: a query that forgets its company filt
 1. Each API request opens a transaction and sets `app.person_id` and `app.company_id` with `set_config(..., true)`, after checking the person has an active membership in that company.
 2. Every company table has `ENABLE` and `FORCE ROW LEVEL SECURITY` and one policy: `company_id = nullif(current_setting('app.company_id', true), '')::uuid`, for both reading and writing. If the setting is missing, the comparison is null and no rows match. `nullif` is needed because the setting turns into an empty string, not null, once a connection has served a company.
 3. The API connects as `app_api`, which does not own the tables, so the policies apply to it. Migrations run as `app_owner`.
-4. Background jobs carry `company_id` in their payload and set it before touching data. A job that covers every company, such as the nightly expiry scan, loops one company at a time.
-5. A CI test lists every table with a `company_id` column and fails if one lacks the policy or `FORCE`.
+4. Background jobs carry `company_id` in their payload and set it before touching data, with no person set. A job that covers every company, such as the nightly expiry scan, loops one company at a time.
+5. A call for the same company and person inside an open one joins its transaction, so a change and its audit entry or queued job commit together. A call for a different company or person inside an open one is refused.
+6. A CI test lists every table with a `company_id` column and fails if one lacks the policy or `FORCE`.
 
 ### Table kinds
 
