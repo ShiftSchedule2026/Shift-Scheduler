@@ -5,6 +5,8 @@ packages:
 # Refuse to install with a Node or pnpm version outside package.json "engines".
 engineStrict: true
 
-# Dependencies' install scripts stay off. esbuild (from drizzle-kit) works without its own.
+# Dependencies' install scripts stay off. esbuild (from drizzle-kit) works without its own, and
+# core-js (from posthog-js) only prints a message.
 allowBuilds:
   esbuild: false
+  core-js: false

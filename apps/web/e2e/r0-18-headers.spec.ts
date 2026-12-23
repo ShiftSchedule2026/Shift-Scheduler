@@ -14,7 +14,11 @@ test('R0-18.AC6 every page has the security headers', async ({ request }) => {
       }),
     );
     const scripts = policy.get('script-src') ?? [];
-    expect(scripts, path).toEqual(["'self'", expect.stringMatching(/^'nonce-[\w+/=]{40,}'$/)]);
+    expect(scripts, path).toEqual([
+      "'self'",
+      expect.stringMatching(/^'nonce-[\w+/=]{40,}'$/),
+      'https://eu-assets.i.posthog.com',
+    ]);
     nonces.add(scripts[1] ?? '');
     expect(policy.get('default-src'), path).toEqual(["'self'"]);
     expect(policy.get('frame-ancestors'), path).toEqual(["'none'"]);
