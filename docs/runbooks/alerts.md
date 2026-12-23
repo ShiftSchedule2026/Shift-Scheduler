@@ -87,8 +87,9 @@ organisation, with a verified email address. Never put an address or a phone num
    ones. PostHog's own alert for a new error cannot send email.
 
    Steps 5 and 6 were done on 23 December 2026, for the organisation's two members. **Test delivery**, in the alert,
-   emails everyone it notifies. It was used for our alerts that day, and whether both emails arrived is still to be
-   confirmed. It was not used for errors. The free plan allows 5 such alerts.
+   emails everyone it notifies, at the address of their PostHog account. It was used for our alerts that day: the email
+   reached the Lane A founder, and the other member still has to confirm. It was not used for errors. The free plan
+   allows 5 such alerts.
 
    A workflow could email each alert at once, with its text. It was not used, because the addresses have to be typed
    into it.
