@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { companySettingsSchema } from '@app/contracts';
-import { insertCompany, membership, newId, type WithCompany } from '../src/index.js';
+import { insertCompany, membership, messageLog, newId, type WithCompany } from '../src/index.js';
 
 const settings = companySettingsSchema.parse({ labels: {}, flags: {} });
 
@@ -43,6 +43,16 @@ export const person = (values: Partial<NewMembership> = {}): NewMembership => ({
   ...values,
 });
 
+/** An email from a company, or from none: one that belongs to a person. */
+export const sentEmail = (companyId: string | null) => ({
+  companyId,
+  channel: 'email' as const,
+  provider: 'resend',
+  providerMessageId: randomUUID(),
+  toAddress: 'chidi.okafor@example.com',
+  status: 'sent' as const,
+});
+
 /**
  * Harbour Guard and Meadowbrook, each with at least one row in every company table. A ticket
  * that adds a company table adds rows here: R0-07.AC1 fails until both companies have some.
@@ -61,6 +71,7 @@ export async function createTwoCompanies(withCompany: WithCompany): Promise<void
       }),
       person(chidiOkafor),
     ]);
+    await tx.insert(messageLog).values(sentEmail(harbourGuard.id));
   });
   await withCompany({ companyId: meadowbrookCare.id, personId: null }, async (tx) => {
     await insertCompany(tx, meadowbrookCare);
@@ -74,5 +85,6 @@ export async function createTwoCompanies(withCompany: WithCompany): Promise<void
       }),
       person({ companyId: meadowbrookCare.id, ...chidiOkafor }),
     ]);
+    await tx.insert(messageLog).values(sentEmail(meadowbrookCare.id));
   });
 }

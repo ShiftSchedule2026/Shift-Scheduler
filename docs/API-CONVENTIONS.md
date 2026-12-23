@@ -36,14 +36,14 @@ Rules that apply everywhere:
 
 | Topic | Rule |
 | --- | --- |
-| Field names | camelCase in JSON (`startsAt`, `workerProfileId`); the database stays snake\_case and the mapping lives in one layer |
+| Field names | camelCase in JSON (`startsAt`, `workerProfileId`); the database stays snake\_case and the mapping lives in one layer. That layer maps columns, not what is inside a JSON column, so keys in `company.settings` are camelCase in the database too. One exception: the label terms, below |
 | Instants | ISO 8601 in UTC with a `Z`: `2027-03-28T00:30:00Z`. The server never sends local times |
 | Time zone | Records tied to a place carry `timeZone` (`Europe/Dublin`); apps convert for display. Local wall-clock times appear only where the user typed them, such as template start times (`"07:00"`) |
 | Days | `YYYY-MM-DD`, for calendar days such as expiry dates and pay periods |
 | Ids | UUID strings. Readable codes come back as `code` for display only |
 | Money | Integer minor units with a currency: `{ "amountMinor": 1550, "currency": "EUR" }` |
 | Empty values | `null`, never an empty string or a missing key, for fields the record has |
-| Labels | The API returns stored values; apps apply the company's labels. Server-written text (emails, SMS, PDFs, exports) applies them itself |
+| Labels | The API returns stored values; apps apply the company's labels. Server-written text (emails, SMS, PDFs, exports) applies them itself. In `settings.labels` each key is a term, such as `open_shift`. A term is a name from a fixed list, like the state `past_due`, so it is spelled the same in the database, the API and the `{L:open_shift}` tokens of NOTIFICATIONS.md, and is never converted |
 | Single record | The record itself, no wrapper: `{ "id": "…", "code": "K7QX3M-SH-000482", … }` |
 | Lists | `{ "data": [ … ], "nextCursor": "…" }`. `nextCursor` is null on the last page |
 | Paging | Cursor-based: `?limit=50&cursor=…`. Default 50, maximum 200. No page numbers, which skip or repeat rows when the schedule changes underneath |
@@ -104,7 +104,18 @@ Phones drop signal, people double-tap, and two managers edit the same rota. Thes
 3. **Offline clock-ins.** The app creates each clock event's `id` itself (UUID version 7) and records `occurredAt` from the device. `POST /v1/clock-events` treats a repeated `id` as the same event, and the server adds `receivedAt`. What a late or out-of-order event means for the shift is decided by the PRD's attendance rules (section 9); the API only guarantees each event lands exactly once.
 4. **No half-done work.** One request is one database transaction. Emails, SMS, push, calendar updates and cover waves are written as jobs in the same transaction and sent after it commits, so a failed save never sends a message and a sent message always matches saved data.
 
-Rate limits follow PRD section 18: sign-in, sign-up, invites, password resets, SMS sends, exports and claims are limited per person and per IP address, and answer `429` with `Retry-After`.
+Rate limits follow PRD section 18. Every endpoint has a class, counted per person when signed in and per IP address otherwise, across all API instances. Over the limit, the answer is `429 rate_limited` with `Retry-After` in seconds.
+
+| Class | Calls allowed | For |
+| --- | --- | --- |
+| `auth` | 20 a minute | Sign-in, sign-up, password reset |
+| `sms` | 30 an hour | Anything that sends an SMS |
+| `invite` | 300 an hour | Sending and accepting invites |
+| `export` | 20 an hour | Exports |
+| `claim` | 20 a minute | Claiming shifts |
+| `default` | 300 a minute | Every endpoint that names no class |
+
+An endpoint names its class with `@RateLimit('export')`; the limits are in `apps/api/src/rate-limit/limits.ts`. Only `/health` has none. The IP address is read from the header `CLIENT_IP_HEADER` names, which must be one the hosting platform overwrites on every request.
 
 ## Mobile app versions
 

@@ -1,4 +1,5 @@
 import { subscribe } from 'node:diagnostics_channel';
+import type { CountHit } from '@app/db';
 import { afterEach } from 'vitest';
 import { RESPONSE_MISMATCH, type ResponseMismatch } from './http/response-check.js';
 
@@ -16,3 +17,6 @@ export function failOnMismatch(): void {
 }
 
 afterEach(failOnMismatch);
+
+/** A counter for tests that are not about rate limits, so they need no database. */
+export const neverLimited: CountHit = () => Promise.resolve({ hits: 1, secondsLeft: 1 });

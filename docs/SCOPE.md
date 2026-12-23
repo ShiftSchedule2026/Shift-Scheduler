@@ -226,15 +226,16 @@ Setup work outside the tickets. This list is the one place it lives; other docum
 | Done | Task | Owner | Needed by |
 | --- | --- | --- | --- |
 | [x] | Create a GitHub organisation, move the repo into it and turn on branch protection | Michael | Epic 0.1 |
-| [ ] | Open the Railway and Neon accounts in the EU region, and add the Railway key to GitHub's secrets | Michael | Ticket R0-03 |
+| [ ] | Open the Railway and Neon accounts in the EU region, and connect Railway to the GitHub repository | Michael | Ticket R0-03 |
 | [x] | Decide which founder takes Lane A and which takes Lane B: Lane A is `ShiftSchedule2026`, Lane B is `hermers` (GitHub accounts) | Both founders | Before epic 0.2 starts |
 | [ ] | Pick the product name | Both founders, Michael leads | Before the domain is bought |
 | [ ] | Buy the product domain and set up its DNS in Cloudflare | Michael | Before epic 0.6 |
-| [ ] | Verify the domain in Resend so email can be sent from it | Lane B builder | Epic 0.6 |
+| [ ] | Verify the domain in Resend so email can be sent from it, with open and click tracking off | Lane B builder | Epic 0.6 |
+| [ ] | Open the Brevo account, ask Brevo in writing whether our software may send work SMS to our customers' staff under one sender name, and register that name for the UK and Ireland (R0-21) | Both founders | Before the first real SMS, in Release 1 |
 | [ ] | Check Mapbox and Google Maps pricing and pick one | Lane A builder | Before Release 0 ends |
 | [ ] | Check Cloudflare R2 pricing | Lane A builder | Before Release 0 ends |
 | [ ] | Pick an uptime monitor and status page tool, free tier | Lane A builder | Epic 0.8 |
-| [ ] | Set up the PostHog project in the EU cloud | Lane B builder | Epic 0.9 |
+| [x] | Set up the PostHog project in the EU cloud | Lane B builder | Epic 0.9 |
 
 ### Release 1: Run a rota
 

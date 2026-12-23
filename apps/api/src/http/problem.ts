@@ -47,6 +47,8 @@ export function problemType(code: ProblemCode): string {
 export interface ApiProblemOptions {
   detail?: string;
   issues?: ProblemIssue[];
+  /** Sent as the `Retry-After` header. */
+  retryAfterSeconds?: number;
 }
 
 /** Throw this from any endpoint to answer with a Problem Details body. */

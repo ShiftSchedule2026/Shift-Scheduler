@@ -18,6 +18,7 @@ raise the conflict instead of guessing.
 - API conventions: URLs, errors, paging, retries, versions — `docs/API-CONVENTIONS.md`
 - Test plan: gates, suites, time cases, seed data — `docs/TESTING.md`
 - Notification spec: every message's trigger, channels, timing and exact wording — `docs/NOTIFICATIONS.md`
+- Environments: addresses, settings, how staging is set up — `docs/runbooks/environments.md`
 - The ticket itself: `docs/tickets/<ID>.md`
 
 ## Stack
@@ -26,15 +27,15 @@ TypeScript everywhere. pnpm workspaces + Turborepo.
 
 | Part | Tool |
 | --- | --- |
-| Web | Next.js (React) — `apps/web` |
+| Web | Next.js (React) — `apps/web`; components in `packages/ui`, styled with Tailwind CSS from the design tokens |
 | Mobile | React Native + Expo — `apps/mobile` (from Release 5) |
 | API and jobs | NestJS on Node — `apps/api`; jobs with pg-boss |
 | Contracts | Zod schemas and types — `packages/contracts` |
 | Database | PostgreSQL (Neon, EU), Drizzle ORM, row-level security — `packages/db` |
 | Sign-in | Better Auth (password or email code; emailed second step for owners and admins; no authenticator app; no SMS codes; SSO later) |
-| Vendors | `packages/vendors`: Resend (email), Plivo (SMS), Expo push, Cloudflare R2 (files), maps, Stripe |
+| Vendors | `packages/vendors`: Resend (email), Brevo (SMS), Expo push, Cloudflare R2 (files), maps, Stripe |
 | Analytics, flags, errors | PostHog (EU) |
-| Hosting | Railway (EU), backend in Docker |
+| Hosting | Railway (EU), API and web app in Docker |
 | Tests | Vitest; Playwright for web end-to-end |
 
 Do not add a new dependency, vendor or framework without a ticket that says so.
@@ -101,6 +102,7 @@ Do not add a new dependency, vendor or framework without a ticket that says so.
    - Type check: `pnpm typecheck`
    - Lint: `pnpm lint` (and `pnpm format:check` for Prettier)
    - Tests: `pnpm test`
+   - Browser tests, when `apps/web` or `packages/ui` changes: `pnpm test:e2e` (uses Chrome)
    - Migrations on an empty database: `pnpm db:migrate` (setup in `packages/db/README.md`)
 5. Pull request description: ticket ID, what changed, how each acceptance criterion is
    tested, anything proposed as a new ticket. A decision made along the way also updates the

@@ -2,6 +2,8 @@ import {
   companyStatuses,
   industryPresets,
   membershipStatuses,
+  messageLogChannels,
+  messageLogStatuses,
   accessRoles,
   recordPrefixes,
 } from '@app/contracts';
@@ -111,6 +113,8 @@ const stateColumns = {
   'company_counter.prefix': recordPrefixes,
   'membership.access_role': accessRoles,
   'membership.status': membershipStatuses,
+  'message_log.channel': messageLogChannels,
+  'message_log.status': messageLogStatuses,
 };
 
 const tables = Object.keys(expectedColumns) as (keyof typeof expectedColumns)[];
@@ -397,7 +401,8 @@ describe.skipIf(noDatabase)('R0-06 tenancy tables', () => {
       admin,
       `select conrelid::regclass || '.' || attname as column, pg_get_constraintdef(c.oid) as def
        from pg_constraint c join pg_attribute on attrelid = conrelid and attnum = any (conkey)
-       where contype = 'c' and pg_get_constraintdef(c.oid) like '%ANY (ARRAY[%'`,
+       where contype = 'c' and connamespace = 'public'::regnamespace
+         and pg_get_constraintdef(c.oid) like '%ANY (ARRAY[%'`,
     );
     const inDatabase = Object.fromEntries(
       found.map(({ column, def }) => [

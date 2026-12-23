@@ -31,8 +31,18 @@ export {
   recordPrefixes,
   recordPrefixSchema,
 } from './company.js';
+export {
+  type EventName,
+  type EventPerson,
+  type EventProperties,
+  eventPersonSchema,
+  eventProperties,
+  events,
+  isPersonalField,
+} from './events.js';
 export { type HealthResponse, healthResponseSchema } from './health.js';
 export { type LabelForm, label, labelPresets, saveLabelsSchema } from './labels.js';
+export { messageLogChannels, messageLogStatuses } from './message-log.js';
 export {
   type Problem,
   type ProblemCode,
@@ -42,6 +52,7 @@ export {
   problemIssueSchema,
   problemSchema,
 } from './problem.js';
+export { REDACTED, redact, scrubText } from './redact.js';
 export {
   type DayInput,
   type HourCycle,
