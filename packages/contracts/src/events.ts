@@ -1,9 +1,14 @@
 import { z } from 'zod';
 import { idSchema } from './common.js';
 
-/** Words that name personal data. An event has no field with one of them (R0-28.AC3). */
 const personalWord = /name|email|phone|address|reason|note/;
-const wordsOf = (field: string) => field.split(/(?=[A-Z])|[_-]/).map((word) => word.toLowerCase());
+
+/**
+ * Whether a field is named like personal data. No product event (R0-28.AC3) and no background
+ * job's payload (R0-20.AC7) has one.
+ */
+export const isPersonalField = (field: string): boolean =>
+  field.split(/(?=[A-Z])|[_-]/).some((word) => personalWord.test(word.toLowerCase()));
 
 const looksLikeEmail = (value: string) => /[^\s@]@[^\s@]/.test(value);
 /** Seven digits or more, once the spaces and signs people write in a phone number are gone. */
@@ -17,7 +22,7 @@ export function eventProperties<
   Shape extends Record<string, z.ZodType<string | number | boolean | null>>,
 >(shape: Shape) {
   for (const field of Object.keys(shape)) {
-    if (wordsOf(field).some((word) => personalWord.test(word))) {
+    if (isPersonalField(field)) {
       throw new Error(`Event property "${field}" is named like personal data.`);
     }
   }

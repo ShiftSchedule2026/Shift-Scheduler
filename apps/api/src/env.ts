@@ -27,6 +27,13 @@ export const envSchema = z.object({
   DATABASE_ADMIN_URL: migrationsOnly,
 });
 
+/** What the worker process reads: it answers no calls, so it needs the database alone. */
+export const workerEnvSchema = envSchema.pick({
+  DATABASE_URL: true,
+  DATABASE_MIGRATE_URL: true,
+  DATABASE_ADMIN_URL: true,
+});
+
 /** The environment does not fit its schema. The message names each variable, never its value. */
 export class InvalidEnv extends Error {}
 

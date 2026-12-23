@@ -12,4 +12,13 @@ export {
 export { companyTable } from './company-table.js';
 export { type CountHit, countHit } from './count-hit.js';
 export { newId } from './id.js';
+export {
+  type JobCounts,
+  type WorkerQueueOptions,
+  addJob,
+  countJobs,
+  openCompanyIds,
+  queueOptions,
+  workerQueue,
+} from './job-queue.js';
 export { company, companyCounter, membership } from './schema.js';

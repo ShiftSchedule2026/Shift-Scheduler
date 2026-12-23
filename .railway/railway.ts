@@ -23,6 +23,17 @@ export default defineRailway(({ environment }) => {
     },
   });
 
+  // Runs the background jobs (R0-20) and serves nothing, so it has no health check. It is off unless
+  // jobs are being tested: see docs/runbooks/environments.md, The worker.
+  const worker = service('worker', {
+    source,
+    build: { builder: 'DOCKERFILE', dockerfilePath: 'apps/api/Dockerfile' },
+    startCommand: 'node dist/worker.js',
+    replicas: { [amsterdam]: 1 },
+    // Longer than the 25 seconds the worker waits for its jobs.
+    deploy: { drainingSeconds: 30 },
+  });
+
   const web = service('web', {
     source,
     build: { builder: 'DOCKERFILE', dockerfilePath: 'apps/web/Dockerfile' },
@@ -37,8 +48,16 @@ export default defineRailway(({ environment }) => {
   });
 
   return project('shift-scheduler-staging', {
-    // Secrets: set by hand in Railway, never read or changed from here.
-    variables: { ignore: ['api/DATABASE_URL', 'api/DATABASE_AUTH_URL'] },
-    resources: [api, web],
+    // Set by hand in Railway, never read or changed from here. All but PostHog's key are secrets.
+    variables: {
+      ignore: [
+        'api/DATABASE_URL',
+        'api/DATABASE_AUTH_URL',
+        'api/POSTHOG_KEY',
+        'web/POSTHOG_KEY',
+        'worker/DATABASE_URL',
+      ],
+    },
+    resources: [api, worker, web],
   });
 });

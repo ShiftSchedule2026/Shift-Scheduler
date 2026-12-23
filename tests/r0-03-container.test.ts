@@ -77,6 +77,14 @@ describe.skipIf(!api)('R0-03 the API container', () => {
     });
   });
 
+  it('R0-20.AC8 the same image runs the worker, which needs DATABASE_URL alone', () => {
+    expect(docker('run', '--rm', api, 'node', 'dist/worker.js')).toEqual({
+      status: 1,
+      stdout: '',
+      stderr: 'DATABASE_URL is missing.',
+    });
+  });
+
   it('R0-03.AC4 exits on a wrong value or a migration address without printing it', () => {
     const bad = { ...apiEnv, PORT: 'hunter2', DATABASE_MIGRATE_URL: apiEnv.DATABASE_URL };
     const run = docker('run', '--rm', ...flags(bad), api);
@@ -103,9 +111,9 @@ describe.skipIf(!web)('R0-03 the web container', () => {
     const { name, response } = await start(web, webEnv, '/');
     expect(response.status).toBe(200);
     expect(docker('exec', name, 'stat', '-c', '%u', '/proc/1').stdout).toMatch(/^[1-9]\d*$/);
-    // The address given when the image was built: pages may call that API and no other host.
+    // The address given when the image was built: pages may call that API, PostHog and no other host.
     expect(response.headers.get('content-security-policy')).toContain(
-      "connect-src 'self' https://api.example.test;",
+      "connect-src 'self' https://api.example.test https://eu.i.posthog.com https://eu-assets.i.posthog.com;",
     );
   });
 

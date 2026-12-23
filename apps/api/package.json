@@ -8,6 +8,7 @@
     "build": "tsc -p tsconfig.build.json && node dist/write-openapi.js",
     "start": "node --env-file-if-exists=../../.env dist/main.js",
     "dev": "tsc -p tsconfig.build.json && node --env-file-if-exists=../../.env dist/main.js",
+    "worker": "node --env-file-if-exists=../../.env dist/worker.js",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run --passWithNoTests"

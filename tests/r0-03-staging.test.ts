@@ -72,8 +72,18 @@ describe('R0-03 deploys', () => {
   it('R0-03.AC8 the Railway file holds no secret and never sets the migration address', async () => {
     const file = readText('.railway/railway.ts');
     expect(file).not.toMatch(/postgres|DATABASE_(MIGRATE|ADMIN)_URL/);
-    expect(file).toContain("ignore: ['api/DATABASE_URL', 'api/DATABASE_AUTH_URL']");
-    expect(JSON.stringify(await service('api'))).not.toContain('DATABASE');
+    // Otherwise the next `railway config apply` could remove what was set by hand.
+    const { variables } = await railway(createRailwayContext({ environment: 'staging' }), project);
+    expect(variables?.ignore).toEqual([
+      'api/DATABASE_URL',
+      'api/DATABASE_AUTH_URL',
+      'api/POSTHOG_KEY',
+      'web/POSTHOG_KEY',
+      'worker/DATABASE_URL',
+    ]);
+    for (const name of ['api', 'web', 'worker']) {
+      expect(JSON.stringify(await service(name))).not.toMatch(/DATABASE|POSTHOG/);
+    }
   });
 
   it.skipIf(spawnSync('gitleaks', ['version']).status !== 0)(
@@ -111,6 +121,19 @@ describe('R0-03 Railway settings', () => {
   it('R0-03.AC6 a deploy goes live only once its health check passes', async () => {
     expect(await service('api')).toMatchObject({ deploy: { healthcheckPath: '/health' } });
     expect(await service('web')).toMatchObject({ deploy: { healthcheckPath: '/' } });
+  });
+
+  it('R0-20.AC8 the worker is the API image with its own command, and has time to finish its jobs', async () => {
+    const [api, worker] = [await service('api'), await service('worker')];
+    expect(worker['build']).toEqual(api['build']);
+    expect(worker['source']).toEqual(api['source']);
+    expect(worker['deploy']).toMatchObject({
+      startCommand: 'node dist/worker.js',
+      drainingSeconds: 30,
+      multiRegionConfig: { 'europe-west4-drams3a': { numReplicas: 1 } },
+    });
+    // It serves nothing, so a health check would fail every deploy.
+    expect(worker['deploy']).not.toHaveProperty('healthcheckPath');
   });
 
   it('R0-03.AC10 the API reads the caller from the header Railway sets', async () => {
