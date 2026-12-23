@@ -111,9 +111,9 @@ describe.skipIf(!web)('R0-03 the web container', () => {
     const { name, response } = await start(web, webEnv, '/');
     expect(response.status).toBe(200);
     expect(docker('exec', name, 'stat', '-c', '%u', '/proc/1').stdout).toMatch(/^[1-9]\d*$/);
-    // The address given when the image was built: pages may call that API and no other host.
+    // The address given when the image was built: pages may call that API, PostHog and no other host.
     expect(response.headers.get('content-security-policy')).toContain(
-      "connect-src 'self' https://api.example.test;",
+      "connect-src 'self' https://api.example.test https://eu.i.posthog.com https://eu-assets.i.posthog.com;",
     );
   });
 
