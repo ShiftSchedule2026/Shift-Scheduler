@@ -82,11 +82,11 @@ CLAUDE.md
 | Environment | Purpose | Data |
 | --- | --- | --- |
 | Local | Each founder's machine | Seed data; vendors in fake mode |
-| Preview | One per pull request | Seed data; a Neon branch per pull request |
+| Preview | One per pull request, from Release 1 | Seed data; a Neon branch per pull request |
 | Staging | Main branch, always deployed | Seed data; real vendors in test mode |
 | Production | Pilots and customers | Real data; two API instances in one EU region; Neon point-in-time restore plus a nightly encrypted dump to R2 kept 35 days, restore tested every quarter |
 
-Secrets live in the hosting platform's settings, never in the repository.
+Secrets live in the hosting platform's settings, never in the repository. The one exception is the address migrations use (`DATABASE_MIGRATE_URL`): the API must never have it, so it is a GitHub Actions secret that only the migrate job reads.
 
 ## Database migrations
 
@@ -102,8 +102,8 @@ Every schema change is a reviewed SQL migration that the code already running in
    A column is never renamed, dropped or made required in the same pull request that stops using it.
 4. **Tenant tables arrive complete.** A new company table ships in one migration with `company_id`, its composite foreign keys, `ENABLE` and `FORCE ROW LEVEL SECURITY` and its policy. CI fails any table without them.
 5. **Big tables.** Indexes on large tables are built `CONCURRENTLY`, in a migration of their own. Backfills run as batched jobs, never inside a migration.
-6. **Tested twice.** CI applies every migration to an empty database and to a Neon branch copied from staging. Each pull request's preview environment runs on its own branch.
-7. **Deploy order.** Migrate first, then deploy code. A failed migration stops the deploy and the old code keeps running on the unchanged schema.
+6. **Tested twice.** CI applies every migration to an empty database and to a Neon branch copied from staging. From Release 1, each pull request's preview environment runs on its own branch.
+7. **Deploy order.** Migrate first, then deploy code: CI migrates, and the host deploys only once CI has passed. A failed migration stops the deploy and the old code keeps running on the unchanged schema.
 8. **Forward only.** There are no down migrations. A bad change is fixed by a new migration; lost data comes back from the tested backup.
 9. **CI only.** Production migrations run from CI, never from a laptop.
 
