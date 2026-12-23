@@ -22,11 +22,12 @@
     "test": "turbo run test test:root",
     "test:e2e": "turbo run test:e2e",
     "db:migrate": "turbo run build --filter=@app/db --output-logs=errors-only && pnpm --filter @app/db run migrate",
+    "db:setup": "turbo run build --filter=@app/db --output-logs=errors-only && node packages/db/dist/setup.js",
     "db:generate": "turbo run build --filter=@app/db --output-logs=errors-only && pnpm --filter @app/db run generate",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck:root": "tsc --noEmit -p tsconfig.json",
-    "lint:root": "eslint eslint.config.mjs vitest.config.ts tests scripts",
+    "lint:root": "eslint eslint.config.mjs vitest.config.ts .railway tests scripts",
     "test:root": "vitest run"
   },
   "devDependencies": {
@@ -36,6 +37,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-security": "^4.2.1",
     "prettier": "^3.10.3",
+    "railway": "^3.26.0",
     "turbo": "^2.11.17",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",

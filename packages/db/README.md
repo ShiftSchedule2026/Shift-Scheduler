@@ -49,6 +49,9 @@ On a new database, set all four addresses. The run creates each missing role wit
 in its address, then migrates as `app_owner`. After that, leave `DATABASE_ADMIN_URL` out. It
 never changes an existing role, so change a password with `ALTER ROLE … PASSWORD`.
 
+For a new staging or production database, `pnpm db:setup <environment>` does this with new passwords:
+see `docs/runbooks/environments.md`.
+
 On Neon:
 
 - `DATABASE_ADMIN_URL` is the project's own `neondb_owner`. Do not create the `app_` roles in

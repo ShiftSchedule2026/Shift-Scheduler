@@ -1,0 +1,10 @@
+# Kept out of the images' build: secrets, git and anything a build makes itself.
+**/.env*
+.git
+.claude
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+**/*.tsbuildinfo
+**/test-results

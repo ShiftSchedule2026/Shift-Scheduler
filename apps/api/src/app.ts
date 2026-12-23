@@ -4,8 +4,9 @@ import { type DynamicModule, Module, type Type } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module.js';
+import { envSchema, readEnv } from './env.js';
 import { clientIpReader } from './http/client-ip.js';
-import { corsFor, readWebOrigins } from './http/cors.js';
+import { corsFor } from './http/cors.js';
 import { ProblemFilter } from './http/problem.filter.js';
 import { requestContext } from './http/request-context.js';
 import { ResponseCheck } from './http/response-check.js';
@@ -38,7 +39,7 @@ export async function createApp(
   env: Env,
   options: CreateAppOptions = {},
 ): Promise<NestExpressApplication> {
-  const origins = readWebOrigins(env);
+  const { WEB_ORIGINS: origins } = readEnv(envSchema.pick({ WEB_ORIGINS: true }), env);
   const logger = new JsonLogger(options.logSink);
 
   @Module({ imports: [AppModule, ...(options.imports ?? [])] })

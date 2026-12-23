@@ -18,6 +18,7 @@ raise the conflict instead of guessing.
 - API conventions: URLs, errors, paging, retries, versions — `docs/API-CONVENTIONS.md`
 - Test plan: gates, suites, time cases, seed data — `docs/TESTING.md`
 - Notification spec: every message's trigger, channels, timing and exact wording — `docs/NOTIFICATIONS.md`
+- Environments: addresses, settings, how staging is set up — `docs/runbooks/environments.md`
 - The ticket itself: `docs/tickets/<ID>.md`
 
 ## Stack
@@ -34,7 +35,7 @@ TypeScript everywhere. pnpm workspaces + Turborepo.
 | Sign-in | Better Auth (password or email code; emailed second step for owners and admins; no authenticator app; no SMS codes; SSO later) |
 | Vendors | `packages/vendors`: Resend (email), Plivo (SMS), Expo push, Cloudflare R2 (files), maps, Stripe |
 | Analytics, flags, errors | PostHog (EU) |
-| Hosting | Railway (EU), backend in Docker |
+| Hosting | Railway (EU), API and web app in Docker |
 | Tests | Vitest; Playwright for web end-to-end |
 
 Do not add a new dependency, vendor or framework without a ticket that says so.
