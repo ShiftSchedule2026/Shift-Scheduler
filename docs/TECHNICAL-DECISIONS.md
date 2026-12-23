@@ -33,6 +33,7 @@ The rules below are repeated in CLAUDE.md at the root of the repository, which b
 | Calendar sync | Google Calendar API and Microsoft Graph | Worker calendars |
 | Payments | Stripe Billing and Stripe Tax | Per-seat subscriptions and VAT, from Release 6 |
 | Analytics, feature flags, error tracking | PostHog, EU cloud | One free vendor for all three |
+| Alerts to the founders | WhatsApp (Meta's Cloud API) and email, both sent by PostHog | Both founders already use WhatsApp. Only for our own alerts, never for customers (R0-25) |
 | Hosting | Railway, EU region, API and web app in Docker. Scheduled jobs run in pg-boss, never the host's cron, and every setting lives in environment variables, so a move to Render or AWS stays about a day's work | Cheap and simple; Docker keeps a later move to AWS short |
 | Code and CI | GitHub and GitHub Actions | Pull requests, reviews and checks |
 | Web styling and components | Tailwind CSS with only the designer's tokens in its theme; Base UI and Sonner under our own components in `packages/ui` (R0-17) | One look from one set of values; keyboard and screen-reader behaviour comes tested |

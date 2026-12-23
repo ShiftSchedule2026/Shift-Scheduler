@@ -54,17 +54,67 @@ organisation, with a verified email address. Never put an address or a phone num
 
 1. **Keep no IP addresses.** In the project's settings, turn on discarding client IP data. The web app's
    reports come straight from the browser, so PostHog sees the address.
-2. **Phone channel.** Make one private channel for alerts in the chosen chat app. Both founders join it, install its
-   phone app and turn on notifications for every message.
-3. **New errors.** **Error tracking > Alerts**: when an issue is created, and when one is reopened, post to that channel.
-4. **Our alerts, to the phone.** Add a destination for the event `alert_raised`, to the same channel. Its text is the
-   event's `message`, `look` and `runbook`.
+2. **WhatsApp.** Follow "Set up WhatsApp, once" below. It gives the web address, the token and the template for the next
+   two steps. WhatsApp sends to one person at a time, so each of those steps is done twice, once for each founder.
+3. **Our alerts, to WhatsApp.** Add a webhook destination for the event `alert_raised`, with the request below. Its two
+   values are `{event.properties.message}` and `{event.properties.look}`.
+4. **New errors, to WhatsApp.** **Error tracking > Alerts**: when an issue is created, and when one is reopened, call the
+   same web address with the same request. PostHog's documentation does not say whether this alert's request can be
+   changed. If it cannot, add a webhook destination for the event `$exception` instead, and limit it in its trigger
+   options to once a day for each `$issue_name`. Its values are `{event.properties.$issue_name}` and the address of
+   PostHog's error tracking page.
 5. **Our alerts, by email.** Add a workflow that starts on each `alert_raised` and emails both founders with the same
    text. PostHog's test sender reaches members of the organisation without a domain of our own. If the free plan
    refuses it, use an insight that counts `alert_raised`, with an hourly alert by email when it is more than 0.
 6. **New errors, by email.** An insight that counts `$exception`, with an hourly alert by email when it is more than 0.
    PostHog's own alert for a new error cannot send email.
 7. **The keys.** `POSTHOG_KEY` on `api`, `web` and `worker` in Railway: see `environments.md`, Settings.
+
+## Set up WhatsApp, once
+
+PostHog calls Meta's WhatsApp Cloud API itself, so our code and Railway hold nothing for it. The token and both phone
+numbers stay in Meta and PostHog: never put them in this repository, a chat or a screenshot.
+
+1. On `developers.facebook.com`, create an app with WhatsApp. Meta gives it a test phone number to send from, which
+   needs no payment method. Your own numbers only receive. A number already used in the WhatsApp app cannot send.
+2. Add both founders' numbers as recipients, and send each the sample message from the app's WhatsApp setup page.
+3. Create a **utility** template named `founder_alert`, in English, with this text. Meta can take a day to approve it.
+
+   ```text
+   Shift Scheduler alert: {{1}}
+   Where to look: {{2}}
+   The runbook says what to check first.
+   ```
+
+4. In Meta's **Business settings > System users**, make a token with `whatsapp_business_messaging`,
+   `whatsapp_business_management` and `business_management`. If it must have an end date, put that date in both
+   founders' calendars: **when the token ends, WhatsApp alerts stop without a word**, and only the emails still come.
+5. In PostHog, the request is a `POST` to `https://graph.facebook.com/v27.0/<phone number id>/messages`, with the header
+   `Authorization: Bearer <token>`, marked as a secret, and this body:
+
+   ```json
+   {
+     "messaging_product": "whatsapp",
+     "to": "<founder's number>",
+     "type": "template",
+     "template": {
+       "name": "founder_alert",
+       "language": { "code": "en" },
+       "components": [
+         {
+           "type": "body",
+           "parameters": [
+             { "type": "text", "text": "{event.properties.message}" },
+             { "type": "text", "text": "{event.properties.look}" }
+           ]
+         }
+       ]
+     }
+   }
+   ```
+
+Meta's documentation does not say how long the test number lasts, or that it takes a template of our own. If it does not,
+register a spare number in its place: one that can get a call or an SMS and is not used in WhatsApp.
 
 ## Live check
 
