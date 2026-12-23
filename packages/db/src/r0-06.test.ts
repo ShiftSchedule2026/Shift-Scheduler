@@ -2,6 +2,8 @@ import {
   companyStatuses,
   industryPresets,
   membershipStatuses,
+  messageLogChannels,
+  messageLogStatuses,
   accessRoles,
   recordPrefixes,
 } from '@app/contracts';
@@ -111,6 +113,8 @@ const stateColumns = {
   'company_counter.prefix': recordPrefixes,
   'membership.access_role': accessRoles,
   'membership.status': membershipStatuses,
+  'message_log.channel': messageLogChannels,
+  'message_log.status': messageLogStatuses,
 };
 
 const tables = Object.keys(expectedColumns) as (keyof typeof expectedColumns)[];

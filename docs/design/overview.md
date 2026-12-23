@@ -62,7 +62,7 @@ Write like a good shift supervisor: calm, exact, and quick to say what to do nex
 ## Visual foundations
 
 - **Colour.** Cobalt is the only bright colour. It marks what is published, what is selected, what to do next and, in the schedule header, today's date. Slate does everything quiet: text, lines, secondary buttons. Green, amber and red belong to status and coverage. Ten position hues stay in their own family. The one exception is the pair of sign-in buttons, where the Google and Microsoft marks keep their owners' colours.
-- **Type.** Manrope throughout, except the labels of the Google and Microsoft sign-in buttons, which use the fonts those companies require. Manrope is 14 px for controls, 13 for dense text, 12 on shifts and 11 for captions, the smallest. Times, hours and counts use tabular numbers so they line up.
+- **Type.** Manrope throughout, except the labels of the Google and Microsoft sign-in buttons, which use the fonts those companies require. Manrope is 14 px for controls, 13 for dense text and for a form's help and messages, 12 on shifts and 11 for captions, the smallest. Times, hours and counts use tabular numbers so they line up.
 - **Surfaces.** White cards on a near-white page, edged by a hairline, with four depths: page, raised, overlay and dragged. No cards inside cards.
 - **Shape.** Corners nest: 12 for the frame, 8 for a shift inside it. Controls are 6 at every density, and menus, cards and dialogs 12.
 - **Lines.** One pixel between days and rows. Dashes mean not confirmed. Hatching means it can't be scheduled or can't be measured. Nothing else uses either.
