@@ -56,10 +56,11 @@ organisation, with a verified email address. Never put an address or a phone num
    reports come straight from the browser, so PostHog sees the address.
 2. **Slack.** Make a free Slack workspace with one private channel, `alerts`. Both founders join it, install Slack on
    their phone and turn on notifications for every message in that channel.
-3. **Our alerts, to Slack.** **Data pipeline > Destinations > New destination > Slack**. Choose **Connect to Slack** and
-   allow it. In Slack, add the PostHog app to the channel, or it cannot post there: **Open channel details >
-   Integrations > Add an app**. Back in PostHog, choose the channel, and only the event `alert_raised`. Put
-   `{event.properties.message}` in **Plain text message**, and replace **Blocks** with:
+3. **Our alerts, to Slack.** **Destinations > New destination > Slack > Create**. Choose **Connect to Slack** and allow
+   it. PostHog does not need the permission to join public channels. In Slack, add the PostHog app to the channel, or it
+   cannot post there: click the channel's name, then **Agents and apps > Add agents and apps**. Back in PostHog, choose
+   **Refresh channels**, then `alerts`. Under **Add event matcher**, switch the list to **Events**, type `alert_raised`
+   and choose **Use event name**. Put `{event.properties.message}` in **Plain text message**, and replace **Blocks** with:
 
    ```json
    [
@@ -74,7 +75,11 @@ organisation, with a verified email address. Never put an address or a phone num
    ```
 
 4. **New errors, to Slack.** **Error tracking > Configuration > Alerting > New notification > Slack**, to the same
-   channel: one for an issue created, and one for an issue reopened.
+   channel: one for **Issue created**, and one for **Issue reopened**. They show the error's name and message.
+
+   Steps 2 to 4 were done on 23 December 2026, and test messages arrived for `alert_raised` and
+   **Issue created**. **Issue reopened** was not tested. The Lane B founder still has to join.
+
 5. **Our alerts, by email.** Add a workflow that starts on each `alert_raised` and emails both founders with the same
    text. PostHog's test sender reaches members of the organisation without a domain of our own. If the free plan
    refuses it, use an insight that counts `alert_raised`, with an hourly alert by email when it is more than 0.
