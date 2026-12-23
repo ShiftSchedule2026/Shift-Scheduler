@@ -8,7 +8,7 @@ Nothing merges, ships or launches on a promise: each gate below is a list of che
 
 | Gate | Must pass |
 | --- | --- |
-| Every pull request | Type check, lint, unit and integration tests, the suites in the next sections, migrations applied to an empty database and to a staging copy, a named test for each of the ticket's acceptance criteria, web smoke tests on the preview, and the other founder's review |
+| Every pull request | Type check, lint, unit and integration tests, the suites in the next sections, migrations applied to an empty database and to a staging copy, a named test for each of the ticket's acceptance criteria, web smoke tests on the built app in CI, and the other founder's review |
 | End of each release | Full end-to-end suite on staging, the release's QA checklist passed, an exploratory session per epic, that release's performance targets met, no open Severity 1 or 2 bugs, and the release's exit gate from the scope doc |
 | Before pilots (Release 2) | A restore drill from a real backup, and every suite green on staging |
 | Before launch (Release 6) | Independent WCAG 2.2 AA audit, penetration test, load test at launch capacity, rollback drill, and both app stores' approval |
@@ -23,7 +23,7 @@ Most tests run against a real Postgres database, not a mock, because the databas
 | Integration | Vitest with Postgres: Docker on laptops, a Neon branch in CI | API endpoints through NestJS to the database, row-level security, constraints, background jobs, migrations | Every pull request |
 | Contract | Vitest | Every response matches its Zod schema; the generated OpenAPI document changes only where the pull request says | Every pull request |
 | Components and web shell | Playwright and axe on the component catalogue, the shell and the page states: `pnpm test:e2e`. CI also runs the shell in WebKit and Firefox | Layout at 360 px and desktop, accessibility, keyboard use, touch sizes, reduced motion, text at 200% | Every pull request |
-| End to end, web | Playwright | The main journeys in a real browser | Smoke set on each preview; full suite nightly on staging |
+| End to end, web | Playwright | The main journeys in a real browser | Smoke set on every pull request, on the built app in CI; full suite nightly on staging |
 | End to end, mobile | Chosen in Release 5 | Sign-in, my schedule, clock-in, offline clock-in | From Release 5 |
 | Vendors | Wrappers in fake mode for every level above; real sandbox calls in staging | Email, SMS, push, storage, maps, payments | Fake on every run; sandbox nightly |
 
