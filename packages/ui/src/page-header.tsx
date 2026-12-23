@@ -24,7 +24,7 @@ export function PageHeader({ title, back, actions, className, ...props }: PageHe
     <header
       {...props}
       className={cx(
-        'sticky top-(--space-gap-none) z-(--z-page-header) flex min-h-(--size-layout-page-header) flex-wrap',
+        'sticky top-(--size-shell-offset) z-(--z-page-header) flex min-h-(--size-layout-page-header) flex-wrap',
         'items-center justify-between gap-x-(--space-gap-group) gap-y-(--space-gap-close) bg-surface-page',
         'border-b-(length:--border-width-hairline) px-(--space-inset-page) py-(--space-gap-close)',
         scrolled ? 'border-border-divider' : 'border-transparent',
