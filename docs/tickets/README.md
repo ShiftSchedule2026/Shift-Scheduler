@@ -28,7 +28,7 @@ One file per ticket, `<ID>.md`, in the format in CLAUDE.md. Start a chat with "W
 | [R0-18](R0-18.md) | Web app shell, resource files and page states | 0.5 | B | M | R0-17 |
 | [R0-19](R0-19.md) | Audit log: append-only, chained, written on every change | 0.6 | B | M | R0-07, R0-13, R0-20 |
 | [R0-20](R0-20.md) | Background jobs with pg-boss | 0.6 | B | M | R0-05, R0-07 |
-| [R0-21](R0-21.md) | Vendor wrappers: base, email (Resend) and SMS (Plivo) | 0.6 | B | M | R0-06, R0-20 |
+| [R0-21](R0-21.md) | Vendor wrappers: base, email (Resend) and SMS (Brevo) | 0.6 | B | M | R0-06, R0-20 |
 | [R0-22](R0-22.md) | Notification pipeline and template renderer | 0.6 | B | L | R0-20, R0-21, R0-23, R0-24 |
 | [R0-23](R0-23.md) | Label engine | 0.7 | A | M | R0-06 |
 | [R0-24](R0-24.md) | Time zone and duration utilities | 0.7 | A | M | R0-01 |
@@ -101,7 +101,7 @@ Each is written in its ticket under **Decisions needed**, with a proposal. Both 
 | R0-16 | New `idempotency_key` table, with a nullable company for sign-up | In the pull request |
 | R0-19 | `prev_hash` and `hash` columns on `audit_event` | In the pull request |
 | R0-20 | Who creates pg-boss's tables; how a job lists every open company; the worker on staging and when to pay for Neon | In the pull request |
-| R0-21 | Nullable company on `message_log` for emailed sign-in codes; SMS sender name | In the pull request |
+| R0-21 | Nullable company on `message_log` for emailed sign-in codes; Brevo instead of Plivo for SMS; SMS limits and sender name | In the contract's pull request |
 | R0-23 | Preset plural and clock-out labels | In the pull request |
 | R0-24 | Date-time library | In the pull request |
 
