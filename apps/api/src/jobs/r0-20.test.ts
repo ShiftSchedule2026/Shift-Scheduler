@@ -37,7 +37,10 @@ const simple = defineJob({
   payload: recordPayload,
   key: ({ recordId }) => recordId,
   retry,
-  run: async ({ recordId }) => void ran('test-simple', recordId),
+  run: ({ recordId }) => {
+    ran('test-simple', recordId);
+    return Promise.resolve();
+  },
 });
 
 const platform = defineJob({
@@ -46,7 +49,10 @@ const platform = defineJob({
   payload: z.object({ recordId: idSchema }),
   key: ({ recordId }) => recordId,
   retry,
-  run: async ({ recordId }) => void ran('test-platform', recordId),
+  run: ({ recordId }) => {
+    ran('test-platform', recordId);
+    return Promise.resolve();
+  },
 });
 
 const failing = defineJob({
@@ -55,12 +61,12 @@ const failing = defineJob({
   payload: z.object({ recordId: idSchema }),
   key: ({ recordId }) => recordId,
   retry: { limit: 2, delaySeconds: 1 },
-  run: async ({ recordId }) => {
+  run: ({ recordId }) => {
     const attempt = ran('test-failing', recordId);
     ran('test-failing times', String(Date.now()));
     const error = new Error('No account for Sean Murphy, sean.murphy@example.com');
     error.name = `Failure${attempt}`;
-    throw Object.assign(error, { code: 'E_TEST', detail: 'Sean Murphy' });
+    return Promise.reject(Object.assign(error, { code: 'E_TEST', detail: 'Sean Murphy' }));
   },
 });
 
@@ -120,7 +126,7 @@ describe('R0-20 defining a job', () => {
     scope: 'platform' as const,
     key: () => 'one',
     retry,
-    run: async () => undefined,
+    run: () => Promise.resolve(),
   };
 
   it('R0-20.AC7 no product job has a payload field named like personal data', () => {
