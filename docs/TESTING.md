@@ -126,6 +126,6 @@ Each target below comes from PRD section 18 and is checked when the feature it m
 | Security | Dependency and secret scanning on every pull request; a review of each release's new endpoints against PRD section 21's abuse cases; penetration test | Every pull request and release; test before launch |
 | Backups | Restore into a Neon branch twice, once from Neon's point-in-time restore and once from the nightly R2 dump, and run the export reconciliation against each (NFR-REL-03) | Before pilots, then every quarter |
 | Rollback | Deploy the previous version against the current schema on staging, within 15 minutes (NFR-REL-06) | Every release |
-| Vendors | Sandbox calls to Resend, Plivo, Expo push and Stripe in test mode | Nightly on staging |
+| Vendors | Sandbox calls to Resend, Brevo, Expo push and Stripe in test mode | Nightly on staging |
 
 The load-testing tool is chosen in Release 1; k6 is a common free option.

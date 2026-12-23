@@ -21,4 +21,4 @@ export {
   queueOptions,
   workerQueue,
 } from './job-queue.js';
-export { company, companyCounter, membership } from './schema.js';
+export { company, companyCounter, membership, messageLog } from './schema.js';

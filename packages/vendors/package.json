@@ -12,6 +12,10 @@
     "./browser": {
       "types": "./dist/browser.d.ts",
       "default": "./dist/browser.js"
+    },
+    "./messages": {
+      "types": "./dist/messages.d.ts",
+      "default": "./dist/messages.js"
     }
   },
   "scripts": {
@@ -24,5 +28,16 @@
     "@app/contracts": "workspace:*",
     "posthog-js": "^1.467.3",
     "posthog-node": "^6.13.3"
+  },
+  "devDependencies": {
+    "@app/db": "workspace:*"
+  },
+  "peerDependencies": {
+    "@app/db": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@app/db": {
+      "optional": true
+    }
   }
 }
