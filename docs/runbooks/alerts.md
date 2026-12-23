@@ -52,8 +52,8 @@ The thresholds are in `apps/api/src/alerts/thresholds.ts`, except for `new-error
 By the Lane A founder, in the project `shift-scheduler-staging`. Both founders need an account in its
 organisation, with a verified email address. Never put an address or a phone number in this repository.
 
-1. **Keep no IP addresses.** In the project's settings, turn on discarding client IP data. The web app's
-   reports come straight from the browser, so PostHog sees the address.
+1. **Keep no IP addresses.** In **Settings > Project > Privacy**, turn on **Discard client IP data**. The web app's
+   reports come straight from the browser, so PostHog sees the address. It was on when checked on 23 December 2026.
 2. **Slack.** Make a free Slack workspace with one private channel, `alerts`. Both founders join it, install Slack on
    their phone and turn on notifications for every message in that channel.
 3. **Our alerts, to Slack.** **Destinations > New destination > Slack > Create**. Choose **Connect to Slack** and allow
