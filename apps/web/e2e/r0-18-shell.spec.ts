@@ -88,7 +88,11 @@ test('R0-18.AC1 the signed-out frame is one card in the middle, with no navigati
   await fits(page);
   const card = await page.getByRole('main').locator('> div').boundingBox();
   const width = page.viewportSize()?.width ?? 0;
-  expect(card?.width).toBe(isPhone(page) ? width - 32 : 400);
+  // 16 with a finger, 24 with a mouse, whatever the width.
+  const margin = await page.evaluate(() =>
+    Number.parseInt(getComputedStyle(document.body).getPropertyValue('--space-inset-page'), 10),
+  );
+  expect(card?.width).toBe(isPhone(page) ? width - 2 * margin : 400);
   expect(card?.x).toBe((width - (card?.width ?? 0)) / 2);
 });
 
