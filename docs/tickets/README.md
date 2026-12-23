@@ -114,7 +114,8 @@ Its tickets are written as the release comes closer. So far:
 
 | Ticket | Title | Epic | Lane | Size | Blocked by |
 | --- | --- | --- | --- | --- | --- |
-| [R1-01](R1-01.md) | The week as a list below 768 px | 1.6 | A | M | The schedule grid (no ticket yet), designer's drawing, R0-29 |
+| [R1-01](R1-01.md) | The week as a list below 768 px | 1.6 | A | M | R1-02, designer's drawing, R0-29 |
+| [R1-02](R1-02.md) | Schedule grid: week, month and hours | 1.6 | A | L | R0-08, R0-15, R0-23, R0-24, R0-29, epics 1.3 and 1.4 (no tickets yet) |
 
 ## Not in Release 0
 
