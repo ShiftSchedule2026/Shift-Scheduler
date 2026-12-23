@@ -2,7 +2,7 @@
 
 **Status.** First version, 23 December 2026, drawn by the designer. Both founders agreed questions 1, 3 and 10 in section 7 in December 2026. Questions 2 and 4 to 9 are open.
 
-**What it covers.** What an employer sees after the sign-up code is right, up to the [schedule] page that tells them what to do first.
+**What it covers.** What an employer sees after the sign-up code is right, up to the page that tells them what to do first: [Schedule] in Release 1, the Dashboard in Release 6.
 
 | Part | Release | Features |
 |---|---|---|
@@ -37,11 +37,13 @@ flowchart LR
   co2["CO-2 Choose your industry<br/>R6 · ACC-10"]
   trial[["The trial starts<br/>R6 · ACC-03"]]
   home["[Schedule], still empty<br/>R1 · SCH-01"]
-  list["with the setup checklist<br/>R6 · ACC-02"]
+  list["Dashboard, with the setup checklist<br/>R6 · ACC-02"]
+  normal["The normal dashboard<br/>R4 · COV-04"]
   code --> co1 --> made --> r6
   r6 -->|"No"| home
   r6 -->|"Yes"| co2 --> trial --> list
   co2 -.->|"Skip for now"| trial
+  list -->|"First [schedule] published"| normal
 ```
 
 ## 3. CO-1 Set up your [company]
@@ -77,18 +79,20 @@ The [company] exists by now, so this page can be skipped and picked up from the 
 | 3 | Main button | Continue. Busy: Saving… | `onb.industry.submit`, `onb.industry.submitBusy` |
 | 4 | Second choice, blue text centred under the button | Skip for now. The [company] keeps the General words until one is chosen | `onb.industry.skip` |
 
-## 5. Where it lands: the [schedule], still empty
+## 5. Where it lands
+
+**Release 1: [Schedule], still empty. Release 6: the Dashboard** (the designer, 23 December 2026). The dashboard is the first page from Release 4, so the checklist belongs there and no longer on [Schedule]. Once the first [schedule] is published the normal dashboard takes over: [r4-dashboard.md](r4-dashboard.md). Steps still skipped by then stay reachable on their own pages. In Releases 4 and 5, before the checklist exists, the new [company]'s dashboard has one message, "Add your first [site]".
 
 **The look (the designer, 23 December 2026).** A pure white page, set as a sheet on the app's off-white frame with the menu (design-system decision 88, chosen the same day). Every outline is the text field's soft light grey, with nothing heavier beside it and never a line down one side of a box. The page is the week itself: this week's seven days in the [company]'s time zone, starting on the company's first day of the week (PRD D39), with today marked by the sign-in panel's blue dot and the time. Its empty rows fade out: five under Release 1's prompt, ten beside the checklist, so the week runs about as far down as the list.
 
 - **Release 1.** The week's first row is the prompt, set to the left where the first row's name would be. There is no icon and no card in the middle.
 - **Release 6.** The checklist sits beside the week, and the week fills in as steps are done: the [site] in its corner, then people, then [shifts] as dashed drafts in the [position] colours, then filled once published. Shapes only, never made-up names. Below 880 px of room the week gives way to the checklist.
 - **What moves.** When a step's button is pressed, the bar grows from where it was, the new tick settles, and the week's new pieces fade in. Transform and opacity only, on the design system's reveal time and curve. The week's pieces arrive a row at a time (0, 40 and 70 ms), the bar takes 280 ms and starts from where it is on screen, and the last step's "ready" line fades in. Skip moves nothing, a press from the keyboard changes at once, and with reduced motion only the fade is left. An independent motion review on 23 Dec passed this with fixes, all applied. The bar's 280 ms is its own token, `duration-progress` (design-system decision 82).
-- **The menu.** As every page of the app has it from Release 1: Inbox; "Planning" with [Schedule]; "Records" with [Workers], Licences and [Sites]; Settings and the account at the foot. The open page is marked by a soft grey fill, darker text and a filled icon, with no line on its left. Every other icon is outlined (design-system decisions 81, 88 and 89). The order and the two group names are agreed.
+- **The menu.** As every page of the app has it from Release 1: Inbox; "Planning" with [Schedule]; "Records" with [Workers], Licences and [Sites]; Settings and the account at the foot. Release 6 adds the pages built by then: Dashboard at the top, Requests and Attendance under Planning, Reports under Records. The open page is marked by a soft grey fill, darker text and a filled icon, with no line on its left. Every other icon is outlined (design-system decisions 81, 88 and 89). The order and the two group names are agreed.
 - **The checklist's rows.** Done: a tick and its name. Next: its one line, the filled button and Skip. Every other step is one quiet row to press, with "Skipped" or the reason it can't start at its end. A step that can't start is in the quieter text colour; one that can is in the main one. Offline, no step can be pressed, so they all go quiet and lose their arrows.
 - **Today in a narrow week.** Where a day is too narrow for the time (under about 72 px, which includes the week beside the checklist at 1280), today keeps its blue dot and drops the time.
 
-The app's own frame, on [Schedule]. The words follow the [company]'s labels, so a General [company] reads "Add your first location" and a Security one "Add your first site".
+The app's own frame. The words follow the [company]'s labels, so a General [company] reads "Add your first location" and a Security one "Add your first site".
 
 **Release 1.** A banner says the [company] is set up. The page holds one empty state with one button.
 
@@ -97,9 +101,9 @@ The app's own frame, on [Schedule]. The words follow the [company]'s labels, so 
 | Banner, once | `onb.company.made` |
 | Empty state | `onb.empty.title`, `onb.empty.text`, `onb.empty.add` |
 
-**Release 6.** The checklist takes the empty state's place, because its next step is the same action. A quiet line above it gives the trial's last day and its terms, with no countdown.
+**Release 6.** The page is the Dashboard, with today's date by its title. The checklist's next step is the same action as Release 1's empty state. A quiet line under it gives the trial's last day and its terms, with no countdown.
 
-**States of the checklist.** Each step is to do, next, done or skipped. One step is next: the first that isn't done or skipped. It alone has the filled button, with Skip beside it. A skipped step stays as a row to press and says Skipped. "Publish your first [schedule]" can't start before there is a [site], and says so. With all seven done, the list gives way to one line.
+**States of the checklist.** Each step is to do, next, done or skipped. One step is next: the first that isn't done or skipped. It alone has the filled button, with Skip beside it. A skipped step stays as a row to press and says Skipped. "Publish your first [schedule]" can't start before there is a [site], and says so. With the first [schedule] published, the list gives way to one line, and the next visit opens the normal dashboard.
 
 | # | Step (PRD 5.1) | Strings |
 |---|---|---|
@@ -136,7 +140,7 @@ The checklist is a new part: the design system has no checklist row or progress 
 | 2 | Both founders | The PRD doesn't say what country and time zone start as | The device's time zone, and the country it belongs to, both changeable. Until a design review on 23 December the country came from the device's language |
 | 3 | Both founders | The employer map puts the data agreement on "Choose your industry", after the [company] exists, and PRD 5.1 says every checklist step can be skipped. An agreement can't be skipped | **Agreed, December 2026** (PRD 5.1): accept it on CO-1 in Release 6, before any data, and leave the industry page free to skip |
 | 4 | Both founders | How long can a [company] name be, and may two share a name? | Not drawn. The prototype only refuses an empty name |
-| 5 | Both founders | Where does the checklist live once the [schedule] has [shifts], and when does it go away for good? | On [Schedule] until all seven are done or skipped |
+| 5 | Both founders | Where does the checklist live once the [schedule] has [shifts], and when does it go away for good? | **Answered by the designer, 23 Dec 2026:** on the Dashboard, until the first [schedule] is published. The founders confirm it |
 | 6 | Both founders | Which steps need another first? Only one is certain: a [schedule] needs a [site] | Draw only that one |
 | 7 | Both founders | The plural words for Hospitality, Retail, Cleaning and Staffing agency come with ACC-10. The menu needs them | The prototype adds an "s". Not for the build |
 | 8 | Both founders | Is the trial's wording right? The PRD marks the trial "proposed" | As `onb.trial.line` |
@@ -186,10 +190,10 @@ The checklist is a new part: the design system has no checklist row or progress 
 | `onb.empty.title` | Add your first {site} | The empty [schedule] |
 | `onb.empty.text` | Every {shift} happens at a {site}, so that comes first. | The empty [schedule] |
 | `onb.empty.add` | Add {site} | The empty [schedule] |
-| `onb.trial.line` | Free trial until {date}. Every feature, no card needed. | Above the checklist, Release 6 |
+| `onb.trial.line` | Free trial until {date}. Every feature, no card needed. | Under the checklist, Release 6 |
 | `onb.list.title` | Get {company} ready | The checklist |
 | `onb.list.progress` | {done} of {total} done | The checklist |
-| `onb.list.allDone` | {company} is ready. | In place of the checklist, all seven done |
+| `onb.list.allDone` | {company} is ready. | In place of the checklist, once the first [schedule] is published |
 | `onb.step.skip` | Skip | Beside the next step's button |
 | `onb.step.skipped` | Skipped | A skipped step |
 | `onb.step.done` | Done | A done step, for screen readers |
