@@ -100,6 +100,7 @@ Each is written in its ticket under **Decisions needed**, with a proposal. Both 
 | R0-14 | OpenAPI generator | In the pull request |
 | R0-16 | New `idempotency_key` table, with a nullable company for sign-up | In the pull request |
 | R0-19 | `prev_hash` and `hash` columns on `audit_event` | In the pull request |
+| R0-20 | Who creates pg-boss's tables; how a job lists every open company; the worker on staging and when to pay for Neon | Before the implementation starts |
 | R0-21 | Nullable company on `message_log` for emailed sign-in codes; SMS sender name | In the pull request |
 | R0-23 | Preset plural and clock-out labels | In the pull request |
 | R0-24 | Date-time library | In the pull request |
