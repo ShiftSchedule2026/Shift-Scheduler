@@ -6,7 +6,7 @@ import { Client, escapeIdentifier, escapeLiteral } from 'pg';
 type Env = Readonly<Record<string, string | undefined>>;
 
 /** The database roles (SCHEMA.md, Tenancy and access) and the address each one signs in with. */
-const roleAddresses = {
+export const roleAddresses = {
   app_owner: 'DATABASE_MIGRATE_URL',
   app_api: 'DATABASE_URL',
   app_auth: 'DATABASE_AUTH_URL',

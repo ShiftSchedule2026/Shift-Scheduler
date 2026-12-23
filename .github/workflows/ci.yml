@@ -12,7 +12,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Runs on main wait for each other: one may be migrating staging (R0-03).
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   TURBO_TELEMETRY_DISABLED: 1
@@ -87,6 +88,21 @@ jobs:
       - run: pnpm --filter @app/web exec playwright install --with-deps chromium webkit firefox
       - run: pnpm test:e2e
 
+  # The production images, built as on a laptop and by Railway, then run (R0-03).
+  container:
+    name: container
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: docker build -t api -f apps/api/Dockerfile .
+      - run: docker build -t web -f apps/web/Dockerfile --build-arg NEXT_PUBLIC_API_URL=https://api.example.test .
+      - run: pnpm vitest run tests/r0-03-container.test.ts
+        env:
+          API_IMAGE: api
+          WEB_IMAGE: web
+
   # After adding the contract-migration label or an approval, re-run this job: it reads both live.
   migration-safety:
     name: migration-safety
@@ -150,3 +166,29 @@ jobs:
       - env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: node scripts/check-acceptance-criteria.ts "$BRANCH"
+
+  # Last on main: Railway deploys only once this whole workflow has passed (R0-03). The secret
+  # belongs to the GitHub environment `staging`, which only main can use.
+  migrate-staging:
+    name: migrate-staging
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Every other job. Not migration-safety: it runs on pull requests only, and a skipped job here
+    # would skip this one.
+    needs:
+      - typecheck
+      - lint
+      - test
+      - browser
+      - container
+      - secret-scan
+      - dependency-scan
+      - acceptance-criteria
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: staging
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - run: pnpm db:migrate
+        env:
+          DATABASE_MIGRATE_URL: ${{ secrets.DATABASE_MIGRATE_URL }}
