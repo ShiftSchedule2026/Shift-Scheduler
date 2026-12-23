@@ -44,6 +44,7 @@ export default defineConfig({
   webServer: {
     command: `pnpm exec next start --port ${port}`,
     url: `http://localhost:${port}/catalogue`,
-    env: { CATALOGUE_ENABLED: 'true' },
+    // Not a real key, and the tests answer in PostHog's place (R0-28).
+    env: { CATALOGUE_ENABLED: 'true', POSTHOG_KEY: 'phc_example', VENDOR_MODE: '' },
   },
 });

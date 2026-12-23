@@ -234,7 +234,7 @@ Setup work outside the tickets. This list is the one place it lives; other docum
 | [ ] | Check Mapbox and Google Maps pricing and pick one | Lane A builder | Before Release 0 ends |
 | [ ] | Check Cloudflare R2 pricing | Lane A builder | Before Release 0 ends |
 | [ ] | Pick an uptime monitor and status page tool, free tier | Lane A builder | Epic 0.8 |
-| [ ] | Set up the PostHog project in the EU cloud | Lane B builder | Epic 0.9 |
+| [x] | Set up the PostHog project in the EU cloud | Lane B builder | Epic 0.9 |
 
 ### Release 1: Run a rota
 
