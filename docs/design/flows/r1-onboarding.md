@@ -1,6 +1,6 @@
 # Employer onboarding: from the sign-up code to a first [schedule]
 
-**Status.** First version, 23 December 2026, drawn by the designer. Nothing here is agreed by both founders. Questions 1 to 9 in section 7 are open, and four of them fill gaps in the PRD with a proposal, marked as such.
+**Status.** First version, 23 December 2026, drawn by the designer. Both founders agreed questions 1, 3 and 10 in section 7 in December 2026. Questions 2 and 4 to 9 are open.
 
 **What it covers.** What an employer sees after the sign-up code is right, up to the [schedule] page that tells them what to do first.
 
@@ -53,11 +53,11 @@ It sits in the signed-out frame: the person is signed in, but has no [company] t
 | # | Part | Behaviour | Strings |
 |---|---|---|---|
 | 1 | Title and line | The line says how little is asked and that none of it is final | `onb.company.title`, `onb.company.line` |
-| 2 | Your name | Proposed, question 1. Empty to start with. Checked on Create | `auth.common.nameLabel`, `field.name.missing` |
+| 2 | Your name | Question 1. Empty to start with. Checked on Create | `auth.common.nameLabel`, `field.name.missing` |
 | 3 | [Company] name | A tooltip says who sees it. Checked on Create | `onb.company.nameLabel`, `onb.company.nameHelp`, `field.company.missing` |
 | 4 | Country | A list. Starts on the country the device's time zone belongs to, proposed, question 2. Never the device's language: one in Dublin or Lagos is often set to British English, and the country picks the working-time rules. Empty, with the placeholder, when the zone has no one country | `onb.company.countryLabel`, `onb.company.countryPlaceholder`, `field.country.missing` |
 | 5 | Time zone | A list, grouped by region, each with its offset. Starts on the device's own. A tooltip gives the time there now and changes with the choice | `onb.company.zoneLabel`, `onb.company.zoneHelp` |
-| 6 | From Release 6: the data agreement | A checkbox, never ticked for them, with links to the agreement and the sub-processor list. Proposed here and not on CO-2, question 3 | `onb.agree.label`, `onb.agree.read`, `onb.agree.list`, `field.agree.missing` |
+| 6 | From Release 6: the data agreement | A checkbox, never ticked for them, with links to the agreement and the sub-processor list. Here and not on CO-2, question 3 | `onb.agree.label`, `onb.agree.read`, `onb.agree.list`, `field.agree.missing` |
 | 7 | Main button | Create company. Busy: Creating… | `onb.company.submit`, `onb.company.submitBusy` |
 | 8 | Quiet line: the wrong door | Words only | `onb.company.workerLine` |
 | 0 | Top corner: the wrong account | "Wrong account? Sign out", where "Already have an account? Sign in" sits on the pages before it. It was a second link under the button until 23 December | `auth.noCompany.wrong`, `auth.noCompany.signOut` |
@@ -79,12 +79,12 @@ The [company] exists by now, so this page can be skipped and picked up from the 
 
 ## 5. Where it lands: the [schedule], still empty
 
-**The look (the designer, 23 December 2026).** A pure white page, set as a sheet on the app's off-white frame with the menu (design-system decision 88, chosen the same day). Every outline is the text field's soft light grey, with nothing heavier beside it and never a line down one side of a box. The page is the week itself: this week's seven days in the [company]'s time zone, starting on the day the person's settings give (PRD 18.7), with today marked by the sign-in panel's blue dot and the time. Its empty rows fade out: five under Release 1's prompt, ten beside the checklist, so the week runs about as far down as the list.
+**The look (the designer, 23 December 2026).** A pure white page, set as a sheet on the app's off-white frame with the menu (design-system decision 88, chosen the same day). Every outline is the text field's soft light grey, with nothing heavier beside it and never a line down one side of a box. The page is the week itself: this week's seven days in the [company]'s time zone, starting on the company's first day of the week (PRD D39), with today marked by the sign-in panel's blue dot and the time. Its empty rows fade out: five under Release 1's prompt, ten beside the checklist, so the week runs about as far down as the list.
 
 - **Release 1.** The week's first row is the prompt, set to the left where the first row's name would be. There is no icon and no card in the middle.
 - **Release 6.** The checklist sits beside the week, and the week fills in as steps are done: the [site] in its corner, then people, then [shifts] as dashed drafts in the [position] colours, then filled once published. Shapes only, never made-up names. Below 880 px of room the week gives way to the checklist.
 - **What moves.** When a step's button is pressed, the bar grows from where it was, the new tick settles, and the week's new pieces fade in. Transform and opacity only, on the design system's reveal time and curve. The week's pieces arrive a row at a time (0, 40 and 70 ms), the bar takes 280 ms and starts from where it is on screen, and the last step's "ready" line fades in. Skip moves nothing, a press from the keyboard changes at once, and with reduced motion only the fade is left. An independent motion review on 23 Dec passed this with fixes, all applied. The bar's 280 ms is its own token, `duration-progress` (design-system decision 82).
-- **The menu.** As every page of the app has it from Release 1: Inbox; "Planning" with [Schedule]; "Records" with [Workers], Licences and [Sites]; Settings and the account at the foot. The open page is marked by a soft grey fill, darker text and a filled icon, with no line on its left. Every other icon is outlined (design-system decisions 81, 88 and 89). The order and the two group names wait for both founders.
+- **The menu.** As every page of the app has it from Release 1: Inbox; "Planning" with [Schedule]; "Records" with [Workers], Licences and [Sites]; Settings and the account at the foot. The open page is marked by a soft grey fill, darker text and a filled icon, with no line on its left. Every other icon is outlined (design-system decisions 81, 88 and 89). The order and the two group names are agreed.
 - **The checklist's rows.** Done: a tick and its name. Next: its one line, the filled button and Skip. Every other step is one quiet row to press, with "Skipped" or the reason it can't start at its end. A step that can't start is in the quieter text colour; one that can is in the main one. Offline, no step can be pressed, so they all go quiet and lose their arrows.
 - **Today in a narrow week.** Where a day is too narrow for the time (under about 72 px, which includes the week beside the checklist at 1280), today keeps its blue dot and drops the time.
 
@@ -132,16 +132,16 @@ The checklist is a new part: the design system has no checklist row or progress 
 
 | # | For | Question | Proposed |
 |---|---|---|---|
-| 1 | Both founders | Nothing asks a new owner for their name. Sign-up takes an email and a password, and the app's menu, the audit log and the invites they send all need a name. | Ask on CO-1, as the invite's page asks a [worker] |
+| 1 | Both founders | Nothing asks a new owner for their name. Sign-up takes an email and a password, and the app's menu, the audit log and the invites they send all need a name. | **Agreed, December 2026** (PRD 5.1): ask on CO-1, as the invite's page asks a [worker] |
 | 2 | Both founders | The PRD doesn't say what country and time zone start as | The device's time zone, and the country it belongs to, both changeable. Until a design review on 23 December the country came from the device's language |
-| 3 | Both founders | The employer map puts the data agreement on "Choose your industry", after the [company] exists, and PRD 5.1 says every checklist step can be skipped. An agreement can't be skipped | Accept it on CO-1 in Release 6, before any data, and leave the industry page free to skip |
+| 3 | Both founders | The employer map puts the data agreement on "Choose your industry", after the [company] exists, and PRD 5.1 says every checklist step can be skipped. An agreement can't be skipped | **Agreed, December 2026** (PRD 5.1): accept it on CO-1 in Release 6, before any data, and leave the industry page free to skip |
 | 4 | Both founders | How long can a [company] name be, and may two share a name? | Not drawn. The prototype only refuses an empty name |
 | 5 | Both founders | Where does the checklist live once the [schedule] has [shifts], and when does it go away for good? | On [Schedule] until all seven are done or skipped |
 | 6 | Both founders | Which steps need another first? Only one is certain: a [schedule] needs a [site] | Draw only that one |
 | 7 | Both founders | The plural words for Hospitality, Retail, Cleaning and Staffing agency come with ACC-10. The menu needs them | The prototype adds an "s". Not for the build |
 | 8 | Both founders | Is the trial's wording right? The PRD marks the trial "proposed" | As `onb.trial.line` |
 | 9 | The designer | The lists for country and time zone are the device's own in the prototype. The build would use the design system's Select with search | The design system's Select |
-| 10 | Both founders | Someone removed from their only [company], with no new invite, signs in and has no [company]. What do they see? | **Answered by the designer, 23 Dec 2026:** a page of their own, NC-2, with Sign out only. The founders confirm it with question 24 in r0-sign-in.md, which adds what happens after 12 months |
+| 10 | Both founders | Someone removed from their only [company], with no new invite, signs in and has no [company]. What do they see? | **Answered by the designer, 23 Dec 2026:** a page of their own, NC-2, with Sign out only. Agreed by both founders, December 2026 (PRD D37) |
 
 ## 8. Strings
 

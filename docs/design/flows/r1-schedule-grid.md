@@ -2,7 +2,7 @@
 
 21 December 2026, from the product designer. **SCH-01** (week and month grid), **SCH-02** (group and filter by position) and **SCH-14** (hours totals), Release 1, epic 1.6, size L, Lane A. PRD 3, PRD 6, PRD 18.3 (NFR-PERF-01), PRD 18.5, PRD 18.6, PRD 18.7, PRD 22 (design quality bar).
 
-**Status.** First version. On 23 December the designer chose a header in one row (section 3). On 21 December 2026 the designer agreed the recommended answers to questions 1, 2, 7 and 8. Questions 1 to 6, 9 and 10 wait for both founders. The parts of the grid follow [components.md](../components.md) sections 16 to 20 and 36. Five parts of the header have no spec there yet, so they are **proposals** here: the site switcher, the period navigator, the dates with their calendar, the position filter and the options (section 3). Section 8 lists the questions, each with the answer the prototype shows.
+**Status.** First version. On 23 December the designer chose a header in one row (section 3). On 21 December 2026 the designer agreed the recommended answers to questions 1, 2, 7 and 8. Both founders answered questions 1 to 6, 9 and 10 in December 2026, as recommended but for question 10: **the time zone always shows beside the dates**, which the pictures and the prototype don't show yet. The parts of the grid follow [components.md](../components.md) sections 16 to 20 and 36. Five parts of the header have no spec there yet, so they are **proposals** here: the site switcher, the period navigator, the dates with their calendar, the position filter and the options (section 3). Section 8 lists the questions, each with the answer the prototype shows.
 
 **Prototype:** the designer has a clickable version of every state here, as one HTML file.
 
@@ -42,7 +42,7 @@ Everything else gives way to these. Nothing on the screen moves when the week ch
 ## 3. The page
 
 ```
-[ [=] Site name v   < >  14-20 Dec v  (Today)      (● Door Supervisor x) [options] Publish 6 ]   56
+[ [=] Site name v   < >  14-20 Dec v  GMT  (Today)  (● Door Supervisor x) [options] Publish 6 ]  56
 [ Officers | Mon 14 | Tue 15 | Wed 16 | Thu 17 | Fri 18 | Sat 19 | Sun 20 ]   48, sticks
 [ Open shifts row                                                         ]   sticks
 [ One row for each worker                                                 ]
@@ -55,7 +55,7 @@ The page is `compact` (design-system.md section 13). It fills the window and onl
 | **Site switcher** (proposal) | The page title is a button with icon `keyboard_arrow_down`. It opens a list of the [sites] the person can open, under their [client]'s name when the client layer is on, with a check on the current one. Someone with one [site] sees plain text and no arrow. More than 10 [sites] add a search field at the top | Select's list (section 6), the page title's type (App shell, section 36) |
 | **Period navigator** (proposal) | Previous and next, then the dates, then Today. The arrows come before the dates, so they never move under the pointer when "14-20 Dec" becomes "28 Dec - 3 Jan". Today shows only when today isn't on screen, and comes last, so nothing moves when it appears | Icon buttons, quiet; Button, secondary |
 | **Dates** (proposal) | The dates are a button. It opens a small calendar where each week is one press, because the page never shows part of a week. In the month view it shows the 12 months of a year. Its foot has the time zone and Today. Arrow keys move by week or month, and Escape closes | Popover (section 38) |
-| **Time zone** | "Times in GMT" is in the calendar and in the dates' tooltip. Beside the dates it shows only when the clocks change in the period: "Times in IST, then GMT". **Question 10** | `type-body-sm-regular`, `color-text-secondary` |
+| **Time zone** | Always beside the dates, as the abbreviation: "GMT", or "IST, then GMT" when the clocks change in the period. The full "Times in GMT" is in the calendar and in the dates' tooltip (question 10). The designer still has to draw it | `type-body-sm-regular`, `color-text-secondary` |
 | **Position filter** (proposal) | Chosen in the options. While it is on, it also stands outside them, with the dot, the name and a cross that clears it: a filter nobody notices looks like missing [shifts] | Button, secondary, with the selected outline |
 | **Options** (proposal) | One icon button, `tune`, named "Options" in its tooltip. Its menu holds View (Week, Month), Rows (By [worker], By [position]), [Positions] (all, or one) and Copy last week (SCH-07). Ticks show what is on. Choosing closes it. The month has no Rows and no Copy last week, because it has no rows of people and a month isn't copied | Icon button, bordered (section 2); Menu (section 31) |
 | **Publish** | Its place only. It counts every unpublished change at the [site] in the period shown, filter or not, because a week is published whole | SCH-05 |
@@ -117,7 +117,7 @@ A [shift] past midnight counts whole on the day it starts. Lengths come from UTC
 | Offline | The offline strip with the time of the copy. Reading works. No plus in the cells, and the buttons that change something say "You're offline". A week not opened before: "Can't open this page offline" |
 | No access to the [site] | The Not found page. It never says the [site] exists (PRD 3) |
 | Narrower than 1152 | The grid scrolls sideways, and the names stay |
-| Narrower than 768 | Not drawn. What a [manager] sees on a phone waits for both founders (the proposed scope change of 14 December 2026). **It isn't only phones:** a 1440 laptop zoomed to 200% is 720 wide, so a [manager] who needs large text would get no [schedule] at all. WCAG 1.4.4 (level AA, NFR-A11Y-01) asks that 200% loses nothing, so Release 1 can't ship without an answer |
+| Narrower than 768 | The week as a list, day by day, in place of the grid (PRD D41, Release 1). Not designed yet. **It isn't only phones:** a 1440 laptop zoomed to 200% is 720 wide, so a [manager] who needs large text would get no [schedule] at all. WCAG 1.4.4 (level AA, NFR-A11Y-01) asks that 200% loses nothing, so Release 1 can't ship without this list |
 
 **Keyboard.** One tab stop, and it remembers the last cell. Arrow keys move one cell, Home and End to the ends of the row, Control or Command with them to the first and last cell, Page Up and Page Down by the rows in view. Enter opens. In a cell with several [shifts], Enter goes in, Up and Down move between them and Escape comes out. A cell that takes focus is never under the headers. Space, Shift and F10 and dragging arrive with their own features.
 
@@ -129,16 +129,16 @@ Each is drawn to the recommended answer, unless it says otherwise.
 
 | # | Question | Who | Recommended | Why it matters |
 |---|---|---|---|---|
-| 1 | Release 1 has no contracts, and SCH-14 says "daily hours against contract". Hours alone, or against the hours a week in a person's profile (SET-12)? | **The designer, 21 Dec: alone** (decision 76). Both founders still to agree | Hours alone in Release 1 | "Of 40 h" invites managers to fill people up to 40. A test control shows both |
-| 2 | An empty cell can mislead. With a filter on, or by [position], someone's other [shift] that day is hidden. A [shift] at another [site] is never shown, though the save would be refused (PRD 6, edge cases) | **The designer, 21 Dec: say so** (decision 75). Both founders still to agree | Say so quietly in the cell, and add the hours elsewhere under the name: "24 h + 8 h elsewhere". On in the prototype, with a test control | Otherwise a manager picks someone who looks free, and finds out on saving |
-| 3 | May a [manager] know that someone works at a [site] they can't open? Question 2 needs it. The clash check reveals it anyway | Both founders | Yes: the times, and "another [site]", never its name | PRD 3 says a manager sees no data of another [site] |
-| 4 | Do hours take off an unpaid break? The [shift] form has one (PRD 6). No document says what the totals do | Both founders | Yes, so hours here equal the hours paid. The sample [shifts] have no breaks | Changes every total, and the exports (NFR-INT-06) |
-| 5 | Do places nobody holds count in the hours for a day? | Both founders | No. "7 to fill" already counts them | Against a contract, counting them would hide a gap |
-| 6 | The first day of the week follows each person's settings (PRD 18.7). Two managers with different settings would see different weeks, totals and publish periods for one [site] | Both founders | One setting for the company, for the [schedule] and totals | Two people would publish overlapping weeks |
+| 1 | Release 1 has no contracts, and SCH-14 says "daily hours against contract". Hours alone, or against the hours a week in a person's profile (SET-12)? | **Agreed, December 2026: alone** (decision 76, PRD D38) | Hours alone in Release 1 | "Of 40 h" invites managers to fill people up to 40. A test control shows both |
+| 2 | An empty cell can mislead. With a filter on, or by [position], someone's other [shift] that day is hidden. A [shift] at another [site] is never shown, though the save would be refused (PRD 6, edge cases) | **Agreed, December 2026: say so** (decision 75, PRD D40) | Say so quietly in the cell, and add the hours elsewhere under the name: "24 h + 8 h elsewhere". On in the prototype, with a test control | Otherwise a manager picks someone who looks free, and finds out on saving |
+| 3 | May a [manager] know that someone works at a [site] they can't open? Question 2 needs it. The clash check reveals it anyway | **Agreed, December 2026** (PRD D40) | Yes: the times, and "another [site]", never its name | PRD 3 says a manager sees no data of another [site] |
+| 4 | Do hours take off an unpaid break? The [shift] form has one (PRD 6). No document said what the totals do | **Agreed, December 2026** (PRD D38) | Yes, so hours here equal the hours paid. The sample [shifts] have no breaks | Changes every total, and the exports (NFR-INT-06) |
+| 5 | Do places nobody holds count in the hours for a day? | **Agreed, December 2026** (PRD D38) | No. "7 to fill" already counts them | Against a contract, counting them would hide a gap |
+| 6 | The first day of the week followed each person's settings (PRD 18.7). Two managers with different settings would see different weeks, totals and publish periods for one [site] | **Agreed, December 2026** (PRD D39) | One setting for the company, for the [schedule] and totals | Two people would publish overlapping weeks |
 | 7 | In the month a [shift] says its [position] but not who (components.md section 16). Is that enough? | **Settled by the designer, 21 Dec** (decision 74) | Yes on the calendar, where the job is to spot gaps. In the "8 more" list, add the name | One line of 120 px can't hold both |
 | 8 | Where do places nobody holds go in the month, which has no [Open shifts] row? | **Settled by the designer, 21 Dec** (decision 74) | First in their day, with the number at the end | See section 5 |
-| 9 | SCH-02 doesn't say where someone goes who works a [position] they don't hold, by an override (SET-08) | Both founders | Under that [position] too, for the weeks they work it, and in its filter | Otherwise the [shift] is in the day's hours and nowhere on the screen. The prototype did exactly that until its own checks caught it |
-| 10 | The PRD asks for times "in the site's time zone with its abbreviation" (PRD 6, NFR-TIME-01). May the [schedule] keep the abbreviation in the calendar and the dates' tooltip, and show it on the page only when the clocks change? | **The designer, 23 Dec: yes** (decision 90). Both founders still to agree, and the PRD line to be reworded if they do | Yes. If not: show it always, beside the dates, at the cost of one more thing in the row | The header was redrawn to hold less, and one line of the PRD says more |
+| 9 | SCH-02 doesn't say where someone goes who works a [position] they don't hold, by an override (SET-08) | **Agreed, December 2026** (PRD 6) | Under that [position] too, for the weeks they work it, and in its filter | Otherwise the [shift] is in the day's hours and nowhere on the screen. The prototype did exactly that until its own checks caught it |
+| 10 | The PRD asks for times "in the site's time zone with its abbreviation" (PRD 6, NFR-TIME-01). May the [schedule] keep the abbreviation in the calendar and the dates' tooltip, and show it on the page only when the clocks change? | **The founders, December 2026: no.** It always shows, beside the dates, at the cost of one more thing in the row (decision 90) | The designer had recommended yes | The header was redrawn to hold less, and one line of the PRD says more |
 
 **Found on the way and corrected in the design system on 21 December** (components.md sections 16 to 20, decision 73): "Open Duties" in the Security examples, which PRD Appendix B calls "Uncovered duties"; a [shift]'s spoken name (WCAG 2.5.3); a [shift] drawn 43 px high instead of 40; rows cut short when the grid is shorter than its content; where the [Open shifts] row and the group headings stick; what shows when a refresh fails. **Not corrected:** "Licence" as a problem word doesn't fit care companies, where the same record is a registration or a certificate. It isn't one of the 15 labels a company can rename (PRD section 4), so it needs both founders.
 
@@ -171,7 +171,9 @@ Every string by key. `{L:shift}` and the like are the company's own labels, as t
 | `sched.site.change` | {site}, change {L:site} | Name of the site button |
 | `sched.site.list` | {L:sites} | Name of the list |
 | `sched.zone.one` | Times in {zone} | Calendar, and the dates’ tooltip |
-| `sched.zone.two` | Times in {before}, then {after} | The same, and beside the dates when the clocks change |
+| `sched.zone.two` | Times in {before}, then {after} | The same, when the clocks change |
+| `sched.zone.short` | {zone} | Beside the dates, always |
+| `sched.zone.shortTwo` | {before}, then {after} | Beside the dates, when the clocks change |
 | `sched.period.prevWeek` | Previous week | Icon button |
 | `sched.period.nextWeek` | Next week | Icon button |
 | `sched.period.prevMonth` | Previous month | Icon button |
