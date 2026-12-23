@@ -34,9 +34,10 @@ Each app checks its variables when it starts, and stops with the name of any tha
 | `CLIENT_IP_HEADER` | API | `.railway/railway.ts`: `x-real-ip` |
 | `NEXT_PUBLIC_API_URL` | Web | `.railway/railway.ts`: the API's address. Written into the app when it is built, so a change needs a new deploy |
 | `CATALOGUE_ENABLED` | Web | Not set |
-| `VENDOR_MODE` | Both | Not set. `fake` keeps everything meant for a vendor in memory |
-| `POSTHOG_KEY` | Both | Railway, `api` and `web` services, Variables, set by hand. Public, not a secret. Until it is set, events and flags are fake (R0-28, Live checks). `worker` does not read it |
-| `RAILWAY_ENVIRONMENT_NAME` | API | Set by Railway itself |
+| `VENDOR_MODE` | All | Not set. `fake` keeps everything meant for a vendor in memory |
+| `POSTHOG_KEY` | All | Railway, `api`, `web` and `worker` services, Variables, set by hand. Public, not a secret. Until it is set, events, flags, error reports and alerts are fake (R0-28, Live checks; `alerts.md`) |
+| `RAILWAY_ENVIRONMENT_NAME` | All | Set by Railway itself. The API's test error exists only where it is `staging` (`alerts.md`) |
+| `RAILWAY_GIT_COMMIT_SHA`, `RAILWAY_PROJECT_ID`, `RAILWAY_ENVIRONMENT_ID` | All | Set by Railway itself. The version in error reports, and the link in alerts |
 | `DATABASE_URL` | API, worker | Railway, `api` service, Variables. Secret. On `worker` only while testing jobs: see The worker |
 | `DATABASE_AUTH_URL` | API | Railway, `api` service, Variables. Secret. Read from R0-09 on |
 | `DATABASE_MIGRATE_URL` | CI only | GitHub, environment `staging`. Secret. Never on Railway: the API refuses to start with it |
@@ -56,6 +57,7 @@ While it is off, the API still queues jobs. They wait up to 14 days and run when
   deploys. Its first deploy fails because `DATABASE_URL` is missing. That is expected.
 - **Turn it on:** add `DATABASE_URL`, the same value as on `api`, under `worker` > **Variables**. Then open `worker`,
   press Cmd + K and choose **Deploy Latest Commit**. Its log says `Worker started`, then the job counts every minute.
+  With `POSTHOG_KEY` set too, it also reports errors and raises job alerts (`alerts.md`).
 - **Turn it off:** remove the deployment, then delete `DATABASE_URL` from `worker`. Without the address no later
   deploy can wake the database.
 

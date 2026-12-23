@@ -73,6 +73,8 @@ export interface JobCounts {
   active: number;
   /** Out of tries. pg-boss deletes a failed job after 7 days, so this can go down. */
   failed: number;
+  /** When a job last ran out of tries, in milliseconds. */
+  lastFailedAt: number | null;
 }
 
 /** What each queue holds now. pg-boss's own counts can be a minute old. */
@@ -81,7 +83,9 @@ export async function countJobs(): Promise<JobCounts[]> {
     select queue.name as queue,
            (count(*) filter (where state in ('created', 'retry')))::int as waiting,
            (count(*) filter (where state = 'active'))::int as active,
-           (count(*) filter (where state = 'failed'))::int as failed
+           (count(*) filter (where state = 'failed'))::int as failed,
+           (extract(epoch from max(completed_on) filter (where state = 'failed')) * 1000)::float8
+             as "lastFailedAt"
     from pgboss.queue left join pgboss.job
       on job.name = queue.name and state in ('created', 'retry', 'active', 'failed')
     group by queue.name order by queue.name`);

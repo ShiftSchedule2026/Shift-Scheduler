@@ -7,6 +7,7 @@ import {
   workerQueue,
   type WorkerQueueOptions,
 } from '@app/db';
+import { jobWatch } from '../alerts/job-watch.js';
 import { JsonLogger } from '../logging/logger.js';
 import { type DefinedJob, definedJobs } from './define-job.js';
 import { checkPayload, jobOptions, retryOptions } from './enqueue.js';
@@ -30,7 +31,7 @@ export interface Worker {
 /** Runs every defined job, one at a time for each name, and starts the scheduled ones. */
 export async function startWorker(options: WorkerOptions = {}): Promise<Worker> {
   const {
-    logger = new JsonLogger(),
+    logger = new JsonLogger(undefined, 'worker'),
     pollingIntervalSeconds = 2,
     countIntervalSeconds = 60,
     stopSeconds = 25,
@@ -99,11 +100,14 @@ export async function startWorker(options: WorkerOptions = {}): Promise<Worker> 
     if (!schedules.has(name)) await boss.unschedule(name, key);
   }
 
+  const watchJobs = jobWatch();
   const logCounts = async () => {
     try {
-      for (const { queue, ...counts } of await countJobs()) {
-        logger.info('Job counts', { job: queue, ...counts });
+      const jobs = await countJobs();
+      for (const { queue, waiting, active, failed } of jobs) {
+        logger.info('Job counts', { job: queue, waiting, active, failed });
       }
+      watchJobs(jobs);
     } catch (error) {
       logger.failure('Job counts are missing', error);
     }
@@ -116,6 +120,8 @@ export async function startWorker(options: WorkerOptions = {}): Promise<Worker> 
     stop: async () => {
       clearInterval(counting);
       await boss.stop({ timeout: stopSeconds * 1000 });
+      // A job may have failed since the last count, and the next worker would not know.
+      await logCounts();
     },
   };
 }

@@ -3,6 +3,7 @@ import { type CountHit, countHit } from '@app/db';
 import { type DynamicModule, Module, type Type } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';
+import { TestErrorController, testErrorsAllowed } from './alerts/test-error.controller.js';
 import { AppModule } from './app.module.js';
 import { envSchema, readEnv } from './env.js';
 import { clientIpReader } from './http/client-ip.js';
@@ -42,7 +43,10 @@ export async function createApp(
   const { WEB_ORIGINS: origins } = readEnv(envSchema.pick({ WEB_ORIGINS: true }), env);
   const logger = new JsonLogger(options.logSink);
 
-  @Module({ imports: [AppModule, ...(options.imports ?? [])] })
+  @Module({
+    imports: [AppModule, ...(options.imports ?? [])],
+    controllers: testErrorsAllowed(env['RAILWAY_ENVIRONMENT_NAME']) ? [TestErrorController] : [],
+  })
   class RootModule {}
 
   const app = await NestFactory.create<NestExpressApplication>(RootModule, {

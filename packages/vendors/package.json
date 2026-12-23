@@ -12,6 +12,10 @@
     "./browser": {
       "types": "./dist/browser.d.ts",
       "default": "./dist/browser.js"
+    },
+    "./browser-errors": {
+      "types": "./dist/browser-errors.d.ts",
+      "default": "./dist/browser-errors.js"
     }
   },
   "scripts": {
