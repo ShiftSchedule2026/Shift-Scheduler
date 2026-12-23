@@ -1,4 +1,5 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
+import { trackError } from '@app/vendors';
 import type { LoggerService } from '@nestjs/common';
 import { redact } from './redact.js';
 
@@ -24,7 +25,10 @@ const writeToStdout: LogSink = (line) => {
  * Also serves as Nest's own logger, so framework messages are JSON too.
  */
 export class JsonLogger implements LoggerService {
-  constructor(private readonly sink: LogSink = writeToStdout) {}
+  constructor(
+    private readonly sink: LogSink = writeToStdout,
+    private readonly app: 'api' | 'worker' = 'api',
+  ) {}
 
   write(level: LogLevel, msg: string, fields: Record<string, unknown> = {}): void {
     const context = logContext.getStore();
@@ -42,13 +46,18 @@ export class JsonLogger implements LoggerService {
     this.write('info', msg, fields);
   }
 
-  /** An unexpected error, with its stack, scrubbed. */
-  failure(msg: string, error: unknown, fields: Record<string, unknown> = {}): void {
+  /** An unexpected error, with its stack, scrubbed. It is also reported to error tracking. */
+  failure(
+    msg: string,
+    error: unknown,
+    fields: Record<string, unknown> & { job?: string } = {},
+  ): void {
     const err =
       error instanceof Error
         ? { name: error.name, message: error.message, stack: error.stack }
         : { value: String(error) };
     this.write('error', msg, { ...fields, err });
+    trackError(error, { app: this.app, job: fields.job, ...logContext.getStore() });
   }
 
   // LoggerService, for Nest's own messages.

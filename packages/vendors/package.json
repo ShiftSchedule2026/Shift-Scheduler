@@ -13,6 +13,10 @@
       "types": "./dist/browser.d.ts",
       "default": "./dist/browser.js"
     },
+    "./browser-errors": {
+      "types": "./dist/browser-errors.d.ts",
+      "default": "./dist/browser-errors.js"
+    },
     "./messages": {
       "types": "./dist/messages.d.ts",
       "default": "./dist/messages.js"

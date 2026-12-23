@@ -52,6 +52,7 @@ export {
   problemIssueSchema,
   problemSchema,
 } from './problem.js';
+export { REDACTED, redact, scrubText } from './redact.js';
 export {
   type DayInput,
   type HourCycle,

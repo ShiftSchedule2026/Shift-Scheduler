@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { type ReactNode, useEffect } from 'react';
 import { ApiError } from './api';
 import { useConnection } from './connection';
+import { useErrorReport } from './report-error';
 import { useFormat } from './format';
 import { t } from './resources/t';
 
@@ -175,9 +176,10 @@ export function NotFound() {
   );
 }
 
-/** The state that goes with whatever a request threw. */
+/** The state that goes with whatever a page or its request threw. Reports it, if it is a fault. */
 export function FailedState({ error, ...props }: RetryProps & { error: unknown }) {
   const { state } = useConnection();
+  useErrorReport(error);
   if (!(error instanceof ApiError)) return <ErrorState {...props} />;
   switch (error.code) {
     case 'not_found':

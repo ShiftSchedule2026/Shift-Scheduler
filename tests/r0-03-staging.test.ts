@@ -80,6 +80,7 @@ describe('R0-03 deploys', () => {
       'api/POSTHOG_KEY',
       'web/POSTHOG_KEY',
       'worker/DATABASE_URL',
+      'worker/POSTHOG_KEY',
     ]);
     for (const name of ['api', 'web', 'worker']) {
       expect(JSON.stringify(await service(name))).not.toMatch(/DATABASE|POSTHOG/);
