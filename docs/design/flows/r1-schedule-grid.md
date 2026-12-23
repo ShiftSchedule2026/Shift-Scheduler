@@ -2,7 +2,7 @@
 
 21 December 2026, from the product designer. **SCH-01** (week and month grid), **SCH-02** (group and filter by position) and **SCH-14** (hours totals), Release 1, epic 1.6, size L, Lane A. PRD 3, PRD 6, PRD 18.3 (NFR-PERF-01), PRD 18.5, PRD 18.6, PRD 18.7, PRD 22 (design quality bar).
 
-**Status.** First version. On 21 December 2026 the designer agreed the recommended answers to questions 1, 2, 7 and 8. Questions 1 to 6 and 9 wait for both founders. The parts of the grid follow [components.md](../components.md) sections 16 to 20 and 36. Three parts of the toolbar have no spec there yet, so they are **proposals** here: the site switcher, the period navigator and the position filter (section 3). Section 8 lists the questions, each with the answer the prototype shows.
+**Status.** First version. On 23 December the designer chose a header in one row (section 3). On 21 December 2026 the designer agreed the recommended answers to questions 1, 2, 7 and 8. Questions 1 to 6, 9 and 10 wait for both founders. The parts of the grid follow [components.md](../components.md) sections 16 to 20 and 36. Five parts of the header have no spec there yet, so they are **proposals** here: the site switcher, the period navigator, the dates with their calendar, the position filter and the options (section 3). Section 8 lists the questions, each with the answer the prototype shows.
 
 **Prototype:** the designer has a clickable version of every state here, as one HTML file.
 
@@ -31,7 +31,7 @@ Lines marked **E** are evidence, with the source. Lines marked **A** are assumpt
 
 ## 2. What the screen has to answer, in this order
 
-1. **Which [site], which week?** The [site]'s name is the page title. The dates sit first in the toolbar.
+1. **Which [site], which week?** The [site]'s name is the page title. The dates sit beside it.
 2. **Where are the gaps?** The [Open shifts] row is first and stays in view while the list scrolls.
 3. **Who is working when?** Names stay on the left, days on top. Colour marks what is published. The dot and the name say the [position].
 4. **What is wrong?** Red and amber are used for nothing else. An icon and a word on the [shift], and an icon on the name.
@@ -42,8 +42,7 @@ Everything else gives way to these. Nothing on the screen moves when the week ch
 ## 3. The page
 
 ```
-[ Page header: site name v   Times in GMT          Copy last week  Publish 6 ]   56
-[ Toolbar: < > Today  14-20 Dec      [By worker v] [All positions v] [Week|Month] ]   48
+[ [=] Site name v   < >  14-20 Dec v  (Today)      (● Door Supervisor x) [options] Publish 6 ]   56
 [ Officers | Mon 14 | Tue 15 | Wed 16 | Thu 17 | Fri 18 | Sat 19 | Sun 20 ]   48, sticks
 [ Open shifts row                                                         ]   sticks
 [ One row for each worker                                                 ]
@@ -54,16 +53,20 @@ The page is `compact` (design-system.md section 13). It fills the window and onl
 | Part | What it is | Built from |
 |---|---|---|
 | **Site switcher** (proposal) | The page title is a button with icon `keyboard_arrow_down`. It opens a list of the [sites] the person can open, under their [client]'s name when the client layer is on, with a check on the current one. Someone with one [site] sees plain text and no arrow. More than 10 [sites] add a search field at the top | Select's list (section 6), the page title's type (App shell, section 36) |
-| **Time zone** | "Times in GMT", once, beside the title (design-system.md section 19). In a week when the clocks change: "Times in IST, then GMT" | `type-body-sm-regular`, `color-text-secondary` |
-| **Period navigator** (proposal) | Previous and next side by side, then Today, then the dates. The arrows come before the dates, so they never move under the pointer when "14-20 Dec" becomes "28 Dec - 3 Jan". Today is there all the time and can't be used while today is on screen | Icon buttons, bordered; Button, secondary |
-| **Rows** | "By [worker]" or "By [position]". A select, because both words can be renamed (section 11). Not in the month view, which has no rows of people | Button that opens a Select list |
-| **Position filter** (proposal) | "All [positions]", or one. Once chosen, the button takes the selected outline and shows the dot and the name, with a clear button beside it: a filter nobody notices looks like missing [shifts] | Same |
-| **Week and Month** | | Segmented control (section 11) |
-| **Copy last week, Publish** | Their place only. Publish counts every unpublished change at the [site] in the period shown, filter or not, because a week is published whole | SCH-07, SCH-05 |
+| **Period navigator** (proposal) | Previous and next, then the dates, then Today. The arrows come before the dates, so they never move under the pointer when "14-20 Dec" becomes "28 Dec - 3 Jan". Today shows only when today isn't on screen, and comes last, so nothing moves when it appears | Icon buttons, quiet; Button, secondary |
+| **Dates** (proposal) | The dates are a button. It opens a small calendar where each week is one press, because the page never shows part of a week. In the month view it shows the 12 months of a year. Its foot has the time zone and Today. Arrow keys move by week or month, and Escape closes | Popover (section 38) |
+| **Time zone** | "Times in GMT" is in the calendar and in the dates' tooltip. Beside the dates it shows only when the clocks change in the period: "Times in IST, then GMT". **Question 10** | `type-body-sm-regular`, `color-text-secondary` |
+| **Position filter** (proposal) | Chosen in the options. While it is on, it also stands outside them, with the dot, the name and a cross that clears it: a filter nobody notices looks like missing [shifts] | Button, secondary, with the selected outline |
+| **Options** (proposal) | One icon button, `tune`, named "Options" in its tooltip. Its menu holds View (Week, Month), Rows (By [worker], By [position]), [Positions] (all, or one) and Copy last week (SCH-07). Ticks show what is on. Choosing closes it. The month has no Rows and no Copy last week, because it has no rows of people and a month isn't copied | Icon button, bordered (section 2); Menu (section 31) |
+| **Publish** | Its place only. It counts every unpublished change at the [site] in the period shown, filter or not, because a week is published whole | SCH-05 |
+
+**Why one row** (the designer, 23 December: two rows were too crowded). What people do many times an hour stays out: the [site], the dates, Publish. What they set once in a while is one press away. The grid gains the 48 px of the old toolbar. They chose this from five drawn versions, with the options as an icon alone. The others, and what each would cost: a sentence whose words are the controls (hard to translate, with words a company can rename), the controls in the grid's corner cell (the month has no corner), the weeks themselves in a row (slow for a week far away), and a bar floating at the bottom (it covers the last rows, and ran off the page at 768).
+
+**Cost.** Week, Month, Rows and [Positions] now take two presses where they took one, and an icon alone is slower to find than a word. The tooltip names it. Watch both in the first test with a [manager].
 
 **Which period opens.** The week with today. The view, the rows and the [site] are remembered for the person. The filter isn't: it ends when they leave the page. Week to Month opens the month that holds most of the week. Month to Week opens the week last looked at if the month has it, then the week with today, then the month's first week.
 
-**No motion between weeks.** People move between weeks many times an hour, so the change is instant, from the pointer and the keyboard alike. The segmented thumb, lists and popovers move as the design system says.
+**No motion between weeks.** People move between weeks many times an hour, so the change is instant, from the pointer and the keyboard alike. Lists, menus and popovers move as the design system says.
 
 ## 4. Week
 
@@ -104,7 +107,7 @@ A [shift] past midnight counts whole on the day it starts. Lengths come from UTC
 
 | State | What the person sees |
 |---|---|
-| Loading | The toolbar, the days and the names stay. After 300 ms, skeleton [shifts] in about half the cells. After 10 seconds, "Still loading" |
+| Loading | The page header, the days and the names stay. After 300 ms, skeleton [shifts] in about half the cells. After 10 seconds, "Still loading" |
 | Refreshing | A week seen before opens at once, as it was, with the thin progress line under the days until the new copy is in. If it doesn't arrive, the old copy stays and a warning above the grid says so: "The [schedule] didn't update. This is how it was at 14:20.", with Try again |
 | Nothing this week | Days and names stay. A small card over the grid: "No [shifts] this week", with Add [shift] and Copy last week. The cells round it still work |
 | Nothing, in a week that has passed | The same card, "No [shifts] that week", with no buttons |
@@ -135,6 +138,7 @@ Each is drawn to the recommended answer, unless it says otherwise.
 | 7 | In the month a [shift] says its [position] but not who (components.md section 16). Is that enough? | **Settled by the designer, 21 Dec** (decision 74) | Yes on the calendar, where the job is to spot gaps. In the "8 more" list, add the name | One line of 120 px can't hold both |
 | 8 | Where do places nobody holds go in the month, which has no [Open shifts] row? | **Settled by the designer, 21 Dec** (decision 74) | First in their day, with the number at the end | See section 5 |
 | 9 | SCH-02 doesn't say where someone goes who works a [position] they don't hold, by an override (SET-08) | Both founders | Under that [position] too, for the weeks they work it, and in its filter | Otherwise the [shift] is in the day's hours and nowhere on the screen. The prototype did exactly that until its own checks caught it |
+| 10 | The PRD asks for times "in the site's time zone with its abbreviation" (PRD 6, NFR-TIME-01). May the [schedule] keep the abbreviation in the calendar and the dates' tooltip, and show it on the page only when the clocks change? | **The designer, 23 Dec: yes** (decision 90). Both founders still to agree, and the PRD line to be reworded if they do | Yes. If not: show it always, beside the dates, at the cost of one more thing in the row | The header was redrawn to hold less, and one line of the PRD says more |
 
 **Found on the way and corrected in the design system on 21 December** (components.md sections 16 to 20, decision 73): "Open Duties" in the Security examples, which PRD Appendix B calls "Uncovered duties"; a [shift]'s spoken name (WCAG 2.5.3); a [shift] drawn 43 px high instead of 40; rows cut short when the grid is shorter than its content; where the [Open shifts] row and the group headings stick; what shows when a refresh fails. **Not corrected:** "Licence" as a problem word doesn't fit care companies, where the same record is a registration or a certificate. It isn't one of the 15 labels a company can rename (PRD section 4), so it needs both founders.
 
@@ -160,29 +164,35 @@ Each is drawn to the recommended answer, unless it says otherwise.
 
 Every string by key. `{L:shift}` and the like are the company's own labels, as typed. English (UK), sentence case.
 
-### Header and toolbar
+### Header
 
 | Key | English | Where |
 |---|---|---|
 | `sched.site.change` | {site}, change {L:site} | Name of the site button |
 | `sched.site.list` | {L:sites} | Name of the list |
-| `sched.zone.one` | Times in {zone} | Beside the title |
-| `sched.zone.two` | Times in {before}, then {after} | A week when the clocks change |
+| `sched.zone.one` | Times in {zone} | Calendar, and the dates’ tooltip |
+| `sched.zone.two` | Times in {before}, then {after} | The same, and beside the dates when the clocks change |
 | `sched.period.prevWeek` | Previous week | Icon button |
 | `sched.period.nextWeek` | Next week | Icon button |
 | `sched.period.prevMonth` | Previous month | Icon button |
 | `sched.period.nextMonth` | Next month | Icon button |
+| `sched.period.prevYear` | Previous year | Calendar, months |
+| `sched.period.nextYear` | Next year | Calendar, months |
+| `sched.period.choose` | {period}, choose dates | Name of the dates button |
+| `sched.period.name` | Choose dates | Name of the calendar |
+| `sched.period.thisWeek` | {period}, this week | Name of a week in the calendar |
 | `sched.period.today` | Today | Button |
 | `sched.period.todayShown` | Today is on screen | Why Today can't be used |
-| `sched.view.name` | Schedule view | Name of the segmented control |
+| `sched.options` | Options | Name and tooltip of the icon button, name of its menu |
+| `sched.view.name` | View | Heading in the options |
 | `sched.view.week` | Week | |
 | `sched.view.month` | Month | |
 | `sched.rows.worker` | By {L:worker} | Rows |
 | `sched.rows.position` | By {L:position} | Rows |
-| `sched.rows.name` | Rows | Name of the list |
+| `sched.rows.name` | Rows | Heading in the options |
 | `sched.filter.all` | All {L:positions} | Position filter |
-| `sched.filter.name` | Filter by {L:position} | Name of the list |
-| `sched.filter.on` | Showing {position} | Announced, and the button's name when a filter is on |
+| `sched.filter.name` | {L:positions} | Heading in the options |
+| `sched.filter.on` | Showing {position} | Announced |
 | `sched.filter.clear` | Clear filter | Clear button, empty state |
 | `sched.copyLastWeek` | Copy last week | SCH-07 |
 | `sched.publish` | Publish {n} {n, plural, one {{L:shift}} other {{L:shifts}}} | SCH-05 |
@@ -265,6 +275,6 @@ Every string by key. `{L:shift}` and the like are the company's own labels, as t
 
 ## 11. Checks
 
-**In the browser** (337 checks on the prototype, in Chromium, all passing): the totals equal the [shifts] they add up; a night past midnight sits on its start day; the nights the clocks change are 7 and 9 hours; 14 rows at 1440 by 900; the keyboard table; every state above; both companies' labels, and a label with HTML shown as text; 12 and 24-hour time; Monday and Sunday; no sideways scroll outside the grid from 768; axe on every state.
+**In the browser** (442 checks on the prototype, in Chromium; 440 pass, and the other two are this browser's own name for the time zone): the totals equal the [shifts] they add up; a night past midnight sits on its start day; the nights the clocks change are 7 and 9 hours; 14 rows at 1440 by 900; the keyboard table; every state above; both companies' labels, and a label with HTML shown as text; 12 and 24-hour time; Monday and Sunday; no sideways scroll outside the grid from 768; axe on every state.
 
 **With people** (a [manager] in security and one in care, 20 minutes each): "Which nights next week have nobody on the door?", "Who could take one?", "What's wrong with Saturday?", "Is anyone over their hours?". Watch for a filter left on by mistake, and whether anyone reads dashes as "not published" without being told.

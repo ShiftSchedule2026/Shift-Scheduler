@@ -127,11 +127,11 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 
 | Token | Alias | Use |
 |---|---|---|
-| `color-surface-page` | `color-neutral-50` | Page behind cards, and the side navigation. Takes primary, secondary and link text. |
+| `color-surface-page` | `color-neutral-50` | The off-white frame: the side navigation and the window's edge round the page. Takes primary, secondary and link text. |
 | `color-surface-signed-out` | `color-neutral-0` | Page behind the signed-out cards: sign in, create an account, reset a password. White, so the form is the plainest thing on the screen. Takes every text token. |
 | `color-surface-signed-out-panel` | `color-primary-25` | The day panel beside a signed-out card. The palest blue. Takes primary, secondary and selected text. |
 | `color-surface-sunken` | `color-neutral-100` | Wells, tracks and disabled fills. Takes primary and secondary text. |
-| `color-surface-raised` | `color-neutral-0` | Cards, the schedule frame, tables. Sits on the page with shadow-raised. Takes every text token. |
+| `color-surface-raised` | `color-neutral-0` | The page itself, a white sheet on the frame, and cards, the schedule frame and tables. Edged with shadow-raised. Takes every text token. |
 | `color-surface-overlay` | `color-neutral-0` | Menus, dialogs, panels, sheets and toasts. Sits above the page with shadow-overlay or shadow-dialog. |
 | `color-surface-hover` | `color-neutral-50` | A row or item under the pointer, on a raised or overlay surface. |
 | `color-surface-pressed` | `color-neutral-100` | A row or item being pressed, on a raised or overlay surface. |
@@ -205,10 +205,11 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-tooltip-text` | `color-neutral-0` | Tooltip text, on the tooltip fill. |
 | `color-overlay-scrim` | `color-neutral-alpha-40` | Layer between the page and a dialog or phone sheet. |
 | `color-skeleton-base` | `color-neutral-100` | Placeholder shapes while content loads. On raised. |
-| `color-nav-item-hover` | `color-neutral-100` | Navigation item under the pointer, on the page surface. |
-| `color-nav-item-selected` | `color-primary-100` | Current navigation item, on the page surface. With a filled icon and semibold text. |
+| `color-nav-item-hover` | `color-neutral-100` | Navigation item under the pointer, on the frame. |
+| `color-nav-item-selected` | `color-neutral-100` | Current navigation item, on the frame. Always with a filled icon and darker text. |
 | `color-nav-text-default` | `color-neutral-700` | Label and icon of a navigation item. On page and item hover. |
-| `color-nav-text-selected` | `color-primary-800` | Label and filled icon of the current item, on its fill. |
+| `color-nav-text-selected` | `color-neutral-900` | Label and filled icon of the current item, on its fill. |
+| `color-nav-company-mark` | `color-neutral-900` | Square with the company's initials, at the top of the navigation. Takes inverse text. |
 | `color-count-background-default` | `color-neutral-200` | Pill behind a plain count, and the fill of an avatar with initials. On raised and page. |
 | `color-count-text-default` | `color-neutral-800` | Number in a plain count, and an avatar's initials. |
 | `color-count-background-attention` | `color-danger-600` | Pill behind a count that needs action. With a name for screen readers. |
@@ -386,7 +387,7 @@ Three series at most, from cobalt and slate only, so a chart colour can never be
 
 ### Allowed pairs, with measured contrast
 
-Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for control borders, icons, dots and focus rings. Lowest text result: **4.96**. Lowest mark result: **3.08**. Measured on 427 pairs.
+Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for control borders, icons, dots and focus rings. Lowest text result: **4.96**. Lowest mark result: **3.08**. Measured on 431 pairs.
 
 **Text and links**
 
@@ -433,7 +434,9 @@ Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for 
 | Selected segment label | `color-text-selected` | 4.5 | segment-thumb **8.11** |
 | Selected outline | `color-border-selected` | 3 | surface-raised **6.27**, surface-page **5.74**, surface-signed-out **6.27**, surface-signed-out-panel **5.95**, surface-selected **5.75**, segment-track **5.18** |
 | Navigation label | `color-nav-text-default` | 4.5 | surface-page **7.12**, nav-item-hover **6.42** |
-| Current navigation label | `color-nav-text-selected` | 4.5 | nav-item-selected **8.71** |
+| Current navigation label | `color-nav-text-selected` | 4.5 | nav-item-selected **10.87** |
+| Company initials | `color-text-inverse` | 4.5 | nav-company-mark **13.16** |
+| Number and heading in the navigation | `color-text-secondary` | 4.5 | surface-page **5.50**, nav-item-hover **4.96**, nav-item-selected **4.96** |
 | Count | `color-count-text-default` | 4.5 | count-background-default **7.12** |
 | Count that needs action | `color-count-text-attention` | 4.5 | count-background-attention **6.62** |
 | Unread dot | `color-count-unread-dot` | 3 | surface-raised **6.27**, surface-page **5.74**, surface-signed-out **6.27**, surface-signed-out-panel **5.95** |
@@ -660,7 +663,7 @@ Depth has four levels. Each level pairs a surface with a shadow.
 
 | Level | Surface | Shadow | Corner |
 |---|---|---|---|
-| Page | `color-surface-page`, with `color-surface-sunken` for wells. Signed-out pages: `color-surface-signed-out`, with `color-surface-signed-out-panel` for the day panel | None | None |
+| Frame | `color-surface-page`: the navigation and the window's edge, from `breakpoint-grid`. The page is a Raised sheet on it (decision 88). `color-surface-sunken` for wells. Signed-out pages: `color-surface-signed-out`, with `color-surface-signed-out-panel` for the day panel | None | None |
 | Raised | `color-surface-raised` | `shadow-raised` | `radius-card` |
 | Overlay | `color-surface-overlay` | `shadow-overlay`, or `shadow-dialog` for dialogs, panels and sheets | `radius-menu` for menus, select lists and popovers; `radius-banner` for toasts; `radius-tooltip` for tooltips; `radius-dialog` for dialogs and the top of phone sheets; `radius-panel` for side panels |
 | Dragged | The shift itself | `shadow-dragged` | `radius-shift` |
@@ -707,7 +710,7 @@ Control heights, icons, rows and overlays. Schedule sizes are in section 14 and 
 | `size-row-table` | 48 | 36 | 56 | Table row and its header. |
 | `size-row-list` | 56 | 44 | 64 | Smallest list row. |
 | `size-row-menu-item` | 36 | 32 | 48 | Menu and select option. |
-| `size-row-nav-item` | 40 | 36 | 48 | Navigation item. |
+| `size-row-nav-item` | 36 | 36 | 48 | Navigation item. |
 | `size-row-tab` | 40 | 36 | 48 | Tab. |
 | `size-dialog-small` | 400 | 400 | 400 | Width of a confirm dialog, and of the signed-out card for sign-in and the second step. |
 | `size-dialog-default` | 560 | 560 | 560 | Width of a dialog with a form. |
@@ -880,11 +883,11 @@ Breakpoints come from what the schedule can show, not from devices. The table gi
 | `breakpoint-week` | 1152 | All seven days fit beside the rail. |
 | `breakpoint-wide` | 1360 | All seven days fit beside the open navigation. |
 
-Arithmetic for `breakpoint-week`: rail 64, page inset 16 twice, name column 200, seven days at 120, scrollbar 16. That is 1,152. For `breakpoint-wide`: navigation 224, page inset 16 twice, 200, 840 and 16 make 1,312. Set at 1,360 so days have a little room.
+Arithmetic for `breakpoint-week`: rail 64, the frame's edge 8, page inset 16 twice, name column 200, seven days at 120. That is 1,144, inside 1,152. A computer that always shows its scrollbar loses 16 more, so there the seventh day is 8 px short at exactly 1,152 and the grid scrolls sideways by that much. For `breakpoint-wide`: navigation 240, edge 8, page inset 16 twice, 200, 840 and 16 make 1,336. Set at 1,360 so days have a little room.
 
 | Token | Comfortable | Touch | Use |
 |---|---|---|---|
-| `size-layout-nav` | 224 | 224 | Side navigation, open. |
+| `size-layout-nav` | 240 | 240 | Side navigation, open. |
 | `size-layout-nav-rail` | 64 | 64 | Side navigation, icons only. |
 | `size-layout-page-header` | 56 | 56 | Bar at the top of a page. |
 | `size-layout-toolbar` | 48 | 60 | Filters and view controls under the page header. |
@@ -967,7 +970,7 @@ Opacity is never used for disabled parts, for text colour or over text, because 
 | Cell inset, 4 twice, day line included | 8 |
 | Total | 118.3, so 120 |
 
-That leaves 100 px inside a shift. In 12-hour time the same shift is "10:30p–6:30a", which is 80.6 px at 12 px, so it uses `type-schedule-time-compact` and also fits. At 1440 wide with the navigation open, a day is 138 px.
+That leaves 100 px inside a shift. In 12-hour time the same shift is "10:30p–6:30a", which is 80.6 px at 12 px, so it uses `type-schedule-time-compact` and also fits. At 1440 wide with the navigation open, a day is 137 px.
 
 Lines are drawn inside the cell with an inset shadow, so they add no height or width. Cells with several shifts grow: each extra shift adds its height plus `space-gap-tight`.
 
@@ -1021,7 +1024,7 @@ Every drag also has a menu route and a tap route (SCH-09). A keyboard route alon
 
 ## 18. Iconography
 
-Material Symbols Rounded, weight 400, grade 0. **Outline by default, filled when selected** or switched on.
+Material Symbols Rounded, Google's Material icons, weight 400, grade 0. One set, never mixed with Outlined or Sharp. **Outline by default, filled when selected** or switched on (decision 89).
 
 | Where | Size | Settings |
 |---|---|---|
@@ -1033,6 +1036,7 @@ Material Symbols Rounded, weight 400, grade 0. **Outline by default, filled when
 **The rule for small icons.** The set is drawn for 20 px and up. At 16 the lines get thin, so use weight 500 and only these icons: `check`, `check_circle`, `warning`, `error`, `info`, `remove`, `change_circle`, `cancel`, `lock`, `sticky_note_2`, `person_search`, `timelapse`, `task_alt`, `verified`, `keyboard_arrow_down`, `chevron_right`, `arrow_upward`, `arrow_downward`, `open_in_new`. Their shapes stay clear at 16, checked by eye at double resolution with weight 400. Check them again on a standard screen with the weight 500 files. Anything else needs 20. Nothing goes below 16.
 
 - An icon has one meaning. Don't reuse one because it looks close.
+- An icon that can be selected needs two different drawings. Some come with one: `apartment`, `bar_chart` and `pending_actions` are solid in both files, so they look selected all the time. Compare the two files before choosing one.
 - An icon that carries meaning alone needs a name for screen readers. One beside its word is hidden from them with `aria-hidden`.
 - The icon takes the colour of its label unless a token says otherwise.
 - In a button, centre icon and label together. The icon side has less space (`space-inset-control-icon-side`).
@@ -1082,13 +1086,17 @@ Material Symbols Rounded, weight 400, grade 0. **Outline by default, filled when
 | `person` | A person with no name to show | Person |
 | `calendar_month` | The schedule | Navigation item, empty state |
 | `group` | Workers | Navigation item, empty state |
-| `apartment` | Sites | Navigation item |
+| `location_on` | Sites | Navigation item |
 | `badge` | Licences | Navigation item |
 | `inbox` | Inbox | Navigation item |
-| `bar_chart` | Reports. Release 2 | Navigation item |
+| `insert_chart` | Reports. Release 2 | Navigation item |
+| `event_available` | My shifts: the ones the signed-in person works | Navigation item |
+| `tune` | Options: how a page is shown | Icon button in the page header |
+| `assignment` | Requests. Release 2 | Navigation item |
+| `unfold_more` | Change company. Release 1 | App shell |
 | `settings` | Settings | Navigation item |
-| `left_panel_close` | Close the navigation to a rail | App shell |
-| `left_panel_open` | Open the navigation from a rail | App shell |
+| `left_panel_close` | Close the navigation to a rail | App shell, page header |
+| `left_panel_open` | Open the navigation from a rail | App shell, page header |
 | `account_circle` | Your own account and profile | App shell |
 | `logout` | Sign out | App shell |
 | `lock_person` | Your role can't open this | No permission |
@@ -1119,7 +1127,7 @@ Time format, date format, first day of the week and number format follow the use
 | Count | 3, 1,204, 99+ in a small count | three |
 | Nothing | 0 where zero is a fact. Not set where nobody entered a value | A dash for both |
 
-- **Time zone label.** The schedule shows it once, in the page header. Outside the schedule it follows the time. If the viewer's device is in another zone, add a second line: "Your time: 23:00–07:00".
+- **Time zone label.** The schedule shows it in the calendar under its dates and in their tooltip, and in the page header when the clocks change (decision 90, open with both founders). Outside the schedule it follows the time. If the viewer's device is in another zone, add a second line: "Your time: 23:00–07:00".
 - **Clocks change.** The length is the real one, 7 or 9 hours, with a note: "Clocks go back, so this is 9 h".
 - Numbers in tables line up on the right. Text lines up on the left.
 - **No-break spaces.** A number and its unit, and a day and its date, are joined by a no-break space (U+00A0): 8 h, 7 h 30 min, 10 May, Mon 14 Dec. The time and number formatters add it, so a line never ends on a bare number.
@@ -1304,6 +1312,9 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft 3:1 b
 | 85 | Under a full-width main button, a second choice is centred and information starts at the edge | Chosen by the designer on 23 December 2026. A second choice that starts at the edge looked awkward under a centred label. Quiet lines, status lines, reasons and errors were centred too at first, and the designer put them back the same day: they are read, not pressed, so they share the form's start edge. The second choice is text, not an outlined button, so the main button stays the clear one. There is one action there: another goes by the thing it changes, or in the top corner. What sits above the button, such as "Forgot your password?", stays with its field at the start edge |
 | 86 | A choice card turns the palest blue under the pointer | Chosen by the designer on 23 December 2026, in place of grey. `color-control-card-background-hover` is Cobalt 50. The outline stays as it is, and a chosen card still has its own outline and dot, so the fill never says "chosen" |
 | 87 | Every alert is one box in one place | Chosen by the designer on 23 December 2026, after seeing two kinds of alert in one flow: loose red text under a button, and a box under the title. The box, Banner, is the one that stays. On a card both its lines are semibold in the status colour, so one with a wait looks like one without. It sits under the card's title and line for anything about the whole card, including a code that wasn't sent, codes asked for too often, and a check that failed on "Your account is ready". It replaces decision 64, and `.ws-reason--error` is gone. A field's own error stays under its field, because it says which field to fix, and a status line such as "New code sent at 09:14" stays quiet under its button, because nothing went wrong. Cost: the box pushes the form down, which is why decision 64 moved it. So for half a second after a code isn't sent, the main button ignores a press, and a second click meant for "Send a new code" can't sign anyone in |
+| 88 | The menu sits on an off-white frame, and the page is a white sheet on it | Chosen by the designer on 23 December 2026 from five menus drawn round the real schedule: the grouped one, on the background of another. The navigation and the window's edge are `color-surface-page`. The page is `color-surface-raised`, `radius-card`, `space-gap-close` in from the top, end and bottom, edged by `shadow-raised` and nothing else, and it scrolls by itself. Items are 36 high, in up to two named groups. The current one has a soft grey fill, darker text and a filled icon. It keeps its weight, so nothing shifts, and blue stays for buttons and [shifts]. A number is grey, and red means one thing: someone isn't where they should be right now. The menu's button is first in the page header, so no icon moves when the menu folds. This replaces the blue fill in decisions 38 and 81, and the 40 high item in decision 52. Not chosen: a list with the person's own [sites] under it, a strip of areas with a panel beside it, a menu that says in words what is waiting, and a small calendar over the items. **Waiting for both founders:** the order, and the group names "Planning" and "Records" |
+| 89 | Icons are outlined, and filled only when selected | Confirmed by the designer on 23 December 2026, after seeing solid and outlined icons side by side in one menu. The rule was already here, but three icons couldn't follow it, because their two drawings are the same solid shape. [Sites] is now `location_on` in place of `apartment`, Reports `insert_chart` in place of `bar_chart`, and Requests, which had none, gets `assignment`. My [shifts] gets `event_available`. All come from Material Symbols Rounded |
+| 90 | The [schedule]'s header is one row, with its options behind one icon | Chosen by the designer on 23 December 2026 from five drawn headers, after finding two rows crowded. The row holds the menu's fold button, the [site], previous and next, the dates, then the options button (icon `tune`, tooltip "Options") and Publish. The dates open a small calendar where a week is one press. The options hold View, Rows, [Positions] and Copy last week, with ticks for what is on. Today shows only when today isn't on screen. A filter that is on also stands in the row, with a cross, because a filter nobody notices looks like missing [shifts]. The menu here may hold settings, and more than 8 items when a [site] has many [positions]: it scrolls. Cost: the view, the rows and the [positions] take two presses, and an icon alone is slower to find than a word. The time zone moved into the calendar and the dates' tooltip, and shows in the row only when the clocks change, which PRD NFR-TIME-01 may not allow: question 10 of the [schedule] spec, for both founders |
 
 ## 27. Later list
 

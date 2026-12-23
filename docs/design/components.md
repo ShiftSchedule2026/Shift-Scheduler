@@ -1613,23 +1613,23 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **When to use it.** For one place to go in the app, in the side navigation, the rail or the phone tab bar. Parts of one record are Tabs, and the way up from a page is Breadcrumb and back link.
 
-**Anatomy.** Bar at the start when current, icon, label, optional count.
+**Anatomy.** Icon, label, optional count. They hang from the first line, so a label on two lines keeps its icon level.
 
 **Variants.** Side navigation, rail (icon only, with a tooltip), phone tab bar (icon over label), group heading.
 
-**Sizes.** Side: `size-layout-nav` wide, item `size-row-nav-item` (40, 36, 48), sides `space-inset-field`, `radius-control-small`, `space-gap-tiny` between. Rail: `size-layout-nav-rail` wide, items 44 square. Tab bar: `size-layout-tab-bar` high plus the safe area, up to five items. Icon `size-icon-default`, or `size-icon-large` in the tab bar. Label `type-body-md-medium`, or `type-caption-md-medium` in the tab bar.
+**Sizes.** Side: `size-layout-nav` wide, item `size-row-nav-item` (36, touch 48), sides `space-inset-field`, `radius-control-small`, `space-gap-tiny` between, icon and label 10 px apart. Group heading `type-caption-md-medium` in `color-text-secondary`, 6 px over its items, with `space-gap-group` before the group. Rail: `size-layout-nav-rail` wide, items 44 wide and as high as in the open version, so the icons hold still. A heading becomes a short line there, in the same height. Tab bar: `size-layout-tab-bar` high plus the safe area, up to five items. Icon `size-icon-default`, or `size-icon-large` in the tab bar. Label `type-body-md-medium`, or `type-caption-md-medium` in the tab bar.
 
 **States.**
 
 | State | What changes |
 |---|---|
-| Default | `color-nav-text-default` for label and icon, on `color-surface-page` |
+| Default | `color-nav-text-default` for the label, `color-icon-default` for the outlined icon, on `color-surface-page` |
 | Hover | `color-nav-item-hover` |
 | Focus | Ring |
 | Pressed | `color-nav-item-hover` with `motion-scale-press` |
-| Current | `color-nav-item-selected`, `color-nav-text-selected`, semibold and a filled icon. No bar at its side (decision 81). The tab bar has no fill: filled icon in `color-icon-selected`, label `color-text-selected` in semibold |
-| Needs attention | Count in `color-count-background-attention` and `color-count-text-attention` |
-| Plain count | `color-count-background-default` and `color-count-text-default` |
+| Current | `color-nav-item-selected`, with `color-nav-text-selected` for the label and a filled icon. The weight stays the same, so nothing shifts (decision 88). No bar at its side (decision 81). The tab bar has no fill: filled icon in `color-icon-selected`, label `color-text-selected` in semibold |
+| Needs attention | Count in `color-count-background-attention` and `color-count-text-attention`. Only when someone isn't where they should be right now (decision 88) |
+| Plain count | The number alone in `color-text-secondary`. In the rail, on the icon's corner: `color-count-background-default` and `color-count-text-default` |
 | Tab bar pressed, focus | Pressed: `color-nav-item-hover`. Focus: the ring drawn inside, at `border-offset-focus-inset` |
 | Loading | n/a. The item becomes current at once and the page shows its own skeleton |
 | Disabled | Not used. Leave out places the person can't go |
@@ -1643,7 +1643,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Phone.** Tab bar for workers in Release 1: [Schedule], Inbox, Profile. From Release 2: [Schedule], [Open shifts], Requests, Inbox, Profile (decision 78). "Open shifts" is over 10 letters, so it needs the short form above before Release 2. Managers need their own set, which depends on the open question about phones.
 
-**Example copy.** "[Schedule]" with icon `calendar_month`, "[Workers]" with icon `group`, "[Sites]" with icon `apartment`, "Licences" with icon `badge`, "Inbox" with icon `inbox`, "Reports" with icon `bar_chart`, "Settings" with icon `settings`. Requests and Reports join in Release 2 (decision 77). Requests and [Open shifts] have no icon yet: they get one when their screens are designed.
+**Example copy.** "[Schedule]" with icon `calendar_month`, "[Workers]" with icon `group`, "[Sites]" with icon `location_on`, "Licences" with icon `badge`, "Inbox" with icon `inbox`, "My [shifts]" with icon `event_available`, "Requests" with icon `assignment`, "Reports" with icon `insert_chart`, "Settings" with icon `settings`. Requests and Reports join in Release 2 (decision 77). [Open shifts] has no icon yet: it gets one when its screen is designed.
 
 **Builds on.** The router's link in our own markup, with our Tooltip for the rail.
 
@@ -1655,14 +1655,17 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **When to use it.** Round every page: the signed-in frame with navigation, and the plain frame for the pages before sign-in.
 
-**Anatomy.** Skip link. Offline strip, only when offline. Navigation: company row with the navigation toggle, main items, a Settings group, account button. Main column: page header (breadcrumb or back link, title, up to three actions), optional toolbar, banner slot, page content. On a phone: page header, content, phone tab bar. Signed out: no navigation. From `breakpoint-grid` of the frame's own width, the day panel on the start side and the form bare on the page beside it; below that, the form alone. One other way in, when the card has one, sits in the top end corner (decisions 57 and 61).
+**Anatomy.** Skip link. Offline strip, only when offline. Navigation: company row, items in groups, then Settings and the account button at the foot. The page, a white sheet: page header (the navigation toggle, breadcrumb or back link, title, up to three actions), optional toolbar, banner slot, page content. On a phone: page header, content, phone tab bar. Signed out: no navigation. From `breakpoint-grid` of the frame's own width, the day panel on the start side and the form bare on the page beside it; below that, the form alone. One other way in, when the card has one, sits in the top end corner (decisions 57 and 61).
 
 ```
 [ Offline strip, only when offline, full width                         ]
-[ Navigation    ][ Page header: breadcrumb, title            actions   ]
-[  company  [<] ][ Toolbar, on pages that have one                     ]
-[  items        ][ Banners                                             ]
-[  Settings     ][ Page content                                        ]
+[  company      ][ Page header: [<] breadcrumb, title        actions   ]
+[  Inbox        ][ Toolbar, on pages that have one                     ]
+[  Planning     ][ Banners                                             ]
+[   items       ][ Page content                                        ]
+[  Records      ][                                                     ]
+[   items       ][                                                     ]
+[  Settings     ][                                                     ]
 [  account      ][                                                     ]
 ```
 
@@ -1688,10 +1691,12 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 
 | Part | Sizes |
 |---|---|
-| Navigation | `size-layout-nav` open, `size-layout-nav-rail` as a rail, full height, on `color-surface-page`. Sides 10 px in both, which is the rail less its 44 px item, halved, so icons don't move when it opens or closes. Items as Navigation item, with `space-gap-group` before the Settings group |
-| Company row | `size-layout-page-header` high, so it lines up with the page header. Name `type-body-md-semibold`. The toggle, a quiet icon button of `size-control-small`, sits at its end. In the rail only the toggle shows |
-| Account button | `size-row-nav-item` high, `radius-control-small`, avatar `size-avatar-small`, name `type-body-md-medium`, gap `space-gap-close`. In the rail, the avatar alone, in an item the size of a rail item (Navigation item). The name shortens on one line, and the account menu's header shows it in full |
-| Page header | At least `size-layout-page-header` high, sides `space-inset-page`, on `color-surface-page`. Title `type-heading-lg-semibold`, or `type-heading-md-semibold` on the schedule page. Buttons `size-control-default`, `space-gap-close` apart |
+| Navigation | `size-layout-nav` open, `size-layout-nav-rail` as a rail, full height, on `color-surface-page`, `space-gap-close` down from the top. Sides 10 px in both, which is the rail less its 44 px item, halved, so icons don't move when it opens or closes. Items as Navigation item. The groups scroll by themselves; the company row above and Settings and the account below stay in view |
+| The page | From `breakpoint-grid`: a white sheet on the frame, `color-surface-raised`, `radius-card`, `space-gap-close` in from the top, end and bottom, none beside the navigation. `shadow-raised` is its only edge (decision 88). Below, the page fills the screen |
+| Company row | `size-layout-page-header` high, so the name is level with the page title. The company's initials in a 24 square, `color-nav-company-mark` and `color-text-inverse`, then the name in `type-body-md-semibold`. From Release 1, for someone in more than one company, the row is a button with icon `unfold_more` that opens the company switcher. In the rail only the initials show |
+| Navigation toggle | A quiet icon button of `size-control-small`, first in the page header, 10 px from the sheet's side |
+| Account button | `size-control-default` high, `radius-control-small`, avatar `size-avatar-small`, name `type-body-md-medium`, gap `space-gap-close`. In the rail, the avatar alone, in an item the size of a rail item (Navigation item). The name shortens on one line, and the account menu's header shows it in full |
+| Page header | At least `size-layout-page-header` high, sides `space-inset-page`, on `color-surface-raised`. Title `type-heading-lg-semibold`, or `type-heading-md-semibold` on the schedule page. Buttons `size-control-default`, `space-gap-close` apart |
 | Toolbar | `size-layout-toolbar`. The page decides what it holds |
 | Content | `space-inset-page` at the sides and the bottom, nothing above. Forms, lists and reports stop at `size-layout-page-max`, from the same left edge as the page header. The schedule takes the full width |
 | Phone, worker | Page header as above, with `space-inset-page` sides. The tab bar's place is `size-layout-tab-bar` plus the safe area, and the content keeps that much space free at its foot |
@@ -1707,8 +1712,8 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 
 | State | What changes |
 |---|---|
-| Navigation open | Labels, group heading, company name, account name. Toggle icon `left_panel_close`, named "Collapse navigation" |
-| Navigation as a rail | Icons only, each with a tooltip of its name. The account button shows the avatar only. Toggle icon `left_panel_open`, named "Expand navigation" |
+| Navigation open | Labels, group headings, company name, account name. Toggle icon `left_panel_close`, tooltip "Collapse menu" |
+| Navigation as a rail | Icons only, each with a tooltip of its name. The company row shows its initials and the account button the avatar. Toggle icon `left_panel_open`, tooltip "Expand menu" |
 | Toggle hover, focus, pressed | As Icon button |
 | Account button hover, pressed, open | `color-nav-item-hover`, then Menu open |
 | Page scrolled | The page header stays at the top and gains a `border-width-hairline` line in `color-border-divider` along its bottom |
@@ -1727,12 +1732,12 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 
 - The layout follows the width table. The toggle overrides it, and the choice is remembered on this device. From `breakpoint-grid` up the toggle is always there.
 - An open navigation pushes the page aside and never covers it. It changes width at once, because width never animates, and its labels fade in over `duration-hover` with `ease-enter`. From the keyboard, nothing fades. The toggle sets `data-nav-toggled` on the shell only when a pointer presses it, and removes it when the keyboard does, so the labels don't fade when the page loads or from the keyboard. The rail renders no labels, so a label that appears is a new element and can fade in.
-- The navigation sticks to the window and scrolls on its own if it is taller. The page scrolls the window, and the page header sticks to the top. When the offline strip shows, both stick just below it, and the page's scroll padding at the top covers the strip and the header, so a focused control is never hidden under them (WCAG 2.4.11).
+- From `breakpoint-grid`, the frame is as high as the window and never scrolls. The page scrolls inside its sheet, with its header stuck to the sheet's top, and the navigation's items scroll by themselves when they don't fit. The offline strip pushes both down. The sheet's scroll padding at the top covers the header, so a focused control is never hidden under it (WCAG 2.4.11). On a phone the page scrolls the window.
 - A new page moves focus to its title, a level 1 heading, and sets the document title to the page title and the company name. It starts at the top. Back restores the scroll position and filters.
 - The page header holds one primary button at most, and up to three actions. More go in a menu button with icon `more_vert`.
 - Banners sit under the page header, or under the toolbar, as Banner says. Toasts sit bottom right, and above the tab bar on a phone.
 - The account button opens Menu upwards: a header with the person's name, email and company in `type-caption-md-regular`, then "Your account" with icon `account_circle`, a divider, and "Sign out" with icon `logout`. Signing out asks nothing and opens the sign-in page.
-- The company row shows the company's name as text in Release 0. In Release 1, people in more than one company get the company switcher there (ACC-08), a separate component.
+- The company row shows the company's name as text in Release 0. In Release 1, people in more than one company get the company switcher there (ACC-08), a separate component. Everyone else sees the name as text, with no `unfold_more`.
 - No product name or logo appears anywhere yet: `{product}` stands where the name goes (overview.md).
 - The page's `<html>` carries `lang` from the person's language setting (PRD 18.7), `en-GB` until there are others, so screen readers pick the right voice and browsers spell-check and hyphenate in British English.
 - The viewport tag is `width=device-width, initial-scale=1`, never with `maximum-scale` or `user-scalable=no`, so people can always zoom.
@@ -1746,7 +1751,7 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 - No "Keep me signed in" box, and no copy that promises how long a session lasts: session lengths are open (PRD 18.1 NFR-SEC-04).
 - Signed-out pages don't load analytics (R0-28 AC6) and send no referrer (`Referrer-Policy: no-referrer`, as R0-13 AC7 sets for the API). A code or a token never sits in an address a person might share: a link's token is taken out of the address bar as soon as the page opens.
 
-**Keyboard and screen reader.** Tab order: skip link, the offline strip's action, navigation, page header, toolbar, content. The navigation is a `<nav>` named "Main". The page header and content sit inside `<main>`, so "Skip to content" lands on the page title. F6 and Shift with F6 move between the navigation, the page and, when open, the side panel and the toasts. The toggle's name says what it will do, and its tooltip matches. The account button is a menu button named "Niamh Kelly, account" in both states. The person's name comes first because it is the text a person sees beside the avatar in the open navigation, so speech input works by saying it (WCAG 2.5.3). The avatar's initials are drawn by CSS (Person, section 14), so the name holds all of the button's visible text. "Account" says what the menu holds. In the rail every item keeps its label as its name.
+**Keyboard and screen reader.** Tab order: skip link, the offline strip's action, navigation, page header, toolbar, content. The navigation is a `<nav>` named "Main". The page header and content sit inside `<main>`, so "Skip to content" lands on the page title. F6 and Shift with F6 move between the navigation, the page and, when open, the side panel and the toasts. The toggle is named "Menu" and says whether it is open with `aria-expanded`. Its tooltip says what it will do. The account button is a menu button named "Niamh Kelly, account" in both states. The person's name comes first because it is the text a person sees beside the avatar in the open navigation, so speech input works by saying it (WCAG 2.5.3). The avatar's initials are drawn by CSS (Person, section 14), so the name holds all of the button's visible text. "Account" says what the menu holds. In the rail every item keeps its label as its name.
 
 **Content limits.** The company name wraps to as many lines as it needs and the row grows. It is never shortened. Navigation labels follow Navigation item: two lines open, tooltips in the rail. The page title wraps to two lines and the header grows. Draw the navigation with a 3-letter label, "Spa", and a 30-letter one, "Night residential care workers". The navigation shows plurals, so this replaces design-system.md's singular test string, "Senior residential care worker", which is also 30 letters.
 
@@ -1755,8 +1760,8 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 **Example copy.**
 
 - Skip link: "Skip to content".
-- Toggle: "Collapse navigation", "Expand navigation".
-- Staff navigation for an admin: "[Schedule]", "[Workers]", "[Sites]", "Licences", "Inbox", then "Settings". Worker in Release 1: "[Schedule]", "Inbox", "Profile". From Release 2: "[Schedule]", "[Open shifts]", "Requests", "Inbox", "Profile".
+- Toggle: "Menu", with the tooltips "Collapse menu" and "Expand menu".
+- Staff navigation for an admin: "Inbox". Under "Planning": "[Schedule]". Under "Records": "[Workers]", "Licences", "[Sites]". At the foot, "Settings". The order and the two group names wait for both founders (decision 88). Worker in Release 1: "[Schedule]", "Inbox", "Profile". From Release 2: "[Schedule]", "[Open shifts]", "Requests", "Inbox", "Profile".
 - Account menu: "Niamh Kelly", "niamh.kelly@harbourgate.example", "Harbour Guard Security", then "Your account", "Sign out".
 - Sign-in page after the system signed someone out: info Banner "You were signed out. Sign in again to carry on."
 - Signed-out card titles: "Sign in". "Check your email", with the line "We've sent a code to niamh.kelly@harbourgate.example to check it's you." "Create your account". "Reset your password". "Set a new password". "Your account is ready". Every string, with its key, is in the flow spec, section 12.
