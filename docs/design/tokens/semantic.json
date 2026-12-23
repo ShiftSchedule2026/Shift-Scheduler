@@ -89,16 +89,16 @@
       "default": {
         "$type": "color",
         "$value": "{color.primary.600}",
-        "$description": "Link text, always underlined inside a sentence. On raised, overlay and page."
+        "$description": "Link text. Never underlined: inside a sentence it is medium weight, so colour is not its only mark. On raised, overlay and page."
       },
       "hover": {
         "$type": "color",
-        "$value": "{color.primary.700}",
-        "$description": "Link text under the pointer. On raised, overlay and page."
+        "$value": "{color.primary.800}",
+        "$description": "Link text under the pointer. Two steps darker than at rest, because no underline shows it. On raised, overlay and page."
       },
       "pressed": {
         "$type": "color",
-        "$value": "{color.primary.800}",
+        "$value": "{color.primary.900}",
         "$description": "Link text being pressed. On raised, overlay and page."
       }
     },
@@ -362,6 +362,11 @@
         "$value": "{color.primary.600}",
         "$description": "Fill of a ticked checkbox, chosen radio or switch that is on. On raised, overlay and page."
       },
+      "card-background-hover": {
+        "$type": "color",
+        "$value": "{color.primary.50}",
+        "$description": "A choice card under the pointer, such as a radio card. The palest solid blue. Takes primary and secondary text."
+      },
       "checked-hover": {
         "$type": "color",
         "$value": "{color.primary.700}",
@@ -435,7 +440,7 @@
       "item-selected": {
         "$type": "color",
         "$value": "{color.primary.100}",
-        "$description": "Current navigation item, on the page surface. With a bar, a filled icon and semibold text."
+        "$description": "Current navigation item, on the page surface. With a filled icon and semibold text."
       },
       "text-default": {
         "$type": "color",
@@ -446,11 +451,6 @@
         "$type": "color",
         "$value": "{color.primary.800}",
         "$description": "Label and filled icon of the current item, on its fill."
-      },
-      "marker": {
-        "$type": "color",
-        "$value": "{color.primary.600}",
-        "$description": "Three px bar at the start of the current item."
       }
     },
     "count": {
@@ -2480,7 +2480,7 @@
     "width-marker": {
       "$type": "dimension",
       "$value": "{border-width.3}",
-      "$description": "Bar on the current navigation item and under the current tab."
+      "$description": "Bar under the current tab."
     },
     "offset-focus": {
       "$type": "dimension",
@@ -2700,6 +2700,16 @@
       "$extensions": {
         "mode": {
           "reducedMotion": "{duration.120}"
+        }
+      }
+    },
+    "progress": {
+      "$type": "duration",
+      "$value": "{duration.280}",
+      "$description": "A progress bar growing to a new amount after a press. From where it is on screen. With reduced motion it changes at once.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.0}"
         }
       }
     },
