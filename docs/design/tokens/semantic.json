@@ -836,13 +836,13 @@
     "schedule": {
       "day-line": {
         "$type": "color",
-        "$value": "{color.neutral.100}",
+        "$value": "{color.neutral.150}",
         "$description": "Thin line between days and between rows, on the raised frame. Decorative."
       },
       "header-line": {
         "$type": "color",
-        "$value": "{color.neutral.200}",
-        "$description": "Line under the sticky day header and beside the sticky name column."
+        "$value": "{color.neutral.150}",
+        "$description": "Line under the sticky day header and beside the sticky name column. The same soft line as between the days. Decorative."
       },
       "group-background": {
         "$type": "color",
