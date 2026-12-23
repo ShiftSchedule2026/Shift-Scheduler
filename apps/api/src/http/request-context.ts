@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { errorRateWatch } from '../alerts/error-rate.js';
 import { type JsonLogger, logContext } from '../logging/logger.js';
+import { headersToLog } from '../logging/redact.js';
 
 export const REQUEST_ID_HEADER = 'X-Request-Id';
 
@@ -18,6 +20,7 @@ export function requestIdOf(res: ServerResponse): string {
  * request runs, and writes one `request` log line when the response finishes.
  */
 export function requestContext(logger: JsonLogger) {
+  const watchErrorRate = errorRateWatch();
   return (req: IncomingMessage, res: ServerResponse, next: Next): void => {
     const requestId = `req_${randomUUID().replaceAll('-', '')}`;
     const started = process.hrtime.bigint();
@@ -33,8 +36,9 @@ export function requestContext(logger: JsonLogger) {
           path,
           status: res.statusCode,
           durationMs,
-          headers: req.headers,
+          headers: headersToLog(req.headers),
         });
+        watchErrorRate(res.statusCode);
       });
       next();
     });

@@ -1,0 +1,152 @@
+# Environments
+
+Where the product runs, how staging is set up, and the checks that only live staging can pass (R0-03).
+
+| Environment | Web address | API address | Database | Vendors | Who can change it |
+| --- | --- | --- | --- | --- | --- |
+| Local | `http://localhost:3000` | `http://localhost:3001` | Postgres 18 from `compose.yaml`, seed data | Fake | Each founder, on their own machine |
+| Staging | `https://web-….up.railway.app` | `https://api-….up.railway.app` | Neon project `shift-scheduler-staging`, branch `staging`, Frankfurt. Seed data only | Test | Code: both founders, by merging to `main`. Settings: the Lane A founder, who owns the Railway and Neon accounts |
+| Production | Not created yet: before the first pilot, in its own ticket | Not created yet | Its own Neon project. Never copied to the others (OPS-04) | Real | Both founders, by merging; no change by hand (NFR-MNT-03) |
+
+## How a change reaches staging
+
+1. A merge to `main` starts CI. Its last job, `migrate-staging`, migrates the staging database.
+2. Railway waits for the whole run, then builds and deploys `main`. If any job fails, it deploys nothing.
+3. A new version takes calls only once its health check passes. Until then the old one serves.
+
+After a failed run, fix it with a new merge, or re-run the failed job. If Railway does not deploy after
+a re-run, open the service in Railway, press Cmd + K and choose **Deploy Latest Commit**.
+
+Railway ignores a cancelled run when another GitHub workflow passed on the same commit, and Dependabot's
+updates count as one. So do not cancel a run on `main`: the code could deploy without its migration.
+
+## Settings
+
+Railway's settings are in `.railway/railway.ts`. Railway does not read the file by itself. After a change
+is merged, the Lane A founder runs `railway config apply` on `main`, reads the list of changes and confirms.
+
+Each app checks its variables when it starts, and stops with the name of any that is missing or wrong.
+
+| Variable | App | Where staging's value is |
+| --- | --- | --- |
+| `PORT` | Both | `.railway/railway.ts` |
+| `WEB_ORIGINS` | API | `.railway/railway.ts`: the web app's address |
+| `CLIENT_IP_HEADER` | API | `.railway/railway.ts`: `x-real-ip` |
+| `NEXT_PUBLIC_API_URL` | Web | `.railway/railway.ts`: the API's address. Written into the app when it is built, so a change needs a new deploy |
+| `CATALOGUE_ENABLED` | Web | Not set |
+| `VENDOR_MODE` | All | Not set. `fake` keeps everything meant for a vendor in memory |
+| `POSTHOG_KEY` | All | Railway, `api`, `web` and `worker` services, Variables, set by hand. Public, not a secret. Until it is set, events, flags, error reports and alerts are fake (R0-28, Live checks; `alerts.md`) |
+| `RAILWAY_ENVIRONMENT_NAME` | All | Set by Railway itself. The API's test error exists only where it is `staging` (`alerts.md`) |
+| `RAILWAY_GIT_COMMIT_SHA`, `RAILWAY_PROJECT_ID`, `RAILWAY_ENVIRONMENT_ID` | All | Set by Railway itself. The version in error reports, and the link in alerts |
+| `DATABASE_URL` | API, worker | Railway, `api` service, Variables. Secret. On `worker` only while testing jobs: see The worker |
+| `DATABASE_AUTH_URL` | API | Railway, `api` service, Variables. Secret. Read from R0-09 on |
+| `DATABASE_MIGRATE_URL` | CI only | GitHub, environment `staging`. Secret. Never on Railway: the API refuses to start with it |
+
+The file cannot hold these. Set them by hand, on `api` and `web`: **Wait for CI**, and the generated domain. On
+`worker`: automatic deploys off.
+
+## The worker
+
+`worker` runs the background jobs (R0-20): the API's image, started with `node dist/worker.js`. Keep it off on
+staging except while testing jobs. It asks the database for work every 2 seconds, so Neon never sleeps, and the free
+plan's 100 CU-hours would last about 17 days. After that Neon suspends the database until the next billing period.
+
+While it is off, the API still queues jobs. They wait up to 14 days and run when it is next on.
+
+- **Set up, once**, after `railway config apply` has created it: `worker` > **Settings > Source**, disable automatic
+  deploys. Its first deploy fails because `DATABASE_URL` is missing. That is expected.
+- **Turn it on:** add `DATABASE_URL`, the same value as on `api`, under `worker` > **Variables**. Then open `worker`,
+  press Cmd + K and choose **Deploy Latest Commit**. Its log says `Worker started`, then the job counts every minute.
+  With `POSTHOG_KEY` set too, it also reports errors and raises job alerts (`alerts.md`).
+- **Turn it off:** remove the deployment, then delete `DATABASE_URL` from `worker`. Without the address no later
+  deploy can wake the database.
+
+## Set up staging, once
+
+Never paste a password or a database address into a chat, a ticket or a screenshot.
+
+**1. Database roles.** In Neon, open the project, choose the `staging` branch, click **Connect**, pick the role
+`neondb_owner` and copy the address. Then run this and paste it in; it stays hidden:
+
+```bash
+pnpm db:setup staging
+```
+
+It creates the three roles, migrates the database and writes their addresses to `.env.staging`, which git
+ignores. If it fails, run it again: it keeps the same passwords.
+
+**2. GitHub.** In the repository's **Settings > Environments**, create `staging`. Under **Deployment branches and
+tags** choose **Selected branches and tags** and add `main`. The secret is added in the first live check.
+
+**3. Railway's command-line tool.** In the repository's folder:
+
+```bash
+brew install railway
+```
+
+```bash
+railway login
+```
+
+```bash
+railway link
+```
+
+Choose the project `shift-scheduler-staging` and the environment `staging`. Before the next step, connect GitHub
+in Railway and give its GitHub app access to this repository only.
+
+```bash
+railway config apply
+```
+
+It creates the services `api`, `worker` and `web`. The first deploys fail, because the next step is missing.
+
+**4. Railway's website.** Railway collects changes and applies them only when you press **Deploy**.
+
+- `api` > **Variables**: add `DATABASE_URL` and `DATABASE_AUTH_URL` from `.env.staging`.
+- `api` and `web` > **Settings > Networking**: **Generate Domain**, port `8080`.
+- `api` and `web` > **Settings > Source**: turn on **Wait for CI**.
+- `worker`: see The worker, above.
+
+**5. Clean up.** After the secret is in GitHub (first live check), delete `.env.staging`.
+
+Staging needs Railway's Hobby plan ($5 a month plus use) once the trial's 30 days or $5 run out.
+
+## Live checks
+
+Watch the API while something changes. It prints every change and counts the misses:
+
+```bash
+node scripts/watch-staging.ts https://<staging-api>/health 60
+```
+
+1. **A failed run deploys nothing (AC2, AC7).** Merge R0-03 before the GitHub secret exists. `migrate-staging` fails,
+   and Railway shows the deploy as skipped. Then add the secret `DATABASE_MIGRATE_URL` from `.env.staging` to the
+   GitHub environment `staging`, re-run the failed job, and deploy.
+2. **A merge deploys by itself (AC1).** At the next merge, note the time of the merge and the time `/health`
+   answers from the new deploy: 10 minutes at most.
+3. **A cancelled run deploys nothing (AC2).** Cancel the CI run of a merge that has no migration. Railway skips it.
+   Then re-run it.
+4. **One instance stops (AC5).** Start the watch. In Railway, `api` > **Settings > Scale**, go from 2 replicas to 1
+   and press **Deploy**. No misses. Go back to 2.
+5. **A bad deploy (AC6).** Start the watch for 300 seconds. In `api` > **Settings > Deploy**, change the health check
+   path to `/broken` and deploy. The deploy fails and there are no misses. Change it back to `/health`.
+6. **A forged address (AC10).** No endpoint counts calls before sign-in (R0-09), so check the header itself. Add a
+   temporary service from the Docker image `traefik/whoami`, generate a domain on port `80`, and run:
+
+   ```bash
+   curl -s -H 'X-Real-IP: 203.0.113.9' -H 'X-Forwarded-For: 203.0.113.9' https://<temporary service>
+   ```
+
+   `X-Real-Ip` must be your own address, not `203.0.113.9`. Open the same page on a phone with Wi-Fi off: the address
+   must be a different one. Then delete the service. If either fails, stop and raise it: sign-in limits
+   could be dodged, or shared by everyone. R0-09 repeats this with real sign-in calls.
+
+| Check | Date | Result |
+| --- | --- | --- |
+| AC1 a merge deploys within 10 minutes | | Waiting |
+| AC2, AC7 a failed migration deploys nothing | | Waiting |
+| AC2 a cancelled run deploys nothing | | Waiting |
+| AC5 one instance stops | | Waiting |
+| AC6 a bad deploy | | Waiting |
+| AC10 a forged address | | Waiting |

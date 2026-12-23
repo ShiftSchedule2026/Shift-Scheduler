@@ -401,7 +401,7 @@ Most timings come from the PRD and are company or site settings; the rest are se
 
 Every send is recorded, failures fall back to another channel, and a broken address stops being used until someone fixes it.
 
-**Recording.** Each send stores the message ID, event, recipient, channel, company, provider ID, state (queued, sent, delivered, failed) and, for SMS, its cost. Delivery states come from Expo push receipts, Plivo delivery reports and Resend webhooks. The text is deleted after 90 days and the delivery record kept (PRD 20.4). Admins see delivery state per person; the platform console sees failure rates (PRD 17).
+**Recording.** Each send stores the message ID, event, recipient, channel, company, provider ID, state (queued, sent, delivered, failed) and, for SMS, its cost. Delivery states come from Expo push receipts, Brevo and Resend webhooks. The text is deleted after 90 days and the delivery record kept (PRD 20.4). Admins see delivery state per person; the platform console sees failure rates (PRD 17).
 
 **Retries.** All sends run as background jobs keyed by event, recipient and channel, so a retry never sends twice. Provider errors retry with back-off for up to 15 minutes for urgent messages and 6 hours for others, then the send is marked failed.
 
@@ -443,11 +443,11 @@ These apply across all messages; tests are named with these IDs. Each message's 
 ## Open questions
 
 - [ ] Product name and sending domain. They fill `{product}` and `{domain}` in every message, and Resend needs the verified domain before any real email goes out.
-- [ ] Confirm SMS for urgent messages before Release 5. The main cost is cover offers: up to about 15 SMS per search before someone accepts, about $1 a search at Plivo's Irish rate of about $0.07.
+- [ ] Confirm SMS for urgent messages before Release 5. The main cost is cover offers: up to about 15 SMS per search before someone accepts, about $0.90 a search at Brevo's Irish rate of about $0.06.
 - [ ] Accepting cover by SMS reply (PRD 14 edge case) needs a two-way number in each country. Proposed: a link only at launch, replies later.
 - [ ] At 100% of the SMS allowance: stop SMS and fall back to push and email, or keep sending and charge per message.
 - [ ] Collect then rank: how long managers get to confirm before the top pick is assigned automatically (MSG-13).
 - [ ] A daily digest of requests for managers, instead of one email each, for v1.1.
-- [ ] SMS sender name: the product name (proposed) or each company's name. Sender names can't receive replies, and some countries require them to be registered.
+- [ ] SMS sender name: the product name (proposed) or each company's name. Sender names can't receive replies, have at most 11 letters and digits, and must be registered in some countries, Ireland among them.
 - [ ] Confirm the preset values for clock-out and plural labels (book off, sign out, duties). R0-23 uses the values now in PRD Appendix B, marked as pending there.
 - [ ] US English for companies in the US, or UK English everywhere at launch.

@@ -8,3 +8,9 @@ description = "Resend API key"
 regex = '''\b(re_[a-zA-Z0-9]{8}_[a-zA-Z0-9]{16,})\b'''
 entropy = 3
 keywords = ["re_"]
+
+[[rules]]
+id = "neon-database-address"
+description = "Neon database address with its password"
+regex = '''postgres(?:ql)?://[^\s:/@]+:([^\s@]{8,})@[^\s/]*\.neon\.tech'''
+keywords = ["neon.tech"]

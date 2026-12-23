@@ -8,6 +8,18 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./browser": {
+      "types": "./dist/browser.d.ts",
+      "default": "./dist/browser.js"
+    },
+    "./browser-errors": {
+      "types": "./dist/browser-errors.d.ts",
+      "default": "./dist/browser-errors.js"
+    },
+    "./messages": {
+      "types": "./dist/messages.d.ts",
+      "default": "./dist/messages.js"
     }
   },
   "scripts": {
@@ -17,6 +29,19 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@app/contracts": "workspace:*"
+    "@app/contracts": "workspace:*",
+    "posthog-js": "^1.467.3",
+    "posthog-node": "^6.13.3"
+  },
+  "devDependencies": {
+    "@app/db": "workspace:*"
+  },
+  "peerDependencies": {
+    "@app/db": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@app/db": {
+      "optional": true
+    }
   }
 }
