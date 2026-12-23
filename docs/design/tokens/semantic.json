@@ -5,7 +5,7 @@
       "page": {
         "$type": "color",
         "$value": "{color.neutral.50}",
-        "$description": "Page behind cards, and the side navigation. Takes primary, secondary and link text."
+        "$description": "The off-white frame: the side navigation and the window's edge round the page. Takes primary, secondary and link text."
       },
       "signed-out": {
         "$type": "color",
@@ -25,7 +25,7 @@
       "raised": {
         "$type": "color",
         "$value": "{color.neutral.0}",
-        "$description": "Cards, the schedule frame, tables. Sits on the page with shadow-raised. Takes every text token."
+        "$description": "The page itself, a white sheet on the frame, and cards, the schedule frame and tables. Edged with shadow-raised. Takes every text token."
       },
       "overlay": {
         "$type": "color",
@@ -435,12 +435,12 @@
       "item-hover": {
         "$type": "color",
         "$value": "{color.neutral.100}",
-        "$description": "Navigation item under the pointer, on the page surface."
+        "$description": "Navigation item under the pointer, on the frame."
       },
       "item-selected": {
         "$type": "color",
-        "$value": "{color.primary.100}",
-        "$description": "Current navigation item, on the page surface. With a filled icon and semibold text."
+        "$value": "{color.neutral.100}",
+        "$description": "Current navigation item, on the frame. Always with a filled icon and darker text."
       },
       "text-default": {
         "$type": "color",
@@ -449,8 +449,13 @@
       },
       "text-selected": {
         "$type": "color",
-        "$value": "{color.primary.800}",
+        "$value": "{color.neutral.900}",
         "$description": "Label and filled icon of the current item, on its fill."
+      },
+      "company-mark": {
+        "$type": "color",
+        "$value": "{color.neutral.900}",
+        "$description": "Square with the company's initials, at the top of the navigation. Takes inverse text."
       }
     },
     "count": {
@@ -2128,11 +2133,10 @@
       },
       "nav-item": {
         "$type": "dimension",
-        "$value": "{size.40}",
+        "$value": "{size.36}",
         "$description": "Navigation item.",
         "$extensions": {
           "mode": {
-            "compact": "{size.36}",
             "touch": "{size.48}"
           }
         }
@@ -2269,7 +2273,7 @@
     "layout": {
       "nav": {
         "$type": "dimension",
-        "$value": "{size.224}",
+        "$value": "{size.240}",
         "$description": "Side navigation, open."
       },
       "nav-rail": {
