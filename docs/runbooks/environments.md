@@ -80,7 +80,7 @@ railway config apply
 
 It creates the services `api` and `web`. Their first deploy fails, because the next step is missing.
 
-**4. Railway's website.**
+**4. Railway's website.** Railway collects changes and applies them only when you press **Deploy**.
 
 - `api` > **Variables**: add `DATABASE_URL` and `DATABASE_AUTH_URL` from `.env.staging`.
 - `api` and `web` > **Settings > Networking**: **Generate Domain**, port `8080`.
@@ -105,8 +105,8 @@ node scripts/watch-staging.ts https://<staging-api>/health 60
    answers from the new deploy: 10 minutes at most.
 3. **A cancelled run deploys nothing (AC2).** Cancel the CI run of a merge that has no migration. Railway skips it.
    Then re-run it.
-4. **One instance stops (AC5).** Start the watch. In Railway, `api` > **Settings > Scale**, go from 2 replicas to 1.
-   No misses. Go back to 2.
+4. **One instance stops (AC5).** Start the watch. In Railway, `api` > **Settings > Scale**, go from 2 replicas to 1
+   and press **Deploy**. No misses. Go back to 2.
 5. **A bad deploy (AC6).** Start the watch for 300 seconds. In `api` > **Settings > Deploy**, change the health check
    path to `/broken` and deploy. The deploy fails and there are no misses. Change it back to `/health`.
 6. **A forged address (AC10).** No endpoint counts calls before sign-in (R0-09), so check the header itself. Add a
