@@ -26,7 +26,7 @@ describe('R0-17 lint rules for components', () => {
     ];
     for (const source of raw) {
       expect(await messages(source), source).toEqual([expect.stringContaining('Use a token')]);
-      expect(await messages(source, 'apps/web/app/page.tsx'), source).toHaveLength(1);
+      expect(await messages(source, 'apps/web/app/layout.tsx'), source).toHaveLength(1);
     }
     const fine = [
       `export const a = 'bg-surface-raised p-(--space-inset-card)';`,

@@ -1,0 +1,64 @@
+{
+  "shell.skip": "Skip to content",
+  "shell.navigation": "Main",
+  "shell.expand": "Expand navigation",
+  "shell.collapse": "Collapse navigation",
+
+  "home.title": "Home",
+  "home.empty.title": "Nothing here yet",
+  "home.empty.text": "Your schedule and the other pages will open from here.",
+
+  "action.retry": "Try again",
+  "action.retrying": "Trying again",
+  "action.home": "Go to the home page",
+
+  "loading.title": "Loading",
+  "loading.long": "Still loading",
+
+  "error.title": "This page didn’t load",
+  "error.text": "Try again. If it keeps happening, check your connection or wait a few minutes.",
+  "error.again": "Still didn’t load",
+  "error.referenceText": "Try again in a few minutes. If it keeps happening, quote the reference below when you ask for help.",
+  "error.reference": "Reference {reference}",
+  "error.copy": "Copy reference",
+  "error.copied": "Copied",
+  "error.copiedMessage": "Reference copied",
+
+  "notLoaded.title": "Can’t open this page offline",
+  "notLoaded.text": "It hasn’t been opened on this device yet. It loads once you’re back online.",
+
+  "wait.title": "Too many requests",
+  "wait.text": "You’ve asked for a lot in a short time. This page loads by itself {wait}, at {time}.",
+  "wait.unknown": "You’ve asked for a lot in a short time. Wait a few minutes, then try again.",
+
+  "noPermission.title": "You don’t have access to this page",
+  "noPermission.text": "If you need it, ask an owner or admin.",
+
+  "notFound.documentTitle": "Page not available",
+  "notFound.title": "This page isn’t available",
+  "notFound.text": "It may have been deleted, the link may be wrong, or it may be outside your access. Check the link with whoever sent it.",
+
+  "offline.offline": "You’re offline.",
+  "offline.cantConnect": "Can’t connect.",
+  "offline.savedToday": "Showing this page as it was at {time}.",
+  "offline.savedEarlier": "Showing this page as it was on {date} at {time}.",
+  "offline.checking": "Checking",
+  "offline.still": "Still offline",
+  "offline.back": "You’re back online.",
+
+  "problem.bad_request": "That didn’t work. Check what you entered, then try again.",
+  "problem.not_signed_in": "You were signed out. Sign in again to carry on.",
+  "problem.forbidden": "You don’t have access to do this.",
+  "problem.not_found": "This isn’t available. It may have been deleted, or it may be outside your access.",
+  "problem.version_conflict": "This changed since you opened it. Load it again to see the latest.",
+  "problem.idempotency_conflict": "This was already sent with different details. Load the page again to check it.",
+  "problem.invite_expired": "This invite has expired. Ask for a new one.",
+  "problem.payload_too_large": "This is too big to send. Make it smaller, then try again.",
+  "problem.validation_failed": "Some fields need another look.",
+  "problem.not_eligible": "This person can’t work here.",
+  "problem.rule_breach": "This breaks one of your company’s rules.",
+  "problem.app_upgrade_required": "This version is out of date. Load the page again to get the new one.",
+  "problem.rate_limited": "You’ve asked for a lot in a short time. Wait a little, then try again.",
+  "problem.internal": "Something went wrong on our side. Try again in a few minutes.",
+  "problem.network": "The connection dropped. Check your connection, then try again."
+}
