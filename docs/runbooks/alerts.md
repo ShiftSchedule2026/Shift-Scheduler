@@ -17,7 +17,7 @@ The thresholds are in `apps/api/src/alerts/thresholds.ts`, except for `new-error
 - **Threshold:** the first time an error is seen, or the first time after its issue was closed.
 - **Usually means:** a bug in the last deploy, or a page or job used in a way nobody tried.
 - **Check first:** the issue in PostHog. `release` is the commit and `requestId` is the request. Search Railway's
-  logs for that id: they hold the rest of the request. An error of the web app has no message, because a message
+  logs for `@requestId:<the id>`: they hold the rest of the request. An error of the web app has no message, because a message
   can quote what someone typed. Its type, route and script are there.
 
 ### error-rate
@@ -107,7 +107,9 @@ curl -X POST https://<staging-api>/v1/test-error
 It answers `500` with a `requestId`. The route exists on staging only. Within 2 minutes the error is in PostHog's
 error tracking, with that request id, the commit in `release` and the company code `K7QX3M`. Both founders have it
 on their phone, and by email within 15 minutes of the hour's end. In Railway's log view, the request's lines show
-their level and message, and searching for the request id finds them.
+their level and message. Search there for `@requestId:<the id>`: the id alone finds nothing.
+
+PostHog's lists can take 3 minutes to show the error. The button in the Slack message opens it sooner.
 
 PostHog alerts once for each new error, so close the issue before you try again.
 
@@ -120,7 +122,7 @@ for i in $(seq 20); do curl -s -o /dev/null -X POST https://<staging-api>/v1/tes
 
 | Check | Date | Result |
 | --- | --- | --- |
-| AC1 in PostHog within 2 minutes, with its id, version and company | | Waiting |
-| AC1 both founders alerted, by phone and by email | | Waiting |
-| AC6 `error-rate` reaches both founders, labelled `[staging]` | | Waiting |
-| AC7 the lines show in Railway's log view | | Waiting |
+| AC1 in PostHog within 2 minutes, with its id, version and company | 23 December 2026 | Partly. The issue was open and in Slack within 40 seconds. Its id, version and company were right, but could not be read yet after 2 minutes. They could after 3 |
+| AC1 both founders alerted, by phone and by email | 23 December 2026 | Partly. It reached the Slack channel. Waiting: both phones, both emails, and the Lane B founder joining Slack |
+| AC6 `error-rate` reaches both founders, labelled `[staging]` | 23 December 2026 | Partly. Each of the two instances sent one to the Slack channel, with the label, the threshold and both links. Waiting: as above |
+| AC7 the lines show in Railway's log view | 23 December 2026 | Passed for the API. The worker is off |
