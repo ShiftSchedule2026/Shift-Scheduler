@@ -73,6 +73,7 @@ The five full scales (cobalt, slate, green, amber, red) share one lightness for 
 | Step | Job |
 |---|---|
 | 50, 100 | Backgrounds. Text may sit on these and on white |
+| 150 | Slate only. The lines of the schedule grid. Decorative, never the edge of a control |
 | 200 | Hover of a 100 fill, a decorative line, or a hairline edge. Text on it needs 700 or darker |
 | 300 | Decorative lines only |
 | 400 | Not for text, icons or control borders on light backgrounds |
@@ -100,7 +101,7 @@ Lightness is shared. Each cell is chroma, and the hue is fixed for the whole sca
 | 900 | 0.310 | 0.115 | 0.005 | 0.070 | 0.062 | 0.110 |
 | 950 | 0.235 | 0.080 | 0.004 | 0.050 | 0.045 | 0.075 |
 
-Slate has one extra step, 450: lightness 0.640, chroma 0.0044. It is the lightest slate that passes 3:1 on white (3.36) and on slate 50 (3.08), so fields, checkboxes and radios use it at rest. It fails on slate 100 (2.78), so a control on a 100 fill uses 500.
+Slate has two extra steps. 150 is the soft line of the schedule grid: lightness 0.907, chroma 0.002, 1.32 on white, so it only ever decorates (decision 72). 450: lightness 0.640, chroma 0.0044. It is the lightest slate that passes 3:1 on white (3.36) and on slate 50 (3.08), so fields, checkboxes and radios use it at rest. It fails on slate 100 (2.78), so a control on a 100 fill uses 500.
 
 Slate is near-neutral since 19 December 2026: each step keeps its lightness and has a fifth of its earlier chroma, so it reads as grey with a trace of blue (decision 50). Contrast depends on lightness, so every measured pair held.
 
@@ -276,8 +277,8 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-shift-problem-icon-warns` | `color-warning-600` | Problem icon that warns, on every shift fill. |
 | `color-shift-selected-border` | `color-primary-600` | Two px inner outline of a selected shift, on every shift fill. With a check. |
 | `color-shift-selected-icon` | `color-primary-600` | Filled check on a selected shift, on every shift fill. |
-| `color-schedule-day-line` | `color-neutral-100` | Thin line between days and between rows, on the raised frame. Decorative. |
-| `color-schedule-header-line` | `color-neutral-200` | Line under the sticky day header and beside the sticky name column. |
+| `color-schedule-day-line` | `color-neutral-150` | Thin line between days and between rows, on the raised frame. Decorative. |
+| `color-schedule-header-line` | `color-neutral-150` | Line under the sticky day header and beside the sticky name column. The same soft line as between the days. Decorative. |
 | `color-schedule-group-background` | `color-neutral-50` | Group header row, on the raised frame. Takes primary and secondary text. |
 | `color-schedule-today-marker` | `color-primary-600` | Round-ended marker behind today's date, under white text. |
 | `color-schedule-today-text` | `color-neutral-0` | Today's date, on the marker. |
@@ -1289,6 +1290,11 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft 3:1 b
 | 69 | Hints and messages on the signed-out cards are 13 on a computer | Chosen by the designer on 21 December 2026, after an independent review put 11 px help and errors below what people meet elsewhere. With decision 67 they are now one style at every width, `type-body-sm-regular`: 13, and 14 on a phone. That covers a field's help and messages, the Caps Lock warning, the reason under a button and a status line under one. Cost: on a computer the help lines on SU-1 and the code cards, and three of the longer errors, take two lines where they took one. None takes three. Other forms followed with decision 71 |
 | 70 | "Your account is ready" ends on "Check again" | Chosen by the designer on 21 December 2026. It waits for both founders, because it depends on what happens once an employer adds someone, which the PRD doesn't say. The page's only button used to be "Sign out", which is no next step for someone waiting. Now the main button is "Check again", and the text says when to press it. When nothing has changed, the line under it says "Not yet. Checked at 14:02.", so the press is answered and a later one can be told from an earlier one. When the check doesn't go through, the same line says so (decision 64). Signing out is the quiet line under it, "Wrong account? Sign out", drawn as "Send a new code" is on the code cards, and not in the corner, which is for the other way in (decision 61) |
 | 71 | Hints and messages are 13 in every form, and 14 on a phone | Chosen by the designer on 21 December 2026, so every form matches the signed-out cards (decisions 67 and 69). It covers a field's help and messages, a text area's count, the description under a checkbox, radio or switch, an error in a popover, and the reason or status under a button. All of them are `type-body-sm-regular`. The other captions stay at 11: badges, support lines in lists and menus, table headers, headings of groups and coverage words. Cost: a long line of help can take one line more in a narrow form |
+| 72 | Every line of the schedule grid is one soft grey | Chosen by the designer on 21 December 2026: the same stroke as the soft field outline they picked that day, slate 150. The lines under the days and beside the names were slate 200, and the lines between cells slate 100, so the first two are softer now and the last a touch firmer. They decorate, and nothing depends on seeing them. Nothing marks the headers off by weight any more: they stick, and the names column gains its shadow when the grid is scrolled sideways. The dashed outline of a draft is not part of this decision. It carries meaning, so it stays at slate 500 (3.95) here, and the user's softer choice for it, slate 400 at 2.57, waits for both founders with the field outlines |
+| 73 | A [shift]'s spoken name starts with the words on it | Found while drawing the schedule grid on 21 December 2026. The name used to say the position first and spell the time out, "Door supervisor, 22:00 to 06:00 next day", while the chip shows "22:00–06:00 +1 Door supervisor". WCAG 2.5.3 (Label in Name, level A) asks that a name holds the visible words, unbroken, so that people who work by voice can say what they see. Now the name is the chip's own content, and what the chip leaves out follows it. Cells with several [shifts], and month cells, take their name the same way (components.md sections 16 and 19) |
+| 74 | In the month, a day shows first what needs someone, and names only in its full list | Chosen by the designer on 21 December 2026. Places nobody holds come first, with their number, then [shifts] with a problem, then the rest by start time. A site can have ten [shifts] a day and a cell shows three, so they are the three to act on. A line of 120 px can't hold a [position] and a name, so the name shows when the day is opened |
+| 75 | An empty cell says when that person is already working | Chosen by the designer on 21 December 2026. It waits for both founders, because PRD 3 says a manager sees nothing of a [site] they can't open. The cell shows the times and "Another [site]", never its name, or the other [position] when the grid is filtered or grouped. The hours elsewhere follow the hours here: "24 h + 8 h elsewhere". Without it a person looks free until the save is refused |
+| 76 | Hours show alone until contracts exist | Chosen by the designer on 21 December 2026: "37 h 30 min", not "of 40 h". Contracts arrive in Release 4, and a target invites managers to fill people up to it. It waits for both founders too, because SCH-14 asks for hours against contract in Release 1 |
 
 ## 27. Later list
 

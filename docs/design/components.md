@@ -810,7 +810,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 - A failed save puts it back and says why. Two managers on one shift: see Dialog (SCH-15).
 - Chips, cells and row headers can't be text-selected, so Shift and click and dragging never paint a selection. Names and times can be copied from the side panel.
 
-**Keyboard and screen reader.** One tab stop for the whole grid, then arrow keys. Enter opens, Space selects, Shift and F10 opens the menu, where "Move to…" and "Assign to…" replace dragging. The name says everything the colours do, in this order: position, time, publication state, problem, notes. For example: "Door supervisor, 22:00 to 06:00 next day, draft, licence expired". Open shifts start "[Open shift], 3 to fill". State words are always spoken, even when the chip shows only an icon.
+**Keyboard and screen reader.** One tab stop for the whole grid, then arrow keys. Enter opens, Space selects, Shift and F10 opens the menu, where "Move to…" and "Assign to…" replace dragging. The name starts with the words on the chip, in their order, then adds what they leave out: next day, how many to fill, publication state, the problem in full, notes. For example: "22:00–06:00 +1 Door supervisor, next day, draft, licence expired 10 May", and for an open shift "18:00–02:00 +1 Door supervisor ×2, next day, 2 to fill, published". People who work by voice say what they see, so the visible words have to be in the name, unbroken (WCAG 2.5.3 Label in Name, level A, decision 73). In code the name comes from the chip's content, with the additions in a visually hidden element at its end, never from an `aria-label` that repeats it in other words. State words are always spoken, even when the chip shows only an icon.
 
 **Content limits.** Works at the 120 px column with "22:00–06:00", "+1", "Senior residential care worker" and a problem. Time, "+1", quantity and problem never shorten. Only the position does. With colour removed: dashes show a draft, the name shows the position, and the icon and word show the problem.
 
@@ -850,7 +850,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 | Group | `color-schedule-group-background`, name `type-caption-md-semibold` |
 | Selected, disabled, read-only, error | n/a. Shifts are selected, not rows |
 
-**Behaviour.** Sticks to the left at `z-grid-name-column`. Group rows stick under the day header at `size-schedule-sticky-group`, or `size-schedule-sticky-group-coverage` with the coverage strip, at `z-grid-group`. A group opens and closes at once, because the grid draws only visible rows and height never animates. Rows that appear fade in over `duration-reveal` with `ease-enter`. From the keyboard nothing fades. A person with two positions appears in both groups, with only that position's shifts in each.
+**Behaviour.** Sticks to the left at `z-grid-name-column`. Group rows stick under whatever sticks above them: the day header, the coverage strip when there is one, and the [Open shifts] row while that sticks (Schedule grid frame). `size-schedule-sticky-group` and `size-schedule-sticky-group-coverage` are the offsets without that row; add its measured height. Every sticky row across the grid sits above the name column, or names show through it. A group's name stays at the left edge when the grid scrolls sideways. In a row taller than one [shift], the name stays level with the first [shift]. A group opens and closes at once, because the grid draws only visible rows and height never animates. Rows that appear fade in over `duration-reveal` with `ease-enter`. From the keyboard nothing fades. A person with two positions appears in both groups, with only that position's shifts in each. **Recommended, waiting for both founders:** SCH-02 doesn't say where someone goes who works a [position] they don't hold, by an override (SET-08). Put them in that group too, for the weeks they work it, and keep them when the grid is filtered by it. Otherwise their [shift] counts in the day's hours and shows nowhere.
 
 **Keyboard and screen reader.** `role="rowheader"`. Part of the grid's arrow keys. Reads "Ana Kowalska, 37 hours 30 minutes of 40". Groups use `aria-expanded`.
 
@@ -858,7 +858,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **Phone.** Not used. The person is the heading of their own list.
 
-**Example copy.** "Ana Kowalska" with "37 h 30 min of 40 h". "Open Duties" with "4 to fill". Until contracts exist in Release 4: "37 h 30 min". The hours a week in a worker's profile (SET-12) may stand in, which is an open question.
+**Example copy.** "Ana Kowalska" with "37 h 30 min of 40 h". "Uncovered duties" with "4 to fill". Until contracts exist in Release 4: "37 h 30 min", alone (decision 76, waiting for both founders). With hours at another [site]: "24 h + 8 h elsewhere" (decision 75, waiting for both founders).
 
 **Builds on.** Our own. Person, Position tag, Base UI Collapsible for the group button.
 
@@ -928,15 +928,16 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 | Can't take the shift | `color-drag-invalid-background`, hatched in `color-drag-invalid-hatch`. Under the pointer: icon `error` in `color-status-danger-icon` and the reason in `color-status-danger-text`, on a white label |
 | Unavailable (Release 2) | `color-schedule-unavailable-background`, hatched in `color-schedule-unavailable-hatch`, with the word "Unavailable" |
 | "4 more", month view | A button the full width of the cell, at least `size-control-target-min` high, `radius-shift`, text `type-caption-md-semibold` in `color-link-default`. Hover `color-surface-hover`, pressed `color-surface-pressed`, focus ring inside at `border-offset-focus-inset`. Opens the day's full list in a Popover (decision 34) |
+| Working elsewhere, waiting for both founders (decision 75) | No add button. The times, `type-caption-md-medium`, over "Another [site]" or the other [position], `type-caption-md-regular`, both in `color-text-secondary`. No fill and no outline, so it never looks like a chip. A tooltip gives the whole sentence: "Ana Kowalska works at another [site], 08:00–16:00" |
 | Read-only, offline or past | No add button. Chips still open |
 | Loading | One skeleton chip in about half the cells |
 | Selected, disabled, error | n/a. Chips hold these |
 
 **Behaviour.** Click an empty cell to add a shift with the person and day filled in. The server checks eligibility. While dragging, cells show the last known answer and the drop is confirmed by the server (PRD 22: the rule exists once, on the server). In month view, "4 more" opens a Popover from the cell, on Popover's rules (decision 34). Its title is the date, such as "Tue 15 Dec", and it lists every [shift] of that cell as month chips, in the cell's order. A chip there opens the side panel, as in the grid. Escape or a click outside closes it, and focus goes back to "4 more". On a phone the month view isn't shown, so this never becomes a sheet.
 
-**Keyboard and screen reader.** `role="gridcell"`. With one chip, focus lands on the chip. With several, focus lands on the cell: Enter goes in, Up and Down move between chips, Escape comes out. An empty cell reads "Ana Kowalska, Tuesday 15 December, no [shifts]". During a move: "Can't move here. Licence expired 10 May". In month view "4 more" is the last stop inside the cell, named "4 more [shifts], Tuesday 15 December", with `aria-haspopup="dialog"`.
+**Keyboard and screen reader.** `role="gridcell"`. With one chip, focus lands on the chip. With several, focus lands on the cell: Enter goes in, Up and Down move between chips, Escape comes out. Its name says whose, when and how many, then the chips' own names: "Ana Kowalska, Tuesday 15 December, 2 [shifts]: 06:00–10:00 Static guard, draft…". A month cell is the same: "Tuesday 15 December, 9 [shifts]: …". Both come from the content, as for the chip, not from an `aria-label`. An empty cell reads "Ana Kowalska, Tuesday 15 December, no [shifts]". During a move: "Can't move here. Licence expired 10 May". In month view "4 more" is the last stop inside the cell, named "4 more [shifts], Tuesday 15 December", with `aria-haspopup="dialog"`.
 
-**Content limits.** All chips show in week view and the row grows. In month view, three, then "4 more" as a button at least `size-control-target-min` high, the full width of the cell.
+**Content limits.** All chips show in week view and the row grows. In month view, three, then "4 more" as a button at least `size-control-target-min` high, the full width of the cell. The order in a day: places nobody holds, then problems, then by start time (decision 74). Names show in the full list only.
 
 **Phone.** Not used.
 
@@ -967,14 +968,15 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 | Refreshing | Content stays as it is, at full colour, and can't be changed until the refresh ends. The thin progress line (Skeleton) runs over the day header's lower line, and the frame has `aria-busy="true"` |
 | Empty week | Headers and names stay. One Empty state over the rows |
 | Filter with no match | The same, naming the filter |
-| Error | Headers stay. One Empty state with icon `error` and "Try again" |
+| Refresh failed | The old copy stays, and a Banner, warning, above the grid gives its time: "The [schedule] didn't update. This is how it was at 14:20.", with "Try again" |
+| Error | Headers stay, with no hours and no skeletons. One Empty state with icon `error` and "Try again" |
 | Offline | Read-only. The offline strip (section 43) gives the time of the copy (decision 30) |
 | No access to the site | Not found page, so it never confirms the site exists (PRD 3) |
 | Dragging | Scrolls by itself within 48 px of an edge |
 | Scrolled sideways | The name column and corner gain `shadow-sticky-edge` on their right edge, beside their line |
 | Hover, focus, pressed, selected, disabled | n/a. Cells and chips hold these |
 
-**Behaviour.** Scrolls inside its own frame, both ways, so the headers stay. Only visible rows are drawn. A fast jump shows names before chips. After publishing, chips turn from white to blue over `duration-hover`, all at once.
+**Behaviour.** Scrolls inside its own frame, both ways, so the headers stay. The frame is as tall as its rows, up to what the window leaves, and a row is always as tall as its content, even when the frame is shorter. The [Open shifts] row sticks under the day header, because [shifts] are dragged from it to names further down. When it is taller than a third of the grid it scrolls away with the rest, so a bad week doesn't leave a slit to read through. The progress line belongs to the frame, not to what scrolls. Only visible rows are drawn. A fast jump shows names before chips. After publishing, chips turn from white to blue over `duration-hover`, all at once.
 
 **Keyboard and screen reader.** The WAI-ARIA grid pattern: `role="grid"`, one tab stop, remembers the last cell.
 
