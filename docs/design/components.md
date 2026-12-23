@@ -853,7 +853,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 | Group | `color-schedule-group-background`, name `type-caption-md-semibold` |
 | Selected, disabled, read-only, error | n/a. Shifts are selected, not rows |
 
-**Behaviour.** Sticks to the left at `z-grid-name-column`. Group rows stick under whatever sticks above them: the day header, the coverage strip when there is one, and the [Open shifts] row while that sticks (Schedule grid frame). `size-schedule-sticky-group` and `size-schedule-sticky-group-coverage` are the offsets without that row; add its measured height. Every sticky row across the grid sits above the name column, or names show through it. A group's name stays at the left edge when the grid scrolls sideways. In a row taller than one [shift], the name stays level with the first [shift]. A group opens and closes at once, because the grid draws only visible rows and height never animates. Rows that appear fade in over `duration-reveal` with `ease-enter`. From the keyboard nothing fades. A person with two positions appears in both groups, with only that position's shifts in each. **Recommended, waiting for both founders:** SCH-02 doesn't say where someone goes who works a [position] they don't hold, by an override (SET-08). Put them in that group too, for the weeks they work it, and keep them when the grid is filtered by it. Otherwise their [shift] counts in the day's hours and shows nowhere.
+**Behaviour.** Sticks to the left at `z-grid-name-column`. Group rows stick under whatever sticks above them: the day header, the coverage strip when there is one, and the [Open shifts] row while that sticks (Schedule grid frame). `size-schedule-sticky-group` and `size-schedule-sticky-group-coverage` are the offsets without that row; add its measured height. Every sticky row across the grid sits above the name column, or names show through it. A group's name stays at the left edge when the grid scrolls sideways. In a row taller than one [shift], the name stays level with the first [shift]. A group opens and closes at once, because the grid draws only visible rows and height never animates. Rows that appear fade in over `duration-reveal` with `ease-enter`. From the keyboard nothing fades. A person with two positions appears in both groups, with only that position's shifts in each. Someone who works a [position] they don't hold, by an override (SET-08), goes in that group too (PRD 6). Put them there for the weeks they work it, and keep them when the grid is filtered by it. Otherwise their [shift] counts in the day's hours and shows nowhere.
 
 **Keyboard and screen reader.** `role="rowheader"`. Part of the grid's arrow keys. Reads "Ana Kowalska, 37 hours 30 minutes of 40". Groups use `aria-expanded`.
 
@@ -861,7 +861,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **Phone.** Not used. The person is the heading of their own list.
 
-**Example copy.** "Ana Kowalska" with "37 h 30 min of 40 h". "Uncovered duties" with "4 to fill". Until contracts exist in Release 4: "37 h 30 min", alone (decision 76, waiting for both founders). With hours at another [site]: "24 h + 8 h elsewhere" (decision 75, waiting for both founders).
+**Example copy.** "Ana Kowalska" with "37 h 30 min of 40 h". "Uncovered duties" with "4 to fill". Until contracts exist in Release 4: "37 h 30 min", alone (decision 76). With hours at another [site]: "24 h + 8 h elsewhere" (decision 75).
 
 **Builds on.** Our own. Person, Position tag, Base UI Collapsible for the group button.
 
@@ -931,7 +931,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 | Can't take the shift | `color-drag-invalid-background`, hatched in `color-drag-invalid-hatch`. Under the pointer: icon `error` in `color-status-danger-icon` and the reason in `color-status-danger-text`, on a white label |
 | Unavailable (Release 2) | `color-schedule-unavailable-background`, hatched in `color-schedule-unavailable-hatch`, with the word "Unavailable" |
 | "4 more", month view | A button the full width of the cell, at least `size-control-target-min` high, `radius-shift`, text `type-caption-md-semibold` in `color-link-default`. Hover `color-surface-hover`, pressed `color-surface-pressed`, focus ring inside at `border-offset-focus-inset`. Opens the day's full list in a Popover (decision 34) |
-| Working elsewhere, waiting for both founders (decision 75) | No add button. The times, `type-caption-md-medium`, over "Another [site]" or the other [position], `type-caption-md-regular`, both in `color-text-secondary`. No fill and no outline, so it never looks like a chip. A tooltip gives the whole sentence: "Ana Kowalska works at another [site], 08:00–16:00" |
+| Working elsewhere (decision 75) | No add button. The times, `type-caption-md-medium`, over "Another [site]" or the other [position], `type-caption-md-regular`, both in `color-text-secondary`. No fill and no outline, so it never looks like a chip. A tooltip gives the whole sentence: "Ana Kowalska works at another [site], 08:00–16:00" |
 | Read-only, offline or past | No add button. Chips still open |
 | Loading | One skeleton chip in about half the cells |
 | Selected, disabled, error | n/a. Chips hold these |
@@ -954,7 +954,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **Purpose and release.** Holds the week or month for one site: sticky names, sticky days, scrolling, states. Release 1, PRD 6 (SCH-01, 02) and 18.3 NFR-PERF-01.
 
-**When to use it.** The week or month of one [site], from `breakpoint-grid` up. Below it the grid isn't shown. A [worker]'s phone shows [shifts] as List rows, and what managers see there waits for both founders (App shell). Records to compare are Table row and header.
+**When to use it.** The week or month of one [site], from `breakpoint-grid` up. Below it the grid isn't shown. A [worker]'s phone shows [shifts] as List rows, and managers get the week as a list there (PRD D41, App shell). Records to compare are Table row and header.
 
 **Anatomy.** Corner, day headers, [Open shifts] row (sticky, always first), group rows, worker rows, scroll area.
 
@@ -1683,7 +1683,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 |---|---|---|
 | `breakpoint-wide` and up | Navigation open | Navigation open |
 | `breakpoint-grid` to `breakpoint-wide` | Rail | Rail |
-| Below `breakpoint-grid` | Not designed yet. The designer chose the worker's phone frame with the staff's own tabs ([Schedule] as a week agenda, Inbox, [Workers], More). Waits for both founders to approve a proposed scope change of 14 December 2026 | Page header and phone tab bar |
+| Below `breakpoint-grid` | Not designed yet. The designer chose the worker's phone frame with the staff's own tabs ([Schedule] as a week agenda, Inbox, [Workers], More). Both founders agreed the week as a list in December 2026 (PRD D41); the rest of the frame is the designer's to draw | Page header and phone tab bar |
 
 The signed-out frame splits at `breakpoint-grid` of its own width, not the window's: it is a size container, so a preview behaves as the app does (Sizes).
 
@@ -1755,13 +1755,13 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 
 **Content limits.** The company name wraps to as many lines as it needs and the row grows. It is never shortened. Navigation labels follow Navigation item: two lines open, tooltips in the rail. The page title wraps to two lines and the header grows. Draw the navigation with a 3-letter label, "Spa", and a 30-letter one, "Night residential care workers". The navigation shows plurals, so this replaces design-system.md's singular test string, "Senior residential care worker", which is also 30 letters.
 
-**Phone.** The worker's frame is a page header on top, with the title and a back link on deeper pages, the content, and the phone tab bar at the bottom. **It depends on the phone tab bar, a Release 1 component.** This frame only reserves the bar's place, and Navigation item already sets its items, so the worker's phone frame ships with the tab bar in Release 1. For owners, admins and managers below `breakpoint-grid`, the frame waits for both founders, on the scope change named in the width table above. The signed-out frame works at 320 px.
+**Phone.** The worker's frame is a page header on top, with the title and a back link on deeper pages, the content, and the phone tab bar at the bottom. **It depends on the phone tab bar, a Release 1 component.** This frame only reserves the bar's place, and Navigation item already sets its items, so the worker's phone frame ships with the tab bar in Release 1. For owners, admins and managers below `breakpoint-grid`, the frame holds the week as a list (PRD D41) and isn't designed yet. The signed-out frame works at 320 px.
 
 **Example copy.**
 
 - Skip link: "Skip to content".
 - Toggle: "Menu", with the tooltips "Collapse menu" and "Expand menu".
-- Staff navigation for an admin: "Inbox". Under "Planning": "[Schedule]". Under "Records": "[Workers]", "Licences", "[Sites]". At the foot, "Settings". The order and the two group names wait for both founders (decision 88). Worker in Release 1: "[Schedule]", "Inbox", "Profile". From Release 2: "[Schedule]", "[Open shifts]", "Requests", "Inbox", "Profile".
+- Staff navigation for an admin: "Inbox". Under "Planning": "[Schedule]". Under "Records": "[Workers]", "Licences", "[Sites]". At the foot, "Settings". The order and the group names are decision 88's. Worker in Release 1: "[Schedule]", "Inbox", "Profile". From Release 2: "[Schedule]", "[Open shifts]", "Requests", "Inbox", "Profile".
 - Account menu: "Niamh Kelly", "niamh.kelly@harbourgate.example", "Harbour Guard Security", then "Your account", "Sign out".
 - Sign-in page after the system signed someone out: info Banner "You were signed out. Sign in again to carry on."
 - Signed-out card titles: "Sign in". "Check your email", with the line "We've sent a code to niamh.kelly@harbourgate.example to check it's you." "Create your account". "Reset your password". "Set a new password". "Your account is ready". Every string, with its key, is in the flow spec, section 12.
@@ -1878,7 +1878,7 @@ One look, so there are no variants in code. With form is a content choice. The s
 
 ## 39. One-time code field
 
-**Purpose and release.** Takes a 6-digit code from an email: after a right password on a device the product doesn't know, to finish signing up, and to choose a new password (decision 62, waiting for both founders). Release 0, epic 0.3, ACC-04, PRD D34, PRD 5.1, PRD 18.1 NFR-SEC-03 and NFR-SEC-05, R0-10, R0-11 and R0-12. The screens it sits on are in [the sign-in flow spec](flows/r0-sign-in.md). The code from an authenticator app and backup codes are not designed: the app is removed (PRD D35, 20 December 2026).
+**Purpose and release.** Takes a 6-digit code from an email: after a right password on a device the product doesn't know, to finish signing up, and to choose a new password (decision 62). Release 0, epic 0.3, ACC-04, PRD D34, PRD 5.1, PRD 18.1 NFR-SEC-03 and NFR-SEC-05, R0-10, R0-11 and R0-12. The screens it sits on are in [the sign-in flow spec](flows/r0-sign-in.md). The code from an authenticator app and backup codes are not designed: the app is removed (PRD D35, 20 December 2026).
 
 **When to use it.** Only for the 6-digit codes in MSG-03 and the sign-up and password reset emails (section 45). Other numbers and codes, such as a company code, go in a Text field.
 
@@ -2312,7 +2312,7 @@ Not designed here: phone app sessions, which arrive with the apps in Release 5 a
 
 ## 45. Email message
 
-**Purpose and release.** An email the product sends to one person, saying what happened or what to do, in a layout that every email client shows the same way. Release 0, epic 0.3, sent through the notification pipeline from epic 0.6: MSG-03, the sign-in code (PRD D34, R0-10 AC1, NOTIFICATIONS.md), and the account emails around it: the sign-up code, the password reset code, and one that says an address already has an account (R0-09, PRD 21 A17, PRD 18.1 NFR-SEC-05). Sign-up and reset sent links until 21 December 2026, when the designer chose codes (decision 62, waiting for both founders). NOTIFICATIONS.md words none of those three, so their wording here is a proposal for the founders until it does. Release 1 builds the rest on this layout (PRD 11, and NOT-03 in the feature list).
+**Purpose and release.** An email the product sends to one person, saying what happened or what to do, in a layout that every email client shows the same way. Release 0, epic 0.3, sent through the notification pipeline from epic 0.6: MSG-03, the sign-in code (PRD D34, R0-10 AC1, NOTIFICATIONS.md), and the account emails around it: the sign-up code, the password reset code, and one that says an address already has an account (R0-09, PRD 21 A17, PRD 18.1 NFR-SEC-05). Sign-up and reset sent links until 21 December 2026, when the designer chose codes (decision 62, PRD D34). NOTIFICATIONS.md words none of those three, so their wording here is a proposal for the founders until it does. Release 1 builds the rest on this layout (PRD 11, and NOT-03 in the feature list).
 
 **When to use it.** For every email the product sends to one person, in a layout every email client shows the same way. What the app shows on screen uses Banner, Toast and the other components.
 

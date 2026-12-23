@@ -4,15 +4,14 @@
 
 "PRD D34" always means the founders' sign-in decision in the PRD's decisions log. The design system's own decisions are written "design-system decision 35" and so on.
 
-**Status.** On 21 December 2026 the designer chose one way to sign in: an email address and password, then a six-digit code by email on a new device. This spec is drawn to it (design-system decision 62). It changes PRD D34 and tickets R0-09 to R0-12, so it **waits for both founders**. What it changes and what it costs are in pull request #13. Until they agree, the PRD stands and nothing is built from this part. The authenticator app went on 18 to 20 December (PRD D35).
+**Status.** On 21 December 2026 the designer chose one way to sign in: an email address and password, then a six-digit code by email on a new device. This spec is drawn to it (design-system decision 62). Agreed by both founders, December 2026: PRD D34 and tickets R0-09 to R0-12 now say the same. The authenticator app went on 18 to 20 December (PRD D35).
 
-**Who creates an account, 23 December 2026.** The designer set the rule before any code: employers create accounts, and the people who work for them join only from an invite. It matches PRD 5.1 and 5.7. The sign-in page, the create page and "Your account is ready" now say so, and the invite's own pages, JN-1 to JN-5, are drawn here for Release 1 (SET-10). It changes words on R0-12's screens and adds questions 20 to 23, so it **waits for both founders** as a proposed scope change of 23 December 2026.
+**Who creates an account, 23 December 2026.** The designer set the rule before any code: employers create accounts, and the people who work for them join only from an invite. It matches PRD 5.1 and 5.7. The sign-in page, the create page and "Your account is ready" now say so, and the invite's own pages, JN-1 to JN-5, are drawn here for Release 1 (SET-10). Agreed by both founders, December 2026 (PRD D36). Questions 20 and 22 are still open.
 
 **One login, two ways in.** There is one kind of login. Nothing on it says employer or worker: that is the access role on a membership (ACC-06), and one person can own one company and work for another (ACC-08). Starting a company makes an owner. Opening an invite makes a worker. R0-09 AC10 already fails a build that puts company data on the login.
 
 | Open point | Where |
 |---|---|
-| The flow itself: PRD D34, NFR-SEC-03, R0-09 to R0-12 | The proposed change above. Both founders |
 | No wording in NOTIFICATIONS.md for the sign-up code, the reset code and "already registered" | components.md section 45, labelled as proposals |
 | Whether Google and Microsoft sign-in also ask for the code | Release 1. Not on these screens |
 | NFR-SEC-04: how long a session lasts | No string promises a length, and there is no "Keep me signed in" |
@@ -327,7 +326,7 @@ Each screen lists what differs from 4.1 to 4.5. "Desktop" means from `breakpoint
 | After signing out | Info Banner | `auth.start.signedOut`, `auth.start.signedOutBySystem` |
 | Empty, loading, no permission | n/a. The card needs no data; anyone may sign in | |
 
-Desktop and 360 as 4.1. Meets: R0-12 AC1 to AC5, AC8; R0-09 AC4; R0-11 AC1 as the proposed change to PRD D34 (pull request #13) rewrites it.
+Desktop and 360 as 4.1. Meets: R0-12 AC1 to AC5, AC8; R0-09 AC4; R0-11 AC1.
 
 ### The code cards: SI-2, SU-2 and PW-2
 
@@ -369,7 +368,7 @@ Desktop and 360 as 4.1. Meets: R0-12 AC1 to AC5, AC8; R0-09 AC4; R0-11 AC1 as th
 | Page reloaded | The same page and address (4.4) | |
 | Empty, loading, no permission | n/a: the card needs no data | |
 
-Desktop: 4.1, with the line on two lines. 360: the line wraps to two or three, and the address stays in one piece when it fits a line. Meets: R0-12 AC1 to AC4; R0-10 AC1 to AC5; R0-09 AC1, AC3 and AC5, as the proposed change to PRD D34 (pull request #13) rewrites them.
+Desktop: 4.1, with the line on two lines. 360: the line wraps to two or three, and the address stays in one piece when it fits a line. Meets: R0-12 AC1 to AC4; R0-10 AC1 to AC5; R0-09 AC1, AC3 and AC5.
 
 ### SI-5 and SI-6: the code from an app, and backup codes
 
@@ -390,7 +389,7 @@ Not designed: the authenticator app is removed (PRD D35, 20 Dec 2026). The IDs s
 | 5 | Main button | `auth.signUp.submit`, busy `auth.signUp.submitBusy` |
 
 - The page can't stop someone who works for an employer from signing up. It tells them twice, in the corner that brought them and in its own line, and from Release 1 the company page (CO-1) tells them once more. Nothing is asked about who they are: a question would be one more thing to answer, and the answer would be stored nowhere.
-- No name field: **OPEN, question 5**. R0-09 AC1 names only an email and a password.
+- No name field: CO-1 asks for it (question 5). R0-09 AC1 names only an email and a password.
 - The rule ("At least 12 characters") is in the tooltip by the label. Once typing starts, the icon becomes a ring that fills with each character and ends in a tick, and a short password gets the error on Create account. The rule is no longer in view before that: the designer's choice on 23 December, so hints never push the form apart.
 - Signing up again with an address that was never confirmed starts again: the new password replaces the old one and a new code goes out. The password that counts is the one typed in the same sign-up as the code (a rule for the build).
 
@@ -459,14 +458,14 @@ From Release 1 nobody sees this page: an employee can only make an account from 
 - The words avoid "company", a renameable term with no company to take a label from (rule 8). The designer kept "employer" on 18 December 2026; the founders confirm it with the other questions (question 6).
 - No link to Your account in Release 0: someone in no company has nothing there yet.
 - **From Release 1 an employer who left before naming a company goes to CO-1 instead** (ACC-01), so this page needs no second way on. It is a Release 0 page only.
-- **Check again waits for both founders** (question 18). It works only if adding someone's address puts them in the company at once. PRD 5.7 and A16 describe an invite link that has to be opened, and if that is the only way in, this button would keep saying "Not yet".
+- **Check again works because of one rule, in Release 0 only** (question 18, R0-12 AC7): adding an address that already has a confirmed account puts the person in the company at once. From Release 1 people join by opening their invite (PRD 5.7, A16), and nobody sees this page.
 - It looks once per press. The page doesn't look by itself, and opening it again does the same as pressing.
 - States: checking and signing out (busy); offline (both disabled: "You're offline" under Check again, `auth.common.offlineReason`, and Sign out points to the offline strip, because the server must end the session, R0-09 AC6); a sign-out that failed (danger Banner). Empty, loading, no permission: n/a.
 - Desktop and 360 as 4.1. Meets: R0-12 AC1, AC7.
 
 ### NC-2 Your account has been deactivated (Release 1, SET-13)
 
-**Job.** Tell someone whose company has deactivated them why they can't get in, and who to ask. Nothing else can be done here (the designer, 23 December 2026). The PRD has the action (SET-13, PRD 5.7) and what it ends (PRD 21, A19), but no page for the person it happens to, so this one waits for both founders (question 24).
+**Job.** Tell someone whose company has deactivated them why they can't get in, and who to ask. Nothing else can be done here (the designer, 23 December 2026). The PRD has the action (SET-13, PRD 5.7) and what it ends (PRD 21, A19), and D37 has this page (question 24).
 
 | Order | Part | Copy key |
 |---|---|---|
@@ -498,8 +497,8 @@ From Release 1 nobody sees this page: an employee can only make an account from 
 - **The invited address has a login** (ACC-08, PRD 5.1): Continue on JN-1 opens SI-1 with that address filled in and the info Banner `auth.join.signInFirst`. Signing in joins them, with the code first on a new device. No second login is made.
 - **Joined:** the person's first page, with the success Banner `auth.join.joined`.
 - **Opening the link spends nothing.** The invite is used up when the person joins (PRD 21, A16: single use). Mail apps and virus scanners open links before people do.
-- **JN-2 asks for a name** because the worker map says "check your name", and the employer may have typed it wrong. It is the one place a name is asked for (question 5 stays open for SU-1).
-- **JN-3 keeps the code** even when the invite came by email: the device is new, and a new device always gets a code (decision 62). **OPEN, question 21.**
+- **JN-2 asks for a name** because the worker map says "check your name", and the employer may have typed it wrong. It is the one place a name is asked for (an owner gives theirs on CO-1, question 5).
+- **JN-3 keeps the code** even when the invite came by email: the device is new, and a new device always gets a code (decision 62). Agreed (question 21).
 - **JN-1 tells the link's holder whether the address has a login,** by where Continue goes. **OPEN, question 20.**
 - **Focus:** JN-1, JN-4 and JN-5 have no field, so the title takes it. JN-2 opens in the password field on a computer, because the name is already filled in (decision 66).
 - **States on every card:** busy on the main button, failed, offline and 429, as sections 4.3 to 4.5. Loading: the page is drawn by the server once the link is checked, so there is no skeleton. Empty and no permission: JN-5 and JN-4 are those.
@@ -536,7 +535,7 @@ Every proposal waits for the founders to add it to NOTIFICATIONS.md, which then 
 
 ## 8. Settled: an owner or admin who asks for a sign-in code
 
-Asking for a code could show which addresses belong to owners and admins, because they had to give a password first and workers didn't. Three options were drawn. The new flow settles it: everyone gives a password first, and no code is sent before it is right. The designer keeps the options, in case both founders keep PRD D34.
+Asking for a code could show which addresses belong to owners and admins, because they had to give a password first and workers didn't. Three options were drawn. The new flow settles it: everyone gives a password first, and no code is sent before it is right.
 
 ## 9. Other open questions
 
@@ -544,9 +543,9 @@ Each one is drawn to the recommended answer where a screen needs it, and marked 
 
 | # | Question | Who | Recommended | What changes otherwise |
 |---|---|---|---|---|
-| 1 | The new flow (decision 62), in place of PRD D34 | Both founders | As drawn | PRD D34 as it stands |
-| 2 | Should owners and admins always be asked for the code, even on a device they used in the last 30 days? PRD D34 asks them every time | Both founders | The same for everyone, as the designer chose | SI-1 always opens SI-2 for them. No other screen changes |
-| 5 | Does sign-up ask for a name? SCHEMA says `person` holds "a name for the sign-in screens"; R0-09 AC1 names only an email and a password | Both founders | No name in Release 0. The screens show the email address, never a name. Names arrive with invites in Release 1 | SU-1 gains a "Your name" field (`autocomplete="name"`) first |
+| 1 | The new flow (decision 62), in place of PRD D34 | Both founders | **Agreed, December 2026:** as drawn | PRD D34 as it stands |
+| 2 | Should owners and admins always be asked for the code, even on a device they used in the last 30 days? PRD D34 asked them every time | Both founders | **Agreed, December 2026:** the same for everyone | SI-1 always opens SI-2 for them. No other screen changes |
+| 5 | Does sign-up ask for a name? SCHEMA says `person` holds "a name for the sign-in screens"; R0-09 AC1 names only an email and a password | Both founders | **Agreed, December 2026:** no name in Release 0; an owner gives theirs on CO-1. The screens show the email address, never a name. Names arrive with invites in Release 1 | SU-1 gains a "Your name" field (`autocomplete="name"`) first |
 | 6 | NC-1 says "employer", to avoid the renameable "company" when there is no company to take a label from | The designer, then both founders | **Answered 18 Dec 2026: kept.** The founders confirm it with the other questions | The label service's default for company, as `{L:company}`, in two strings |
 | 8 | MSG-03's parts that NOTIFICATIONS.md doesn't word: the header name for an account message, the code shown large, the safety line (which links to PW-1 and so changes MSG-03's "Opens: Nothing"), and the footer | Both founders | As proposed in components.md section 45 | MSG-03 is the subject and first line only, with no "this wasn't me" path in the email |
 | 9 | "Copied" for 2 s had two users, the error state and the authenticator setup. The fixed-numbers rule (design-system.md section 6) makes a value used twice a token | The designer | **Answered 18 Dec 2026: no token.** With the app gone, the error state is its only user again, so it stays a fixed number | None |
@@ -555,13 +554,13 @@ Each one is drawn to the recommended answer where a screen needs it, and marked 
 | 15 | On a phone the band moves every card down, by 77 with its strip and 49 without. At rest, without the strip (`compact`), every field stays above the keyboard line at 340 (decision 44), and so does the main button on PAC (321) and PW-1 (319); SI-1 keeps its strip and its button sits at 323. Three cases miss the line, on a 360 by 640 phone unless a width is given. The main button on the two-field cards SI-3, SU-1 and PW-3: 359 to 381, where the old centred card had 310 to 332 (at 320: 391 to 397, old 342 to 348). The main button on the code steps SI-2 and SI-4: 381 at both widths (old 332), though the code checks itself on the sixth digit. After an error: SI-1's button at 345 to 361 (old 268 to 284), PW-1's at 357 (old 308) and PAC's at 343 (old 294); with SI-3's wrong-password banner the password field itself is at 413 (old 364, already under) | The designer | **Answered 20 Dec 2026: kept as drawn, and the strip stays off every card with a field except SI-1.** The field being typed in and its message stay in view, the browser scrolls a focused field clear of the keyboard, the keyboard's Go key submits every card (each is a form), and the band is what tells a phone user which product they're signing in to. Decision 44 then reads "the fields stay above the keyboard at rest; the main button may sit under it". **Changed 21 Dec 2026** (decision 61): the designer took the band off, so these figures are history. Section 4.1 has the current ones; the main button may still sit under the keyboard | SI-1 drops its strip too, so its button sits at 295 at rest and 317 to 333 after an error, and the strip shows only on the cards without a field. Or the band is left off the cards with a field on a phone, so they don't match the other signed-out pages |
 | 16 | Should hints and messages be `type-body-sm-regular` (13 on a computer, 14 on a phone)? An independent review on 21 Dec 2026 put 11 px help and errors below what people meet elsewhere | The designer | **Answered 21 Dec 2026: yes,** on the signed-out cards (decisions 67 and 69), then in every form (decision 71). The other captions stay at 11 | Done |
 | 17 | The panel's day runs from midnight to midnight, so at 23:30 nearly all of it is behind the now line, on a page that says "See where you're needed next". Should it start 8 to 11 hours ago instead? | The designer | **Answered 21 Dec 2026: yes** (decision 68) | |
-| 18 | What does someone on NC-1 do once an employer has added them: open the page again, or follow something they're sent? R0-12 AC7 only says the page is there, and invites come in Release 1. In PRD 5.7 and A16 an invite is a link the person opens | Both founders | The designer chose "Check again" on 21 Dec 2026 (decision 70), which needs one rule: an address an employer adds is in the company at once when it already has a confirmed account. Otherwise the card should say "open the invite they send you" | NC-1 goes back to its two sentences and Sign out |
-| 19 | Someone signed in presses Back, or opens the sign-in page again. Nothing in the PRD or the tickets says what they see. The prototype draws an empty SI-1 while the session is still live, which on a shared computer looks signed out when it isn't | Both founders | Any signed-out page sends a signed-in person to their first page | SI-1 has to say who is signed in, with "Sign out" |
+| 18 | What does someone on NC-1 do once an employer has added them: open the page again, or follow something they're sent? R0-12 AC7 only says the page is there, and invites come in Release 1. In PRD 5.7 and A16 an invite is a link the person opens | Both founders | **Agreed, December 2026, for Release 0 only.** The designer chose "Check again" on 21 Dec 2026 (decision 70), which needs one rule: an address an employer adds is in the company at once when it already has a confirmed account. Otherwise the card should say "open the invite they send you" | NC-1 goes back to its two sentences and Sign out |
+| 19 | Someone signed in presses Back, or opens the sign-in page again. Nothing in the PRD or the tickets says what they see. The prototype draws an empty SI-1 while the session is still live, which on a shared computer looks signed out when it isn't | Both founders | **Agreed, December 2026** (R0-12 AC9): any signed-out page sends a signed-in person to their first page | SI-1 has to say who is signed in, with "Sign out" |
 | 20 | On JN-1, Continue goes to sign-in when the invited address has a login, and to JN-2 when it has none. So whoever holds the link learns which it is. Rule 3 hides that until the person "proves something". Does holding the link count? | Both founders, with engineering | Yes for a link sent by email: only that inbox has it. Not for a link sent by text alone, which is one more reason to always send by email | JN-1 asks for the password of everyone, and a wrong one says the same as on SI-1. People with no login would have to be told to make one some other way |
-| 21 | Does someone who joins from an emailed invite still type a code? The link already came from that inbox (PRD 21, A16: "verified on acceptance") | Both founders | Keep the code: one rule for a new device, and a link sent by text proves nothing about the address | JN-2's button joins at once and JN-3 goes for emailed invites |
+| 21 | Does someone who joins from an emailed invite still type a code? The link already came from that inbox (PRD 21, A16: "verified on acceptance") | Both founders | **Agreed, December 2026** (PRD D36): keep the code, one rule for a new device, and a link sent by text proves nothing about the address | JN-2's button joins at once and JN-3 goes for emailed invites |
 | 22 | The name on JN-2: is it the login's, or the company's own record of the person? SCHEMA keeps one on each | Both founders, with engineering | Both start as what the employer typed. What the person corrects on JN-2 changes the login's, and the company keeps its own | JN-2 loses its name field, or the company's record follows it |
 | 23 | Should SI-1 carry a line for people who were invited? It is the page everyone sees most, and decision 61 kept it bare | The designer, then both founders | **Answered 23 Dec 2026: yes, one quiet line.** Without it, someone with no login who lands on sign-in has only the employers' link to follow | The line goes, and only SU-1 and NC-1 say it |
-| 24 | What does someone see once their company has deactivated them? The PRD ends their sessions but names no page. And after 12 months the company's profile of them is anonymised: does the login still know it was in a company? | The designer for the page, then both founders | **The page answered 23 Dec 2026:** NC-2, Sign out only. For the 12 months: keep one fact on the login, that it was once in a company, so the person still gets NC-2 and never "Set up your company" | Without that fact, a former worker who signs in a year later lands on CO-1 |
+| 24 | What does someone see once their company has deactivated them? The PRD ends their sessions but names no page. And after 12 months the company's profile of them is anonymised: does the login still know it was in a company? | The designer for the page, then both founders | **Agreed, December 2026** (PRD D37): NC-2, Sign out only. For the 12 months: keep one fact on the login, that it was once in a company, so the person still gets NC-2 and never "Set up your company" | Without that fact, a former worker who signs in a year later lands on CO-1 |
 
 Questions 7, 10, 11 and 14 went with the authenticator app. Questions 3 and 4, about the confirmation link and an unconfirmed address, went with the link: the sign-up code confirms the address and signs the person in. Their numbers aren't reused.
 
@@ -569,7 +568,7 @@ Questions 7, 10, 11 and 14 went with the authenticator app. Questions 3 and 4, a
 
 | Requirement | Where |
 |---|---|
-| R0-12 AC1, the end-to-end test, as the proposed change to PRD D34 (pull request #13) rewrites it | SU-1, SU-2, NC-1, SO; SI-1 on a new device, SI-2, app shell, SO; SI-1 on the same device, app shell, SO; PW-1, PW-2, PW-3, app shell, SO; SI-1 with the new password |
+| R0-12 AC1, the end-to-end test | SU-1, SU-2, NC-1, SO; SI-1 on a new device, SI-2, app shell, SO; SI-1 on the same device, app shell, SO; PW-1, PW-2, PW-3, app shell, SO; SI-1 with the new password |
 | R0-12 AC2, 360 px and desktop, axe | Every card: section 4.1 and each screen's "Desktop and 360" line |
 | R0-12 AC3, keyboard, focus, labels, announced errors | 4.1 parts order and focus; 4.2 labels; 4.3 messages and announcements; each screen's states |
 | R0-12 AC4, paste, one-time-code autofill, password managers | 4.2 attributes; components.md sections 5 and 39; section 11 |
@@ -590,7 +589,7 @@ Questions 7, 10, 11 and 14 went with the authenticator app. Questions 3 and 4, a
 | R0-10 AC4 | SI-1 and the code cards: 429 with the wait |
 | R0-10 AC5 | Rule 3; SU-2 and PW-2 for every address |
 | R0-10 AC9 | 4.2: no phone field |
-| R0-11 AC1 to AC4, as the proposed change to PRD D34 (pull request #13) rewrites them | SI-1, SI-2 |
+| R0-11 AC1 to AC4 | SI-1, SI-2 |
 | R0-11 AC5, a security event for every second-step success and failure | Engineering; no screen |
 
 ## 11. Autofill of codes sent by email
@@ -815,6 +814,6 @@ Mix Android and iPhone; at least one person uses Gmail on Android, and one uses 
 - **Fitts's Law (21 Dec 2026).** A button never moves while it is being pressed, and nothing moves while someone types (decision 65). On a computer the cursor is already in the first empty field, so signing in needs no click (decision 66).
 - **Negativity Bias.** Errors say what happened and the next step, with no blame, and nothing typed is lost.
 - **Peak-End Rule.** A reset ends signed in, not back at the start with the password to type again. Sign-in ends on the person's first page, or on a plain "Your account is ready" with what to do next and a way to see when it's done; sign-out ends on "You're signed out."
-- **Ethics check.** Nothing is pre-ticked, no screen hurries anyone with a countdown, and nobody is asked to install anything. The cost is said plainly in the proposed change to PRD D34 (pull request #13): people who find passwords hard lose the way in that needed none.
+- **Ethics check.** Nothing is pre-ticked, no screen hurries anyone with a countdown, and nobody is asked to install anything. The cost is said plainly in PRD D34: people who find passwords hard lose the way in that needed none.
 
 **The frame (design-system decision 57, 20 Dec 2026).** The designer picked the frame from five directions built on SI-1 and SI-2. The day panel shows what the product is before anyone signs in, in the schedule's own position colours, without data. Its title asked "What’s your email?" while the page held one field; with two it is "Sign in" (decision 62). The decision, its measurements and the rejected directions are in design-system.md, decision 57.

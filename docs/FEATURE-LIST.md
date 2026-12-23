@@ -15,7 +15,7 @@ Quality requirements (security, speed, accessibility, PRD section 18) and engine
 | ACC-01 | Self-serve sign-up | Email and password, or Google or Microsoft sign-in, with email verification | 5.1 | MVP |
 | ACC-02 | Setup checklist | Guided steps from sign-up to a first published schedule; each step can be skipped and resumed | 5.1 | MVP |
 | ACC-03 | Free trial | 14 days, every feature, no card | 5.1 | MVP |
-| ACC-04 | Two-factor sign-in | Emailed code after the password, required for owners, admins and super admins; no authenticator app (D34, D35) | 5.1 | MVP |
+| ACC-04 | Two-factor sign-in | Emailed code after the password on a new device, for everyone; the device is remembered for 30 days; no authenticator app (D34, D35) | 5.1 | MVP |
 | ACC-05 | Company and record codes | A fixed 6-character company code, and a readable code on every record | 4 | MVP |
 | ACC-06 | Access roles | Owner, admin, manager (own sites), worker and client viewer, each with set permissions | 3 | MVP |
 | ACC-07 | Sensitive-data grants | Absence reasons and pay rates are granted to managers separately | 3 | MVP |
@@ -50,7 +50,7 @@ Quality requirements (security, speed, accessibility, PRD section 18) and engine
 
 | ID | Feature | What it does | PRD | Phase |
 | --- | --- | --- | --- | --- |
-| SCH-01 | Week and month grid | Per site, with an Open shifts row and times in the site's time zone | 6 | MVP |
+| SCH-01 | Week and month grid | Per site, with an Open shifts row and times in the site's time zone; the week as a list below 768 px (D41) | 6 | MVP |
 | SCH-02 | Group and filter by position | Shifts show the position's colour and name | 6 | MVP |
 | SCH-03 | Shift form | Position, worker or open, times, break, notes, and quantity for open shifts | 6 | MVP |
 | SCH-04 | Save-time checks | Eligibility and working-time rules, with availability shown as a guide | 6 | MVP |
@@ -63,7 +63,7 @@ Quality requirements (security, speed, accessibility, PRD section 18) and engine
 | SCH-11 | Multi-select | Assign, move, delete or publish several shifts at once | 6, 19 | MVP |
 | SCH-12 | Undo | The last 20 draft actions | 6 | MVP |
 | SCH-13 | Coverage strip | People needed against scheduled, under each day | 6 | MVP |
-| SCH-14 | Hours totals | Weekly hours per worker; daily hours against contract | 6 | MVP |
+| SCH-14 | Hours totals | Weekly hours per worker and hours per day, without unpaid breaks or unfilled places; against contract from Release 4 (D38) | 6 | MVP |
 | SCH-15 | Edit conflict protection | A second manager's save on a changed shift is refused | 6 | MVP |
 | SCH-16 | Shift lock at start | After it starts, only attendance corrections change a shift | 6 | MVP |
 | SCH-17 | Schedule exports | CSV shift list and PDF calendar | 6 | MVP |

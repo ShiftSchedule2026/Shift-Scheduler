@@ -102,7 +102,7 @@ The product sends 60 messages, 8 of them urgent. Channels are as from Release 5;
 | --- | --- | --- | --- | --- | --- | --- |
 | MSG-01 | Invite to join | Invited person | Email or SMS, as the admin chooses | No |  | 1 |
 | MSG-02 | Client viewer invite | Client viewer | Email | No |  | 4 |
-| MSG-03 | Sign-in code, or second-step code after a password | Person signing in | Email (PRD D34: never SMS) | No |  | 0 |
+| MSG-03 | Sign-in code, after a password on a new device | Person signing in | Email (PRD D34: never SMS) | No |  | 0 |
 | MSG-04 | Email or phone number changed | The person, at the old address or number | Email or SMS | No |  | 1 |
 | MSG-05 | App set up on a new phone | Worker, their managers | Push, email | No |  | 5 |
 | MSG-06 | Clock-in paused: phone's face or fingerprint settings changed | Worker, site managers | Push, email | No | Yes | 5 |

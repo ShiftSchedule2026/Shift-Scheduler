@@ -32,7 +32,7 @@ TypeScript everywhere. pnpm workspaces + Turborepo.
 | API and jobs | NestJS on Node — `apps/api`; jobs with pg-boss |
 | Contracts | Zod schemas and types — `packages/contracts` |
 | Database | PostgreSQL (Neon, EU), Drizzle ORM, row-level security — `packages/db` |
-| Sign-in | Better Auth (password or email code; emailed second step for owners and admins; no authenticator app; no SMS codes; SSO later) |
+| Sign-in | Better Auth (password, then an emailed code on a new device, for everyone; no authenticator app; no SMS codes; SSO later) |
 | Vendors | `packages/vendors`: Resend (email), Brevo (SMS), Expo push, Cloudflare R2 (files), maps, Stripe |
 | Analytics, flags, errors | PostHog (EU) |
 | Hosting | Railway (EU), API and web app in Docker |
