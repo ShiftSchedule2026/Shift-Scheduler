@@ -194,7 +194,7 @@ The signed-out frame of the app shell (components.md section 36, design-system d
 
 The gaps inside the form are the same as before the frame changed. `space-gap-field` (6) runs from a label to its field and from the field to its help line, and `space-gap-form` (20) sits between two fields. A quiet line's status line sits `space-gap-field` under it. The panel is decoration, hidden from screen readers (components.md section 36, Signed out, the day).
 
-**The corner** (decision 61). One line, a lead-in and an inline link: "Don’t have an account? Create an account" on SI-1, and "Already have an account? Sign in" on SU-1 and SU-2. No other card has one. It keeps signing up and signing in one press apart, in the place people look for it, and off the pile of actions under the button.
+**The corner** (decision 61). One line, a lead-in and an inline link: "Are you an employer? Create an account" on SI-1, and "Already have an account? Sign in" on SU-1 and SU-2. No other card has one. It keeps signing up and signing in one press apart, in the place people look for it, and off the pile of actions under the button.
 
 **Where the form sits** (decision 61). In the middle of its column, across and down. Its place is worked out when the card opens and when the height that can be seen changes (a keyboard, a turn of the phone, a resized window), then held: an error opens downwards, and the title and the field being fixed stay where they are. So titles aren't at one height from card to card; the title slides to its new place as the card changes.
 
@@ -208,7 +208,7 @@ The form's title runs up to 400 px at 40 px, and everything under it stops at 35
 
 ```
 | space-gap-close (8), then a row 44 high                    |
-|          Don't have an account? Create an account | 16 |
+|            Are you an employer? Create an account | 16 |
 |                                                             |
 |   the middle of what can be seen                            |
 | 16 |------------ form, 328 -------------| 16 |
@@ -245,9 +245,9 @@ The form's title runs up to 400 px at 40 px, and everything under it stops at 35
 
 - Each password field has the show-password toggle at its end, named "Show password", with `aria-pressed` (components.md section 5).
 - **Help is a tooltip, never a line under the field** (the designer, 23 December). An info icon sits by the label, named "About {field}" (`auth.common.about`). It opens under the pointer, on keyboard focus or on a tap, closes on leaving, Escape or a tap elsewhere, and moves nothing. The field names it as its description, so a screen reader still reads it. Errors stay under the field.
-- **Links are never underlined** (the designer, 23 December), at rest, under the pointer or in focus: under the pointer the blue darkens (`color-link-pressed`). Focus has its ring. A link inside a grey line is also medium weight, so colour isn't its only mark. The design system's Link follows it (decision 83).
+- **Links are never underlined** (the designer, 23 December), at rest, under the pointer or in focus: under the pointer the blue darkens (`color-link-hover`). Focus has its ring. A link inside a grey line is also medium weight, so colour isn't its only mark. The design system's Link follows it (decision 83).
 - While a password field has focus and Caps Lock is on, its message line shows the warning "Caps Lock is on" (section 5). SI-1's password has no help line, so there the warning sits at the end of the row with "Forgot your password?" and moves nothing.
-- On a new password, a ring before "At least 12 characters" fills with each character and becomes a tick at 12 (decision 65, components.md section 5). It shows the length only. The server still refuses a password found in a breach.
+- On a new password, the info icon by the label becomes a ring that fills with each character and becomes a tick at 12 (decision 65, components.md section 5). It shows the length only. The server still refuses a password found in a breach.
 - Fields are checked when the person leaves them, and again on submit. A press on the card's button, on a link or on "Show password" counts as leaving once it's let go, not as it starts, so a message never moves the button during a press. Once a field has an error, it is checked on every change, but only to take the error away: a different one waits until the person leaves the field or submits (components.md section 4).
 - No phone number field anywhere (R0-10 AC9).
 
