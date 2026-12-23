@@ -1,0 +1,13 @@
+# Kept out of the images' build: secrets, git and anything a build makes itself.
+**/.env*
+# Names and local values only. The web app's build reads them to scan its bundle (R0-18).
+!.env.example
+!.env.migrate.example
+.git
+.claude
+**/node_modules
+**/dist
+**/.next
+**/.turbo
+**/*.tsbuildinfo
+**/test-results

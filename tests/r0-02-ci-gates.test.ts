@@ -243,11 +243,13 @@ describe('R0-02 CI gates on every pull request', () => {
   it('R0-02.AC8 pnpm downloads and Turborepo results are cached between runs', () => {
     expect(setup).toContain('cache: pnpm');
     expect(setup).toMatch(/uses: actions\/cache@v\d+\n\s+with:\n\s+path: \.turbo\/cache\n/);
-    expect(ci).toMatch(/cancel-in-progress: true/);
+    expect(ci).toMatch(/cancel-in-progress: \$\{\{ github\.event_name == 'pull_request' \}\}/);
   });
 
-  it('R0-02.AC9 the workflow reads no secrets and only reads the repository', () => {
-    for (const file of [ci, setup, readText('.github/actions/gitleaks/action.yml')]) {
+  it('R0-02.AC9 pull requests read no secrets and the workflow only reads the repository', () => {
+    // R0-03 added the one job with a secret. It runs on main only (R0-03.AC7, R0-03.AC8).
+    const pullRequestJobs = ci.replace(job('migrate-staging'), '');
+    for (const file of [pullRequestJobs, setup, readText('.github/actions/gitleaks/action.yml')]) {
       expect(file).not.toMatch(/secrets\./);
     }
     expect(ci).toMatch(/\npermissions:\n {2}contents: read\n/);

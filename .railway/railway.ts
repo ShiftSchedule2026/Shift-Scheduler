@@ -1,0 +1,63 @@
+// Railway's settings for staging. Apply a change with `railway config apply`: Railway does not read
+// this file by itself. What it cannot hold is in docs/runbooks/environments.md.
+import { defineRailway, github, project, service } from 'railway/iac';
+
+const source = github('ShiftSchedule2026/Shift-Scheduler', { branch: 'main' });
+const amsterdam = 'europe-west4-drams3a';
+
+export default defineRailway(({ environment }) => {
+  if (environment !== 'staging') throw new Error('This file describes staging only.');
+
+  const api = service('api', {
+    source,
+    build: { builder: 'DOCKERFILE', dockerfilePath: 'apps/api/Dockerfile' },
+    healthcheck: '/health',
+    healthcheckTimeout: 120,
+    replicas: { [amsterdam]: 2 },
+    // The old version serves 10 seconds longer, then has 30 to finish the calls in progress.
+    deploy: { overlapSeconds: 10, drainingSeconds: 30 },
+    env: {
+      PORT: '8080',
+      WEB_ORIGINS: 'https://${{web.RAILWAY_PUBLIC_DOMAIN}}',
+      CLIENT_IP_HEADER: 'x-real-ip',
+    },
+  });
+
+  // Runs the background jobs (R0-20) and serves nothing, so it has no health check. It is off unless
+  // jobs are being tested: see docs/runbooks/environments.md, The worker.
+  const worker = service('worker', {
+    source,
+    build: { builder: 'DOCKERFILE', dockerfilePath: 'apps/api/Dockerfile' },
+    startCommand: 'node dist/worker.js',
+    replicas: { [amsterdam]: 1 },
+    // Longer than the 25 seconds the worker waits for its jobs.
+    deploy: { drainingSeconds: 30 },
+  });
+
+  const web = service('web', {
+    source,
+    build: { builder: 'DOCKERFILE', dockerfilePath: 'apps/web/Dockerfile' },
+    healthcheck: '/',
+    healthcheckTimeout: 120,
+    replicas: { [amsterdam]: 1 },
+    deploy: { overlapSeconds: 10, drainingSeconds: 30 },
+    env: {
+      PORT: '8080',
+      NEXT_PUBLIC_API_URL: 'https://${{api.RAILWAY_PUBLIC_DOMAIN}}',
+    },
+  });
+
+  return project('shift-scheduler-staging', {
+    // Set by hand in Railway, never read or changed from here. All but PostHog's key are secrets.
+    variables: {
+      ignore: [
+        'api/DATABASE_URL',
+        'api/DATABASE_AUTH_URL',
+        'api/POSTHOG_KEY',
+        'web/POSTHOG_KEY',
+        'worker/DATABASE_URL',
+      ],
+    },
+    resources: [api, worker, web],
+  });
+});

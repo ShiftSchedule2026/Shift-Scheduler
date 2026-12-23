@@ -8,7 +8,8 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./test/*": "./test/*.ts"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
@@ -21,7 +22,8 @@
   "dependencies": {
     "@app/contracts": "workspace:*",
     "drizzle-orm": "^0.45.4",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "pg-boss": "^12.43.0"
   },
   "devDependencies": {
     "@types/pg": "^8.23.1",

@@ -38,7 +38,7 @@ export async function createTestDatabase(prefix: string) {
 
   async function drop(): Promise<void> {
     await Promise.all(open.slice(1).map((client) => client.end()));
-    await server.query(`drop database if exists ${name}`);
+    await server.query(`drop database if exists ${name} with (force)`);
     await server.end();
   }
 

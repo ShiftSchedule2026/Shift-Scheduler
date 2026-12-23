@@ -38,6 +38,10 @@ const people = await withCompany({ companyId, personId }, (tx) => tx.select().fr
   either undoes both. Any other nesting is refused.
 - To create a company, pass its new id to `withCompany` and call `insertCompany` inside.
 - `await` every query. One sent after the call has ended is refused.
+- `countHit` is the one exception: it counts calls for the API's rate limits in `rate_limit`, which
+  has no company.
+- So are the four that pg-boss needs: `addJob`, `workerQueue`, `countJobs` and `openCompanyIds`. Only
+  `apps/api/src/jobs` calls them. A feature calls `enqueue`.
 
 ## Migrate
 
@@ -46,6 +50,9 @@ const people = await withCompany({ companyId, personId }, (tx) => tx.select().fr
 On a new database, set all four addresses. The run creates each missing role with the password
 in its address, then migrates as `app_owner`. After that, leave `DATABASE_ADMIN_URL` out. It
 never changes an existing role, so change a password with `ALTER ROLE … PASSWORD`.
+
+For a new staging or production database, `pnpm db:setup <environment>` does this with new passwords:
+see `docs/runbooks/environments.md`.
 
 On Neon:
 
@@ -69,6 +76,10 @@ If the other founder's migration merges first, delete yours with its `meta` chan
 generate again. Do not just change its number: Drizzle skips a migration older than the last
 one applied.
 
+pg-boss's tables come from a migration too, because `app_api` may not create any. When an update of
+pg-boss needs different tables, `src/r0-20.test.ts` fails. Generate a `--custom` migration and paste
+in the SQL of pg-boss's `getMigrationPlans('pgboss', <version now>)`, without its `BEGIN` and `COMMIT`.
+
 CI fails a migration that drops or renames a table or column, or makes a column required. When
 that is the planned last step, add the `contract-migration` label, get the other founder's
 approval on the latest commit, and re-run the `migration-safety` check.
@@ -81,4 +92,6 @@ Database tests run when `DATABASE_ADMIN_URL` and the other three are set, and al
 set -a; . ./.env; . ./.env.migrate; set +a; pnpm --filter @app/db test
 ```
 
-They create their own database and drop it afterwards.
+They create their own database and drop it afterwards. The API's database tests
+(`pnpm --filter @app/api test`) do the same with the same four addresses. Run `pnpm db:migrate`
+once first, so the roles exist.

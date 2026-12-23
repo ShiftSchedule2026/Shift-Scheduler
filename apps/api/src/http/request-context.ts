@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { type JsonLogger, logContext } from '../logging/logger.js';
+import { headersToLog } from '../logging/redact.js';
 
 export const REQUEST_ID_HEADER = 'X-Request-Id';
 
@@ -33,7 +34,7 @@ export function requestContext(logger: JsonLogger) {
           path,
           status: res.statusCode,
           durationMs,
-          headers: req.headers,
+          headers: headersToLog(req.headers),
         });
       });
       next();

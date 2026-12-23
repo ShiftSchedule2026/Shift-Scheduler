@@ -31,6 +31,15 @@ export {
   recordPrefixes,
   recordPrefixSchema,
 } from './company.js';
+export {
+  type EventName,
+  type EventPerson,
+  type EventProperties,
+  eventPersonSchema,
+  eventProperties,
+  events,
+  isPersonalField,
+} from './events.js';
 export { type HealthResponse, healthResponseSchema } from './health.js';
 export { type LabelForm, label, labelPresets, saveLabelsSchema } from './labels.js';
 export {

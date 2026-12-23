@@ -10,7 +10,7 @@ One file per ticket, `<ID>.md`, in the format in CLAUDE.md. Start a chat with "W
 | --- | --- | --- | --- | --- | --- |
 | [R0-01](R0-01.md) | Monorepo skeleton | 0.1 | A | M | none |
 | [R0-02](R0-02.md) | CI gates on every pull request | 0.1 | B | M | R0-01 |
-| [R0-03](R0-03.md) | Staging and preview environments | 0.1 | B | M | R0-01, R0-02, Railway and Neon accounts |
+| [R0-03](R0-03.md) | Staging environment | 0.1 | B | M | R0-01, R0-02, Railway and Neon accounts |
 | [R0-04](R0-04.md) | Ticket and pull request templates | 0.1 | B | S | R0-01 |
 | [R0-05](R0-05.md) | Database package, roles and migration tooling | 0.2 | A | M | R0-01, R0-02 |
 | [R0-06](R0-06.md) | Tenancy tables: company, company counter, membership | 0.2 | A | M | R0-05 |
@@ -99,12 +99,12 @@ Each is written in its ticket under **Decisions needed**, with a proposal. Both 
 | R0-09 | Breached-password check as an outside call through a wrapper | In the pull request |
 | R0-14 | OpenAPI generator | In the pull request |
 | R0-16 | New `idempotency_key` table, with a nullable company for sign-up | In the pull request |
-| R0-17 | Styling approach and headless component library | In the pull request |
 | R0-19 | `prev_hash` and `hash` columns on `audit_event` | In the pull request |
+| R0-20 | Who creates pg-boss's tables; how a job lists every open company; the worker on staging and when to pay for Neon | In the pull request |
 | R0-21 | Nullable company on `message_log` for emailed sign-in codes; SMS sender name | In the pull request |
 | R0-23 | Preset plural and clock-out labels | In the pull request |
 | R0-24 | Date-time library | In the pull request |
 
 ## Not in Release 0
 
-Things a reader might expect here, and where they are instead: company sign-up and the setup checklist (Release 1 and 6), Google and Microsoft sign-in (ACC-01, Release 1), the audit log screen and session revoke (Release 1, epic 1.11), sites, positions and every other business table (Release 1), push and the mobile apps (Release 5), the production environment (before the first pilot).
+Things a reader might expect here, and where they are instead: company sign-up and the setup checklist (Release 1 and 6), Google and Microsoft sign-in (ACC-01, Release 1), the audit log screen and session revoke (Release 1, epic 1.11), sites, positions and every other business table (Release 1), push and the mobile apps (Release 5), a preview environment for each pull request (Release 1), the production environment (before the first pilot).

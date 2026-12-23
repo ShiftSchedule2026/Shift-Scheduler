@@ -27,6 +27,8 @@ export const company = pgTable(
     oneOf('company_industry_preset_check', table.industryPreset, industryPresets),
     oneOf('company_status_check', table.status, companyStatuses),
     pgPolicy('company_company', { using: sql`id = ${currentCompany}` }),
+    // For `open_company_ids()` alone, which runs as the owner: see `openCompanyIds`.
+    pgPolicy('company_listing', { for: 'select', to: 'app_owner', using: sql`true` }),
   ],
 );
 

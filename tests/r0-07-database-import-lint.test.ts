@@ -15,6 +15,7 @@ const refused = [
   "import { drizzle } from 'drizzle-orm/node-postgres';\ndrizzle();",
   "import { migrate } from 'drizzle-orm/node-postgres/migrator';\nmigrate();",
   "import { drizzle } from 'drizzle-orm/postgres-js';\ndrizzle();",
+  "import { PgBoss } from 'pg-boss';\nPgBoss();",
   "export const pg = await import('pg');",
   "export const client = await import('drizzle-orm/node-postgres');",
 ];

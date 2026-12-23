@@ -21,3 +21,6 @@ coverage/
 
 # OS and editor files
 .DS_Store
+
+# Playwright results
+test-results/

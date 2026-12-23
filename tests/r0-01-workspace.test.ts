@@ -263,12 +263,13 @@ describe('R0-01 monorepo skeleton', () => {
     for (const name of read) {
       expect(listed.has(name), name).toBe(true);
     }
-    // Only local, non-secret defaults: empty, a port number, a localhost URL or the Compose database.
+    // Only local, non-secret defaults: empty, a port number, a localhost URL, the Compose database or fake vendors.
     const localDefaults = [
       /^$/,
       /^\d+$/,
       /^http:\/\/localhost:\d+$/,
       /^postgres:\/\/\w+:\w+@localhost:\d+\/\w+$/,
+      /^fake$/,
     ];
     for (const [name, value] of listed) {
       expect(
