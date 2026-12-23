@@ -35,7 +35,7 @@ Each app checks its variables when it starts, and stops with the name of any tha
 | `NEXT_PUBLIC_API_URL` | Web | `.railway/railway.ts`: the API's address. Written into the app when it is built, so a change needs a new deploy |
 | `CATALOGUE_ENABLED` | Web | Not set |
 | `VENDOR_MODE` | Both | Not set. `fake` keeps everything meant for a vendor in memory |
-| `POSTHOG_KEY` | Both | Not set yet: events and flags are fake until it is (R0-28, Live checks) |
+| `POSTHOG_KEY` | Both | Railway, `api` and `web` services, Variables, set by hand. Public, not a secret. Until it is set, events and flags are fake (R0-28, Live checks). `worker` does not read it |
 | `RAILWAY_ENVIRONMENT_NAME` | API | Set by Railway itself |
 | `DATABASE_URL` | API, worker | Railway, `api` service, Variables. Secret. On `worker` only while testing jobs: see The worker |
 | `DATABASE_AUTH_URL` | API | Railway, `api` service, Variables. Secret. Read from R0-09 on |

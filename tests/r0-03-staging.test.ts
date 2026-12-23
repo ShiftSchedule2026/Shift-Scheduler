@@ -72,11 +72,17 @@ describe('R0-03 deploys', () => {
   it('R0-03.AC8 the Railway file holds no secret and never sets the migration address', async () => {
     const file = readText('.railway/railway.ts');
     expect(file).not.toMatch(/postgres|DATABASE_(MIGRATE|ADMIN)_URL/);
-    expect(file).toContain(
-      "ignore: ['api/DATABASE_URL', 'api/DATABASE_AUTH_URL', 'worker/DATABASE_URL']",
-    );
-    for (const name of ['api', 'worker']) {
-      expect(JSON.stringify(await service(name))).not.toContain('DATABASE');
+    // Otherwise the next `railway config apply` could remove what was set by hand.
+    const { variables } = await railway(createRailwayContext({ environment: 'staging' }), project);
+    expect(variables?.ignore).toEqual([
+      'api/DATABASE_URL',
+      'api/DATABASE_AUTH_URL',
+      'api/POSTHOG_KEY',
+      'web/POSTHOG_KEY',
+      'worker/DATABASE_URL',
+    ]);
+    for (const name of ['api', 'web', 'worker']) {
+      expect(JSON.stringify(await service(name))).not.toMatch(/DATABASE|POSTHOG/);
     }
   });
 
