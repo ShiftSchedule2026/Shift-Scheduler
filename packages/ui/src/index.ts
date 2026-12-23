@@ -3,6 +3,7 @@ export {
   type ActionSheetItemProps,
   type ActionSheetPopupProps,
 } from './action-sheet.js';
+export { AppShell, AppShellContent, type AppShellProps, SignedOutFrame } from './app-shell.js';
 export { Banner, type BannerRootProps, type BannerVariant } from './banner.js';
 export { Button, type ButtonProps, type ButtonVariant } from './button.js';
 export {
@@ -13,6 +14,7 @@ export {
   RadioGroup,
   type RadioProps,
 } from './choice.js';
+export { CopyButton, type CopyButtonProps } from './copy-button.js';
 export {
   CoverageStrip,
   type CoverageState,
@@ -24,6 +26,7 @@ export { EmptyState, type EmptyStateRootProps } from './empty-state.js';
 export { Field, type FieldLabelProps, type FieldRootProps, Fieldset } from './field.js';
 export { Icon, type IconName, type IconProps } from './icon.js';
 export { ListRow, type ListRowRootProps } from './list-row.js';
+export { OfflineStrip, type OfflineStripProps } from './offline-strip.js';
 export { PageHeader, type PageHeaderProps } from './page-header.js';
 export { type PositionHue, PositionTag, type PositionTagProps } from './position-tag.js';
 export { Select, type SelectItemProps, type SelectTriggerProps } from './select.js';

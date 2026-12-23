@@ -53,15 +53,21 @@ const rawStyles = [
   { selector: `TemplateElement[value.raw=/${rawStyle}/]`, message: useToken },
 ];
 
-// Components take their words as props (CLAUDE.md rule 8, R0-17).
-const typedWords = [
-  { selector: 'JSXText[value=/[A-Za-z]/]', message: 'Take this text as a prop.' },
-  {
-    selector:
-      'JSXAttribute[name.name=/^(aria-label|aria-description|title|alt|placeholder)$/] > Literal',
-    message: 'Take this text as a prop.',
-  },
-];
+// No typed-in words in JSX (CLAUDE.md rule 8): as text, or in an attribute that is shown or read
+// out. `{'Save'}`, `{`Save`}` and `{busy ? 'Saving' : 'Save'}` count too.
+const wordAttribute =
+  'JSXAttribute[name.name=/^(aria-label|aria-description|title|alt|placeholder|label|disabledReason)$/]';
+const typedWords = (message) =>
+  [
+    'JSXText[value=/[A-Za-z]/]',
+    `${wordAttribute} > Literal[value=/[A-Za-z]/]`,
+    ...[wordAttribute, ':matches(JSXElement, JSXFragment)'].flatMap((parent) =>
+      ['', ':matches(ConditionalExpression, LogicalExpression) > '].flatMap((choice) => [
+        `${parent} > JSXExpressionContainer > ${choice}Literal[value=/[A-Za-z]/]`,
+        `${parent} > JSXExpressionContainer > ${choice}TemplateLiteral > TemplateElement[value.raw=/[A-Za-z]/]`,
+      ]),
+    ),
+  ].map((selector) => ({ selector, message }));
 
 export default defineConfig(
   {
@@ -165,7 +171,37 @@ export default defineConfig(
   {
     files: ['packages/ui/src/**/*.tsx'],
     rules: {
-      'no-restricted-syntax': ['error', ...restrictedSyntax, ...rawStyles, ...typedWords],
+      'no-restricted-syntax': [
+        'error',
+        ...restrictedSyntax,
+        ...rawStyles,
+        ...typedWords('Take this text as a prop.'), // R0-17
+      ],
+    },
+  },
+  {
+    // The catalogue's example content never reaches a customer: every page of it is off unless
+    // CATALOGUE_ENABLED is set, so its words are not product text (R0-18).
+    files: ['apps/web/**/*.tsx'],
+    ignores: ['apps/web/app/**/catalogue/**'],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...restrictedSyntax,
+        ...rawStyles,
+        ...typedWords('Put this text in src/resources/en.json and show it with t().'),
+      ],
+    },
+  },
+  {
+    // Dates, times and numbers follow the person's setting, so one file formats them (R0-18).
+    files: ['apps/web/{app,src}/**/*.{ts,tsx}'],
+    ignores: ['apps/web/src/format.ts'],
+    rules: {
+      'no-restricted-globals': [
+        'error',
+        { name: 'Intl', message: 'Use useFormat() from apps/web/src/format.ts.' },
+      ],
     },
   },
   {

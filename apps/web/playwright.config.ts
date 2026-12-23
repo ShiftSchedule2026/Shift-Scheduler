@@ -1,8 +1,11 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const port = 3100;
-// CI installs Playwright's own Chromium; a laptop uses the Chrome it already has.
+// CI installs Playwright's own browsers; a laptop uses the Chrome it already has.
 const browser = process.env.CI ? {} : { channel: 'chrome' };
+const desktop = { width: 1280, height: 800 };
+// The narrowest width we promise.
+const phone = { width: 360, height: 740 };
 
 // Browser tests against the built app: `pnpm test:e2e` from the repository root.
 export default defineConfig({
@@ -13,14 +16,30 @@ export default defineConfig({
   // An installed Chrome now and then hangs while it starts. CI never retries.
   retries: process.env.CI ? 0 : 1,
   reporter: 'list',
-  use: { baseURL: `http://localhost:${port}`, ...browser },
+  use: { baseURL: `http://localhost:${port}` },
   projects: [
-    { name: 'desktop', use: { viewport: { width: 1280, height: 800 } } },
+    { name: 'desktop', use: { ...browser, viewport: desktop } },
     {
       name: 'phone',
-      // A finger, so the touch sizes apply, at the narrowest width we promise.
-      use: { ...devices['Pixel 7'], viewport: { width: 360, height: 740 }, ...browser },
+      // A finger, so the touch sizes apply.
+      use: { ...devices['Pixel 7'], viewport: phone, ...browser },
     },
+    // The shell in the engines of Safari and Firefox (R0-18.AC1). Chrome and Edge share Chromium's.
+    // In CI only: a laptop may not have these two.
+    ...(process.env.CI
+      ? (['webkit', 'firefox'] as const).flatMap((browserName) => [
+          {
+            name: `${browserName} desktop`,
+            testMatch: 'r0-18-shell.spec.ts',
+            use: { browserName, viewport: desktop },
+          },
+          {
+            name: `${browserName} phone`,
+            testMatch: 'r0-18-shell.spec.ts',
+            use: { browserName, viewport: phone },
+          },
+        ])
+      : []),
   ],
   webServer: {
     command: `pnpm exec next start --port ${port}`,

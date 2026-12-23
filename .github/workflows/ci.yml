@@ -74,7 +74,9 @@ jobs:
         run: pnpm db:migrate
       - run: pnpm test
 
-  # The web app in a real browser: the component catalogue, with accessibility checks (R0-17).
+  # The built web app in real browsers, with accessibility checks: the component catalogue (R0-17),
+  # and the shell, page states and security headers (R0-18). The build it starts with scans the
+  # bundle for secrets and server-only variables, and fails on one (R0-18.AC7).
   browser:
     name: browser
     runs-on: ubuntu-24.04
@@ -82,7 +84,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup
-      - run: pnpm --filter @app/web exec playwright install --with-deps chromium
+      - run: pnpm --filter @app/web exec playwright install --with-deps chromium webkit firefox
       - run: pnpm test:e2e
 
   # After adding the contract-migration label or an approval, re-run this job: it reads both live.

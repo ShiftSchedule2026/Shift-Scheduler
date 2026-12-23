@@ -18,9 +18,12 @@
     --size-sheet-handle-width: 2.25rem;
     --size-sheet-handle-height: 0.25rem;
     --size-list-max: 18rem;
+    /* How far down the page starts: the height of the offline strip while it shows, which sets it. */
+    --size-shell-offset: 0px;
     --space-list-row-y: 10px;
     --space-banner-y: 12px;
     --space-toast-edge: 16px;
+    --space-nav-side: 10px;
     /* Where a fade starts or ends. */
     --opacity-hidden: 0;
     /* Below this a shift shows the short form of a problem: "Licence", not "Licence expired". */
@@ -69,6 +72,8 @@
     -webkit-font-smoothing: antialiased;
     color: var(--color-text-primary);
     background-color: var(--color-surface-page);
+    /* A control that takes focus never hides under the offline strip or the page header. */
+    scroll-padding-top: calc(var(--size-shell-offset) + var(--size-layout-page-header));
   }
 
   :is(h1, h2, h3) {
@@ -136,6 +141,11 @@
   animation:
     spinner-turn var(--duration-spinner-turn) var(--ease-constant) infinite,
     spinner-wait 1s step-end;
+}
+
+/* Loading that ends quickly never shows a skeleton. */
+@utility appear-late {
+  animation: spinner-wait 300ms step-end;
 }
 
 @utility skeleton-pulse {
