@@ -80,11 +80,18 @@ organisation, with a verified email address. Never put an address or a phone num
    Steps 2 to 4 were done on 23 December 2026, and test messages arrived for `alert_raised` and
    **Issue created**. **Issue reopened** was not tested. The Lane B founder still has to join.
 
-5. **Our alerts, by email.** Add a workflow that starts on each `alert_raised` and emails both founders with the same
-   text. PostHog's test sender reaches members of the organisation without a domain of our own. If the free plan
-   refuses it, use an insight that counts `alert_raised`, with an hourly alert by email when it is more than 0.
-6. **New errors, by email.** An insight that counts `$exception`, with an hourly alert by email when it is more than 0.
-   PostHog's own alert for a new error cannot send email.
+5. **Our alerts, by email.** In **Product analytics**, save a new **Trends** insight that counts `alert_raised`, grouped
+   by hour. On it, **Monitor > Alerts > New alert**: more than 0, every hour. Under **E-mail**, pick both founders from
+   the list. The email says only that there were alerts. Their text is in Slack.
+6. **New errors, by email.** The same, with an insight that counts `$exception`. It counts every error, not only new
+   ones. PostHog's own alert for a new error cannot send email.
+
+   Steps 5 and 6 were done on 23 December 2026, for the organisation's two members. No test email has been sent yet:
+   **Test delivery**, in the alert, sends one to everyone it notifies. The free plan allows 5 such alerts.
+
+   A workflow could email each alert at once, with its text. It was not used, because the addresses have to be typed
+   into it.
+
 7. **The keys.** `POSTHOG_KEY` on `api`, `web` and `worker` in Railway: see `environments.md`, Settings.
 
 ## Live check
@@ -97,8 +104,8 @@ curl -X POST https://<staging-api>/v1/test-error
 
 It answers `500` with a `requestId`. The route exists on staging only. Within 2 minutes the error is in PostHog's
 error tracking, with that request id, the commit in `release` and the company code `K7QX3M`. Both founders have it
-on their phone, and by email within the hour. In Railway's log view, the request's lines show their level and
-message, and searching for the request id finds them.
+on their phone, and by email within 15 minutes of the hour's end. In Railway's log view, the request's lines show
+their level and message, and searching for the request id finds them.
 
 PostHog alerts once for each new error, so close the issue before you try again.
 
