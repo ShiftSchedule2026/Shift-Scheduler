@@ -1,6 +1,6 @@
 # Design system
 
-The web app's design language, version 0.2: written 14 December 2026, updated 18 December 2026, and reworked 19 December 2026 towards a crisper look after a study of Vercel's Geist (decisions 47 to 55 in design-system.md). It is the designer's work for the Release 0 design track (epic 0.5 in [SCOPE.md](../SCOPE.md)), and R0-17 builds `packages/ui` from it.
+The web app's design language, version 0.2: written 14 December 2026, updated 18 December 2026, reworked 19 December 2026 towards a crisper look after a study of Vercel's Geist (decisions 47 to 55 in design-system.md), and updated 20 December 2026 with the sign-in pages: the six-box code field, the signed-out frame with its day panel, the links on the sign-in cards, avatar initials drawn by CSS and an inline button (decisions 56 to 59). On 21 December 2026 the code field and the signed-out pages were reworked (decisions 60 and 61), and the sign-in cards were redrawn to one way to sign in, a password and then an emailed code on a new device (decision 62), which changes PRD D34 and waits for both founders. The code field then stopped moving: checking, right and wrong change its colour only (decision 63), and a code that could not be sent says so under its own button (decision 64). Five smaller moves followed on the signed-out cards: the day panel runs to the present time once, messages open without anything jumping, a ring counts a new password's length, a computer starts in the first empty field, and hints are 14 px on a phone (decisions 65 to 67). Then the panel's day came to start a few hours ago instead of at midnight, hints on a computer went from 11 to 13 px, and "Your account is ready" got a "Check again" button, which waits for both founders (decisions 68 to 70). The same 13 px for help and messages then went to every form (decision 71). It is the designer's work for the Release 0 design track (epic 0.5 in [SCOPE.md](../SCOPE.md)), and R0-17 builds `packages/ui` from it.
 
 | File | What it holds |
 |---|---|
@@ -19,9 +19,10 @@ The web app's design language, version 0.2: written 14 December 2026, updated 18
 
 ## Not settled yet
 
-- **Sign-in.** components.md's sign-in parts (sections 1, 5, 36, 39, 44 and 45) and decisions 35 and 40 to 46 were written for sign-in without the optional authenticator app and its backup codes, a scope change proposed on 18 December 2026. Until both founders approve it, PRD D34, R0-11 and R0-12 win where they differ.
-- **The sign-in flow spec.** The screens, strings and keys that these files call "the sign-in flow spec" follow in their own pull request, after that decision.
-- **Another proposed scope change, of 14 December 2026.** It covers the frame for managers, admins and owners below 768 px, changing an email address, and the approximate place on a session row. It also waits for both founders.
+- **One way to sign in (decision 62).** A password, then an emailed code on a new device, the same for everyone. It changes PRD D34, NFR-SEC-03 and the criteria of R0-09 to R0-12, so it waits for both founders. Until they agree, the PRD stands, and nothing is built from this part.
+- **Softer outlines on text fields (decision 49).** Proposed for the signed-out pages. The tokens keep the 3:1 outline until both founders agree.
+- **The sign-in flow spec.** The screens, strings and keys that these files call "the sign-in flow spec" follow in their own pull request.
+- **A proposed scope change, of 14 December 2026.** It covers the frame for managers, admins and owners below 768 px, changing an email address, and the approximate place on a session row. It also waits for both founders.
 - **Email wording.** Every account email beyond MSG-03's subject and first line is a proposal until NOTIFICATIONS.md words it.
 
 ## Changing it

@@ -123,6 +123,11 @@
         "$type": "color",
         "$value": "{color.blue.950}",
         "$description": "Primary. Main actions, selection and published shifts. Step 950: Darkest step. Rings and print, on white, 50, 100 and 200."
+      },
+      "25": {
+        "$type": "color",
+        "$value": "{color.blue.25}",
+        "$description": "Primary, step 25. The palest tint, a background only, for a large quiet surface. Text on it as on step 50."
       }
     },
     "secondary": {
@@ -420,6 +425,11 @@
         "$type": "color",
         "$value": "{color.slate-alpha.0}",
         "$description": "Neutral, fully clear. For a control with no fill, on any background."
+      },
+      "8": {
+        "$type": "color",
+        "$value": "{color.slate-alpha.8}",
+        "$description": "Neutral at 8%. A soft line at the edge of a tinted surface."
       },
       "12": {
         "$type": "color",
