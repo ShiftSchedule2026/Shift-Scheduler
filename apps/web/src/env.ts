@@ -18,3 +18,11 @@ export function envProblems(env: Readonly<Record<string, string | undefined>>): 
   const { error } = envSchema.safeParse(set);
   return (error?.issues ?? []).map(({ path, message }) => `${String(path[0])} ${message}.`);
 }
+
+/** Stops the server when a variable is wrong, naming it. */
+export function stopOnBadEnv(): void {
+  const problems = envProblems(process.env);
+  if (problems.length === 0) return;
+  process.stderr.write(`${problems.join('\n')}\n`);
+  process.exit(1);
+}

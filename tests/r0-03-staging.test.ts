@@ -59,7 +59,9 @@ describe('R0-03 deploys', () => {
   });
 
   it('R0-03.AC8 only the migrate step reads a secret, the address of the staging owner', () => {
-    expect(ci.match(/secrets\b.*/g)).toEqual(['secrets.DATABASE_MIGRATE_URL }}']);
+    expect(ci.match(/\$\{\{[^}]*\bsecrets\b[^}]*\}\}/g)).toEqual([
+      '${{ secrets.DATABASE_MIGRATE_URL }}',
+    ]);
     expect(migrate).toMatch(
       /- run: pnpm db:migrate\n {8}env:\n {10}DATABASE_MIGRATE_URL: \$\{\{ secrets\.DATABASE_MIGRATE_URL \}\}\n$/,
     );
@@ -152,7 +154,13 @@ describe('R0-03 images', () => {
   });
 
   it('R0-03.AC8 no environment file can enter an image', () => {
-    expect(readText('.dockerignore').split('\n')).toContain('**/.env*');
+    const rules = readText('.dockerignore').split('\n');
+    expect(rules).toContain('**/.env*');
+    // The examples hold no secrets, and the web app's build reads them to scan its bundle.
+    expect(rules.filter((rule) => rule.startsWith('!'))).toEqual([
+      '!.env.example',
+      '!.env.migrate.example',
+    ]);
   });
 });
 

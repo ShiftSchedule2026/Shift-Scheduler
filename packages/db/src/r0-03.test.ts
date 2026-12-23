@@ -59,10 +59,11 @@ describe('R0-03 setting up a new database', () => {
 
         expect(statSync(file).mode & 0o777).toBe(0o600);
         const saved = parseEnv(readFileSync(file, 'utf8'));
-        expect(Object.keys(saved)).toEqual([
+        // The owner's own address is not among them.
+        expect(Object.keys(saved).toSorted()).toEqual([
+          'DATABASE_AUTH_URL',
           'DATABASE_MIGRATE_URL',
           'DATABASE_URL',
-          'DATABASE_AUTH_URL',
         ]);
         for (const [variable, role] of [
           ['DATABASE_MIGRATE_URL', 'app_owner'],

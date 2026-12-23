@@ -103,6 +103,10 @@ describe.skipIf(!web)('R0-03 the web container', () => {
     const { name, response } = await start(web, webEnv, '/');
     expect(response.status).toBe(200);
     expect(docker('exec', name, 'stat', '-c', '%u', '/proc/1').stdout).toMatch(/^[1-9]\d*$/);
+    // The address given when the image was built: pages may call that API and no other host.
+    expect(response.headers.get('content-security-policy')).toContain(
+      "connect-src 'self' https://api.example.test;",
+    );
   });
 
   it('R0-03.AC4 exits on a wrong variable, naming it without its value', () => {
