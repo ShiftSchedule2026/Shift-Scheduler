@@ -26,13 +26,14 @@ The rules below are repeated in CLAUDE.md at the root of the repository, which b
 | Background jobs | pg-boss | Reminders, expiry alerts, imports and cover waves run on the same Postgres, no Redis |
 | Sign-in | Better Auth | Open source, runs in our API; passwords, email codes and an emailed second step (PRD D34), no authenticator app (PRD D35), SSO later; users stay in our database |
 | Email | Resend | Free while building; paid plan from the first pilot |
-| SMS | Plivo | Slightly cheaper than Twilio in the UK; behind one wrapper |
+| SMS | Brevo | Cheaper than Twilio in the UK and Ireland, with no monthly minimum found; behind one wrapper. Replaced Plivo on 23 December 2026: Plivo's site now asks for at least $1,000 a month for UK SMS (R0-21) |
 | Push | Expo push | Free; sends through Apple's and Google's services |
 | File storage | Cloudflare R2 | Licence and qualification documents; S3-compatible |
 | Maps | Mapbox or Google Maps, picked after a pricing check (Release 0 checklist in SCOPE.md) | Site pins and radius; free allowance covers admin use |
 | Calendar sync | Google Calendar API and Microsoft Graph | Worker calendars |
 | Payments | Stripe Billing and Stripe Tax | Per-seat subscriptions and VAT, from Release 6 |
 | Analytics, feature flags, error tracking | PostHog, EU cloud | One free vendor for all three |
+| Alerts to the founders | Slack (free plan) and email, both sent by PostHog | PostHog posts to Slack itself, so there is nothing to build. Only for our own alerts, never for customers (R0-25) |
 | Hosting | Railway, EU region, API and web app in Docker. Scheduled jobs run in pg-boss, never the host's cron, and every setting lives in environment variables, so a move to Render or AWS stays about a day's work | Cheap and simple; Docker keeps a later move to AWS short |
 | Code and CI | GitHub and GitHub Actions | Pull requests, reviews and checks |
 | Web styling and components | Tailwind CSS with only the designer's tokens in its theme; Base UI and Sonner under our own components in `packages/ui` (R0-17) | One look from one set of values; keyboard and screen-reader behaviour comes tested |
@@ -118,14 +119,14 @@ Building (Releases 0 to 2) costs about $5 to $10 a month, mostly hosting, while 
 | PostHog | 1M events, 1M flag requests, 100K exceptions a month | Unlikely before launch |
 | Expo | 30 builds a month | If we need faster or more builds |
 | Resend | 3,000 emails a month, 100 a day | First pilot: about $20 a month |
-| Plivo | None | Per message; about $0.05 in the UK, about $0.07 in Ireland |
+| Brevo | None for SMS | Per message, from credits bought in advance: about $0.04 in the UK, about $0.06 in Ireland. Its terms say credits last 12 months |
 | Stripe | No monthly fee | A share of each payment, from Release 6 |
 
 SMS is the cost that grows with every worker. The PRD's notification rules keep it down: no SMS sign-in codes (D34), push and email first, and an SMS allowance in each plan.
 
 SOC 2 tooling and audits are not bought until a customer asks for them. Until then we write the policies, run access reviews and keep evidence ourselves.
 
-Prices checked on 13 December 2026: [Neon](https://neon.com/faqs/free-plan-limits-and-quotas), [PostHog](https://posthog.com/pricing), [Expo](https://expo.dev/pricing), [Resend](https://resend.com/pricing), [Railway](https://blog.railway.com/p/best-cloud-hosting-platforms-2026), [Plivo UK and Twilio](https://ecorpit.com/twilio-vs-plivo-vs-telnyx-sms-pricing-2027/), [Plivo Ireland](https://www.plivo.com/sms/pricing/ie/).
+Prices checked on 13 December 2026: [Neon](https://neon.com/faqs/free-plan-limits-and-quotas), [PostHog](https://posthog.com/pricing), [Expo](https://expo.dev/pricing), [Resend](https://resend.com/pricing), [Railway](https://blog.railway.com/p/best-cloud-hosting-platforms-2026). SMS prices checked on 23 December 2026: [Brevo](https://www.brevo.com/features/sms-marketing/), [Brevo's terms](https://www.brevo.com/legal/termsofuse/), [Twilio UK](https://www.twilio.com/en-us/sms/pricing/gb), [Twilio Ireland](https://www.twilio.com/en-us/sms/pricing/ie), [Plivo's minimum](https://www.plivo.com/docs/messaging/sms-availability).
 
 ## When to revisit a choice
 
@@ -135,6 +136,6 @@ Postgres and Better Auth are expected to stay for the life of the product. The o
 | --- | --- |
 | Railway | A customer contract or security review requires AWS or more than one availability zone, monthly uptime falls below 99.9%, hosting costs pass what AWS would cost, or the monthly Railway bill passes Render's flat price for the same services |
 | Neon | A customer requires the database in their own cloud account |
-| Plivo | Delivery or support is poor in the pilots, or SMS spend becomes significant |
+| Brevo | It does not allow a product like ours to send for its customers, delivery or support is poor in the pilots, or SMS spend becomes significant. Twilio is the next choice |
 | PostHog error tracking | We need deeper debugging than it gives; then add Sentry |
 | Resend | Email costs rise past alternatives such as Amazon SES |

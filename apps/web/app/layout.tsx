@@ -1,5 +1,6 @@
 import { connection } from 'next/server';
 import type { ReactNode } from 'react';
+import { ErrorReports } from '../src/error-reports';
 import './globals.css';
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -7,7 +8,10 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   await connection();
   return (
     <html lang="en-GB">
-      <body>{children}</body>
+      <body>
+        <ErrorReports />
+        {children}
+      </body>
     </html>
   );
 }

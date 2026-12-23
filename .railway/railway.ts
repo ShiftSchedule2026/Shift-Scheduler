@@ -56,6 +56,7 @@ export default defineRailway(({ environment }) => {
         'api/POSTHOG_KEY',
         'web/POSTHOG_KEY',
         'worker/DATABASE_URL',
+        'worker/POSTHOG_KEY',
       ],
     },
     resources: [api, worker, web],

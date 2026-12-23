@@ -44,7 +44,13 @@ export default defineConfig({
   webServer: {
     command: `pnpm exec next start --port ${port}`,
     url: `http://localhost:${port}/catalogue`,
-    // Not a real key, and the tests answer in PostHog's place (R0-28).
-    env: { CATALOGUE_ENABLED: 'true', POSTHOG_KEY: 'phc_example', VENDOR_MODE: '' },
+    // Not a real key. The tests answer in PostHog's place in the browser (R0-28), and
+    // no-posthog.ts does on the server (R0-25).
+    env: {
+      CATALOGUE_ENABLED: 'true',
+      POSTHOG_KEY: 'phc_example',
+      VENDOR_MODE: '',
+      NODE_OPTIONS: '--import ./e2e/no-posthog.ts',
+    },
   },
 });
