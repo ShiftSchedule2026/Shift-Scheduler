@@ -65,5 +65,8 @@ export const messageLog = pgTable(
       for: 'insert',
       withCheck: sql`company_id is null and ${currentCompany} is null`,
     }),
+    // For the database functions behind `recordDelivery` and `clearOldAddresses`, which run as the
+    // owner: they reach rows with no company, and those of a closed one.
+    pgPolicy('message_log_owner', { to: 'app_owner', using: sql`true` }),
   ],
 );

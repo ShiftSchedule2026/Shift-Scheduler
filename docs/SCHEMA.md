@@ -42,7 +42,7 @@ The database itself keeps companies apart: a query that forgets its company filt
 | Login identity | `person`, `auth_session`, `auth_account`, `auth_verification` (Better Auth) | Only the sign-in module, as its own role `app_auth`, granted these tables alone. Holds no company data: a person's name, email and phone as a company knows them live on that company's `membership`. |
 | A person's own memberships | `membership` | Its company, as above, or, while no company is set, the person themselves (`person_id = app.person_id`), read only, so they can list their companies before choosing one |
 | Invites being accepted | `invite` | Company rows as normal; accepting a link goes through one database function that checks the token and creates the membership |
-| Messages sent | `message_log` | Company rows as normal, but never changed or deleted by `app_api`. A message that belongs to a person, such as a sign-in code, has no company: `app_api` can add such a row while no company is set, and nobody signed in can read it. Delivery reports and the 90-day clean-up reach every row through database functions (R0-21). `app_auth` has no access |
+| Messages sent | `message_log` | Company rows as normal, but never changed or deleted by `app_api`. A message that belongs to a person, such as a sign-in code, has no company: `app_api` can add such a row while no company is set, and nobody signed in can read it. Delivery reports and the 90-day clean-up reach every row through two database functions, `record_delivery` and `clear_old_addresses` (R0-21). `app_auth` has no access |
 | Rate limits | `rate_limit` | `app_api` only, with no company and no policy: calls are counted before any company is known. Holds no company data. `app_auth` has no access |
 | Background jobs | pg-boss's own tables, in the schema `pgboss` | `app_api` only, rows and not the tables themselves, with no company and no policy: it can read every company's jobs. So payloads and errors hold ids and no personal data (R0-20.AC7). `app_auth` has no access |
 | Platform | `plan`, `platform_staff`, `support_access_grant`, `company_health` | Platform role only, through the `/platform` API. Staff work inside a company only through a granted, time-limited, audited support session (PRD section 17), using the same company policies |
@@ -386,9 +386,9 @@ One row per email or SMS handed to a provider, written by the vendor wrappers. `
 | `channel`, `provider` | `text` | email or sms; resend or brevo |
 | `provider_message_id` | `text null` | For delivery receipts. Unique for each provider; null when the provider refused the message |
 | `to_address` | `text null` | Kept 90 days for delivery support, then cleared |
-| `status` | `text` | sent, delivered, failed |
+| `status` | `text` | sent, delivered, failed. Failed is final: a late report of delivery does not change it |
 | `hard_failure` | `boolean` | The provider says the address can never receive messages |
-| `address_undeliverable` | `boolean` | This failure marked the address: an email's first hard failure, an SMS's second in a row. Moves to the profile in Release 1 |
+| `address_undeliverable` | `boolean` | This failure marked the address: an email's first hard failure, an SMS's second in a row to that number in that company. Moves to the profile in Release 1 |
 | `segments` | `integer null` | SMS only |
 | `cost_minor`, `currency` | `integer null`, `char(3) null` | Always set for SMS, from our own price list, rounded up. Feeds the SMS allowance and the SMS spend report |
 

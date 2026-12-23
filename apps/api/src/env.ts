@@ -9,12 +9,14 @@ const migrationsOnly = z
   .undefined('is for migrations only and must not be set for the API')
   .optional();
 
+const port = text
+  .regex(/^\d+$/, 'must be a whole number from 0 to 65535')
+  .transform(Number)
+  .refine((number) => number <= 65535, 'must be a whole number from 0 to 65535');
+
 /** Every environment variable the API reads (.env.example). Messages never repeat a value. */
 export const envSchema = z.object({
-  PORT: text
-    .regex(/^\d+$/, 'must be a whole number from 0 to 65535')
-    .transform(Number)
-    .refine((port) => port <= 65535, 'must be a whole number from 0 to 65535'),
+  PORT: port,
   WEB_ORIGINS: text
     .transform((list) => list.split(',').flatMap((item) => item.trim() || []))
     .refine(
@@ -25,14 +27,45 @@ export const envSchema = z.object({
   DATABASE_URL: text.refine(isPostgres, 'must be a postgres:// address'),
   DATABASE_MIGRATE_URL: migrationsOnly,
   DATABASE_ADMIN_URL: migrationsOnly,
+  // Without a provider's key, its messages stay in memory (packages/vendors).
+  RESEND_API_KEY: text.optional(),
+  EMAIL_FROM_ADDRESS: z.email('must be an email address').optional(),
+  BREVO_API_KEY: text.optional(),
+  SMS_SENDER_NAME: text.regex(/^[a-z0-9]{1,11}$/i, 'must be 1 to 11 letters and digits').optional(),
+  OUTBOX_PORT: port.optional(),
 });
 
-/** What the worker process reads: it answers no calls, so it needs the database alone. */
-export const workerEnvSchema = envSchema.pick({
-  DATABASE_URL: true,
-  DATABASE_MIGRATE_URL: true,
-  DATABASE_ADMIN_URL: true,
-});
+/** A provider with a key also needs to know who its messages are from. */
+function needSenders(
+  env: {
+    [name in 'RESEND_API_KEY' | 'EMAIL_FROM_ADDRESS' | 'BREVO_API_KEY' | 'SMS_SENDER_NAME']?:
+      string | undefined;
+  },
+  context: z.RefinementCtx,
+): void {
+  const missing = (name: string, key: string) =>
+    context.addIssue({ code: 'custom', path: [name], message: `is missing: ${key} needs it` });
+  if (env.RESEND_API_KEY && !env.EMAIL_FROM_ADDRESS)
+    missing('EMAIL_FROM_ADDRESS', 'RESEND_API_KEY');
+  if (env.BREVO_API_KEY && !env.SMS_SENDER_NAME) missing('SMS_SENDER_NAME', 'BREVO_API_KEY');
+}
+
+/** What the API process checks before it starts. */
+export const apiEnvSchema = envSchema.superRefine(needSenders);
+
+/** What the worker process reads: it answers no calls, so it needs the database and the senders. */
+export const workerEnvSchema = envSchema
+  .pick({
+    DATABASE_URL: true,
+    DATABASE_MIGRATE_URL: true,
+    DATABASE_ADMIN_URL: true,
+    RESEND_API_KEY: true,
+    EMAIL_FROM_ADDRESS: true,
+    BREVO_API_KEY: true,
+    SMS_SENDER_NAME: true,
+    OUTBOX_PORT: true,
+  })
+  .superRefine(needSenders);
 
 /** The environment does not fit its schema. The message names each variable, never its value. */
 export class InvalidEnv extends Error {}
