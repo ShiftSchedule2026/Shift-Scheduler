@@ -34,11 +34,27 @@ Each app checks its variables when it starts, and stops with the name of any tha
 | `CLIENT_IP_HEADER` | API | `.railway/railway.ts`: `x-real-ip` |
 | `NEXT_PUBLIC_API_URL` | Web | `.railway/railway.ts`: the API's address. Written into the app when it is built, so a change needs a new deploy |
 | `CATALOGUE_ENABLED` | Web | Not set |
-| `DATABASE_URL` | API | Railway, `api` service, Variables. Secret |
+| `DATABASE_URL` | API, worker | Railway, `api` service, Variables. Secret. On `worker` only while testing jobs: see The worker |
 | `DATABASE_AUTH_URL` | API | Railway, `api` service, Variables. Secret. Read from R0-09 on |
 | `DATABASE_MIGRATE_URL` | CI only | GitHub, environment `staging`. Secret. Never on Railway: the API refuses to start with it |
 
-The file cannot hold these. Set them by hand, on both services: **Wait for CI**, and the generated domain.
+The file cannot hold these. Set them by hand, on `api` and `web`: **Wait for CI**, and the generated domain. On
+`worker`: automatic deploys off.
+
+## The worker
+
+`worker` runs the background jobs (R0-20): the API's image, started with `node dist/worker.js`. Keep it off on
+staging except while testing jobs. It asks the database for work every 2 seconds, so Neon never sleeps, and the free
+plan's 100 CU-hours would last about 17 days. After that Neon suspends the database until the next billing period.
+
+While it is off, the API still queues jobs. They wait up to 14 days and run when it is next on.
+
+- **Set up, once**, after `railway config apply` has created it: `worker` > **Settings > Source**, disable automatic
+  deploys. Its first deploy fails because `DATABASE_URL` is missing. That is expected.
+- **Turn it on:** add `DATABASE_URL`, the same value as on `api`, under `worker` > **Variables**. Then open `worker`,
+  press Cmd + K and choose **Deploy Latest Commit**. Its log says `Worker started`, then the job counts every minute.
+- **Turn it off:** remove the deployment, then delete `DATABASE_URL` from `worker`. Without the address no later
+  deploy can wake the database.
 
 ## Set up staging, once
 
@@ -78,13 +94,14 @@ in Railway and give its GitHub app access to this repository only.
 railway config apply
 ```
 
-It creates the services `api` and `web`. Their first deploy fails, because the next step is missing.
+It creates the services `api`, `worker` and `web`. The first deploys fail, because the next step is missing.
 
 **4. Railway's website.** Railway collects changes and applies them only when you press **Deploy**.
 
 - `api` > **Variables**: add `DATABASE_URL` and `DATABASE_AUTH_URL` from `.env.staging`.
 - `api` and `web` > **Settings > Networking**: **Generate Domain**, port `8080`.
 - `api` and `web` > **Settings > Source**: turn on **Wait for CI**.
+- `worker`: see The worker, above.
 
 **5. Clean up.** After the secret is in GitHub (first live check), delete `.env.staging`.
 

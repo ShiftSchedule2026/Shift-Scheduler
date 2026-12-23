@@ -77,6 +77,14 @@ describe.skipIf(!api)('R0-03 the API container', () => {
     });
   });
 
+  it('R0-20.AC8 the same image runs the worker, which needs DATABASE_URL alone', () => {
+    expect(docker('run', '--rm', api, 'node', 'dist/worker.js')).toEqual({
+      status: 1,
+      stdout: '',
+      stderr: 'DATABASE_URL is missing.',
+    });
+  });
+
   it('R0-03.AC4 exits on a wrong value or a migration address without printing it', () => {
     const bad = { ...apiEnv, PORT: 'hunter2', DATABASE_MIGRATE_URL: apiEnv.DATABASE_URL };
     const run = docker('run', '--rm', ...flags(bad), api);

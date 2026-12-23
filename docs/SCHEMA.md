@@ -30,7 +30,7 @@ The database itself keeps companies apart: a query that forgets its company filt
 1. Each API request opens a transaction and sets `app.person_id` and `app.company_id` with `set_config(..., true)`, after checking the person has an active membership in that company.
 2. Every company table has `ENABLE` and `FORCE ROW LEVEL SECURITY` and one policy: `company_id = nullif(current_setting('app.company_id', true), '')::uuid`, for both reading and writing. If the setting is missing, the comparison is null and no rows match. `nullif` is needed because the setting turns into an empty string, not null, once a connection has served a company.
 3. The API connects as `app_api`, which does not own the tables, so the policies apply to it. Migrations run as `app_owner`.
-4. Background jobs carry `company_id` in their payload and set it before touching data, with no person set. A job that covers every company, such as the nightly expiry scan, loops one company at a time.
+4. Background jobs carry the company's id in their payload and set it before touching data, with no person set. A job that covers every company, such as the nightly expiry scan, becomes one job for each company that is not closed, run one at a time. `app_api` cannot list companies, so the database function `open_company_ids()` gives it their ids and nothing else. It runs as `app_owner`, the only role with a policy to read every `company` row.
 5. A call for the same company and person inside an open one joins its transaction, so a change and its audit entry or queued job commit together. A call for a different company or person inside an open one is refused.
 6. A CI test lists every table with a `company_id` column and fails if one lacks the policy or `FORCE`.
 
@@ -43,6 +43,7 @@ The database itself keeps companies apart: a query that forgets its company filt
 | A person's own memberships | `membership` | Its company, as above, or, while no company is set, the person themselves (`person_id = app.person_id`), read only, so they can list their companies before choosing one |
 | Invites being accepted | `invite` | Company rows as normal; accepting a link goes through one database function that checks the token and creates the membership |
 | Rate limits | `rate_limit` | `app_api` only, with no company and no policy: calls are counted before any company is known. Holds no company data. `app_auth` has no access |
+| Background jobs | pg-boss's own tables, in the schema `pgboss` | `app_api` only, rows and not the tables themselves, with no company and no policy: it can read every company's jobs. So payloads and errors hold ids and no personal data (R0-20.AC7). `app_auth` has no access |
 | Platform | `plan`, `platform_staff`, `support_access_grant`, `company_health` | Platform role only, through the `/platform` API. Staff work inside a company only through a granted, time-limited, audited support session (PRD section 17), using the same company policies |
 
 ### Why profiles are per company

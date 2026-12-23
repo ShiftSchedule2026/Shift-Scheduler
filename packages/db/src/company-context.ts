@@ -147,14 +147,19 @@ async function run<T>(
 
 let pool: Pool | undefined;
 
+export function databaseUrl(): string {
+  const url = process.env['DATABASE_URL'];
+  // Without this, pg would quietly try a local database.
+  if (!url) throw new Error('DATABASE_URL is not set. See packages/db/README.md.');
+  return url;
+}
+
 /** Connects to `DATABASE_URL` on first use, so importing this package needs no database. */
 export function sharedPool(): Pool {
   if (pool) return pool;
-  const connectionString = process.env['DATABASE_URL'];
-  // Without this, pg would quietly try a local database.
-  if (!connectionString) throw new Error('DATABASE_URL is not set. See packages/db/README.md.');
   // Idle connections do not keep a finished script running.
-  pool = new Pool({ connectionString, allowExitOnIdle: true });
+  pool = new Pool({ connectionString: databaseUrl(), allowExitOnIdle: true });
+  pool.on('error', ignoreLostConnection);
   return pool;
 }
 

@@ -5,8 +5,8 @@ import { defineConfig } from 'eslint/config';
 import security from 'eslint-plugin-security';
 import tseslint from 'typescript-eslint';
 
-// `pg` and every part of Drizzle that can open a connection.
-const databaseClient = String.raw`^(pg($|\u002F)|drizzle-orm\u002F(?!pg-core$))`;
+// `pg`, pg-boss and every part of Drizzle that can open a connection.
+const databaseClient = String.raw`^(pg(-boss)?($|\u002F)|drizzle-orm\u002F(?!pg-core$))`;
 const useWithCompany =
   'Only packages/db connects to the database. Use withCompany or withPerson from @app/db.';
 

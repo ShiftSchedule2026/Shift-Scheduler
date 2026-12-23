@@ -109,7 +109,7 @@ Every schema change is a reviewed SQL migration that the code already running in
 
 ## Running costs
 
-Building (Releases 0 to 2) costs about $5 to $10 a month, mostly hosting. Pilots cost roughly $40 to $80 a month plus SMS. Fixed costs are the Apple developer account (about $99 a year) and Google Play (about $25 once), both unverified.
+Building (Releases 0 to 2) costs about $5 to $10 a month, mostly hosting, while staging's job worker is off except for tests. Once staging needs jobs all day, such as for sign-in emails, add about $19 a month for Neon and a little for the worker on Railway: the worker's polling keeps the database awake, about 183 CU-hours a month at 0.25 CU. The founders decide when (R0-20). Pilots cost roughly $40 to $80 a month plus SMS. Fixed costs are the Apple developer account (about $99 a year) and Google Play (about $25 once), both unverified.
 
 | Item | Free allowance | When we start paying |
 | --- | --- | --- |
