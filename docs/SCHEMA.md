@@ -203,8 +203,9 @@ Unique `(company_id, person_id)` where `person_id` is set, and `(company_id, low
 | Column | Type | Rules |
 | --- | --- | --- |
 | `membership_id` | `uuid` | Unique: one profile per membership. Exists only for members who work shifts |
-| `employment_type` | `text` | full\_time, part\_time, casual |
+| `employment_type` | `text` | full\_time, part\_time, casual, contractor |
 | `contracted_hours_per_week` | `numeric(5,2) null` |  |
+| `maximum_hours_per_week` | `numeric(5,2) null` | Optional (PRD 5.7). Only stored until the working-time rules and cover finding use it |
 | `usual_days` | `smallint[]` | ISO weekdays, 1 is Monday |
 | `custom_fields` | `jsonb` | Keys from `custom_field_definition` |
 
@@ -227,9 +228,9 @@ Unique `(company_id, person_id)` where `person_id` is set, and `(company_id, low
 | `code`, `name` | `text` | SI code. Name unique among the company's active sites |
 | `client_id` | `uuid null` | Must be set when the client layer is on, null when off (API) |
 | `address`, `postcode` | `text` |  |
-| `latitude`, `longitude` | `numeric(9,6)` | From the map pin; never typed |
-| `radius_m` | `integer` | 50 to 1,000, default 150 |
-| `time_zone` | `text` | IANA name, suggested from the address |
+| `latitude`, `longitude` | `numeric(9,6)` | Release 3, with the location check (PRD D42), as new nullable columns. From the map pin; never typed |
+| `radius_m` | `integer` | Release 3, with the pin. 50 to 1,000, default 150 |
+| `time_zone` | `text` | IANA name. Starts as the company's |
 | `custom_fields` | `jsonb` |  |
 | `archived_at` | `timestamptz null` |  |
 
@@ -240,7 +241,7 @@ Release 3 adds the location check settings and Release 5 the identity check over
 | Column | Type | Rules |
 | --- | --- | --- |
 | `position.code`, `position.name` | `text` | PO code. Name unique among active positions |
-| `position.colour` | `text` | Hex colour for the grid |
+| `position.colour` | `text` | One of the design system's ten position hues by name, such as teal (PRD D43). Checked against that list |
 | `position.handover_minutes` | `smallint not null default 0` | Check 0 to 60. Copied to shift.handover\_minutes when a shift is saved, so a later change leaves past reports alone. Handover time is paid but left out of client contract hours (PRD D33) |
 | `qualification_type.name` | `text` | Such as SIA licence, PSA licence, Manual handling |
 | `qualification_type.mode` | `text` | required or record\_only |
@@ -299,6 +300,7 @@ Managers edit `shift` and `assignment` directly as drafts; publishing copies eac
 | `site_id`, `position_id` | `uuid` | Required |
 | `starts_at`, `ends_at` | `timestamptz` | UTC. `ends_at` after `starts_at`, at most 24 hours apart. Length always comes from these, so a night across a clock change is 7 or 9 hours |
 | `unpaid_break_minutes` | `integer` | Release 3 adds a break rule reference |
+| `handover_minutes` | `smallint not null default 0` | Check 0 to 60. Copied from the position when the shift is saved |
 | `headcount` | `integer` | People needed, default 1. Open places are headcount minus active assignments; "3 open Server shifts" is one shift with headcount 3 |
 | `notes` | `text null` |  |
 | `state` | `text` | The shift lifecycle in PRD section 6; ticket 0.2 copies its state names exactly |

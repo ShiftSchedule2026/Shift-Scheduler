@@ -29,7 +29,7 @@ Quality requirements (security, speed, accessibility, PRD section 18) and engine
 
 | ID | Feature | What it does | PRD | Phase |
 | --- | --- | --- | --- | --- |
-| SET-01 | Sites | Name, address, map pin, time zone, managers and positions used | 5.3 | MVP |
+| SET-01 | Sites | Name, address, time zone, managers and positions used; map pin from Release 3 (D42) | 5.3 | MVP |
 | SET-02 | Site time zone change | Asks whether future shifts keep their local times or their exact moments | 5.3 | MVP |
 | SET-03 | Client layer | Optional clients for companies that staff other businesses' sites | 5.3 | MVP |
 | SET-04 | Contracts | Hours per day, week or month and a worker target per site, effective-dated | 5.4 | MVP |
