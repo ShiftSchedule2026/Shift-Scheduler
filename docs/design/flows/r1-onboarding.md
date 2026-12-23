@@ -46,7 +46,7 @@ flowchart LR
 
 ## 3. CO-1 Set up your [company]
 
-It sits in the signed-out frame: the person is signed in, but has no [company] to open. The day panel is empty for the same reason, and its line, "See where you’re needed next.", is hidden on CO-1 and CO-2: it speaks to a worker, and an owner is reading.
+It sits in the signed-out frame: the person is signed in, but has no [company] to open. The day panel is empty for the same reason, and its line, "See where you’re needed next.", is hidden on CO-1 and CO-2, as on SU-1 and SU-2: it speaks to a worker, and an owner is reading.
 
 **States.** Opens (filled in from the device where it can be) → typing → sending (button busy after 300 ms) → made, or: a field is missing, the server failed (banner), offline (the button says why), signed out by the system. An account that already has a [company] never sees this card: it goes to the app.
 

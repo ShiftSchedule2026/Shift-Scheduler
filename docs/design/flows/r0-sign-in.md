@@ -479,7 +479,7 @@ From Release 1 nobody sees this page: an employee can only make an account from 
 - **When it happens.** Deactivating ends their sessions within a minute (PRD 21, A19), so they land on SI-1 with `auth.start.signedOutBySystem`. Their password and code still work, and lead here. The page shows only after that, so a stranger learns nothing (rule 3).
 - **The one way back is a new invite.** It opens JN-1 as usual, and joining turns the old membership back on. The page doesn't promise it: PRD 5.7 has no "reactivate", so the text says only to contact the company.
 - **It names the company, not a person.** No name or number of an owner or admin (components.md, No permission). With several companies it names the last to end the access.
-- It uses the signed-out frame with an empty day, as NC-1. No corner, no second choice. The panel's line, "See where you’re needed next.", is hidden here: it would be unkind to someone who has just lost their access. It is hidden on the company setup pages too ([r1-onboarding.md](r1-onboarding.md)).
+- It uses the signed-out frame with an empty day, as NC-1. No corner, no second choice. The panel's line, "See where you’re needed next.", is hidden here: it would be unkind to someone who has just lost their access. It is hidden on the employers' own pages too: SU-1 and SU-2, and the company setup pages ([r1-onboarding.md](r1-onboarding.md)), because only employers sign up.
 - States: signing out (busy); offline (`auth.common.offlineReason` under the button); a sign-out that failed (danger Banner). Empty and loading: n/a. It is itself the no-permission state.
 - Desktop and 360 as 4.1. Meets: SET-13; PRD 21, A19.
 
@@ -621,7 +621,7 @@ Every user-facing string, by key, for the resource files (R0-12 AC6, PRD 18.7). 
 
 | Key | English | Where |
 |---|---|---|
-| `auth.frame.promise` | See where you’re needed next. | The day panel on every signed-out page but the error (decision 57), NC-2, CO-1 and CO-2. Hidden from screen readers with the panel |
+| `auth.frame.promise` | See where you’re needed next. | The day panel on every signed-out page but the error (decision 57), SU-1, SU-2, NC-2, CO-1 and CO-2. Hidden from screen readers with the panel |
 | `auth.common.emailLabel` | Email address | Email fields |
 | `auth.common.passwordLabel` | Password | SI-1 |
 | `auth.common.newPasswordLabel` | New password | SU-1, PW-3 |
