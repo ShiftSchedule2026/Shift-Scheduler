@@ -42,7 +42,12 @@ export {
 } from './events.js';
 export { type HealthResponse, healthResponseSchema } from './health.js';
 export { type LabelForm, label, labelPresets, saveLabelsSchema } from './labels.js';
-export { messageLogChannels, messageLogStatuses } from './message-log.js';
+export {
+  type WebhookResponse,
+  messageLogChannels,
+  messageLogStatuses,
+  webhookResponseSchema,
+} from './message-log.js';
 export {
   type Problem,
   type ProblemCode,

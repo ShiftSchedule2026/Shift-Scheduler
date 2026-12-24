@@ -48,15 +48,24 @@ export default defineRailway(({ environment }) => {
   });
 
   return project('shift-scheduler-staging', {
-    // Set by hand in Railway, never read or changed from here. All but PostHog's key are secrets.
+    // Set by hand in Railway, never read or changed from here. The keys, tokens and addresses
+    // of databases are secrets; PostHog's key is not.
     variables: {
       ignore: [
         'api/DATABASE_URL',
         'api/DATABASE_AUTH_URL',
         'api/POSTHOG_KEY',
+        'api/RESEND_API_KEY',
+        'api/EMAIL_FROM_ADDRESS',
+        'api/RESEND_WEBHOOK_SECRET',
+        'api/BREVO_WEBHOOK_TOKEN',
         'web/POSTHOG_KEY',
         'worker/DATABASE_URL',
         'worker/POSTHOG_KEY',
+        'worker/RESEND_API_KEY',
+        'worker/EMAIL_FROM_ADDRESS',
+        'worker/BREVO_API_KEY',
+        'worker/SMS_SENDER_NAME',
       ],
     },
     resources: [api, worker, web],

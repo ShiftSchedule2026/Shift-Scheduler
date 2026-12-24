@@ -78,12 +78,20 @@ describe('R0-03 deploys', () => {
       'api/DATABASE_URL',
       'api/DATABASE_AUTH_URL',
       'api/POSTHOG_KEY',
+      'api/RESEND_API_KEY',
+      'api/EMAIL_FROM_ADDRESS',
+      'api/RESEND_WEBHOOK_SECRET',
+      'api/BREVO_WEBHOOK_TOKEN',
       'web/POSTHOG_KEY',
       'worker/DATABASE_URL',
       'worker/POSTHOG_KEY',
+      'worker/RESEND_API_KEY',
+      'worker/EMAIL_FROM_ADDRESS',
+      'worker/BREVO_API_KEY',
+      'worker/SMS_SENDER_NAME',
     ]);
     for (const name of ['api', 'web', 'worker']) {
-      expect(JSON.stringify(await service(name))).not.toMatch(/DATABASE|POSTHOG/);
+      expect(JSON.stringify(await service(name))).not.toMatch(/DATABASE|POSTHOG|RESEND|BREVO/);
     }
   });
 
