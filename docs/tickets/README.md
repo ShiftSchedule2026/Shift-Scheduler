@@ -78,7 +78,7 @@ These tickets publish an interface the other lane builds against (CLAUDE.md rule
 
 | Epic | Exit check in docs/SCOPE.md | Closed by |
 | --- | --- | --- |
-| 0.1 | Lint, type check, unit tests and the Pacific/Chatham pass on every pull request; merging needs a passing run and one review; main deploys to staging on its own | R0-02, R0-03, branch protection (checklist) |
+| 0.1 | Lint, type check, unit tests and the Pacific/Chatham pass on every pull request; merging needs a passing run; main deploys to staging on its own | R0-02, R0-03, branch protection (checklist) |
 | 0.2 | Migrations build an empty database in CI; a test fails a company table without forced row-level security; no API call can reach another company's data | R0-05, R0-07, R0-15 |
 | 0.3 | Sign up, verify email, sign in with a password and an emailed code on a new device, then the password alone on a remembered one, reset password, sign out; sign-in rate limited | R0-09, R0-10, R0-11, R0-12 |
 | 0.4 | Every endpoint takes its input schema from packages/contracts; endpoints deny by default | R0-14, R0-15 |

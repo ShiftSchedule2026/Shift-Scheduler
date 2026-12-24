@@ -38,7 +38,7 @@ This PRD defines v1 of an independent, multi-tenant workforce scheduling product
 | D16 | Payroll export | One CSV export with admin-defined column templates. Named payroll integrations only when customers ask. |
 | D17 | Worker names in the client portal | Per-client setting, off by default. When on: full names of workers rostered at that client's sites for today and the next 7 days, every view logged. |
 | D18 | Reliability score | Not built. Cover ranking uses availability, hours and rule checks only. Revisit with pilot data. |
-| D19 | Build method | Claude Code writes all code. A named person reviews and approves every change, and never the same session that wrote it. |
+| D19 | Build method | Claude Code writes all code. A named person decides every merge (D45), and the session that wrote a change never reviews it. |
 | D20 | Pickup and release limits | On by default: 5 pickups a week and 3 releases in 30 days per worker. Past the limit a request goes to a manager instead of being refused. Absence reports are never limited (section 7.7). |
 | D21 | Tablets | In v1 the native app uses the phone views on tablets, and the full grid is in the web app. A native tablet grid follows in v1.1 (section 19). |
 | D22 | Monthly client report email | v1.1, with scheduled report emails. In the MVP, client viewers download the monthly PDF (section 12.4). |
@@ -64,6 +64,7 @@ This PRD defines v1 of an independent, multi-tenant workforce scheduling product
 | D42 | Site map pins | Every site has its own pin and radius, and a company has none. They arrive with the location check in Release 3, because nothing uses them before. Until then a site has a typed address, and its time zone starts as the company's. The maps provider is Mapbox, once it passes a test with real addresses (TECHNICAL-DECISIONS.md). Decided 23 December 2026. |
 | D43 | Position colours | One of the ten colours in the design system, not any colour. Why: each is checked for contrast and colour blindness. Cost: colours repeat after ten positions, so the name always shows beside them. Decided 23 December 2026. |
 | D44 | Employment type names | Full-time, part-time, casual and contractor have fixed names in Release 1. Renaming them can come later without changing stored data. Decided 23 December 2026. |
+| D45 | Approval before merging | None needed: either founder may merge any pull request once every CI check passes. Why: two founders waiting on each other slows the build. Cost: a mistake the checks miss reaches staging without a second person seeing it, and SOC 2 needs approvals back before an audit period starts (20.1). One exception stays: the migration check asks for both founders before a migration that drops or renames something, or makes a column required (R0-05). Decided 24 December 2026. |
 
 ### Product vocabulary used in this document
 
@@ -1261,12 +1262,12 @@ A SOC 2 report is issued by an independent audit firm against the AICPA Trust Se
 
 - Proposed scope: Security, Availability and Confidentiality. Privacy is handled through the GDPR programme below.
 - Path: policies, access reviews and evidence kept from the build onward, using free tools. A paid audit, Type 1 then Type 2, starts only when a customer requires a report (D32).
-- The hardest control for a small team is separation of duties: whoever writes or prompts a change cannot be its only approver (section 22).
+- The hardest control for a small team is separation of duties: whoever writes or prompts a change cannot be its only approver. Approvals are off while the product is built (D45), so they must be back on before an audit period starts.
 
 | Control area | Built into the product | Run by the company |
 | --- | --- | --- |
 | Access control | Access roles, two-factor sign-in, session controls, logged support access (sections 3, 17, 18.1) | Single sign-on and two-factor on every internal tool; quarterly access reviews; joiner and leaver checklist |
-| Change management | Protected main branch, CI gates, reviewed migrations (section 22) | Every change approved by a named person who did not write it; release log |
+| Change management | Protected main branch, CI gates, reviewed migrations (section 22) | Every change approved by a named person who did not write it, from before the audit period starts (D45); release log |
 | Risk and vendors | Sub-processor list shown to customers | Yearly risk assessment; yearly review of each vendor's own security reports |
 | Monitoring and incidents | Logs, alerts, audit log (section 18.9) | Incident response plan, on-call rota, post-incident reviews |
 | Availability | Backups, two API instances, status page (section 18.2) | Quarterly restore test; yearly disaster-recovery exercise |
@@ -1384,7 +1385,7 @@ Each row is a way the product could be gamed, misused or made to mislead, with t
 
 ## 22. Engineering standards for an AI-built codebase
 
-Claude Code writes the code; these rules keep it secure, consistent and reviewable, and a named person approves every change before it reaches users.
+Claude Code writes the code; these rules keep it secure, consistent and reviewable, and a named person decides every merge.
 
 ### Architecture at a glance
 
@@ -1440,9 +1441,9 @@ flowchart TB
 1. One feature per branch and pull request, small enough to review in one sitting.
 2. Tests come first for domain logic. Eligibility, coverage, working-time rules, time handling and billing counts are written as tests from this document's acceptance criteria and edge cases before the implementation.
 3. Every endpoint ships with an input schema, a permission check, a tenant-isolation test and a rate-limit class.
-4. A person must approve, in the pull request, any new dependency, any database migration, and any change to sign-in, permissions, row-level security policies or billing.
+4. A founder must agree to any new dependency, any database migration, and any change to sign-in, permissions, row-level security policies or billing. It can be the founder who opened the pull request (D45).
 5. A separate Claude session reviews each pull request against security.md. The session that wrote the code never reviews it.
-6. A named person approves every merge to main. Claude never holds production credentials; deploys run from CI after approval.
+6. A founder decides every merge to main; Claude never merges on its own. Claude never holds production credentials; deploys run from CI after the merge.
 7. Nothing is merged with placeholder data, TODO comments, commented-out code, unused code, disabled tests or silenced lint rules.
 8. When a requirement is unclear, Claude stops and asks. It does not invent behaviour that this document does not specify.
 
