@@ -104,7 +104,7 @@ Both lists sit side by side from 860 px of room, so the page shows all three par
 
 ## 8. Strings
 
-Every string by key. `{L:shift}` and the like are the [company]'s own labels, as typed. English (UK), sentence case.
+Every string by key. `{L:shift}` and the like are the [company]'s own labels, in the lower-case form inside a sentence and the sentence form at its start (design-system.md section 20). English (UK), sentence case.
 
 | Key | English | Where |
 |---|---|---|

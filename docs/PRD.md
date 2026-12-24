@@ -309,8 +309,10 @@ A preset is a starting point: labels, sample positions, shift templates, working
 
 ### 5.3 Sites and clients
 
-- Company setting "We staff sites for clients" turns the client layer on. When off, client fields and the client portal are hidden.
+- Company setting "We staff sites for clients" turns the client layer on. When off, client fields and the client portal are hidden. Nothing is deleted, and turning it on again brings each site's client back.
 - Site fields: name (unique within the company), client, address, map pin (Release 3, D42), time zone (starts as the company's; suggested from the address once there are pins), location check settings (section 9), managers, positions used here.
+- A site with future shifts can't be archived until they are moved or removed. In Release 1 an archived site, client or position can't be brought back, and the dialog says so first.
+- For a company in Ireland the postcode field is called Eircode.
 - Two different companies can each have a site called "Main Site".
 - Changing a site's time zone when future shifts exist asks whether to keep their local clock times (default) or their exact moments in time, and shows how many shifts change.
 
@@ -378,7 +380,7 @@ Acceptance criteria:
 - CSV import shows a preview with row-level errors before anything is saved. Columns: name, email, phone, positions, sites, employment type, hours a week, usual days, custom fields.
 - Worker profile: employment type (full-time, part-time, casual, contractor; fixed names in Release 1, D44), usual days, contracted hours a week, optional maximum hours a week, sites, positions, qualifications, custom fields.
 - Someone deactivated in every company they belonged to sees a page that says so when they sign in, with Sign out only (D37).
-- Deactivating keeps history. A person with future published shifts cannot be deactivated until those shifts are reassigned (carried from the prototype).
+- Deactivating keeps history. A person with future published shifts cannot be deactivated until those shifts are reassigned (carried from the prototype). Their future draft shifts stay, with nobody in them.
 - Erasure requests anonymise the person while keeping audit facts (section 18).
 
 ### 5.8 Custom fields

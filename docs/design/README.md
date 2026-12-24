@@ -10,7 +10,7 @@ The web app's design language, version 0.2: written 14 December 2026, updated 18
 | [flows/r0-sign-in.md](flows/r0-sign-in.md) | The sign-in, sign-up, password reset and invite pages (R0-12; the invite pages are Release 1, SET-10): every state, string and open question, with a picture |
 | [flows/r1-onboarding.md](flows/r1-onboarding.md) | An employer's first pages after sign-up (ACC-01 in Release 1; ACC-02, ACC-03 and ACC-10 in Release 6), with a picture |
 | [flows/r1-schedule-grid.md](flows/r1-schedule-grid.md) | The Release 1 schedule grid (SCH-01, SCH-02, SCH-14): layout, states, keyboard, strings and open questions, with two pictures |
-| [flows/r1-sites-and-people.md](flows/r1-sites-and-people.md) | Sites, positions, people, access, invites and clients, and the frame an owner, admin or manager has on a phone (SET-01 to SET-03, SET-06, SET-10, SET-12, SET-13; tickets R1-03 to R1-07 and R1-09): layout, rules, strings and open questions, with two pictures |
+| [flows/r1-sites-and-people.md](flows/r1-sites-and-people.md) | Sites, positions, people, access, invites and clients, and the frame an owner, admin or manager has on a phone (SET-01 to SET-03, SET-06, SET-10, SET-12, SET-13; tickets R1-03 to R1-07 and R1-09): layout, rules, strings and the answers to its questions, with two pictures |
 | [flows/r4-dashboard.md](flows/r4-dashboard.md) | The Release 4 dashboard and leadership view (COV-04, COV-05): layout, states, strings and open questions, with a picture. Drawn early, so nothing here is for Release 1 |
 | [tokens/primitives.json](tokens/primitives.json), [tokens/alias.json](tokens/alias.json), [tokens/semantic.json](tokens/semantic.json) | Every value, in the W3C Design Tokens format (2025.10). Where a table in the docs disagrees with a token file, the token file wins |
 
@@ -25,7 +25,6 @@ The web app's design language, version 0.2: written 14 December 2026, updated 18
 ## Not settled yet
 
 - **Softer outlines on text fields (decision 49).** Proposed for the signed-out pages. The tokens keep the 3:1 outline until both founders agree.
-- **Sites, positions and people.** Fourteen open questions in [the spec](flows/r1-sites-and-people.md), section 7. Question 14 reaches every page: does a label keep its capital in the middle of a sentence?
 - **Invites.** Whether holding the link is enough to learn that an address has a login, and whose record a corrected name changes ([sign-in flow spec](flows/r0-sign-in.md), questions 20 and 22).
 - **Employer onboarding.** Seven open questions in [its spec](flows/r1-onboarding.md), section 7.
 - **The dashboard, Release 4.** Nine open questions in [its spec](flows/r4-dashboard.md). None of them holds up Release 1.

@@ -140,7 +140,7 @@ The checklist is a new part: the design system has no checklist row or progress 
 | 2 | Both founders | The PRD doesn't say what country and time zone start as | The device's time zone, and the country it belongs to, both changeable. Until a design review on 23 December the country came from the device's language |
 | 3 | Both founders | The employer map puts the data agreement on "Choose your industry", after the [company] exists, and PRD 5.1 says every checklist step can be skipped. An agreement can't be skipped | **Agreed, December 2026** (PRD 5.1): accept it on CO-1 in Release 6, before any data, and leave the industry page free to skip |
 | 4 | Both founders | How long can a [company] name be, and may two share a name? | Not drawn. The prototype only refuses an empty name |
-| 5 | Both founders | Where does the checklist live once the [schedule] has [shifts], and when does it go away for good? | **Answered by the designer, 23 Dec 2026:** on the Dashboard, until the first [schedule] is published. The founders confirm it |
+| 5 | Both founders | Where does the checklist live once the [schedule] has [shifts], and when does it go away for good? | **Answered by the designer, 23 Dec 2026:** on the Dashboard, until the first [schedule] is published. **Agreed by both founders, December 2026** |
 | 6 | Both founders | Which steps need another first? Only one is certain: a [schedule] needs a [site] | Draw only that one |
 | 7 | Both founders | The plural words for Hospitality, Retail, Cleaning and Staffing agency come with ACC-10. The menu needs them | The prototype adds an "s". Not for the build |
 | 8 | Both founders | Is the trial's wording right? The PRD marks the trial "proposed" | As `onb.trial.line` |

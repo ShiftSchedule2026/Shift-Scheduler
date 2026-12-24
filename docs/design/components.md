@@ -6,7 +6,7 @@ Version 0.2, 19 December 2026: the crisp look and a "When to use it" paragraph i
 
 ## How to read this page
 
-**Labels.** Shift, worker, position and the other renameable terms are written [Shift], [worker] and so on in strings. The app puts in the company's own label, as typed (PRD 4, ACC-09). Examples use the Security preset, where Shift is Duty and Worker is Officer. All people and sites are invented.
+**Labels.** Shift, worker, position and the other renameable terms are written [Shift], [worker] and so on in strings. The app puts in the company's own label (PRD 4, ACC-09): in lower case inside a sentence, and with a capital at its start (design-system.md section 20). Examples use the Security preset, where Shift is Duty and Worker is Officer. All people and sites are invented.
 
 **Shared rules.** These hold for every component, so the sections don't repeat them.
 

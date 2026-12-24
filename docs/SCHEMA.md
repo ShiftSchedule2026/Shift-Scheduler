@@ -226,7 +226,7 @@ Unique `(company_id, person_id)` where `person_id` is set, and `(company_id, low
 | Column | Type | Rules |
 | --- | --- | --- |
 | `code`, `name` | `text` | SI code. Name unique among the company's active sites |
-| `client_id` | `uuid null` | Must be set when the client layer is on, null when off (API) |
+| `client_id` | `uuid null` | Must be set while the client layer is on (API). Kept and hidden when it is turned off (PRD 5.3) |
 | `address`, `postcode` | `text` |  |
 | `latitude`, `longitude` | `numeric(9,6)` | Release 3, with the location check (PRD D42), as new nullable columns. From the map pin; never typed |
 | `radius_m` | `integer` | Release 3, with the pin. 50 to 1,000, default 150 |

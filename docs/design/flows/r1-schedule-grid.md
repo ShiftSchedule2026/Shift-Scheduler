@@ -162,7 +162,7 @@ Each is drawn to the recommended answer, unless it says otherwise.
 
 ## 10. Strings
 
-Every string by key. `{L:shift}` and the like are the company's own labels, as typed. English (UK), sentence case.
+Every string by key. `{L:shift}` and the like are the company's own labels, in the lower-case form inside a sentence and the sentence form at its start (design-system.md section 20). English (UK), sentence case.
 
 ### Header
 

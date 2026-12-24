@@ -1147,7 +1147,7 @@ Fifteen terms can be renamed, up to 30 characters each, with a singular, a plura
 
 | Rule | How |
 |---|---|
-| Show a label as the company typed it | Never change its capitals, except that the renderer's sentence form raises a lower-case first letter (R0-23). Write strings so they read well either way |
+| Write a label as part of the sentence | "Add site", not "Add Site". Inside a sentence a label takes its lower-case form, and at the start of one, or standing alone, its sentence form, which raises only the first letter (R0-23). Words all in capitals, such as WBS, are never lowered. Agreed by both founders, December 2026; the pictures and prototypes drawn before then keep the capital |
 | No "a" or "an" before a label | "Add [shift]", not "Add a [shift]" |
 | Plural for any number but 1 | "1 Officer", "3 Officers", "0 Officers" |
 | Test every component with | A 3-letter name, **Spa**, and a 30-letter one, **Senior residential care worker** (167 px wide at 12 px medium) |

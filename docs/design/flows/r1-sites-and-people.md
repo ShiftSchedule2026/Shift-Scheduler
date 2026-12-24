@@ -54,7 +54,7 @@ Lines marked **E** are evidence, with the source. Lines marked **A** are assumpt
 - *A [position]:* name, one of ten named colours, handover, [sites]. Every [site] starts ticked.
 - *A [client]:* name, contact name, email, phone.
 
-**The phone's frame, for owners, admins and [managers].** A header, the page, and four tabs: [Schedule], Inbox, [Workers], More. More lists [Sites], Licences, Settings, the account and the [company].
+**The phone's frame, for owners, admins and [managers].** A header, the page, and four tabs: [Schedule], Inbox, [Workers], More. More lists [Sites], Licences (once its page is built, epic 1.12), Settings, the account and the [company]. Ticket R1-10 builds the frame.
 
 ## 4. Rules
 
@@ -103,28 +103,30 @@ Lines marked **E** are evidence, with the source. Lines marked **A** are assumpt
 - **Good Friction:** archiving and deactivating ask first, with the safe answer already in focus. Inviting several shows their names.
 - **Ethics check:** nobody is messaged without a press on "Send". A person's hours, days and phone number are optional, and the form says what the phone number is for. An employer sees that a [worker] is deactivated and nothing about why.
 
-## 7. Open questions
+## 7. Questions, all answered
 
-| # | For | Question | Proposed |
+Both founders have answered all fourteen.
+
+| # | For | Question | Answer |
 |---|---|---|---|
-| 1 | Both founders | R1-05: archiving a [site] with [shifts] ahead | Refused, with how many, until they're moved or removed |
-| 2 | Both founders | R1-04: turning [clients] off | They're hidden, not deleted, and come back when it's turned on again |
-| 3 | Both founders | R1-09: draft [shifts] ahead of someone who is deactivated | They stay, with nobody in them. The dialog says how many |
-| 4 | Both founders | R1-06: changing the email or phone of someone who has already joined | Drawn as any other change. Whether the person must confirm a new address is not drawn |
-| 5 | Both founders | Nothing in the tickets brings an archived [site], [client] or [position] back | No way back in Release 1. The dialog says so before it's done |
-| 6 | Both founders | Can a [manager]'s [sites] be set from the person's form as well as the [site]'s? | Yes, "[Sites] they manage", for owners and admins |
-| 7 | Both founders | Naming a new [client] inside the [site] form | Yes, name only. The rest is on the [client]'s page |
-| 8 | Both founders | Inviting several by text when some have no phone number | Those people get an email. The dialog names them first |
-| 9 | Both founders | A [manager] types the email of someone they can't see | It says the email belongs to someone at the [company] and to ask an owner or admin. That tells the [manager] the person exists |
-| 10 | Both founders | Is a [manager] in their own list of people? | Yes, as a row they can't change |
-| 11 | Both founders | "Eircode" instead of "Postcode" for a [company] in Ireland | Yes |
-| 12 | Both founders | R1-01's tabs name four. What is in More, and are Licences there in Release 1? | As drawn. Licences shows from Release 2 |
-| 13 | Both founders | An industry brings its sample [positions] (ACC-10). Is "Add your positions" on the setup checklist already done? | Not yet. It's done once the owner has opened the page and seen them, as drawn |
-| 14 | Both founders | In the middle of a sentence, does a label keep its capital? design-system.md section 20 says labels are never changed, so these pages and the [schedule] say "Add Site". The label engine (R0-23) has a lower-case form, and the first page uses it: "Add site" | The lower-case form everywhere, because it reads as a sentence and keeps "WBS" as it is. Not changed until both agree |
+| 1 | Both founders | R1-05: archiving a [site] with [shifts] ahead | **Agreed, December 2026:** refused, with how many, until they're moved or removed |
+| 2 | Both founders | R1-04: turning [clients] off | **Agreed, December 2026:** they're hidden, not deleted, and come back when it's turned on again |
+| 3 | Both founders | R1-09: draft [shifts] ahead of someone who is deactivated | **Agreed, December 2026:** they stay, with nobody in them. The dialog says how many |
+| 4 | Both founders | R1-06: changing the email or phone of someone who has already joined | **Agreed, December 2026:** it changes the [company]'s record only, never the email they sign in with, and MSG-04 goes to the old address or number. The help under Email, "They sign in with it", is wrong for someone who has joined, so the designer rewords it for them |
+| 5 | Both founders | Nothing in the tickets brings an archived [site], [client] or [position] back | **Agreed, December 2026:** no way back in Release 1. The dialog says so before it's done |
+| 6 | Both founders | Can a [manager]'s [sites] be set from the person's form as well as the [site]'s? | **Agreed, December 2026:** yes, "[Sites] they manage", for owners and admins |
+| 7 | Both founders | Naming a new [client] inside the [site] form | **Agreed, December 2026:** yes, name only. The rest is on the [client]'s page |
+| 8 | Both founders | Inviting several by text when some have no phone number | **Agreed, December 2026:** those people get an email. The dialog names them first |
+| 9 | Both founders | A [manager] types the email of someone they can't see | **Agreed, December 2026:** it says the email belongs to someone at the [company] and to ask an owner or admin |
+| 10 | Both founders | Is a [manager] in their own list of people? | **Agreed, December 2026:** yes, as a row they can't change |
+| 11 | Both founders | "Eircode" instead of "Postcode" for a [company] in Ireland | **Agreed, December 2026:** yes |
+| 12 | Both founders | R1-01's tabs name four. What is in More, and are Licences there in Release 1? | **Agreed, December 2026:** as drawn, but Licences shows as soon as its page is built, in Release 1 (epic 1.12, SET-09), here and in the side menu. The frame has a ticket of its own, R1-10 |
+| 13 | Both founders | An industry brings its sample [positions] (ACC-10). Is "Add your positions" on the setup checklist already done? | **Agreed, December 2026:** not yet. It's done once the owner has opened the page and seen them, as drawn |
+| 14 | Both founders | In the middle of a sentence, does a label keep its capital? design-system.md section 20 says labels are never changed, so these pages and the [schedule] say "Add Site". The label engine (R0-23) has a lower-case form, and the first page uses it: "Add site" | **Agreed, December 2026:** the lower-case form everywhere: "Add site". design-system.md section 20 has the rule. The pictures and the prototype still show "Add Site" |
 
 ## 8. Strings
 
-Every string by key. `{L:site}` and the like are the [company]'s own labels, as typed. English (UK), sentence case. `{product}` stands where the product's name goes, until both founders agree on it.
+Every string by key. `{L:site}` and the like are the [company]'s own labels, in the lower-case form inside a sentence and the sentence form at its start (design-system.md section 20). English (UK), sentence case. `{product}` stands where the product's name goes, until both founders agree on it.
 
 | Key | English | Where |
 |---|---|---|
