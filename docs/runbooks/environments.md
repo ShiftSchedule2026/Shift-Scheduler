@@ -5,7 +5,7 @@ Where the product runs, how staging is set up, and the checks that only live sta
 | Environment | Web address | API address | Database | Vendors | Who can change it |
 | --- | --- | --- | --- | --- | --- |
 | Local | `http://localhost:3000` | `http://localhost:3001` | Postgres 18 from `compose.yaml`, seed data | Fake | Each founder, on their own machine |
-| Staging | `https://web-….up.railway.app` | `https://api-….up.railway.app` | Neon project `shift-scheduler-staging`, branch `staging`, Frankfurt. Seed data only | Test | Code: both founders, by merging to `main`. Settings: the Lane A founder, who owns the Railway and Neon accounts |
+| Staging | `https://web-staging-55772e26.up.railway.app` | `https://api-staging-ca0ee18b.up.railway.app` | Neon project `shift-scheduler-staging`, branch `staging`, Frankfurt. Seed data only | Test | Code: both founders, by merging to `main`. Settings: the Lane A founder, who owns the Railway and Neon accounts |
 | Production | Not created yet: before the first pilot, in its own ticket | Not created yet | Its own Neon project. Never copied to the others (OPS-04) | Real | Both founders, by merging; no change by hand (NFR-MNT-03) |
 
 ## How a change reaches staging
@@ -36,6 +36,11 @@ Each app checks its variables when it starts, and stops with the name of any tha
 | `CATALOGUE_ENABLED` | Web | Not set |
 | `VENDOR_MODE` | All | Not set. `fake` keeps everything meant for a vendor in memory |
 | `POSTHOG_KEY` | All | Railway, `api`, `web` and `worker` services, Variables, set by hand. Public, not a secret. Until it is set, events, flags, error reports and alerts are fake (R0-28, Live checks; `alerts.md`) |
+| `RESEND_API_KEY`, `EMAIL_FROM_ADDRESS` | API, worker | Railway, both services, set by hand. The key is a secret. Until it is set, emails are fake: see Email and SMS |
+| `BREVO_API_KEY`, `SMS_SENDER_NAME` | Worker | Railway, `worker`, set by hand. The key is a secret. Until it is set, SMS are fake |
+| `RESEND_WEBHOOK_SECRET`, `BREVO_WEBHOOK_TOKEN` | API | Railway, `api`, set by hand. Secret. Without one, that provider's delivery reports are answered `401` |
+| `RESEND_FULL_ACCESS_KEY` | None | Never on Railway. In your own `.env` for one check, then deleted: see Email and SMS |
+| `OUTBOX_PORT` | API, worker | Not set. For local runs: see Email and SMS |
 | `RAILWAY_ENVIRONMENT_NAME` | All | Set by Railway itself. The API's test error exists only where it is `staging` (`alerts.md`) |
 | `RAILWAY_GIT_COMMIT_SHA`, `RAILWAY_PROJECT_ID`, `RAILWAY_ENVIRONMENT_ID` | All | Set by Railway itself. The version in error reports, and the link in alerts |
 | `DATABASE_URL` | API, worker | Railway, `api` service, Variables. Secret. On `worker` only while testing jobs: see The worker |
@@ -61,7 +66,44 @@ While it is off, the API still queues jobs. They wait up to 14 days and run when
 - **Turn it off:** remove the deployment, then delete `DATABASE_URL` from `worker`. Without the address no later
   deploy can wake the database.
 
+## Email and SMS
+
+`sendEmail` and `sendSms` (R0-21) are fake until their key is set, or while `VENDOR_MODE` is `fake`.
+
+**Local runs.** Open `http://127.0.0.1:3002` for every email and SMS the API sent since it started, and
+`http://127.0.0.1:3003` for the worker's. Nothing is really sent.
+
+**Resend**, by the Lane A founder, once the domain is bought (SCOPE.md, Release 0 checklist):
+
+1. Verify the domain, and turn open and click tracking off in its settings.
+2. Create a key with sending access only. Set it and `EMAIL_FROM_ADDRESS` on `api` and `worker`.
+3. Add a webhook to `https://<API address>/v1/webhooks/resend` with the events `email.delivered`, `email.bounced`,
+   `email.failed` and `email.suppressed`. Set its signing secret on `api` as `RESEND_WEBHOOK_SECRET`.
+4. Check the tracking settings, now and after any change to the domain. Only a key with full access can read them, so
+   create one, put it in your `.env` as `RESEND_FULL_ACCESS_KEY` with `EMAIL_FROM_ADDRESS`, and run:
+
+   ```bash
+   pnpm build && node --env-file=.env packages/vendors/dist/check-email-domain.js
+   ```
+
+   It says that both are off, or which one to turn off. Then delete that key in Resend and in `.env`.
+
+**Brevo**, before the first real SMS in Release 1. Not tried yet: it needs the account and Brevo's written answer
+(SCOPE.md, Release 0 checklist).
+
+1. Create an API key. Set it and `SMS_SENDER_NAME` on `worker`.
+2. Make up a long random token and set it on `api` as `BREVO_WEBHOOK_TOKEN`.
+3. Create a webhook with [Brevo's API](https://developers.brevo.com/reference/create-webhook): type `transactional`,
+   channel `sms`, address `https://<API address>/v1/webhooks/brevo`, and that token as its `bearer` authentication. It
+   must send the delivered, soft bounce, hard bounce, rejected and blacklisted events. Brevo's page does not say which
+   event names SMS takes, nor whether it repeats a report we missed, so check both with a first real SMS.
+
+**What the limits do.** A company can send 100 SMS in any 24 hours, to UK and Irish mobiles only. Past that `sendSms`
+refuses. The numbers and prices are in `packages/vendors/src/sms-rules.ts`: check the prices against Brevo's bill.
+
 ## Set up staging, once
+
+Done on 23 December 2026: the API and the web app run, and the worker is off.
 
 Never paste a password or a database address into a chat, a ticket or a screenshot.
 
@@ -144,7 +186,7 @@ node scripts/watch-staging.ts https://<staging-api>/health 60
 
 | Check | Date | Result |
 | --- | --- | --- |
-| AC1 a merge deploys within 10 minutes | | Waiting |
+| AC1 a merge deploys within 10 minutes | 23 December 2026 | It deployed by itself, but took about 12.5 minutes. CI waited 8 of them for GitHub to start its jobs. Check again at a quieter time |
 | AC2, AC7 a failed migration deploys nothing | | Waiting |
 | AC2 a cancelled run deploys nothing | | Waiting |
 | AC5 one instance stops | | Waiting |

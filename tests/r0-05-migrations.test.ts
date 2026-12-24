@@ -235,6 +235,6 @@ describe('R0-05 migration rules', () => {
     const receivers = Object.entries(turbo.tasks)
       .filter(([, task]) => task.passThroughEnv?.includes('DATABASE_MIGRATE_URL'))
       .map(([name]) => name);
-    expect(receivers).toEqual(['@app/api#test', '@app/db#test']);
+    expect(receivers).toEqual(['@app/api#test', '@app/db#test', '@app/vendors#test']);
   });
 });
