@@ -229,6 +229,12 @@ describe.skipIf(noDatabase)('R0-20 jobs', { timeout: 40_000 }, () => {
     output: Record<string, unknown> | null;
     retry_count: number;
   }
+  /** The schedules of this file's own jobs. */
+  const testSchedules = () =>
+    rows(
+      admin,
+      `select name, cron, timezone from pgboss.schedule where name like 'test-%' order by name`,
+    );
   const jobRows = (name: string) =>
     rows<JobRow>(
       admin,
@@ -381,9 +387,9 @@ describe.skipIf(noDatabase)('R0-20 jobs', { timeout: 40_000 }, () => {
   it('R0-20.AC6 a scheduled company job runs once for each open company, and a failure stays alone', async () => {
     brokenCompany = harbourGuard.id;
     await start();
-    expect(
-      await rows(admin, `select name, cron, timezone from pgboss.schedule order by name`),
-    ).toEqual([{ name: 'test-scheduled/companies', cron: scheduled.schedule, timezone: 'UTC' }]);
+    expect(await testSchedules()).toEqual([
+      { name: 'test-scheduled/companies', cron: scheduled.schedule, timezone: 'UTC' },
+    ]);
     // As if no worker had run for over a year: the new one makes up for the run it missed.
     await admin.query(`
       update pgboss.schedule set created_on = now() - interval '400 days', sent_on = null;
@@ -415,9 +421,7 @@ describe.skipIf(noDatabase)('R0-20 jobs', { timeout: 40_000 }, () => {
       select pgboss.create_queue('test-gone', '{"policy":"short"}');
       insert into pgboss.schedule (name, cron) values ('test-gone', '* * * * *')`);
     await start();
-    expect(await rows(admin, 'select name from pgboss.schedule')).toEqual([
-      { name: 'test-scheduled/companies' },
-    ]);
+    expect(await testSchedules()).toMatchObject([{ name: 'test-scheduled/companies' }]);
   });
 
   const timesDone = async (recordId: string) =>

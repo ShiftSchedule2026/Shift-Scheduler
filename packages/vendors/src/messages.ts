@@ -1,4 +1,11 @@
 import type { Transaction } from '@app/db';
+import { brevo } from './brevo.js';
+import { createFakeMessages, type FakeMessages } from './fake-messages.js';
+import { resend } from './resend.js';
+import { emailSender, smsSender } from './senders.js';
+
+export type { FakeMessages } from './fake-messages.js';
+export { type DeliveryReport, readBrevoWebhook, readResendWebhook } from './webhooks.js';
 
 /**
  * How a send ended. A send that may work later throws instead, so the calling job is tried again.
@@ -58,3 +65,24 @@ export type SmsResult = SendResult | { status: 'refused'; reason: SmsRefusal };
  * sends it twice, so do nothing after it in the same job that could fail.
  */
 export type SendSms = (tx: Transaction, message: SmsMessage) => Promise<SmsResult>;
+
+const env = process.env;
+const live = env['VENDOR_MODE'] !== 'fake';
+const fake = createFakeMessages();
+
+/** What `sendEmail` and `sendSms` use while their key is not set, or VENDOR_MODE is `fake`. */
+export const fakeMessages: FakeMessages = fake.outbox;
+
+/** See `SendEmail`. Resend's, once RESEND_API_KEY is set. */
+export const sendEmail: SendEmail = emailSender(
+  live && env['RESEND_API_KEY']
+    ? resend({ key: env['RESEND_API_KEY'], from: env['EMAIL_FROM_ADDRESS'] })
+    : fake.email,
+);
+
+/** See `SendSms`. Brevo's, once BREVO_API_KEY is set. */
+export const sendSms: SendSms = smsSender(
+  live && env['BREVO_API_KEY']
+    ? brevo({ key: env['BREVO_API_KEY'], sender: env['SMS_SENDER_NAME'] })
+    : fake.sms,
+);

@@ -51,6 +51,8 @@ export async function createApp(
 
   const app = await NestFactory.create<NestExpressApplication>(RootModule, {
     bodyParser: false,
+    // Keeps each body as it came too: a webhook's signature covers its bytes.
+    rawBody: true,
     logger,
   });
 
