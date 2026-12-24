@@ -1,6 +1,6 @@
 # Design system: foundations
 
-Version 0.2, 19 December 2026: the crisp look, after a study of Vercel's Geist (decisions 47 to 55). Updated 20 December 2026 with the sign-in pages: the six-box code field, the signed-out frame with its day panel, the links on the sign-in cards, avatar initials drawn by CSS and lighter code cards with an inline button (decisions 56 to 59). Updated 21 December 2026: the code field answers and cards move (decision 60), calmer signed-out pages (decision 61), one way to sign in (decision 62, waiting for both founders), a code field that holds still (decisions 63 and 64), what was kept from a second push (decisions 65 to 67), and three answers after it: a day that starts a few hours ago, bigger hints on a computer, and "Check again" on "Your account is ready" (decisions 68 to 70, the last waiting for both founders). Then the bigger hints went to every form (decision 71). Version 0.1 was 14 December 2026. Epic 0.5, Release 0.
+Version 0.2, 19 December 2026: the crisp look, after a study of Vercel's Geist (decisions 47 to 55). Updated 20 December 2026 with the sign-in pages: the six-box code field, the signed-out frame with its day panel, the links on the sign-in cards, avatar initials drawn by CSS and lighter code cards with an inline button (decisions 56 to 59). Updated 21 December 2026: the code field answers and cards move (decision 60), calmer signed-out pages (decision 61), one way to sign in (decision 62), a code field that holds still (decisions 63 and 64), what was kept from a second push (decisions 65 to 67), and three answers after it: a day that starts a few hours ago, bigger hints on a computer, and "Check again" on "Your account is ready" (decisions 68 to 70, the last waiting for both founders). Then the bigger hints went to every form (decision 71). Version 0.1 was 14 December 2026. Epic 0.5, Release 0.
 
 | File | What it holds |
 |---|---|
@@ -73,6 +73,7 @@ The five full scales (cobalt, slate, green, amber, red) share one lightness for 
 | Step | Job |
 |---|---|
 | 50, 100 | Backgrounds. Text may sit on these and on white |
+| 150 | Slate only. The lines of the schedule grid. Decorative, never the edge of a control |
 | 200 | Hover of a 100 fill, a decorative line, or a hairline edge. Text on it needs 700 or darker |
 | 300 | Decorative lines only |
 | 400 | Not for text, icons or control borders on light backgrounds |
@@ -100,7 +101,7 @@ Lightness is shared. Each cell is chroma, and the hue is fixed for the whole sca
 | 900 | 0.310 | 0.115 | 0.005 | 0.070 | 0.062 | 0.110 |
 | 950 | 0.235 | 0.080 | 0.004 | 0.050 | 0.045 | 0.075 |
 
-Slate has one extra step, 450: lightness 0.640, chroma 0.0044. It is the lightest slate that passes 3:1 on white (3.36) and on slate 50 (3.08), so fields, checkboxes and radios use it at rest. It fails on slate 100 (2.78), so a control on a 100 fill uses 500.
+Slate has two extra steps. 150 is the soft line of the schedule grid: lightness 0.907, chroma 0.002, 1.32 on white, so it only ever decorates (decision 72). 450: lightness 0.640, chroma 0.0044. It is the lightest slate that passes 3:1 on white (3.36) and on slate 50 (3.08), so fields, checkboxes and radios use it at rest. It fails on slate 100 (2.78), so a control on a 100 fill uses 500.
 
 Slate is near-neutral since 19 December 2026: each step keeps its lightness and has a fifth of its earlier chroma, so it reads as grey with a trace of blue (decision 50). Contrast depends on lightness, so every measured pair held.
 
@@ -126,11 +127,11 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 
 | Token | Alias | Use |
 |---|---|---|
-| `color-surface-page` | `color-neutral-50` | Page behind cards, and the side navigation. Takes primary, secondary and link text. |
+| `color-surface-page` | `color-neutral-50` | The off-white frame: the side navigation and the window's edge round the page. Takes primary, secondary and link text. |
 | `color-surface-signed-out` | `color-neutral-0` | Page behind the signed-out cards: sign in, create an account, reset a password. White, so the form is the plainest thing on the screen. Takes every text token. |
 | `color-surface-signed-out-panel` | `color-primary-25` | The day panel beside a signed-out card. The palest blue. Takes primary, secondary and selected text. |
 | `color-surface-sunken` | `color-neutral-100` | Wells, tracks and disabled fills. Takes primary and secondary text. |
-| `color-surface-raised` | `color-neutral-0` | Cards, the schedule frame, tables. Sits on the page with shadow-raised. Takes every text token. |
+| `color-surface-raised` | `color-neutral-0` | The page itself, a white sheet on the frame, and cards, the schedule frame and tables. Edged with shadow-raised. Takes every text token. |
 | `color-surface-overlay` | `color-neutral-0` | Menus, dialogs, panels, sheets and toasts. Sits above the page with shadow-overlay or shadow-dialog. |
 | `color-surface-hover` | `color-neutral-50` | A row or item under the pointer, on a raised or overlay surface. |
 | `color-surface-pressed` | `color-neutral-100` | A row or item being pressed, on a raised or overlay surface. |
@@ -142,9 +143,9 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-text-selected` | `color-primary-700` | Label of a selected item. On raised, page and selected surfaces. |
 | `color-text-error` | `color-danger-600` | Error message under a field or beside a control. On raised, overlay and page. |
 | `color-text-warning` | `color-warning-700` | Warning message under a field. On raised, overlay and page. |
-| `color-link-default` | `color-primary-600` | Link text, always underlined inside a sentence. On raised, overlay and page. |
-| `color-link-hover` | `color-primary-700` | Link text under the pointer. On raised, overlay and page. |
-| `color-link-pressed` | `color-primary-800` | Link text being pressed. On raised, overlay and page. |
+| `color-link-default` | `color-primary-600` | Link text. Never underlined: inside a sentence it is medium weight, so colour is not its only mark. On raised, overlay and page. |
+| `color-link-hover` | `color-primary-800` | Link text under the pointer. Two steps darker than at rest, because no underline shows it. On raised, overlay and page. |
+| `color-link-pressed` | `color-primary-900` | Link text being pressed. On raised, overlay and page. |
 | `color-icon-default` | `color-neutral-600` | Icons beside text and in icon buttons, and the moving part of the thin progress line. On raised, overlay, page and sunken. |
 | `color-icon-strong` | `color-neutral-950` | Icons that carry the meaning alone. On raised, overlay and page. |
 | `color-icon-disabled` | `color-neutral-500` | Icon of a disabled control. On raised, page and sunken. |
@@ -192,6 +193,7 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-field-border-warning` | `color-warning-600` | Field outline when the value is allowed with a warning. With an icon and a message. |
 | `color-field-border-disabled` | `color-neutral-300` | Outline of a disabled field, checkbox or radio, and of a disabled switch's track when off. Decorative, because it can't be used. |
 | `color-control-checked-default` | `color-primary-600` | Fill of a ticked checkbox, chosen radio or switch that is on. On raised, overlay and page. |
+| `color-control-card-background-hover` | `color-primary-50` | A choice card under the pointer, such as a radio card. The palest solid blue. Takes primary and secondary text. |
 | `color-control-checked-hover` | `color-primary-700` | The same fill under the pointer. |
 | `color-control-checked-disabled` | `color-neutral-400` | The same fill when it can't be changed. Decorative. |
 | `color-control-mark` | `color-neutral-0` | Tick, dash, radio dot or switch thumb, on the checked fill or the switch track. |
@@ -203,11 +205,11 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-tooltip-text` | `color-neutral-0` | Tooltip text, on the tooltip fill. |
 | `color-overlay-scrim` | `color-neutral-alpha-40` | Layer between the page and a dialog or phone sheet. |
 | `color-skeleton-base` | `color-neutral-100` | Placeholder shapes while content loads. On raised. |
-| `color-nav-item-hover` | `color-neutral-100` | Navigation item under the pointer, on the page surface. |
-| `color-nav-item-selected` | `color-primary-100` | Current navigation item, on the page surface. With a bar, a filled icon and semibold text. |
+| `color-nav-item-hover` | `color-neutral-100` | Navigation item under the pointer, on the frame. |
+| `color-nav-item-selected` | `color-neutral-100` | Current navigation item, on the frame. Always with a filled icon and darker text. |
 | `color-nav-text-default` | `color-neutral-700` | Label and icon of a navigation item. On page and item hover. |
-| `color-nav-text-selected` | `color-primary-800` | Label and filled icon of the current item, on its fill. |
-| `color-nav-marker` | `color-primary-600` | Three px bar at the start of the current item. |
+| `color-nav-text-selected` | `color-neutral-900` | Label and filled icon of the current item, on its fill. |
+| `color-nav-company-mark` | `color-neutral-900` | Square with the company's initials, at the top of the navigation. Takes inverse text. |
 | `color-count-background-default` | `color-neutral-200` | Pill behind a plain count, and the fill of an avatar with initials. On raised and page. |
 | `color-count-text-default` | `color-neutral-800` | Number in a plain count, and an avatar's initials. |
 | `color-count-background-attention` | `color-danger-600` | Pill behind a count that needs action. With a name for screen readers. |
@@ -276,8 +278,8 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-shift-problem-icon-warns` | `color-warning-600` | Problem icon that warns, on every shift fill. |
 | `color-shift-selected-border` | `color-primary-600` | Two px inner outline of a selected shift, on every shift fill. With a check. |
 | `color-shift-selected-icon` | `color-primary-600` | Filled check on a selected shift, on every shift fill. |
-| `color-schedule-day-line` | `color-neutral-100` | Thin line between days and between rows, on the raised frame. Decorative. |
-| `color-schedule-header-line` | `color-neutral-200` | Line under the sticky day header and beside the sticky name column. |
+| `color-schedule-day-line` | `color-neutral-150` | Thin line between days and between rows, on the raised frame. Decorative. |
+| `color-schedule-header-line` | `color-neutral-150` | Line under the sticky day header and beside the sticky name column. The same soft line as between the days. Decorative. |
 | `color-schedule-group-background` | `color-neutral-50` | Group header row, on the raised frame. Takes primary and secondary text. |
 | `color-schedule-today-marker` | `color-primary-600` | Round-ended marker behind today's date, under white text. |
 | `color-schedule-today-text` | `color-neutral-0` | Today's date, on the marker. |
@@ -385,21 +387,21 @@ Three series at most, from cobalt and slate only, so a chart colour can never be
 
 ### Allowed pairs, with measured contrast
 
-Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for control borders, icons, dots and focus rings. Lowest text result: **4.96**. Lowest mark result: **3.08**. Measured on 427 pairs.
+Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for control borders, icons, dots and focus rings. Lowest text result: **4.96**. Lowest mark result: **3.08**. Measured on 431 pairs.
 
 **Text and links**
 
 | Use | Colour | Needs | On, and measured |
 |---|---|---|---|
-| Main text | `color-text-primary` | 4.5 | surface-raised **16.67**, surface-page **15.28**, surface-signed-out **16.67**, surface-signed-out-panel **15.83**, surface-sunken **13.77**, surface-selected **15.29**, surface-hover **15.28**, surface-pressed **13.77**, field-background-default **16.67**, field-background-read-only **15.28**, status-neutral-background **13.77**, status-info-background **13.77**, status-success-background **13.99**, status-warning-background **13.73**, status-danger-background **13.64** |
-| Supporting text, placeholder | `color-text-secondary` | 4.5 | surface-raised **6.00**, surface-page **5.50**, surface-signed-out **6.00**, surface-signed-out-panel **5.70**, surface-sunken **4.96**, surface-selected **5.50**, surface-hover **5.50**, surface-pressed **4.96**, schedule-unavailable-background **5.50** |
+| Main text | `color-text-primary` | 4.5 | surface-raised **16.67**, surface-page **15.28**, surface-signed-out **16.67**, surface-signed-out-panel **15.83**, surface-sunken **13.77**, surface-selected **15.29**, surface-hover **15.28**, surface-pressed **13.77**, control-card-background-hover **15.29**, field-background-default **16.67**, field-background-read-only **15.28**, status-neutral-background **13.77**, status-info-background **13.77**, status-success-background **13.99**, status-warning-background **13.73**, status-danger-background **13.64** |
+| Supporting text, placeholder | `color-text-secondary` | 4.5 | surface-raised **6.00**, surface-page **5.50**, surface-signed-out **6.00**, surface-signed-out-panel **5.70**, surface-sunken **4.96**, surface-selected **5.50**, surface-hover **5.50**, surface-pressed **4.96**, control-card-background-hover **5.50**, schedule-unavailable-background **5.50** |
 | Disabled text (exempt, held to 3:1) | `color-text-disabled` | 3 | surface-raised **3.95**, surface-page **3.62**, surface-sunken **3.26** |
 | Selected label | `color-text-selected` | 4.5 | surface-raised **8.11**, surface-page **7.43**, surface-signed-out-panel **7.70**, surface-selected **7.43** |
 | Error message | `color-text-error` | 4.5 | surface-raised **6.62**, surface-page **6.07**, surface-signed-out **6.62**, surface-signed-out-panel **6.29** |
 | Warning message | `color-text-warning` | 4.5 | surface-raised **7.89**, surface-page **7.23**, surface-signed-out **7.89**, surface-signed-out-panel **7.49** |
 | Link, default | `color-link-default` | 4.5 | surface-raised **6.27**, surface-page **5.74**, surface-signed-out **6.27**, surface-signed-out-panel **5.95** |
-| Link, hover | `color-link-hover` | 4.5 | surface-raised **8.11**, surface-page **7.43**, surface-signed-out **8.11**, surface-signed-out-panel **7.70** |
-| Link, pressed | `color-link-pressed` | 4.5 | surface-raised **10.54**, surface-page **9.67**, surface-signed-out **10.54**, surface-signed-out-panel **10.01** |
+| Link, hover | `color-link-hover` | 4.5 | surface-raised **10.54**, surface-page **9.67**, surface-signed-out **10.54**, surface-signed-out-panel **10.01** |
+| Link, pressed | `color-link-pressed` | 4.5 | surface-raised **13.41**, surface-page **12.29**, surface-signed-out **13.41**, surface-signed-out-panel **12.73** |
 | Link, in a banner | `color-link-default` | 4.5 | status-neutral-background-subtle **5.74**, status-info-background-subtle **5.75**, status-success-background-subtle **5.78**, status-warning-background-subtle **5.74**, status-danger-background-subtle **5.72** |
 | Tooltip text | `color-tooltip-text` | 4.5 | tooltip-background **16.67** |
 | Inverse text | `color-text-inverse` | 4.5 | tooltip-background **16.67**, button-primary-background-default **6.27**, button-danger-background-default **6.62** |
@@ -432,8 +434,9 @@ Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for 
 | Selected segment label | `color-text-selected` | 4.5 | segment-thumb **8.11** |
 | Selected outline | `color-border-selected` | 3 | surface-raised **6.27**, surface-page **5.74**, surface-signed-out **6.27**, surface-signed-out-panel **5.95**, surface-selected **5.75**, segment-track **5.18** |
 | Navigation label | `color-nav-text-default` | 4.5 | surface-page **7.12**, nav-item-hover **6.42** |
-| Current navigation label | `color-nav-text-selected` | 4.5 | nav-item-selected **8.71** |
-| Current navigation bar | `color-nav-marker` | 3 | nav-item-selected **5.18**, surface-page **5.74** |
+| Current navigation label | `color-nav-text-selected` | 4.5 | nav-item-selected **10.87** |
+| Company initials | `color-text-inverse` | 4.5 | nav-company-mark **13.16** |
+| Number and heading in the navigation | `color-text-secondary` | 4.5 | surface-page **5.50**, nav-item-hover **4.96**, nav-item-selected **4.96** |
 | Count | `color-count-text-default` | 4.5 | count-background-default **7.12** |
 | Count that needs action | `color-count-text-attention` | 4.5 | count-background-attention **6.62** |
 | Unread dot | `color-count-unread-dot` | 3 | surface-raised **6.27**, surface-page **5.74**, surface-signed-out **6.27**, surface-signed-out-panel **5.95** |
@@ -660,7 +663,7 @@ Depth has four levels. Each level pairs a surface with a shadow.
 
 | Level | Surface | Shadow | Corner |
 |---|---|---|---|
-| Page | `color-surface-page`, with `color-surface-sunken` for wells. Signed-out pages: `color-surface-signed-out`, with `color-surface-signed-out-panel` for the day panel | None | None |
+| Frame | `color-surface-page`: the navigation and the window's edge, from `breakpoint-grid`. The page is a Raised sheet on it (decision 88). `color-surface-sunken` for wells. Signed-out pages: `color-surface-signed-out`, with `color-surface-signed-out-panel` for the day panel | None | None |
 | Raised | `color-surface-raised` | `shadow-raised` | `radius-card` |
 | Overlay | `color-surface-overlay` | `shadow-overlay`, or `shadow-dialog` for dialogs, panels and sheets | `radius-menu` for menus, select lists and popovers; `radius-banner` for toasts; `radius-tooltip` for tooltips; `radius-dialog` for dialogs and the top of phone sheets; `radius-panel` for side panels |
 | Dragged | The shift itself | `shadow-dragged` | `radius-shift` |
@@ -707,7 +710,7 @@ Control heights, icons, rows and overlays. Schedule sizes are in section 14 and 
 | `size-row-table` | 48 | 36 | 56 | Table row and its header. |
 | `size-row-list` | 56 | 44 | 64 | Smallest list row. |
 | `size-row-menu-item` | 36 | 32 | 48 | Menu and select option. |
-| `size-row-nav-item` | 40 | 36 | 48 | Navigation item. |
+| `size-row-nav-item` | 36 | 36 | 48 | Navigation item. |
 | `size-row-tab` | 40 | 36 | 48 | Tab. |
 | `size-dialog-small` | 400 | 400 | 400 | Width of a confirm dialog, and of the signed-out card for sign-in and the second step. |
 | `size-dialog-default` | 560 | 560 | 560 | Width of a dialog with a form. |
@@ -725,8 +728,6 @@ Control heights, icons, rows and overlays. Schedule sizes are in section 14 and 
 
 | Value | Where |
 |---|---|
-| 0.09 em and 0.2 em | Link underline at rest: its thickness and its distance below the text, in em so both grow with the text. About 1.3 px and 2.8 px at 14 px (link) |
-| 0.15 em | Link underline on hover, thicker than at rest, so hover doesn't borrow a selection line (link) |
 | 96 and 112 | Smallest time box width, 24-hour and 12-hour, in the shift time field. The box grows with its text |
 | 6 px | How far the today pill reaches to the left of the date, in the day header. It is the pill's own side padding, so dates stay in line with days that have no pill |
 | 6 px | Narrowest window in the coverage strip, so a short window still shows a bar and one full hatch period |
@@ -774,6 +775,7 @@ Control heights, icons, rows and overlays. Schedule sizes are in section 14 and 
 | `duration-toggle` | 160 | 0 | Switch thumb and segmented control thumb moving. |
 | `duration-drag-settle` | 200 | 0 | Shift settling into its new cell, or returning. |
 | `duration-reveal` | 200 | 120 | Rows fading in as a group opens. |
+| `duration-progress` | 280 | 0 | A progress bar growing to a new amount after a press. From where it is on screen. With reduced motion it changes at once. |
 | `duration-spinner-turn` | 600 | 1200 | One turn of a spinner, and one pass of the thin progress line. |
 | `duration-skeleton-pulse` | 1200 | 0 | One pulse of a skeleton. 0 means it stays still. |
 | `duration-code-right` | 240 | 240 | How long a right code stays green before the next page. Nothing moves in it, so it stays with reduced motion. |
@@ -849,7 +851,7 @@ Headers and columns that stick must never fully hide the focused shift (WCAG 2.4
 | `border-width-selected` | 2 | Outline of a selected item, inside its edge. |
 | `border-width-error` | 2 | Outline of a field with an error. |
 | `border-width-focus` | 2 | Each line of the focus ring. |
-| `border-width-marker` | 3 | Bar on the current navigation item and under the current tab. |
+| `border-width-marker` | 3 | Bar under the current tab. |
 | `border-offset-focus` | 2 | Space between a control and the dark line. The white line fills it. |
 | `border-offset-focus-inset` | -4 | Used where a ring outside would be cut off, such as an empty schedule cell. The dark line sits inside the edge. |
 | `border-style-confirmed` | solid | Lines of anything confirmed or published. |
@@ -881,11 +883,11 @@ Breakpoints come from what the schedule can show, not from devices. The table gi
 | `breakpoint-week` | 1152 | All seven days fit beside the rail. |
 | `breakpoint-wide` | 1360 | All seven days fit beside the open navigation. |
 
-Arithmetic for `breakpoint-week`: rail 64, page inset 16 twice, name column 200, seven days at 120, scrollbar 16. That is 1,152. For `breakpoint-wide`: navigation 224, page inset 16 twice, 200, 840 and 16 make 1,312. Set at 1,360 so days have a little room.
+Arithmetic for `breakpoint-week`: rail 64, the frame's edge 8, page inset 16 twice, name column 200, seven days at 120. That is 1,144, inside 1,152. A computer that always shows its scrollbar loses 16 more, so there the seventh day is 8 px short at exactly 1,152 and the grid scrolls sideways by that much. For `breakpoint-wide`: navigation 240, edge 8, page inset 16 twice, 200, 840 and 16 make 1,336. Set at 1,360 so days have a little room.
 
 | Token | Comfortable | Touch | Use |
 |---|---|---|---|
-| `size-layout-nav` | 224 | 224 | Side navigation, open. |
+| `size-layout-nav` | 240 | 240 | Side navigation, open. |
 | `size-layout-nav-rail` | 64 | 64 | Side navigation, icons only. |
 | `size-layout-page-header` | 56 | 56 | Bar at the top of a page. |
 | `size-layout-toolbar` | 48 | 60 | Filters and view controls under the page header. |
@@ -895,7 +897,7 @@ Arithmetic for `breakpoint-week`: rail 64, page inset 16 twice, name column 200,
 | `size-layout-text-max` | 640 | 640 | Widest paragraph, about 75 characters of body text. |
 
 - Forms and reports use a 12-column grid with 24 px gutters, 16 below `breakpoint-form`. The schedule has its own columns, in section 14.
-- Below `breakpoint-grid` the week grid is not shown. What managers see there in Release 1 is an open question for the founders (the designer's research recommends the week agenda).
+- Below `breakpoint-grid` the week grid is not shown. Managers, admins and owners get the week as a list there, day by day, in Release 1 (PRD D41). It isn't designed yet.
 - Pages reflow at 320 px wide. The week grid may scroll sideways, because WCAG 1.4.10 allows it for tables. Nothing around it may.
 - Fixed bars add the phone's safe area: `padding-bottom: env(safe-area-inset-bottom)`.
 - A phone sheet is at most 85% of the viewport height (`85dvh`) and scrolls inside.
@@ -968,7 +970,7 @@ Opacity is never used for disabled parts, for text colour or over text, because 
 | Cell inset, 4 twice, day line included | 8 |
 | Total | 118.3, so 120 |
 
-That leaves 100 px inside a shift. In 12-hour time the same shift is "10:30p–6:30a", which is 80.6 px at 12 px, so it uses `type-schedule-time-compact` and also fits. At 1440 wide with the navigation open, a day is 138 px.
+That leaves 100 px inside a shift. In 12-hour time the same shift is "10:30p–6:30a", which is 80.6 px at 12 px, so it uses `type-schedule-time-compact` and also fits. At 1440 wide with the navigation open, a day is 137 px.
 
 Lines are drawn inside the cell with an inset shadow, so they add no height or width. Cells with several shifts grow: each extra shift adds its height plus `space-gap-tight`.
 
@@ -1022,7 +1024,7 @@ Every drag also has a menu route and a tap route (SCH-09). A keyboard route alon
 
 ## 18. Iconography
 
-Material Symbols Rounded, weight 400, grade 0. **Outline by default, filled when selected** or switched on.
+Material Symbols Rounded, Google's Material icons, weight 400, grade 0. One set, never mixed with Outlined or Sharp. **Outline by default, filled when selected** or switched on (decision 89).
 
 | Where | Size | Settings |
 |---|---|---|
@@ -1034,6 +1036,7 @@ Material Symbols Rounded, weight 400, grade 0. **Outline by default, filled when
 **The rule for small icons.** The set is drawn for 20 px and up. At 16 the lines get thin, so use weight 500 and only these icons: `check`, `check_circle`, `warning`, `error`, `info`, `remove`, `change_circle`, `cancel`, `lock`, `sticky_note_2`, `person_search`, `timelapse`, `task_alt`, `verified`, `keyboard_arrow_down`, `chevron_right`, `arrow_upward`, `arrow_downward`, `open_in_new`. Their shapes stay clear at 16, checked by eye at double resolution with weight 400. Check them again on a standard screen with the weight 500 files. Anything else needs 20. Nothing goes below 16.
 
 - An icon has one meaning. Don't reuse one because it looks close.
+- An icon that can be selected needs two different drawings. Some come with one: `apartment`, `bar_chart` and `pending_actions` are solid in both files, so they look selected all the time. Compare the two files before choosing one.
 - An icon that carries meaning alone needs a name for screen readers. One beside its word is hidden from them with `aria-hidden`.
 - The icon takes the colour of its label unless a token says otherwise.
 - In a button, centre icon and label together. The icon side has less space (`space-inset-control-icon-side`).
@@ -1081,15 +1084,21 @@ Material Symbols Rounded, weight 400, grade 0. **Outline by default, filled when
 | `progress_activity` | Working on it. Turns | Button, toast, combobox |
 | `wifi_off` | Offline | Banner, offline strip, error state |
 | `person` | A person with no name to show | Person |
+| `dashboard` | The dashboard. Release 4 | Navigation item |
 | `calendar_month` | The schedule | Navigation item, empty state |
 | `group` | Workers | Navigation item, empty state |
-| `apartment` | Sites | Navigation item |
+| `location_on` | Sites | Navigation item |
 | `badge` | Licences | Navigation item |
 | `inbox` | Inbox | Navigation item |
-| `bar_chart` | Reports. Release 4 | Navigation item |
+| `insert_chart` | Reports. Release 2 | Navigation item |
+| `event_available` | My shifts: the ones the signed-in person works | Navigation item |
+| `tune` | Options: how a page is shown | Icon button in the page header |
+| `assignment` | Requests. Release 2 | Navigation item |
+| `punch_clock` | Attendance. Release 3 | Navigation item |
+| `unfold_more` | Change company. Release 1 | App shell |
 | `settings` | Settings | Navigation item |
-| `left_panel_close` | Close the navigation to a rail | App shell |
-| `left_panel_open` | Open the navigation from a rail | App shell |
+| `left_panel_close` | Close the navigation to a rail | App shell, page header |
+| `left_panel_open` | Open the navigation from a rail | App shell, page header |
 | `account_circle` | Your own account and profile | App shell |
 | `logout` | Sign out | App shell |
 | `lock_person` | Your role can't open this | No permission |
@@ -1097,6 +1106,13 @@ Material Symbols Rounded, weight 400, grade 0. **Outline by default, filled when
 | `computer` | A computer: a desktop or laptop browser | Session row |
 | `mobile` | A phone or tablet: its browser, and later the app | Session row |
 | `devices` | A device that can't be told apart | Session row |
+| `grid_view` | More: the pages that don't fit in the phone's tab bar | Tab bar |
+| `mail` | Email | Invite |
+| `sms` | Text message (SMS) | Invite |
+| `send` | Send an invite | Button, bulk bar |
+| `filter_list` | Narrow a list | Button above a list |
+| `archive` | Archive | Menu |
+| `person_off` | Deactivate a person | Menu |
 <!-- /icons -->
 
 ## 19. Numbers and time
@@ -1120,7 +1136,7 @@ Time format, date format, first day of the week and number format follow the use
 | Count | 3, 1,204, 99+ in a small count | three |
 | Nothing | 0 where zero is a fact. Not set where nobody entered a value | A dash for both |
 
-- **Time zone label.** The schedule shows it once, in the page header. Outside the schedule it follows the time. If the viewer's device is in another zone, add a second line: "Your time: 23:00–07:00".
+- **Time zone label.** The schedule always shows it in the page header, beside the dates, and in the calendar under them (PRD NFR-TIME-01). Outside the schedule it follows the time. If the viewer's device is in another zone, add a second line: "Your time: 23:00–07:00".
 - **Clocks change.** The length is the real one, 7 or 9 hours, with a note: "Clocks go back, so this is 9 h".
 - Numbers in tables line up on the right. Text lines up on the left.
 - **No-break spaces.** A number and its unit, and a day and its date, are joined by a no-break space (U+00A0): 8 h, 7 h 30 min, 10 May, Mon 14 Dec. The time and number formatters add it, so a line never ends on a bare number.
@@ -1131,7 +1147,7 @@ Fifteen terms can be renamed, up to 30 characters each, with a singular, a plura
 
 | Rule | How |
 |---|---|
-| Show a label as the company typed it | Never change its capitals, except that the renderer's sentence form raises a lower-case first letter (R0-23). Write strings so they read well either way |
+| Write a label as part of the sentence | "Add site", not "Add Site". Inside a sentence a label takes its lower-case form, and at the start of one, or standing alone, its sentence form, which raises only the first letter (R0-23). Words all in capitals, such as WBS, are never lowered. Agreed by both founders, December 2026; the pictures and prototypes drawn before then keep the capital |
 | No "a" or "an" before a label | "Add [shift]", not "Add a [shift]" |
 | Plural for any number but 1 | "1 Officer", "3 Officers", "0 Officers" |
 | Test every component with | A 3-letter name, **Spa**, and a 30-letter one, **Senior residential care worker** (167 px wide at 12 px medium) |
@@ -1214,7 +1230,7 @@ In code, add a lint rule that fails on a raw colour, a raw pixel value for anyth
 
 ## 26. Decisions
 
-Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft 3:1 borders on fields and secondary buttons, Material Symbols Rounded, OKLCH, cobalt at 0.5 0.2 262, cool slate, three tiers, the soft look with day lines, the meaning of shift fill, dot and icon, a fixed position palette, and the libraries. Decided by the designer on 19 December 2026, after a study of Vercel's Geist system: the crisp look, hairline button outlines, near-neutral slate, near-black main text, keeping 40 px controls and the four type groups, and the disabled secondary button (decision 54). These are the choices made while writing this version, with the reason for each. Decisions 34 to 39 come from the design-system audit of 18 December 2026, and the designer agreed each of them that day. Decisions 40 to 46 come from the sign-in pass of 18 December 2026 for PRD D34 (in the sign-in flow spec, which follows in its own pull request), and the designer agreed them on 18 December 2026. Decisions 47 to 55 come from the Geist study of 19 December 2026, 56 to 59 from the sign-in pages of 20 December 2026, and 60 to 67 from the same pages on 21 December 2026.
+Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft 3:1 borders on fields and secondary buttons, Material Symbols Rounded, OKLCH, cobalt at 0.5 0.2 262, cool slate, three tiers, the soft look with day lines, the meaning of shift fill, dot and icon, a fixed position palette, and the libraries. Decided by the designer on 19 December 2026, after a study of Vercel's Geist system: the crisp look, hairline button outlines, near-neutral slate, near-black main text, keeping 40 px controls and the four type groups, and the disabled secondary button (decision 54). These are the choices made while writing this version, with the reason for each. Decisions 34 to 39 come from the design-system audit of 18 December 2026, and the designer agreed each of them that day. Decisions 40 to 46 come from the sign-in pass of 18 December 2026 for PRD D34 (in [the sign-in flow spec](flows/r0-sign-in.md)), and the designer agreed them on 18 December 2026. Decisions 47 to 55 come from the Geist study of 19 December 2026, 56 to 59 from the sign-in pages of 20 December 2026, and 60 to 67 from the same pages on 21 December 2026.
 
 | # | Choice | Reason |
 |---|---|---|
@@ -1279,16 +1295,36 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft 3:1 b
 | 59 | An action inside a sentence is an inline button | Asked for by the designer on 20 December 2026, to make the code cards lighter: their "Didn't get it?" group (a heading, two lines of help and a full-width secondary button) became one quiet line, "Didn't get it? Check your spam folder. Send a new code". "Send a new code" does something, so it stays a `<button>`, drawn as a link in a sentence (Button, Inline). After 5 wrong tries the card's main button becomes "Send a new code", so there is still one primary way on. Rejected: a link (it would go nowhere) and a quiet button on its own line (one more row for a rare action) |
 | 60 | The code field answers, and signed-out cards move | Chosen by the designer on 21 December 2026, from a push review of the sign-in prototype that scored the screens 4 of 10 for depth and found that nothing on them responded. Five moves and one direction were kept. **One title height.** From `breakpoint-grid` the title sits at the same height on every signed-out card and through every error. The centred card moved it between 151 and 346 from the top, and an error on SI-1 lifted the field being fixed by 19. **One column.** Fields, code boxes, button and text share a 352 column (`size-dialog-small` less `space-gap-section` twice), where 320 split the code field's help over two lines and left the boxes 32 short of the button. The boxes fill the column, square up to 52 and never lower than `size-control-default`. **The code field answers.** A right code turns green for `duration-code-right`. After a wrong one the boxes stay red although the code is selected, because the blue of a selection inside a red outline reads as two messages. As first kept, the six boxes also joined into one block with a progress line while the code was checked, parted and shook after a wrong one, and each digit landed on its own: decision 63 took all of that out. **Cards move the way the person is going.** Forwards arrives from the end side, back from the start side, over `duration-card-change`; the title, the button and an email field that both cards share slide to their new place, and the rest fades in. **The reset email's card follows decision 59**: one line and one quiet line. One exception to section 7's rule that keyboard actions don't animate: a card change started with Enter. That rule protects things done hundreds of times a day. Cost: a right code opens the next page `duration-code-right` after the answer could have. Offered and not kept: drawing the email's subject line over the field, and dragging the now line through the day. Changed by decision 61, the same day: the form is centred again, so the title is no longer at one height on every card. What decision 60 was protecting stays: once a card is open, an error never moves the title or the field being fixed. Since decision 62 a forgotten password takes a code too, so the reset email's card named here is a code card |
 | 61 | Signed-out pages are calmer: the form in the middle, one line in the corner, white with a blue panel | Asked for by the designer on 21 December 2026, "so that whole place is not cramped with a lot of action". **Nothing on top of a phone.** The band went, with the product's mark, the date and time and the strip of the day, and with it the `compact` variant. **The form in the middle**, across and down, on a phone and on a computer. Its place is worked out when the card opens and when the height that can be seen changes, such as when the keyboard comes up, and then held, so an error opens downwards and never lifts the field being fixed. With a keyboard up the form moves to the middle of what is left, or to the top when it doesn't fit. Fields, button and text are exactly in the middle of the column; a display title may run 48 past their end side. **One other way in, in the top end corner:** "Don’t have an account? Create an account" on SI-1 and SI-3, "Owner or admin? Sign in with a password" on SI-2, and "Already have an account? Sign in" on SU-1. SI-2 and SI-3 were asked for; SI-1 and SU-1 follow, so the same line is always in the same place. It comes before the form in the reading order, as it does on the screen. **"Forgot your password?" sits right under the password field,** and "Prefer a code?" stays under the button. Cost: Tab from the password now passes the show-password button and this link before it reaches Sign in; Enter in the field still signs in. **White behind the form, the lightest blue behind the day panel** (`color-surface-signed-out`, `color-surface-signed-out-panel`), chosen after seeing the two the other way round. Cost: with the band gone, nothing on a phone's signed-out page names the product until it has a mark. **A paler panel with a soft edge.** Later the same day the designer asked for the blue behind the calendar at "70% or less", and for the panel's edge to be as soft as the fields'. The blue is cobalt 50 at 60% on white, drawn solid as `color-primary-25` so contrast can be measured: below that it stops reading as blue beside the white. The edge is slate at 8% (`color-border-signed-out-panel`). The drawing keeps its full strength. Tried and put back: fading the drawing, a misreading of the ask. **No underline on the corner's link** at rest, also the designer's ask. It is set a weight heavier than its lead-in, so colour isn't the only thing that marks it, and the underline comes back on hover and focus. **Messages in a banner take two lines, not three,** also the designer's ask, so the words got shorter: "That email and password don't match. Check both.", with "Forgot your password?" right under the field for the other way on. Offered and not kept: the day as three thin lines along the foot of the band. Changed by decision 62, the same day: there is one way to sign in, so the "Owner or admin?" and "Prefer a code?" lines are gone. The corner now holds signing up on SI-1, and signing in on SU-1 and SU-2 |
-| 62 | One way to sign in: a password, then a code on a new device | Asked for by the designer on 21 December 2026, and waiting for the second founder because it changes PRD D34. Everyone signs in with an email address and a password. On a device the product doesn't know, a 6-digit code from an email follows, and the device is then remembered for that person for 30 days. Signing up and a forgotten password end in the same code card, so no email holds a link that signs anyone in. There is no "prefer a code" or "prefer a password" to choose between. Fourteen signed-out pages became eight. Title: "Sign in". The button names on the code card say what the code does: "Sign in", "Finish signing up", "Continue". On signing up the line says "We've sent an email", not "a code", because an address that already has an account gets a different email (decision 43). Offered and not kept: a code every time, and a different rule for owners and admins. Cost: workers now need a password, which PRD D34 had spared them, and owners are asked for a code less often than it says |
+| 62 | One way to sign in: a password, then a code on a new device | Asked for by the designer on 21 December 2026. Agreed by both founders, December 2026: it changed PRD D34. Everyone signs in with an email address and a password. On a device the product doesn't know, a 6-digit code from an email follows, and the device is then remembered for that person for 30 days. Signing up and a forgotten password end in the same code card, so no email holds a link that signs anyone in. There is no "prefer a code" or "prefer a password" to choose between. Fourteen signed-out pages became eight. Title: "Sign in". The button names on the code card say what the code does: "Sign in", "Finish signing up", "Continue". On signing up the line says "We've sent an email", not "a code", because an address that already has an account gets a different email (decision 43). Offered and not kept: a code every time, and a different rule for owners and admins. Cost: workers now need a password, which PRD D34 had spared them, and owners are asked for a code less often than it says |
 | 63 | The code field holds still | Asked for by the designer on 21 December 2026: the field jumped as a code went in, and the six boxes and the one field overlapped as one became the other. Filmed frame by frame, they were right: the outlines of the six boxes showed through the joined block, the digits slid across them, a right code turned green with broken lines, and a wrong one sent the digits back through the boxes while the row shook. So nothing in the field moves any more. A digit is in its box the moment it's typed, pasted or filled, and the outline that marks the next box moves with it at once. **Checking** makes the six boxes read-only where they stand, and the button shows its spinner, whether the sixth digit or the button started it: one look for one thing, and the same wait as every other card. **Right** turns all six green for `duration-code-right`. **Wrong** turns all six red, with the message. Colour changes over `duration-hover`, and a wrong code's at once. The line under the boxes always keeps at least the help line's room, and three messages are shorter, so the button under it never moves either. An error is cleared when the code is checked again, so no answer lands on top of it, and pressing a button leaves the focus in the field, so a phone's keyboard stays up and the card stays where it is. This takes out the joined block, its progress line and tick, the shake, and the four tokens that timed them. It replaces "Boxes join" and "each digit lands", both kept in decision 60. Cost: while the sixth digit's check runs, the wait shows on a button nobody pressed, 40 under the boxes. The same review found that a pointer over a text field or a check box hid its focus or error outline: hover now applies only at rest |
-| 64 | Why a code wasn't sent goes under "Send a new code" | Agreed by the designer on 21 December 2026, from the independent motion review of decision 63. The danger Banner for it opened above the boxes and pushed them and the button down about 90, so a second click in the same place landed on "Sign in". Now the line under the button that was pressed says it, in the look of a field's error, whether the request failed or codes were asked for too often. Every other message about the whole card stays a Banner under the title. Cost: the message is smaller than a Banner, but it is beside the thing the person just pressed |
+| 64 | Why a code wasn't sent goes under "Send a new code" | Agreed by the designer on 21 December 2026, from the independent motion review of decision 63. The danger Banner for it opened above the boxes and pushed them and the button down about 90, so a second click in the same place landed on "Sign in". Now the line under the button that was pressed says it, in the look of a field's error, whether the request failed or codes were asked for too often. Every other message about the whole card stays a Banner under the title. Cost: the message is smaller than a Banner, but it is beside the thing the person just pressed. **Replaced by decision 87** |
 | 65 | The day passes, nothing jumps, and the password rule fills as you type | Kept by the designer on 21 December 2026, from eight moves offered as switches in a second push of the sign-in prototype. **The day passes.** On the first page of a visit the now line runs down from the top of the day to the time, once, over `duration-day-now`, after waiting as long. The hours behind it stay under a wash of the panel's own colour, with the shifts' times at full strength above it (decision 36). The two night shifts are drawn whole, so each carries its times in both pieces and is cut square at midnight (since decision 68, any shift that runs past either end of the day shown). "Your account is ready" shows a day with nothing in it, because no employer has added the person yet. **Nothing jumps.** A message that opens on a card slides the rows under it down over `duration-reveal` and is uncovered as they go. Typing an error away leaves its room until the card changes. Typing never brings a message or changes one, so no key press moves anything or scolds, and Caps Lock has a place that takes no line of its own. The offline strip doesn't move the form either. A press on a button or link keeps the focus in the field until it's let go: before, leaving a field with a bad address opened its error halfway through the press and pushed the button out from under the pointer. A message of two sentences breaks between them. **The password rule.** Beside "At least 12 characters" a ring fills by a twelfth with each character and becomes a green tick at 12. It shows the one rule there is and isn't a strength meter. The eye in "Show password" blinks open for a pointer. Offered and not kept: the address travelling from the field into the next card's line, a Copy button on "Your account is ready", and times in the device's own format. Two independent reviews the same day found what was still jumping, overlapping or missing, and those faults were fixed without changing a choice. Tried and dropped: wiping a password from dots to letters, which only flashed the field empty |
 | 66 | On a computer a card opens with the cursor in its first empty field | Kept by the designer on 21 December 2026, from the same eight. Before, the title took the focus on every card but the code cards, so signing in on a computer started with a click. When every field is filled in, the first one takes it. A phone (no hover, or below `breakpoint-grid`) still starts at the title, because a field with focus opens the keyboard over the page. So nothing is lost to a screen reader that lands in a field, the `<form>` is named by the card's title and described by its line |
 | 67 | Hints and messages are 14 on a phone's signed-out cards | Kept by the designer on 21 December 2026, from the same eight. It changes decision 18 for these cards only: 11 px is hard to read at arm's length, and these lines say how to make a password or why a code didn't work. From `breakpoint-grid` they stayed at 11 until decision 69. Cost: with a keyboard up on a 640-high phone 360 wide, the main button drops just under it on the new-device code (343) and the new password (354), where both had been in view. The code checks itself, and the keyboard's Go key submits every card (decision 44). At 320 wide, SI-1 with two errors showing puts its password field at 350, 10 past the line decision 44 sets; no field passes it at rest. Since decision 71 every form does the same |
 | 68 | The panel's day starts 8 to 11 hours ago, not at midnight | Chosen by the designer on 21 December 2026, after seeing both at 23:30. From midnight to midnight, a late evening put nearly the whole day behind the now line, on a page that says "See where you’re needed next." The 24 hours now start on the last 3-hour label at least 8 hours ago, so the line sits a third to under a half of the way down at any time, and at least two shifts are always still to start. The label at midnight is the date that starts there, "Tue 22", so nobody reads tomorrow's hours as today's. A shift that runs past either end is cut square there, and one with less than 2 hours showing isn't drawn, because its times wouldn't fit. While the page stays open the line walks on down. The hours move up under it only when the page comes back into view, or once the line is two thirds of the way down, so nothing big moves beside someone typing. It changes decision 57's fixed day |
 | 69 | Hints and messages on the signed-out cards are 13 on a computer | Chosen by the designer on 21 December 2026, after an independent review put 11 px help and errors below what people meet elsewhere. With decision 67 they are now one style at every width, `type-body-sm-regular`: 13, and 14 on a phone. That covers a field's help and messages, the Caps Lock warning, the reason under a button and a status line under one. Cost: on a computer the help lines on SU-1 and the code cards, and three of the longer errors, take two lines where they took one. None takes three. Other forms followed with decision 71 |
-| 70 | "Your account is ready" ends on "Check again" | Chosen by the designer on 21 December 2026. It waits for both founders, because it depends on what happens once an employer adds someone, which the PRD doesn't say. The page's only button used to be "Sign out", which is no next step for someone waiting. Now the main button is "Check again", and the text says when to press it. When nothing has changed, the line under it says "Not yet. Checked at 14:02.", so the press is answered and a later one can be told from an earlier one. When the check doesn't go through, the same line says so (decision 64). Signing out is the quiet line under it, "Wrong account? Sign out", drawn as "Send a new code" is on the code cards, and not in the corner, which is for the other way in (decision 61) |
+| 70 | "Your account is ready" ends on "Check again" | Chosen by the designer on 21 December 2026. Agreed by both founders, December 2026, for Release 0 only: there, adding a confirmed address puts the person in the company at once (R0-12 AC7). The page's only button used to be "Sign out", which is no next step for someone waiting. Now the main button is "Check again", and the text says when to press it. When nothing has changed, the line under it says "Not yet. Checked at 14:02.", so the press is answered and a later one can be told from an earlier one. When the check doesn't go through, the same line says so (decision 64). Signing out is the quiet line under it, "Wrong account? Sign out", drawn as "Send a new code" is on the code cards, and not in the corner, which is for the other way in (decision 61) |
 | 71 | Hints and messages are 13 in every form, and 14 on a phone | Chosen by the designer on 21 December 2026, so every form matches the signed-out cards (decisions 67 and 69). It covers a field's help and messages, a text area's count, the description under a checkbox, radio or switch, an error in a popover, and the reason or status under a button. All of them are `type-body-sm-regular`. The other captions stay at 11: badges, support lines in lists and menus, table headers, headings of groups and coverage words. Cost: a long line of help can take one line more in a narrow form |
+| 72 | Every line of the schedule grid is one soft grey | Chosen by the designer on 21 December 2026: the same stroke as the soft field outline they picked that day, slate 150. The lines under the days and beside the names were slate 200, and the lines between cells slate 100, so the first two are softer now and the last a touch firmer. They decorate, and nothing depends on seeing them. Nothing marks the headers off by weight any more: they stick, and the names column gains its shadow when the grid is scrolled sideways. The dashed outline of a draft is not part of this decision. It carries meaning, so it stays at slate 500 (3.95) here, and the user's softer choice for it, slate 400 at 2.57, waits for both founders with the field outlines |
+| 73 | A [shift]'s spoken name starts with the words on it | Found while drawing the schedule grid on 21 December 2026. The name used to say the position first and spell the time out, "Door supervisor, 22:00 to 06:00 next day", while the chip shows "22:00–06:00 +1 Door supervisor". WCAG 2.5.3 (Label in Name, level A) asks that a name holds the visible words, unbroken, so that people who work by voice can say what they see. Now the name is the chip's own content, and what the chip leaves out follows it. Cells with several [shifts], and month cells, take their name the same way (components.md sections 16 and 19) |
+| 74 | In the month, a day shows first what needs someone, and names only in its full list | Chosen by the designer on 21 December 2026. Places nobody holds come first, with their number, then [shifts] with a problem, then the rest by start time. A site can have ten [shifts] a day and a cell shows three, so they are the three to act on. A line of 120 px can't hold a [position] and a name, so the name shows when the day is opened |
+| 75 | An empty cell says when that person is already working | Chosen by the designer on 21 December 2026. Agreed by both founders, December 2026, as an exception to PRD 3 (PRD D40). The cell shows the times and "Another [site]", never its name, or the other [position] when the grid is filtered or grouped. The hours elsewhere follow the hours here: "24 h + 8 h elsewhere". Without it a person looks free until the save is refused |
+| 76 | Hours show alone until contracts exist | Chosen by the designer on 21 December 2026: "37 h 30 min", not "of 40 h". Contracts arrive in Release 4, and a target invites managers to fill people up to it. Agreed by both founders, December 2026 (PRD D38), and SCH-14 now says so |
+| 77 | The staff menu grows with the releases | Chosen by the designer on 21 December 2026, while mapping every page of the employer side. Requests joins in Release 2 and holds only what [workers] ask for: licence renewals stay in Licences, and timesheets in Attendance. Reports joins in Release 2, not Release 4, because the [shift] change log and the rule breach report arrive then. After signing in, [Schedule] opens until Release 4, then the Dashboard. The order of the menu, and the Dashboard and Attendance items, are proposals until their screens are designed |
+| 78 | [Workers] get five tabs from Release 2 | Chosen by the designer on 21 December 2026: [Schedule], [Open shifts], Requests, Inbox and Profile, in that order. Release 1 keeps three: [Schedule], Inbox and Profile. [Open shifts] and requests need an answer in time, so they get a tab. [Availability], licences, hours and the calendar are set now and then, so they sit in Profile. Cost: five is the most the bar holds, and at 320 px each tab is 64 wide, so "[Open shifts]" needs the label's short form (R0-23) |
+| 79 | The clock sits at the top of [Schedule], with no tab of its own | Chosen by the designer on 21 December 2026. From the earliest [clock-in] (ATT-02) until [clock-out], the next [shift] is at the top of [Schedule] with one button. [Schedule] is the page that opens first, so nobody has to look for it, and a tab would have nothing to show the rest of the week |
+| 80 | Employers create accounts; everyone else joins from an invite | Chosen by the designer on 23 December 2026, before any code. The corner on sign-in asks "Are you an employer?", the create page says who it is for, and both point people who work for an employer to their invite. The invite has its own pages from Release 1. There is still one kind of login: owner and worker are roles in a company, never a kind of account. Agreed by both founders, December 2026 (PRD D36) |
+| 81 | No line down one side of a box | Chosen by the designer on 23 December 2026. The current navigation item lost its three px bar: its fill, its filled icon and its semibold label still mark it, so the colour is never the only sign. The colour token for that bar is removed. No component draws a line on one side of a box to mark or decorate it; the bar under the current tab stays, because it sits on the row's own line. |
+| 82 | A progress bar gets its own time | Chosen by the designer on 23 December 2026, after an independent motion review of the setup checklist. `duration-progress` is 280 ms: the bar grows from where it is on screen, and with reduced motion it changes at once. |
+| 83 | No link is underlined | Chosen by the designer on 23 December 2026, after asking for it on one link, then another. At rest a link is blue; under the pointer it darkens two steps to `color-link-hover`; in focus it has the ring. In a sentence it is medium weight, so colour isn't its only mark (WCAG 1.4.1). A record's name turns blue under the pointer. Every link and inline button follows it. Emails keep the underline, because they are read in other people's apps, where our colours and weights may not survive. Cost: weight is a quieter second mark than a line, so never put a link in a paragraph that is already medium |
+| 84 | Help is a tip by the label, never a line under the field | Chosen by the designer on 23 December 2026: lines of help pushed a form's fields to uneven distances. An `info` icon sits by the label and opens a tooltip on hover, focus or tap, and nothing moves. The control still names the words as its description, so a screen reader reads them without finding the icon. Errors, warnings and notes stay under the field. A new password's rule is in the tip too, by the designer's choice: the icon becomes the ring that fills as they type (decision 65). Cost: someone who never opens the tip can meet the rule first as an error, so the error always says the whole rule. This changes decision 56 and 65's help lines |
+| 85 | Under a full-width main button, a second choice is centred and information starts at the edge | Chosen by the designer on 23 December 2026. A second choice that starts at the edge looked awkward under a centred label. Quiet lines, status lines, reasons and errors were centred too at first, and the designer put them back the same day: they are read, not pressed, so they share the form's start edge. The second choice is text, not an outlined button, so the main button stays the clear one. There is one action there: another goes by the thing it changes, or in the top corner. What sits above the button, such as "Forgot your password?", stays with its field at the start edge |
+| 86 | A choice card turns the palest blue under the pointer | Chosen by the designer on 23 December 2026, in place of grey. `color-control-card-background-hover` is Cobalt 50. The outline stays as it is, and a chosen card still has its own outline and dot, so the fill never says "chosen" |
+| 87 | Every alert is one box in one place | Chosen by the designer on 23 December 2026, after seeing two kinds of alert in one flow: loose red text under a button, and a box under the title. The box, Banner, is the one that stays. On a card both its lines are semibold in the status colour, so one with a wait looks like one without. It sits under the card's title and line for anything about the whole card, including a code that wasn't sent, codes asked for too often, and a check that failed on "Your account is ready". It replaces decision 64, and `.ws-reason--error` is gone. A field's own error stays under its field, because it says which field to fix, and a status line such as "New code sent at 09:14" stays quiet under its button, because nothing went wrong. Cost: the box pushes the form down, which is why decision 64 moved it. So for half a second after a code isn't sent, the main button ignores a press, and a second click meant for "Send a new code" can't sign anyone in |
+| 88 | The menu sits on an off-white frame, and the page is a white sheet on it | Chosen by the designer on 23 December 2026 from five menus drawn round the real schedule: the grouped one, on the background of another. The navigation and the window's edge are `color-surface-page`. The page is `color-surface-raised`, `radius-card`, `space-gap-close` in from the top, end and bottom, edged by `shadow-raised` and nothing else, and it scrolls by itself. Items are 36 high, in up to two named groups. The current one has a soft grey fill, darker text and a filled icon. It keeps its weight, so nothing shifts, and blue stays for buttons and [shifts]. A number is grey, and red means one thing: someone isn't where they should be right now. The menu's button is first in the page header, so no icon moves when the menu folds. This replaces the blue fill in decisions 38 and 81, and the 40 high item in decision 52. Not chosen: a list with the person's own [sites] under it, a strip of areas with a panel beside it, a menu that says in words what is waiting, and a small calendar over the items. The order, and the group names "Planning" and "Records": agreed by both founders, December 2026 |
+| 89 | Icons are outlined, and filled only when selected | Confirmed by the designer on 23 December 2026, after seeing solid and outlined icons side by side in one menu. The rule was already here, but three icons couldn't follow it, because their two drawings are the same solid shape. [Sites] is now `location_on` in place of `apartment`, Reports `insert_chart` in place of `bar_chart`, and Requests, which had none, gets `assignment`. My [shifts] gets `event_available`. All come from Material Symbols Rounded |
+| 90 | The [schedule]'s header is one row, with its options behind one icon | Chosen by the designer on 23 December 2026 from five drawn headers, after finding two rows crowded. The row holds the menu's fold button, the [site], previous and next, the dates, then the options button (icon `tune`, tooltip "Options") and Publish. The dates open a small calendar where a week is one press. The options hold View, Rows, [Positions] and Copy last week, with ticks for what is on. Today shows only when today isn't on screen. A filter that is on also stands in the row, with a cross, because a filter nobody notices looks like missing [shifts]. The menu here may hold settings, and more than 8 items when a [site] has many [positions]: it scrolls. Cost: the view, the rows and the [positions] take two presses, and an icon alone is slower to find than a word. The time zone was drawn in the calendar and the dates' tooltip only. **Changed by the founders, December 2026:** it always shows in the row, beside the dates, as PRD NFR-TIME-01 asks (question 10 of the [schedule] spec) |
+| 91 | Charts on the web are drawn with Recharts | Chosen by the designer on 23 December 2026: "lets use recharts for all our charts". They take the chart tokens and rules of this file, with no animation. Recharts draws in a web page only, so the phone apps (React Native, PRD D13) need their own answer when Release 5 brings charts to them |
 
 ## 27. Later list
 

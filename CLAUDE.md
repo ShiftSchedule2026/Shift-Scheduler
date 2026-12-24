@@ -32,7 +32,7 @@ TypeScript everywhere. pnpm workspaces + Turborepo.
 | API and jobs | NestJS on Node — `apps/api`; jobs with pg-boss |
 | Contracts | Zod schemas and types — `packages/contracts` |
 | Database | PostgreSQL (Neon, EU), Drizzle ORM, row-level security — `packages/db` |
-| Sign-in | Better Auth (password or email code; emailed second step for owners and admins; no authenticator app; no SMS codes; SSO later) |
+| Sign-in | Better Auth (password, then an emailed code on a new device, for everyone; no authenticator app; no SMS codes; SSO later) |
 | Vendors | `packages/vendors`: Resend (email), Brevo (SMS), Expo push, Cloudflare R2 (files), maps, Stripe |
 | Analytics, flags, errors | PostHog (EU) |
 | Hosting | Railway (EU), API and web app in Docker |
@@ -52,7 +52,8 @@ Do not add a new dependency, vendor or framework without a ticket that says so.
    a policy fails review.
 3. **Contracts first.** If another lane depends on an endpoint, type or table, merge
    the contract (schema and types only) as its own small pull request before the
-   implementation. Never change a merged contract without both founders approving.
+   implementation. A change to a merged contract is also its own
+   small pull request, and updates every ticket it affects.
 4. **Stay inside the ticket.** Build only what the ticket's acceptance criteria ask.
    Anything else you notice: write it down as a proposed ticket in the pull request
    description, do not build it.
@@ -108,7 +109,8 @@ Do not add a new dependency, vendor or framework without a ticket that says so.
    tested, anything proposed as a new ticket. A decision made along the way also updates the
    document it changes and every ticket it affects, in the same pull request: the other
    founder's agent reads those, not old pull requests.
-6. The other founder reviews. Merge only when CI is green.
+6. Merge only when CI is green and a founder says to. The other founder's review or approval
+   is not needed (PRD D45).
 
 ## Sessions and the working copy
 
@@ -137,7 +139,6 @@ sessions from stepping on each other.
 - New tables have `company_id` and a row-level security policy
 - No vendor called outside `packages/vendors`
 - No new user-facing string outside resource files
-- Reviewed and approved by the other founder
 
 ## Ticket format
 

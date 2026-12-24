@@ -8,7 +8,7 @@ Nothing merges, ships or launches on a promise: each gate below is a list of che
 
 | Gate | Must pass |
 | --- | --- |
-| Every pull request | Type check, lint, unit and integration tests, the suites in the next sections, migrations applied to an empty database and to a staging copy, a named test for each of the ticket's acceptance criteria, web smoke tests on the built app in CI, and the other founder's review |
+| Every pull request | Type check, lint, unit and integration tests, the suites in the next sections, migrations applied to an empty database and to a staging copy, a named test for each of the ticket's acceptance criteria, and web smoke tests on the built app in CI |
 | End of each release | Full end-to-end suite on staging, the release's QA checklist passed, an exploratory session per epic, that release's performance targets met, no open Severity 1 or 2 bugs, and the release's exit gate from the scope doc |
 | Before pilots (Release 2) | A restore drill from a real backup, and every suite green on staging |
 | Before launch (Release 6) | Independent WCAG 2.2 AA audit, penetration test, load test at launch capacity, rollback drill, and both app stores' approval |

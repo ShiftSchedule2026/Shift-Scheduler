@@ -21,4 +21,12 @@ export {
   queueOptions,
   workerQueue,
 } from './job-queue.js';
+export {
+  type Delivery,
+  type LoggedMessage,
+  clearOldAddresses,
+  countRecentSms,
+  logMessage,
+  recordDelivery,
+} from './message-log-queries.js';
 export { company, companyCounter, membership, messageLog } from './schema.js';

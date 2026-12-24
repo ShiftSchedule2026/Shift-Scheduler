@@ -10,6 +10,15 @@ const databaseClient = String.raw`^(pg(-boss)?($|\u002F)|drizzle-orm\u002F(?!pg-
 const useWithCompany =
   'Only packages/db connects to the database. Use withCompany or withPerson from @app/db.';
 
+// Every vendor's own package (R0-21), so that limits, the send log and the fakes cannot be skipped.
+const vendorSdk = String.raw`^(resend|posthog-[a-z-]+|sib-api-v3-(sdk|typescript)|twilio|plivo|stripe|svix|standardwebhooks|expo-server-sdk|mapbox-gl|@(getbrevo|posthog|stripe|aws-sdk|googlemaps|mapbox|vis\.gl)\u002F.+)($|\u002F)`;
+const useWrapper =
+  'Only packages/vendors imports a vendor. Use its wrappers, such as sendEmail from @app/vendors/messages.';
+const vendorImport = {
+  selector: `ImportExpression[source.value=/${vendorSdk}/]`,
+  message: useWrapper,
+};
+
 // Refused everywhere: the machine's time zone (R0-24) and a dynamic import of the database client.
 const restrictedSyntax = [
   {
@@ -42,7 +51,10 @@ const restrictedSyntax = [
     selector: `ImportExpression[source.value=/${databaseClient}/]`,
     message: useWithCompany,
   },
+  vendorImport,
 ];
+const database = { regex: databaseClient, message: useWithCompany };
+const vendor = { regex: vendorSdk, message: useWrapper };
 
 // Components take every colour, size and font from a design token (R0-17).
 const rawStyle = String.raw`#([0-9a-fA-F]{3,4}){1,2}(?![\w-])|\d(px|rem|em)\b|\b(rgba?|hsla?|oklch|oklab)\u0028`;
@@ -155,15 +167,21 @@ export default defineConfig(
     },
   },
   {
-    // Every query runs through withCompany or withPerson, which set the company (R0-07).
-    ignores: ['packages/db/**'],
+    files: ['packages/vendors/**'],
     rules: {
-      'no-restricted-imports': [
-        'error',
-        { patterns: [{ regex: databaseClient, message: useWithCompany }] },
-      ],
+      'no-restricted-syntax': ['error', ...restrictedSyntax.filter((it) => it !== vendorImport)],
     },
   },
+  // Every query runs through withCompany or withPerson, which set the company (R0-07), and every
+  // vendor through its wrapper (R0-21).
+  ...[
+    { ignores: ['packages/db/**', 'packages/vendors/**'], patterns: [database, vendor] },
+    { files: ['packages/db/**'], patterns: [vendor] },
+    { files: ['packages/vendors/**'], patterns: [database] },
+  ].map(({ patterns, ...where }) => ({
+    ...where,
+    rules: { 'no-restricted-imports': ['error', { patterns }] },
+  })),
   {
     files: ['packages/ui/src/**/*.tsx', 'apps/web/**/*.tsx'],
     rules: { 'no-restricted-syntax': ['error', ...restrictedSyntax, ...rawStyles] },
