@@ -88,8 +88,8 @@ organisation, with a verified email address. Never put an address or a phone num
 
    Steps 5 and 6 were done on 23 December 2026, for the organisation's two members. **Test delivery**, in the alert,
    emails everyone it notifies, at the address of their PostHog account. It was used for our alerts that day: the email
-   reached the Lane A founder, and the other member still has to confirm. It was not used for errors. The free plan
-   allows 5 such alerts.
+   reached the Lane A founder, and the other member still has to confirm. It was not used for errors, but
+   the live check's emails reached the Lane A founder for both. The free plan allows 5 such alerts.
 
    A workflow could email each alert at once, with its text. It was not used, because the addresses have to be typed
    into it.
@@ -123,6 +123,6 @@ for i in $(seq 20); do curl -s -o /dev/null -X POST https://<staging-api>/v1/tes
 | Check | Date | Result |
 | --- | --- | --- |
 | AC1 in PostHog within 2 minutes, with its id, version and company | 23 December 2026 | Partly. The issue was open and in Slack within 40 seconds. Its id, version and company were right, but could not be read yet after 2 minutes. They could after 3 |
-| AC1 both founders alerted, by phone and by email | 23 December 2026 | Partly. It reached the Slack channel. Waiting: both phones, both emails, and the Lane B founder joining Slack |
-| AC6 `error-rate` reaches both founders, labelled `[staging]` | 23 December 2026 | Partly. Each of the two instances sent one to the Slack channel, with the label, the threshold and both links. Waiting: as above |
+| AC1 both founders alerted, by phone and by email | 23 December 2026 | Partly. It reached the Slack channel, and the Lane A founder by email. Waiting: both phones, the Lane B founder's email, and the Lane B founder joining Slack |
+| AC6 `error-rate` reaches both founders, labelled `[staging]` | 23 December 2026 | Partly. Each of the two instances sent one to the Slack channel, with the label, the threshold and both links. The Lane A founder had the email. Waiting: as above |
 | AC7 the lines show in Railway's log view | 23 December 2026 | Passed for the API. The worker is off |
