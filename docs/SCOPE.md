@@ -232,7 +232,7 @@ Setup work outside the tickets. This list is the one place it lives; other docum
 | [ ] | Buy the product domain and set up its DNS in Cloudflare | Michael | Before epic 0.6 |
 | [ ] | Verify the domain in Resend so email can be sent from it, with open and click tracking off | Lane B builder | Epic 0.6 |
 | [ ] | Open the Brevo account, ask Brevo in writing whether our software may send work SMS to our customers' staff under one sender name, and register that name for the UK and Ireland (R0-21) | Both founders | Before the first real SMS, in Release 1 |
-| [ ] | Pick Mapbox or Google Maps. Prices and terms are checked (TECHNICAL-DECISIONS.md, Maps provider); the address test is left | Lane A builder | Before epic 3.3 |
+| [ ] | Test Mapbox with about 20 real Irish and UK addresses, and read its product terms (TECHNICAL-DECISIONS.md, Maps provider) | Lane A builder | Before epic 3.3 |
 | [ ] | Check Cloudflare R2 pricing | Lane A builder | Before Release 0 ends |
 | [ ] | Pick an uptime monitor and status page tool, free tier | Lane A builder | Epic 0.8 |
 | [x] | Set up the PostHog project in the EU cloud | Lane B builder | Epic 0.9 |
@@ -339,6 +339,6 @@ Decided on 11 December 2026: the target market is security contractors and resid
 - [ ] Draft the pilot agreement and data processing agreement before pilots sign, and decide then whether a lawyer reviews them.
 - [ ] Decide pricing before pilots sign, so they know what they will pay after the pilot. Include an SMS allowance in each plan and a price for SMS beyond it, so heavy SMS use is paid for by the customer who sends it.
 - [ ] Start Google and Microsoft app verification for calendar sync during Release 1, and open the Apple and Google developer accounts by Release 4. Each takes weeks.
-- [x] Hosting: Railway, EU region (PRD D29). The maps provider is picked before epic 3.3 (PRD D42).
+- [x] Hosting: Railway, EU region (PRD D29). Maps: Mapbox, subject to an address test before epic 3.3 (PRD D42).
 - [x] Update the PRD and the feature list with the target market and the switching features, as the change rule requires.
 - [ ] Register the company before pilots sign and before the Apple developer account is opened. Buying the domain is on the Release 0 checklist.
