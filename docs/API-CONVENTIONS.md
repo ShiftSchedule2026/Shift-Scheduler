@@ -46,7 +46,7 @@ Rules that apply everywhere:
 | Labels | The API returns stored values; apps apply the company's labels. Server-written text (emails, SMS, PDFs, exports) applies them itself. In `settings.labels` each key is a term, such as `open_shift`. A term is a name from a fixed list, like the state `past_due`, so it is spelled the same in the database, the API and the `{L:open_shift}` tokens of NOTIFICATIONS.md, and is never converted |
 | Single record | The record itself, no wrapper: `{ "id": "…", "code": "K7QX3M-SH-000482", … }` |
 | Lists | `{ "data": [ … ], "nextCursor": "…" }`. `nextCursor` is null on the last page |
-| Paging | Cursor-based: `?limit=50&cursor=…`. Default 50, maximum 200. No page numbers, which skip or repeat rows when the schedule changes underneath |
+| Paging | Cursor-based: `?limit=50&cursor=…`. Default 50, maximum 200. No page numbers, which skip or repeat rows when the schedule changes underneath. One exception: `GET /v1/schedule` returns one site's whole period, up to six weeks, in one answer, because hours and gaps worked out from part of it would be wrong |
 | Filters | Query parameters named after fields: `?siteId=…&from=2027-03-22&to=2027-03-29` |
 | Sorting | `?sort=startsAt,-createdAt`; a leading minus sorts newest first. Each list states its default |
 | Partial records | Lists return the fields a list screen needs; the full record comes from `GET /{id}`. No free-form field selection |
@@ -158,6 +158,7 @@ These show the conventions applied to Release 1; each ticket defines its own end
 | `POST /v1/people/{membershipId}/qualifications` | Worker for own, `people.edit` for others | A worker's upload arrives as `awaiting_check` |
 | `POST /v1/qualifications/{id}/verify` | `people.edit` | Refused on one's own record |
 | `GET`, `POST /v1/shift-templates` | `schedule.edit` |  |
+| `GET /v1/schedule?siteId=&from=&to=` | `schedule.view` | The grid's read: people, shifts, assignments and work elsewhere. Six weeks at most, not paged |
 | `GET /v1/shifts?siteId=&from=&to=` | `schedule.view` | Managers get drafts; workers use `/v1/me/schedule` |
 | `POST /v1/shifts`; `PATCH`, `DELETE /v1/shifts/{id}` | `schedule.edit` | Returns `warnings`; supports `?validateOnly=true` and `override` |
 | `POST /v1/shifts/bulk-move`, `/bulk-assign`, `/bulk-delete` | `schedule.edit` | All or nothing |

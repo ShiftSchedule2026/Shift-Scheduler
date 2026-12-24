@@ -61,6 +61,9 @@ This PRD defines v1 of an independent, multi-tenant workforce scheduling product
 | D39 | First day of the week | One company setting for the schedule, its totals and its publish periods. Why: two managers with different settings would publish overlapping weeks. Decided 23 December 2026. |
 | D40 | Working at another site | A manager may see that someone is working elsewhere, as the times and "Another site", and the hours there. Never the site's name. Why: the person looks free until the save is refused. Decided 23 December 2026. |
 | D41 | The schedule on a narrow web page | Below 768 px, managers, admins and owners get the week as a list, day by day, in place of the grid. This covers phones and a laptop at 200% zoom (NFR-A11Y-01). Part of Release 1. Decided 23 December 2026. |
+| D42 | Site map pins | Every site has its own pin and radius, and a company has none. They arrive with the location check in Release 3, because nothing uses them before. Until then a site has a typed address, and its time zone starts as the company's. The maps provider is Mapbox, once it passes a test with real addresses (TECHNICAL-DECISIONS.md). Decided 23 December 2026. |
+| D43 | Position colours | One of the ten colours in the design system, not any colour. Why: each is checked for contrast and colour blindness. Cost: colours repeat after ten positions, so the name always shows beside them. Decided 23 December 2026. |
+| D44 | Employment type names | Full-time, part-time, casual and contractor have fixed names in Release 1. Renaming them can come later without changing stored data. Decided 23 December 2026. |
 
 ### Product vocabulary used in this document
 
@@ -307,7 +310,7 @@ A preset is a starting point: labels, sample positions, shift templates, working
 ### 5.3 Sites and clients
 
 - Company setting "We staff sites for clients" turns the client layer on. When off, client fields and the client portal are hidden.
-- Site fields: name (unique within the company), client, address, map pin, time zone (suggested from the address), location check settings (section 9), managers, positions used here.
+- Site fields: name (unique within the company), client, address, map pin (Release 3, D42), time zone (starts as the company's; suggested from the address once there are pins), location check settings (section 9), managers, positions used here.
 - Two different companies can each have a site called "Main Site".
 - Changing a site's time zone when future shifts exist asks whether to keep their local clock times (default) or their exact moments in time, and shows how many shifts change.
 
@@ -326,7 +329,7 @@ A preset is a starting point: labels, sample positions, shift templates, working
 
 ### 5.6 Positions and qualifications
 
-- Admins create positions: name, colour, sites where used (default all), required qualifications, pay rate (v1.1).
+- Admins create positions: name, colour (one of ten, D43), sites where used (default all: every site is ticked on a new position, and every position on a new site), required qualifications, pay rate (v1.1).
 - Handover minutes per position (default 0, up to 60). When a shift in the position starts while another shift in the same position at the same site is ending, the overlap, up to that many minutes, is handover. It counts as worked and paid time for the incoming worker but is left out of the client's contracted hours (section 12.2). Coverage needs no change, because overlapping shifts only raise the headcount in a slice. A change applies to shifts saved afterwards; past reports stay as they were.
 - A worker holds one or more positions. Every shift has exactly one position.
 
@@ -373,7 +376,7 @@ Acceptance criteria:
 
 - Add people by invite (email or SMS link, single use, expires after 7 days) or CSV import.
 - CSV import shows a preview with row-level errors before anything is saved. Columns: name, email, phone, positions, sites, employment type, hours a week, usual days, custom fields.
-- Worker profile: employment type (full-time, part-time, casual, contractor; renameable), usual days, contracted hours a week, optional maximum hours a week, sites, positions, qualifications, custom fields.
+- Worker profile: employment type (full-time, part-time, casual, contractor; fixed names in Release 1, D44), usual days, contracted hours a week, optional maximum hours a week, sites, positions, qualifications, custom fields.
 - Someone deactivated in every company they belonged to sees a page that says so when they sign in, with Sign out only (D37).
 - Deactivating keeps history. A person with future published shifts cannot be deactivated until those shifts are reassigned (carried from the prototype).
 - Erasure requests anonymise the person while keeping audit facts (section 18).

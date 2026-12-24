@@ -29,7 +29,7 @@ The rules below are repeated in CLAUDE.md at the root of the repository, which b
 | SMS | Brevo | Cheaper than Twilio in the UK and Ireland, with no monthly minimum found; behind one wrapper. Replaced Plivo on 23 December 2026: Plivo's site now asks for at least $1,000 a month for UK SMS (R0-21) |
 | Push | Expo push | Free; sends through Apple's and Google's services |
 | File storage | Cloudflare R2 | Licence and qualification documents; S3-compatible |
-| Maps | Mapbox or Google Maps, picked after a pricing check (Release 0 checklist in SCOPE.md) | Site pins and radius; free allowance covers admin use |
+| Maps | Mapbox, subject to an address test: see Maps provider, below | Site pins and radius, from Release 3 (PRD D42); the free allowance should cover admin use, and permanent lookups cost $5 per 1,000 |
 | Calendar sync | Google Calendar API and Microsoft Graph | Worker calendars |
 | Payments | Stripe Billing and Stripe Tax | Per-seat subscriptions and VAT, from Release 6 |
 | Analytics, feature flags, error tracking | PostHog, EU cloud | One free vendor for all three |
@@ -40,7 +40,31 @@ The rules below are repeated in CLAUDE.md at the root of the repository, which b
 | Testing | Vitest and Playwright | Unit and integration tests; end-to-end tests on the web app |
 | Domain and DNS | Cloudflare |  |
 
-Pricing for Cloudflare R2 and the map providers has not been checked yet. Both checks are on the Release 0 checklist in SCOPE.md.
+Pricing for Cloudflare R2 has not been checked yet. The check is on the Release 0 checklist in SCOPE.md.
+
+## Maps provider
+
+**Mapbox, subject to the test below.** Decided 24 December 2026. The reasons were checked on 23 December 2026 against each provider's own pages. This is a reading of the terms, not legal advice.
+
+**Do Google's storage rules allow our pins? Not clearly.** We keep a site's coordinates for as long as the site exists, and the whole company uses them.
+
+- **Coordinates from an address lookup: no.** They must be deleted after 30 days. The one lasting exception needs the data kept apart for the single user it belongs to and never used across users ([service terms](https://cloud.google.com/maps-platform/terms/maps-service-terms) 6.3; [EEA terms](https://cloud.google.com/terms/maps-platform/eea/maps-service-terms) 6.2). A site is shared by everyone in the company.
+- **A pin an admin places by hand on a Google map: the terms don't say.** They forbid making content based on Google's maps ([agreement](https://cloud.google.com/maps-platform/terms), No Creating Content), and give no exception for a placed pin. Using Google would need its written answer first.
+
+**Mapbox allows lookups to be stored for good** when they are asked for as permanent ([geocoding](https://docs.mapbox.com/api/search/geocoding/)), at $5 per 1,000 with no free allowance ([pricing](https://www.mapbox.com/pricing)).
+
+| | Mapbox | Google Maps |
+| --- | --- | --- |
+| Web map loads, free each month | 50,000 | 10,000 |
+| Maps in the mobile apps | 25,000 monthly users free | Free |
+| Time zone lookup | None found | Yes |
+
+**Before epic 3.3 starts:**
+
+- **Test about 20 real Irish and UK addresses,** some by Eircode or postcode alone. Neither provider's pages confirm that Eircodes work. Proposed pass mark: 18 of 20 land within 150 metres, the default radius. An admin can move any pin by hand, so a near miss costs seconds.
+- **Read Mapbox's product terms,** a PDF that wasn't read for this check, for limits on storing lookups or on the map they are shown with.
+
+If either fails, this choice opens again. Google then needs its written answer on stored pins first.
 
 ## Rules every change follows
 
