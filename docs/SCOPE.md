@@ -208,9 +208,9 @@ Each epic is done when its check passes on staging. A check that says "a test" m
 
 | Epic | Exit check |
 | --- | --- |
-| 0.1 | Every pull request runs lint, type check, unit tests and the Pacific/Chatham time zone pass. Merging into main needs a passing run and one review. Main deploys to staging on its own. |
+| 0.1 | Every pull request runs lint, type check, unit tests and the Pacific/Chatham time zone pass. Merging into main needs a passing run. Main deploys to staging on its own. |
 | 0.2 | Migrations build an empty database up to the latest version in CI. A test fails if any company table lacks forced row-level security. A test proves no API call can read or change another company's data. |
-| 0.3 | A user can sign up, verify their email, sign in with a password or an emailed code, complete the emailed second step as an owner, reset their password and sign out. Sign-in attempts are rate limited. |
+| 0.3 | A user can sign up, verify their email, sign in with a password and an emailed code on a new device, sign in with the password alone on a remembered one, reset their password and sign out. Sign-in attempts are rate limited. |
 | 0.4 | Every endpoint takes its input schema from packages/contracts. Endpoints deny by default, and a test fails if any endpoint has no permission check. |
 | 0.5 | The app shell and every design-system component work at 360 px wide and on desktop, and pass automated accessibility checks with no serious or critical issues. |
 | 0.6 | A test fails if a write to company data leaves no audit entry. A pg-boss job runs, retries after a failure, and is marked failed after its last try. A test message goes through the notification pipeline and arrives by email, sent from the product domain. |
@@ -232,7 +232,7 @@ Setup work outside the tickets. This list is the one place it lives; other docum
 | [ ] | Buy the product domain and set up its DNS in Cloudflare | Michael | Before epic 0.6 |
 | [ ] | Verify the domain in Resend so email can be sent from it, with open and click tracking off | Lane B builder | Epic 0.6 |
 | [ ] | Open the Brevo account, ask Brevo in writing whether our software may send work SMS to our customers' staff under one sender name, and register that name for the UK and Ireland (R0-21) | Both founders | Before the first real SMS, in Release 1 |
-| [ ] | Check Mapbox and Google Maps pricing and pick one | Lane A builder | Before Release 0 ends |
+| [ ] | Test Mapbox with about 20 real Irish and UK addresses, and read its product terms (TECHNICAL-DECISIONS.md, Maps provider) | Lane A builder | Before epic 3.3 |
 | [ ] | Check Cloudflare R2 pricing | Lane A builder | Before Release 0 ends |
 | [ ] | Pick an uptime monitor and status page tool, free tier | Lane A builder | Epic 0.8 |
 | [x] | Set up the PostHog project in the EU cloud | Lane B builder | Epic 0.9 |
@@ -250,7 +250,7 @@ Setup work outside the tickets. This list is the one place it lives; other docum
 | 1.7 | Shift form, templates, save-time checks, conflict protection, lock at start | SCH-03, 04, 15, 16, SET-15 | L | A |
 | 1.8 | Drafts, publish, email and in-app notifications | SCH-05, 06, NOT-02, 03, 07 | L | B |
 | 1.9 | Moving shifts: drag and drop, tap actions, gap-first, multi-select, undo, copy week | SCH-07 to 12 | L | A |
-| 1.10 | Worker views in the phone's browser: my schedule and inbox | Uses SCH-05, NOT-02 | M | B |
+| 1.10 | The phone's frame with its tab bar, for workers and for managers; worker views in the phone's browser: my schedule and inbox | Uses SCH-05, NOT-02 | M | B |
 | 1.11 | Exports, audit log screen, no self-approval, session revoke | SCH-17, SEC-01 to 03 | M | B |
 | 1.12 | Licence and qualification checks: module on or off per company, Required or Record only per type, expiry alerts (30 days, 7 days, on the day), renewals count only once an admin verifies them | SET-09 | M | A |
 | 1.13 | Import and switching: wizard, sites, positions, shifts, templates, preview, undo | MIG-01 to 06, MIG-11 | L | B |
@@ -277,7 +277,7 @@ Setup work outside the tickets. This list is the one place it lives; other docum
 | --- | --- | --- | --- | --- |
 | 3.1 | Clock in and out, thresholds, unscheduled time; clock-in blocked when a required licence has expired | ATT-01 to 03 | L | A |
 | 3.2 | Breaks | ATT-04 | M | A |
-| 3.3 | Location check: map pin and radius, accuracy rule, Flag only while pilots clock in from the phone's browser; notices | ATT-07, 08 | L | A |
+| 3.3 | Location check: each site's map pin and radius (the rest of SET-01, PRD D42), the maps wrapper, accuracy rule, Flag only while pilots clock in from the phone's browser; notices | ATT-07, 08 | L | A |
 | 3.4 | Exceptions and corrections | ATT-10, 11 | M | B |
 | 3.5 | Timesheets and payroll export | ATT-12, 13 | L | B |
 | 3.6 | Calendar sync: Google, Microsoft, private link | CAL-01 to 05 | L | B |
@@ -339,6 +339,6 @@ Decided on 11 December 2026: the target market is security contractors and resid
 - [ ] Draft the pilot agreement and data processing agreement before pilots sign, and decide then whether a lawyer reviews them.
 - [ ] Decide pricing before pilots sign, so they know what they will pay after the pilot. Include an SMS allowance in each plan and a price for SMS beyond it, so heavy SMS use is paid for by the customer who sends it.
 - [ ] Start Google and Microsoft app verification for calendar sync during Release 1, and open the Apple and Google developer accounts by Release 4. Each takes weeks.
-- [x] Hosting: Railway, EU region (PRD D29). The maps provider is picked on the Release 0 checklist.
+- [x] Hosting: Railway, EU region (PRD D29). Maps: Mapbox, subject to an address test before epic 3.3 (PRD D42).
 - [x] Update the PRD and the feature list with the target market and the switching features, as the change rule requires.
 - [ ] Register the company before pilots sign and before the Apple developer account is opened. Buying the domain is on the Release 0 checklist.

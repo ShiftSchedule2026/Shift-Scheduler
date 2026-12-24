@@ -38,7 +38,7 @@ This PRD defines v1 of an independent, multi-tenant workforce scheduling product
 | D16 | Payroll export | One CSV export with admin-defined column templates. Named payroll integrations only when customers ask. |
 | D17 | Worker names in the client portal | Per-client setting, off by default. When on: full names of workers rostered at that client's sites for today and the next 7 days, every view logged. |
 | D18 | Reliability score | Not built. Cover ranking uses availability, hours and rule checks only. Revisit with pilot data. |
-| D19 | Build method | Claude Code writes all code. A named person reviews and approves every change, and never the same session that wrote it. |
+| D19 | Build method | Claude Code writes all code. A named person decides every merge (D45), and the session that wrote a change never reviews it. |
 | D20 | Pickup and release limits | On by default: 5 pickups a week and 3 releases in 30 days per worker. Past the limit a request goes to a manager instead of being refused. Absence reports are never limited (section 7.7). |
 | D21 | Tablets | In v1 the native app uses the phone views on tablets, and the full grid is in the web app. A native tablet grid follows in v1.1 (section 19). |
 | D22 | Monthly client report email | v1.1, with scheduled report emails. In the MVP, client viewers download the monthly PDF (section 12.4). |
@@ -53,8 +53,18 @@ This PRD defines v1 of an independent, multi-tenant workforce scheduling product
 | D31 | Booked by two companies | A person who works for two subscribing companies can be booked by both at overlapping times. Each company sees only its own shifts; clash checks apply within a company. |
 | D32 | SOC 2 audit timing | Until a customer requires a SOC 2 report, compliance work is free work only: written policies, access reviews, a release log and evidence kept in a shared folder. No compliance platform and no audit firm are paid for before then. The product's controls are still built so an audit can start without rework. |
 | D33 | Handover per position | Handover overlap is a per-position setting in minutes, default 0. Handover time is paid to the incoming worker but not counted as hours delivered to the client (sections 5.6 and 12.2). |
-| D34 | Sign-in methods | Everyone signs in with a password or a six-digit code sent to their email. Owners, admins and super admins always add a second step: after their password, a code sent to their email. No authenticator app (D35). No sign-in codes by SMS. Why: many workers and managers in security and care have little experience with technology, and installing an authenticator app would block them. Cost: removes SMS spend on sign-in; an emailed second step is weaker than an app if the person's email account is taken over. Consequence: every person needs an email address to sign in (Release 1 invites and imports must collect one). Decided 18 December 2026; the optional authenticator app was removed on 20 December 2026 (D35). |
-| D35 | No authenticator app | Sign-in is a password or an emailed code, and the second step is always an emailed code. There is no authenticator app, no QR setup and no backup codes, for anyone. Why: one way to sign in is simpler to build, explain and support, and people in the target market would rarely set an app up. Cost: nobody can choose a second step stronger than email; if a person's email account is taken over, their second step goes with it. What moves out: authenticator app setup, its challenge, backup codes and the encrypted app secret (R0-11, R0-12). Decided 20 December 2026. |
+| D34 | Sign-in methods | One way to sign in, the same for everyone: an email address and a password, then a six-digit code sent to their email on a device the product doesn't know. A right code makes the device remembered for that person for 30 days, and their password is enough on it until then. Signing up and a forgotten password use an emailed code too, so no email holds a link that signs anyone in. No signing in with a code alone. No authenticator app (D35). No sign-in codes by SMS. Why: one way is simpler to build, explain and support. Cost: workers need a password, which the first version of this decision spared them; owners and admins are asked for a code less often than at every sign-in; an emailed code is weaker than an app if the person's email account is taken over. Consequence: every person needs an email address to sign in (Release 1 invites and imports must collect one). Decided 18 December 2026; the optional authenticator app was removed on 20 December 2026 (D35); changed to one way for everyone on 23 December 2026. |
+| D35 | No authenticator app | Sign-in is a password, with an emailed code on a new device (D34). There is no authenticator app, no QR setup and no backup codes, for anyone. Why: one way to sign in is simpler to build, explain and support, and people in the target market would rarely set an app up. Cost: nobody can choose a second step stronger than email; if a person's email account is taken over, their second step goes with it. What moves out: authenticator app setup, its challenge, backup codes and the encrypted app secret (R0-11, R0-12). Decided 20 December 2026. |
+| D36 | Who creates an account | Employers create accounts. Everyone else joins from an invite, and types an emailed code to finish, also when the invite came by email. There is still one kind of login, with no role on it: starting a company makes an owner, and opening an invite makes a worker. Decided 23 December 2026. |
+| D37 | A deactivated person signs in | Someone deactivated in every company they belonged to can still sign in, and sees only a page saying their account has been deactivated, naming the company, with Sign out. The login keeps one fact, that it was once in a company and never which, so they are not asked to set one up later. Decided 23 December 2026. |
+| D38 | Hours on the schedule | Weekly hours show alone until contracts arrive in Release 4. Hours for a person and for a day take off unpaid breaks, and leave out places nobody holds. Why: totals equal the hours paid, and a target invites managers to fill people up to it. Decided 23 December 2026. |
+| D39 | First day of the week | One company setting for the schedule, its totals and its publish periods. Why: two managers with different settings would publish overlapping weeks. Decided 23 December 2026. |
+| D40 | Working at another site | A manager may see that someone is working elsewhere, as the times and "Another site", and the hours there. Never the site's name. Why: the person looks free until the save is refused. Decided 23 December 2026. |
+| D41 | The schedule on a narrow web page | Below 768 px, managers, admins and owners get the week as a list, day by day, in place of the grid. This covers phones and a laptop at 200% zoom (NFR-A11Y-01). Part of Release 1. Decided 23 December 2026. |
+| D42 | Site map pins | Every site has its own pin and radius, and a company has none. They arrive with the location check in Release 3, because nothing uses them before. Until then a site has a typed address, and its time zone starts as the company's. The maps provider is Mapbox, once it passes a test with real addresses (TECHNICAL-DECISIONS.md). Decided 23 December 2026. |
+| D43 | Position colours | One of the ten colours in the design system, not any colour. Why: each is checked for contrast and colour blindness. Cost: colours repeat after ten positions, so the name always shows beside them. Decided 23 December 2026. |
+| D44 | Employment type names | Full-time, part-time, casual and contractor have fixed names in Release 1. Renaming them can come later without changing stored data. Decided 23 December 2026. |
+| D45 | Approval before merging | None needed: either founder may merge any pull request once every CI check passes. Why: two founders waiting on each other slows the build. Cost: a mistake the checks miss reaches staging without a second person seeing it, and SOC 2 needs approvals back before an audit period starts (20.1). One exception stays: the migration check asks for both founders before a migration that drops or renames something, or makes a column required (R0-05). Decided 24 December 2026. |
 
 ### Product vocabulary used in this document
 
@@ -173,6 +183,7 @@ Access roles decide what someone can do in the system; positions (section 5) dec
 - Sensitive access (absence reasons, pay rates) is a separate grant an admin gives a manager, and every view of a named sick-leave report is logged.
 - A company setting controls whether workers see who else works a shift with them. Default: names only, no contact details.
 - Removing a person's access ends their active sessions on web and mobile within 1 minute.
+- One exception to a manager seeing only their own sites: the schedule may say that a person is working at another site, with the times and hours, never the site's name (D40).
 
 * Nobody can change their own access role, or approve, correct or override anything on their own record: their own requests, clock times and timesheet go to another manager or an admin (section 21).
 
@@ -280,10 +291,12 @@ A new company goes from sign-up to a published first schedule without help from 
 
 ### 5.1 Sign-up and onboarding
 
-- The owner signs up with email and password, or Google or Microsoft sign-in, and verifies their email.
+- The owner signs up with email and password, or Google or Microsoft sign-in, and verifies their email with a six-digit code. Only employers sign up; everyone else joins from an invite (D36).
+- The company set-up page asks for the owner's name with the company's details. From Release 6 it also holds the data processing agreement, which can't be skipped and is never ticked in advance.
 - A setup checklist walks through: company name, country and time zone; industry preset; first site; positions; invite people or import a CSV; first shift template; first schedule. Every step can be skipped and resumed.
 - Trial: 14 days, all features, no card (proposed).
-- Sign-in is by password or by a six-digit code sent to the person's email (D34). Owners, admins and super admins always add a second step after their password: a code sent to their email. There is no authenticator app (D35).
+- Everyone signs in with a password, then a six-digit code sent to their email on a new device, which is remembered for 30 days (D34). There is no authenticator app (D35).
+- Someone already signed in who opens a signed-out page goes to their own first page.
 
 Acceptance criteria:
 
@@ -297,8 +310,10 @@ A preset is a starting point: labels, sample positions, shift templates, working
 
 ### 5.3 Sites and clients
 
-- Company setting "We staff sites for clients" turns the client layer on. When off, client fields and the client portal are hidden.
-- Site fields: name (unique within the company), client, address, map pin, time zone (suggested from the address), location check settings (section 9), managers, positions used here.
+- Company setting "We staff sites for clients" turns the client layer on. When off, client fields and the client portal are hidden. Nothing is deleted, and turning it on again brings each site's client back.
+- Site fields: name (unique within the company), client, address, map pin (Release 3, D42), time zone (starts as the company's; suggested from the address once there are pins), location check settings (section 9), managers, positions used here.
+- A site with future shifts can't be archived until they are moved or removed. In Release 1 an archived site, client or position can't be brought back, and the dialog says so first.
+- For a company in Ireland the postcode field is called Eircode.
 - Two different companies can each have a site called "Main Site".
 - Changing a site's time zone when future shifts exist asks whether to keep their local clock times (default) or their exact moments in time, and shows how many shifts change.
 
@@ -317,7 +332,7 @@ A preset is a starting point: labels, sample positions, shift templates, working
 
 ### 5.6 Positions and qualifications
 
-- Admins create positions: name, colour, sites where used (default all), required qualifications, pay rate (v1.1).
+- Admins create positions: name, colour (one of ten, D43), sites where used (default all: every site is ticked on a new position, and every position on a new site), required qualifications, pay rate (v1.1).
 - Handover minutes per position (default 0, up to 60). When a shift in the position starts while another shift in the same position at the same site is ending, the overlap, up to that many minutes, is handover. It counts as worked and paid time for the incoming worker but is left out of the client's contracted hours (section 12.2). Coverage needs no change, because overlapping shifts only raise the headcount in a slice. A change applies to shifts saved afterwards; past reports stay as they were.
 - A worker holds one or more positions. Every shift has exactly one position.
 
@@ -364,8 +379,9 @@ Acceptance criteria:
 
 - Add people by invite (email or SMS link, single use, expires after 7 days) or CSV import.
 - CSV import shows a preview with row-level errors before anything is saved. Columns: name, email, phone, positions, sites, employment type, hours a week, usual days, custom fields.
-- Worker profile: employment type (full-time, part-time, casual, contractor; renameable), usual days, contracted hours a week, optional maximum hours a week, sites, positions, qualifications, custom fields.
-- Deactivating keeps history. A person with future published shifts cannot be deactivated until those shifts are reassigned (carried from the prototype).
+- Worker profile: employment type (full-time, part-time, casual, contractor; fixed names in Release 1, D44), usual days, contracted hours a week, optional maximum hours a week, sites, positions, qualifications, custom fields.
+- Someone deactivated in every company they belonged to sees a page that says so when they sign in, with Sign out only (D37).
+- Deactivating keeps history. A person with future published shifts cannot be deactivated until those shifts are reassigned (carried from the prototype). Their future draft shifts stay, with nobody in them.
 - Erasure requests anonymise the person while keeping audit facts (section 18).
 
 ### 5.8 Custom fields
@@ -444,12 +460,12 @@ A shift keeps one identity through all of these states, and each state change is
 - Shift templates per site or for all sites; built-in time-off templates.
 - Copy week and paste into another week as drafts, skipping anything that can't be scheduled.
 - Drag to move, Alt or Option to copy, drag onto Open shifts to release, drag an open shift onto a worker to assign.
-- Weekly hours per worker, scheduled hours per day against contracted hours, people on shift against people needed.
+- Weekly hours per worker, scheduled hours per day (against contracted hours from Release 4, D38), people on shift against people needed.
 - CSV shift list and PDF calendar exports, with or without unpublished changes.
 
 ### New in this product
 
-- Group the grid by worker (default) or by position. Filter by position. Shift chips carry the position's colour and name.
+- Group the grid by worker (default) or by position. Filter by position. Someone working a position they don't hold, by an override, also shows under that position for the weeks they work it. Shift chips carry the position's colour and name.
 - A coverage strip under each day shows needed against scheduled per position and time window (section 12).
 - Shift form: position (required), worker or open, date, start, end, unpaid break or break rule, notes, and Quantity for open shifts ("3 open Server shifts").
 - Saving checks the eligibility rule and working-time rules, and shows availability as a guide ("available", "partly available", "not available", "not set").
@@ -1084,7 +1100,7 @@ Requirement IDs in this section start with NFR- so they never clash with feature
 | --- | --- | --- |
 | NFR-SEC-01 | Every table carries the company ID. Isolation is enforced twice: database row-level security and a server-side permission check on every request. | Automated suite that changes company, site and record IDs on every endpoint; all must be refused |
 | NFR-SEC-02 | Every access decision is made on the server. The web and mobile apps hold no secrets or service keys, and the database is never reachable from a client. | Review rule; CI scan of built bundles for keys |
-| NFR-SEC-03 | Sign-in: passwords of 12 or more characters checked against known breached passwords; Google and Microsoft sign-in; a second step required for owners, admins and super admins (an emailed code; no authenticator app), and enforceable for everyone by a company setting (D34, D35). | Tests |
+| NFR-SEC-03 | Sign-in: passwords of 12 or more characters checked against known breached passwords; Google and Microsoft sign-in; an emailed code for everyone on a device the product doesn't know, which is then remembered for 30 days (D34); no authenticator app (D35). | Tests |
 | NFR-SEC-04 | Sessions: access tokens last 15 minutes; refresh tokens rotate and a reused one revokes the whole session; users see their devices and can sign them out; mobile tokens live in the phone's secure store. | Tests |
 | NFR-SEC-05 | Rate limits on sign-in, sign-up, invites, password reset, SMS sends, exports and claims; lockout with back-off; bot protection on public forms. | Load and abuse tests |
 | NFR-SEC-06 | Encryption: TLS 1.2 or later in transit; AES-256 at rest for the database, backups and files; calendar tokens and other third-party credentials encrypted again with a separate key. | Configuration review |
@@ -1154,7 +1170,7 @@ Requirement IDs in this section start with NFR- so they never clash with feature
 
 ### 18.7 Localisation
 
-Sign-up is open worldwide from launch. The interface is English at launch, with every string in resource files so other languages can follow. Time format, date format, first day of the week and number format follow each user's settings; currency follows the company's country. SMS goes through a provider with international coverage, priced per country. UTF-8 throughout; PDFs embed fonts that render accented and non-Latin names.
+Sign-up is open worldwide from launch. The interface is English at launch, with every string in resource files so other languages can follow. Time format, date format and number format follow each user's settings; the first day of the week is one setting for the company (D39); currency follows the company's country. SMS goes through a provider with international coverage, priced per country. UTF-8 throughout; PDFs embed fonts that render accented and non-Latin names.
 
 ### 18.8 Compatibility
 
@@ -1190,6 +1206,8 @@ Privacy requirements are in section 20. Build and review rules are in section 22
 Every worker, manager and admin function is available in the iOS and Android apps. What changes on a phone is how the task is done, never whether it can be done.
 
 ### Scheduling on a phone
+
+The web app below 768 px shows managers the week as a list, day by day, from Release 1 (D41). The rest of this section is the native app.
 
 A week grid with drag and drop does not fit a phone, so the mobile schedule is built around three views and tap actions.
 
@@ -1244,12 +1262,12 @@ A SOC 2 report is issued by an independent audit firm against the AICPA Trust Se
 
 - Proposed scope: Security, Availability and Confidentiality. Privacy is handled through the GDPR programme below.
 - Path: policies, access reviews and evidence kept from the build onward, using free tools. A paid audit, Type 1 then Type 2, starts only when a customer requires a report (D32).
-- The hardest control for a small team is separation of duties: whoever writes or prompts a change cannot be its only approver (section 22).
+- The hardest control for a small team is separation of duties: whoever writes or prompts a change cannot be its only approver. Approvals are off while the product is built (D45), so they must be back on before an audit period starts.
 
 | Control area | Built into the product | Run by the company |
 | --- | --- | --- |
 | Access control | Access roles, two-factor sign-in, session controls, logged support access (sections 3, 17, 18.1) | Single sign-on and two-factor on every internal tool; quarterly access reviews; joiner and leaver checklist |
-| Change management | Protected main branch, CI gates, reviewed migrations (section 22) | Every change approved by a named person who did not write it; release log |
+| Change management | Protected main branch, CI gates, reviewed migrations (section 22) | Every change approved by a named person who did not write it, from before the audit period starts (D45); release log |
 | Risk and vendors | Sub-processor list shown to customers | Yearly risk assessment; yearly review of each vendor's own security reports |
 | Monitoring and incidents | Logs, alerts, audit log (section 18.9) | Incident response plan, on-call rota, post-incident reviews |
 | Availability | Backups, two API instances, status page (section 18.2) | Quarterly restore test; yearly disaster-recovery exercise |
@@ -1335,7 +1353,7 @@ Each row is a way the product could be gamed, misused or made to mislead, with t
 | # | Abuse case | Safeguard |
 | --- | --- | --- |
 | A16 | An invite link is forwarded or guessed | Invites are single-use, expire after 7 days, and are bound to the invited email or phone, which must be verified on acceptance. |
-| A17 | Account takeover through email change or password reset | Changing email or phone needs re-authentication and notifies the old address. Reset links are single-use and last 30 minutes. A password change ends all other sessions. |
+| A17 | Account takeover through email change or password reset | Changing email or phone needs re-authentication and notifies the old address. Reset codes are single-use and last 10 minutes; a right one gives 30 minutes to choose the new password. A password change ends all other sessions. |
 | A18 | Someone raises their own access | Nobody can change their own access role. Only owners create admins. The last owner cannot be removed. Every role change is logged and notified to owners. |
 | A19 | A leaver keeps access | Deactivation ends sessions within 1 minute and disables their calendar link and calendar sync. |
 | A20 | Platform support staff browse customer data | Support sessions are time-limited, need a reason, are read-only unless confirmed per action, appear in the customer's own audit log and email the owner each time. All sessions are reviewed monthly. |
@@ -1367,7 +1385,7 @@ Each row is a way the product could be gamed, misused or made to mislead, with t
 
 ## 22. Engineering standards for an AI-built codebase
 
-Claude Code writes the code; these rules keep it secure, consistent and reviewable, and a named person approves every change before it reaches users.
+Claude Code writes the code; these rules keep it secure, consistent and reviewable, and a named person decides every merge.
 
 ### Architecture at a glance
 
@@ -1423,9 +1441,9 @@ flowchart TB
 1. One feature per branch and pull request, small enough to review in one sitting.
 2. Tests come first for domain logic. Eligibility, coverage, working-time rules, time handling and billing counts are written as tests from this document's acceptance criteria and edge cases before the implementation.
 3. Every endpoint ships with an input schema, a permission check, a tenant-isolation test and a rate-limit class.
-4. A person must approve, in the pull request, any new dependency, any database migration, and any change to sign-in, permissions, row-level security policies or billing.
+4. A founder must agree to any new dependency, any database migration, and any change to sign-in, permissions, row-level security policies or billing. It can be the founder who opened the pull request (D45).
 5. A separate Claude session reviews each pull request against security.md. The session that wrote the code never reviews it.
-6. A named person approves every merge to main. Claude never holds production credentials; deploys run from CI after approval.
+6. A founder decides every merge to main; Claude never merges on its own. Claude never holds production credentials; deploys run from CI after the merge.
 7. Nothing is merged with placeholder data, TODO comments, commented-out code, unused code, disabled tests or silenced lint rules.
 8. When a requirement is unclear, Claude stops and asks. It does not invent behaviour that this document does not specify.
 

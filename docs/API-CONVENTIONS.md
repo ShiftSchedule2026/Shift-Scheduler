@@ -46,7 +46,7 @@ Rules that apply everywhere:
 | Labels | The API returns stored values; apps apply the company's labels. Server-written text (emails, SMS, PDFs, exports) applies them itself. In `settings.labels` each key is a term, such as `open_shift`. A term is a name from a fixed list, like the state `past_due`, so it is spelled the same in the database, the API and the `{L:open_shift}` tokens of NOTIFICATIONS.md, and is never converted |
 | Single record | The record itself, no wrapper: `{ "id": "…", "code": "K7QX3M-SH-000482", … }` |
 | Lists | `{ "data": [ … ], "nextCursor": "…" }`. `nextCursor` is null on the last page |
-| Paging | Cursor-based: `?limit=50&cursor=…`. Default 50, maximum 200. No page numbers, which skip or repeat rows when the schedule changes underneath |
+| Paging | Cursor-based: `?limit=50&cursor=…`. Default 50, maximum 200. No page numbers, which skip or repeat rows when the schedule changes underneath. One exception: `GET /v1/schedule` returns one site's whole period, up to six weeks, in one answer, because hours and gaps worked out from part of it would be wrong |
 | Filters | Query parameters named after fields: `?siteId=…&from=2027-03-22&to=2027-03-29` |
 | Sorting | `?sort=startsAt,-createdAt`; a leading minus sorts newest first. Each list states its default |
 | Partial records | Lists return the fields a list screen needs; the full record comes from `GET /{id}`. No free-form field selection |
@@ -135,7 +135,7 @@ The contract is code, not a document: each endpoint's request and response are Z
 - **The API validates every request and response** against its schema. One decorator declares both: `@Endpoint({ params, query, body, response })` (`apps/api/src/http/endpoint.ts`). A handler takes the whole `@Body()`, `@Query()` or `@Param()`, never one field of it. A response that fails its own schema is a bug: it fails the test it happens in, and in production it is logged as an error and still sent. If its only fault is a field the schema does not declare, that field is left out.
 - **Shared building blocks.** Ids, instants, days, money, the list query and the list envelope are in `packages/contracts/src/common.ts`. Every list response is made with `listResponseSchema`, which refuses a field that may be missing. A list reads and writes its cursor with `apps/api/src/http/cursor.ts`.
 - **Generated reference.** An OpenAPI 3.1 document, `apps/api/openapi.json`, is generated from the Zod schemas on every build with Zod's own `z.toJSONSchema`, for reviewing pull requests and, later, for customers' integrations. It is committed, and CI fails when it is out of date. Nothing is written by hand.
-- **Contract first.** An endpoint another lane depends on is merged as its schemas alone before its code (CLAUDE.md rule 3). Changing a merged schema needs both founders' review.
+- **Contract first.** An endpoint another lane depends on is merged as its schemas alone before its code (CLAUDE.md rule 3). A change to a merged schema is also its own small pull request.
 - **Client portal.** `/v1/portal` has its own response schemas with an allow-list of fields: coverage and hours by site and day, and worker names only when that client's setting is on. It never reuses the internal schemas, so a new internal field can never leak to a client.
 - **Platform console.** `/v1/platform` returns company-level counts and health flags, never personal data, except inside a granted support session.
 
@@ -158,6 +158,7 @@ These show the conventions applied to Release 1; each ticket defines its own end
 | `POST /v1/people/{membershipId}/qualifications` | Worker for own, `people.edit` for others | A worker's upload arrives as `awaiting_check` |
 | `POST /v1/qualifications/{id}/verify` | `people.edit` | Refused on one's own record |
 | `GET`, `POST /v1/shift-templates` | `schedule.edit` |  |
+| `GET /v1/schedule?siteId=&from=&to=` | `schedule.view` | The grid's read: people, shifts, assignments and work elsewhere. Six weeks at most, not paged |
 | `GET /v1/shifts?siteId=&from=&to=` | `schedule.view` | Managers get drafts; workers use `/v1/me/schedule` |
 | `POST /v1/shifts`; `PATCH`, `DELETE /v1/shifts/{id}` | `schedule.edit` | Returns `warnings`; supports `?validateOnly=true` and `override` |
 | `POST /v1/shifts/bulk-move`, `/bulk-assign`, `/bulk-delete` | `schedule.edit` | All or nothing |

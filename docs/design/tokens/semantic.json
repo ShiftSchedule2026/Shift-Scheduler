@@ -5,7 +5,7 @@
       "page": {
         "$type": "color",
         "$value": "{color.neutral.50}",
-        "$description": "Page behind cards, and the side navigation. Takes primary, secondary and link text."
+        "$description": "The off-white frame: the side navigation and the window's edge round the page. Takes primary, secondary and link text."
       },
       "signed-out": {
         "$type": "color",
@@ -25,7 +25,7 @@
       "raised": {
         "$type": "color",
         "$value": "{color.neutral.0}",
-        "$description": "Cards, the schedule frame, tables. Sits on the page with shadow-raised. Takes every text token."
+        "$description": "The page itself, a white sheet on the frame, and cards, the schedule frame and tables. Edged with shadow-raised. Takes every text token."
       },
       "overlay": {
         "$type": "color",
@@ -89,16 +89,16 @@
       "default": {
         "$type": "color",
         "$value": "{color.primary.600}",
-        "$description": "Link text, always underlined inside a sentence. On raised, overlay and page."
+        "$description": "Link text. Never underlined: inside a sentence it is medium weight, so colour is not its only mark. On raised, overlay and page."
       },
       "hover": {
         "$type": "color",
-        "$value": "{color.primary.700}",
-        "$description": "Link text under the pointer. On raised, overlay and page."
+        "$value": "{color.primary.800}",
+        "$description": "Link text under the pointer. Two steps darker than at rest, because no underline shows it. On raised, overlay and page."
       },
       "pressed": {
         "$type": "color",
-        "$value": "{color.primary.800}",
+        "$value": "{color.primary.900}",
         "$description": "Link text being pressed. On raised, overlay and page."
       }
     },
@@ -362,6 +362,11 @@
         "$value": "{color.primary.600}",
         "$description": "Fill of a ticked checkbox, chosen radio or switch that is on. On raised, overlay and page."
       },
+      "card-background-hover": {
+        "$type": "color",
+        "$value": "{color.primary.50}",
+        "$description": "A choice card under the pointer, such as a radio card. The palest solid blue. Takes primary and secondary text."
+      },
       "checked-hover": {
         "$type": "color",
         "$value": "{color.primary.700}",
@@ -430,12 +435,12 @@
       "item-hover": {
         "$type": "color",
         "$value": "{color.neutral.100}",
-        "$description": "Navigation item under the pointer, on the page surface."
+        "$description": "Navigation item under the pointer, on the frame."
       },
       "item-selected": {
         "$type": "color",
-        "$value": "{color.primary.100}",
-        "$description": "Current navigation item, on the page surface. With a bar, a filled icon and semibold text."
+        "$value": "{color.neutral.100}",
+        "$description": "Current navigation item, on the frame. Always with a filled icon and darker text."
       },
       "text-default": {
         "$type": "color",
@@ -444,13 +449,13 @@
       },
       "text-selected": {
         "$type": "color",
-        "$value": "{color.primary.800}",
+        "$value": "{color.neutral.900}",
         "$description": "Label and filled icon of the current item, on its fill."
       },
-      "marker": {
+      "company-mark": {
         "$type": "color",
-        "$value": "{color.primary.600}",
-        "$description": "Three px bar at the start of the current item."
+        "$value": "{color.neutral.900}",
+        "$description": "Square with the company's initials, at the top of the navigation. Takes inverse text."
       }
     },
     "count": {
@@ -836,13 +841,13 @@
     "schedule": {
       "day-line": {
         "$type": "color",
-        "$value": "{color.neutral.100}",
+        "$value": "{color.neutral.150}",
         "$description": "Thin line between days and between rows, on the raised frame. Decorative."
       },
       "header-line": {
         "$type": "color",
-        "$value": "{color.neutral.200}",
-        "$description": "Line under the sticky day header and beside the sticky name column."
+        "$value": "{color.neutral.150}",
+        "$description": "Line under the sticky day header and beside the sticky name column. The same soft line as between the days. Decorative."
       },
       "group-background": {
         "$type": "color",
@@ -2128,11 +2133,10 @@
       },
       "nav-item": {
         "$type": "dimension",
-        "$value": "{size.40}",
+        "$value": "{size.36}",
         "$description": "Navigation item.",
         "$extensions": {
           "mode": {
-            "compact": "{size.36}",
             "touch": "{size.48}"
           }
         }
@@ -2269,7 +2273,7 @@
     "layout": {
       "nav": {
         "$type": "dimension",
-        "$value": "{size.224}",
+        "$value": "{size.240}",
         "$description": "Side navigation, open."
       },
       "nav-rail": {
@@ -2480,7 +2484,7 @@
     "width-marker": {
       "$type": "dimension",
       "$value": "{border-width.3}",
-      "$description": "Bar on the current navigation item and under the current tab."
+      "$description": "Bar under the current tab."
     },
     "offset-focus": {
       "$type": "dimension",
@@ -2700,6 +2704,16 @@
       "$extensions": {
         "mode": {
           "reducedMotion": "{duration.120}"
+        }
+      }
+    },
+    "progress": {
+      "$type": "duration",
+      "$value": "{duration.280}",
+      "$description": "A progress bar growing to a new amount after a press. From where it is on screen. With reduced motion it changes at once.",
+      "$extensions": {
+        "mode": {
+          "reducedMotion": "{duration.0}"
         }
       }
     },

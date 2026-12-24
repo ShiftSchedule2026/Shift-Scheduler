@@ -60,7 +60,7 @@ test('R0-18.AC1 the navigation is open on a wide window, and remembers a choice'
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'Main' });
   const width = async () => (await nav.boundingBox())?.width;
-  expect(await width()).toBe(224);
+  expect(await width()).toBe(240);
   const collapse = nav.getByRole('button', { name: 'Collapse navigation', exact: true });
   const expand = nav.getByRole('button', { name: 'Expand navigation', exact: true });
   await expect(async () => {
@@ -75,7 +75,7 @@ test('R0-18.AC1 the navigation is open on a wide window, and remembers a choice'
     await expand.click({ timeout: 500 });
     await expect(collapse).toBeVisible({ timeout: 500 });
   }).toPass();
-  expect(await width()).toBe(224);
+  expect(await width()).toBe(240);
   await fits(page);
 });
 

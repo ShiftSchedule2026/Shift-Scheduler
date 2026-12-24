@@ -124,6 +124,14 @@
         },
         "$description": "Slate 100. Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
       },
+      "150": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.907, 0.002, 258]
+        },
+        "$description": "Slate 150. Slate only. Lines of the schedule grid. Decorative, never the edge of a control."
+      },
       "200": {
         "$type": "color",
         "$value": {

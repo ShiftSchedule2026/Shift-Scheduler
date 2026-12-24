@@ -1,12 +1,12 @@
 # Design system: core components
 
-Version 0.2, 19 December 2026: the crisp look and a "When to use it" paragraph in every section, after a study of Vercel's Geist (design-system.md decisions 47 to 55). Version 0.1 was 14 December 2026, with sections 44 and 45 and the sign-in additions of 17 December 2026, and the sign-in pass of 18 December 2026 for PRD D34 (sections 1, 5, 36, 39, 44 and 45; the screens are in the sign-in flow spec). 45 components for Release 0 and Release 1, plus the coverage strip, which ships in Release 4. Foundations and the reasons behind them are in [design-system.md](design-system.md).
+Version 0.2, 19 December 2026: the crisp look and a "When to use it" paragraph in every section, after a study of Vercel's Geist (design-system.md decisions 47 to 55). Version 0.1 was 14 December 2026, with sections 44 and 45 and the sign-in additions of 17 December 2026, and the sign-in pass of 18 December 2026 for PRD D34 (sections 1, 5, 36, 39, 44 and 45; the screens are in [the sign-in flow spec](flows/r0-sign-in.md)). 45 components for Release 0 and Release 1, plus the coverage strip, which ships in Release 4. Foundations and the reasons behind them are in [design-system.md](design-system.md).
 
 **Who they serve.** Managers build rotas on a desktop, often against the clock, for sites with up to 200 workers (evidence: PRD 3, 18.3 and 22). Admins set up people, sites and licences on a desktop. Workers check and confirm shifts on their own phone, in a browser until Release 5 (evidence: release plan, epic 1.10). That managers scan for problems first, and that workers look at the phone for a few seconds on the move, are **assumptions** to test with five people from the target market before each flow is built (PRD 22).
 
 ## How to read this page
 
-**Labels.** Shift, worker, position and the other renameable terms are written [Shift], [worker] and so on in strings. The app puts in the company's own label, as typed (PRD 4, ACC-09). Examples use the Security preset, where Shift is Duty and Worker is Officer. All people and sites are invented.
+**Labels.** Shift, worker, position and the other renameable terms are written [Shift], [worker] and so on in strings. The app puts in the company's own label (PRD 4, ACC-09): in lower case inside a sentence, and with a capital at its start (design-system.md section 20). Examples use the Security preset, where Shift is Duty and Worker is Officer. All people and sites are invented.
 
 **Shared rules.** These hold for every component, so the sections don't repeat them.
 
@@ -62,9 +62,9 @@ Version 0.2, 19 December 2026: the crisp look and a "When to use it" paragraph i
 | Secondary | Other actions beside it | `color-button-secondary-background-default`, `color-button-secondary-text`, `border-width-control` in `color-button-secondary-border`. The outline is a hairline: the label is what shows it is a button (decision 48) |
 | Quiet | Low emphasis, such as Cancel or Discard | `color-button-quiet-background-default`, `color-button-quiet-text`, none |
 | Danger | Confirms something that can't be undone. Only inside a dialog | `color-button-danger-background-default`, `color-button-danger-text`, none |
-| Inline | An action inside a sentence, such as "Send a new code" in a code card's quiet line (section 36). Never on its own line | No fill and no outline. Text as Link in a sentence: `color-link-default`, underlined 0.09 em, 0.2 em below (decision 59) |
+| Inline | An action inside a sentence, such as "Send a new code" in a code card's quiet line (section 36). Never on its own line | No fill and no outline. Text as Link in a sentence: `color-link-default`, medium weight, never underlined (decisions 59 and 83) |
 
-**Inline.** It does something, so it is a `<button>`, but it reads as part of the sentence, in the sentence's own type. Hover, focus and pressed are Link's: `color-link-hover` with the underline at 0.15 em, the ring with `radius-inline-focus` corners, `color-link-pressed`, and no press scale. Disabled: `color-text-disabled`, no underline, its reason where the card already says it (the Banner, the field's message or the offline strip). Busy: the label changes to what is happening ("Sending…") with no spinner, and keeps its width. Its status line, if it has one, sits `space-gap-field` under the sentence, looking as the reason line. When what it did failed, the same line says so in `color-text-error` with icon `error` (decision 64). It wraps as one piece: when the sentence runs out of room, the whole label moves to the next line. Inside a sentence it is exempt from target size, as a link is.
+**Inline.** It does something, so it is a `<button>`, but it reads as part of the sentence, in the sentence's own type. Hover, focus and pressed are Link's: `color-link-hover`, the ring with `radius-inline-focus` corners, `color-link-pressed`, and no press scale. Disabled: `color-text-disabled`, no underline, its reason where the card already says it (the Banner, the field's message or the offline strip). Busy: the label changes to what is happening ("Sending…") with no spinner, and keeps its width. Its status line, if it has one, sits `space-gap-field` under the sentence, looking as the reason line. When what it did failed, a danger Banner under the card's title says so, not this line (decision 87). It wraps as one piece: when the sentence runs out of room, the whole label moves to the next line. Inside a sentence it is exempt from target size, as a link is.
 
 **Menu buttons and provider buttons.** Not variants. A menu button is a Menu trigger drawn as a secondary or quiet button, and the two provider buttons are their own component, `ProviderButton` (see API). Their looks:
 
@@ -104,6 +104,8 @@ Version 0.2, 19 December 2026: the crisp look and a "When to use it" paragraph i
 Every disabled button gives its reason. Where it shows is under Behaviour.
 
 **Behaviour.** A busy button ignores more presses. The spinner turns once per `duration-spinner-turn` with `ease-constant`, and appears only after 300 ms. Two buttons side by side are `space-gap-close` apart, with the primary last, on desktop and when stacked on a phone, where last means nearest the thumb and the bottom bar. The reading order and the tab order follow what is seen.
+
+**Under a full-width main button** a second choice is centred on it, and information starts at the start edge (decision 85). A second choice, such as "Skip for now", is a standalone link, not an outlined button. Information is a quiet line, a status line or a reason. An error never goes there: it is a Banner under the title (decision 87). A quiet line with an inline button in it, such as "Didn't get it? Check your spam folder. Send a new code", is a sentence, so it starts at the edge too. One action at most sits there. Another goes by the thing it changes, or in the signed-out corner. A link about a field, above the button, stays at the field's start edge.
 
 **Where a disabled button's reason shows.** A button is disabled only when something outside the form stops it, such as being offline, the person's role or a lock, and then it always says why. A form that isn't finished keeps its button working: pressing it shows the errors, as Form field says. The reason is a short phrase with no full stop, such as "You're offline", or one or two sentences when there is a next step.
 
@@ -194,7 +196,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Anatomy.** Text, and for another site, icon `open_in_new` after it.
 
-**Variants.** In a sentence (underlined, except in the signed-out corner, App shell), standalone (underlined on hover and focus), quiet (a record name in a table, in `color-text-primary`, underlined on hover). A new tab isn't a variant: a link to another site that opens in a new tab adds icon `open_in_new` by itself (see API).
+**Variants.** In a sentence (medium weight), standalone (the weight of the text around it), quiet (a record name in a table, in `color-text-primary`, `color-link-default` on hover). None is ever underlined (decision 83). A new tab isn't a variant: a link to another site that opens in a new tab adds icon `open_in_new` by itself (see API).
 
 **Sizes.** Follows the text around it. A standalone link has a target of `size-control-target-min` high. Icon `size-icon-small`.
 
@@ -202,8 +204,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 | State | What changes |
 |---|---|
-| Default | `color-link-default`. Underline 0.09 em thick, about 1.3 px at 14 px, 0.2 em below the text, with the line broken under descenders. Both grow with the text |
-| Hover | `color-link-hover`, and the underline thickens to 0.15 em |
+| Default | `color-link-default`. In a sentence, medium weight, so colour isn't the only mark (WCAG 1.4.1) |
+| Hover | `color-link-hover`, two steps darker, over `duration-hover` |
 | Focus | Ring with `radius-inline-focus` corners |
 | Pressed | `color-link-pressed` |
 | Visited | Looks the same. See decision 23 in design-system.md |
@@ -230,7 +232,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **When to use it.** Round every input in a form: a text field, select, checkbox or radio group, shift time field or one-time code. A value's own message belongs here. What a scheduling rule found about it goes in Field check, and a message about the whole form or page in a Banner.
 
-**Anatomy.** Label, optional mark, control, then one line below for help or a message. Errors show icon `error`, warnings icon `warning`.
+**Anatomy.** Label, optional mark, help tip (icon `info`, right after the label), control, then one line below for a message when there is one. Errors show icon `error`, warnings icon `warning`. Help is never a line under the field (decision 84).
 
 **Variants.** Label above (default). Label at the side, for setting rows. Group, with a `<legend>` over several controls.
 
@@ -240,29 +242,30 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 | State | What changes |
 |---|---|
-| Default | Help in `color-text-secondary` |
+| Default | Help icon in `color-text-secondary`. On hover `color-text-primary` |
+| Help open | The tip (Tooltip) over the icon, never past the field's edges and no wider than its words. Nothing in the form moves |
 | Hover, focus, pressed | On the control, not the frame |
 | Filled | Nothing moves. Labels never float |
-| Disabled | Label `color-text-disabled`. Help says why |
+| Disabled | Label `color-text-disabled`. The help tip says why |
 | Read-only | Label and help stay normal |
-| Busy | Help is replaced by "Checking…" while a check runs |
-| Error | The message takes the place of the help, in `color-text-error` with the icon. The control gets its error outline |
+| Busy | "Checking…" shows under the field while a check runs |
+| Error | The message opens under the field, in `color-text-error` with the icon. The help tip stays. The control gets its error outline |
 | Warning | The message is in `color-text-warning` with the icon. The form can still be saved |
 | Selected | n/a |
 
 **Behaviour.** Mark the optional fields "(optional)", not the required ones. Check a field when the person leaves it, not while typing. Once it has an error, check on every change so the error goes as soon as it is fixed. Typing only ever takes a message away: a different error waits until the person leaves the field or submits, and "This one has 9 characters" goes at the first key, because its count would be wrong. So nobody is told off letter by letter, and a screen reader isn't interrupted at every key (decision 65). On a signed-out card, a message that opens slides what's under it down and is uncovered at the same rate, and one that goes leaves its room until the card changes, so typing moves nothing (App shell). On save, move focus to the first field with an error. With three or more errors, also show a danger banner at the top that lists them as links. Fields sit in a `<form>`. Its main button is `type="submit"` and every other button is `type="button"`, so Enter in a one-line field submits through the main button, on the same path as a press. While the main button is disabled with a reason, Enter does nothing. In a text area Enter adds a line, and Command or Control with Enter submits.
 
-**Keyboard and screen reader.** The label is a real `<label>`. Help and message are linked with `aria-describedby`, and errors also set `aria-invalid="true"`. Messages that arrive later sit in a polite live region.
+**Keyboard and screen reader.** The label is a real `<label>`. The help icon is a button named "About {field}", after the label and before the control in the focus order. It opens on focus, and Escape closes it. Help and message are linked with `aria-describedby`, and errors also set `aria-invalid="true"`. Messages that arrive later sit in a polite live region.
 
-**Content limits.** Label 1 to 4 words, wraps at 30 letters. Help up to two lines. Errors say what happened and what to do, in up to two lines. Two sentences that don't share a line break between them, not inside one. Never shortened.
+**Content limits.** Label 1 to 4 words, wraps at 30 letters. Help up to two short sentences, 80 characters. Errors say what happened and what to do, in up to two lines. Two sentences that don't share a line break between them, not inside one. Never shortened.
 
-**Phone.** One column. Nothing sits beside anything else except start and end times.
+**Phone.** One column. Nothing sits beside anything else except start and end times. A tap on the help icon opens the tip, and a tap anywhere closes it. Its target is 44 by 44.
 
 **Example copy.** Label "Site name", help "Officers see this on their Duties". Error "Enter a site name". Error "That email is already on your Officers list. Search for it instead."
 
-**Builds on.** Base UI Field and Fieldset. We add the help and message swap, the warning level and the summary banner.
+**Builds on.** Base UI Field and Fieldset. We add the help tip, the warning level and the summary banner.
 
-**API.** Compound, on Base UI Field: `<Field.Root name invalid disabled orientation="vertical | horizontal" validationMode="onBlur">`, `<Field.Label optional>`, `<Field.Control>` or any control, `<Field.Description>`, `<Field.Error>`, `<Field.Warning>`. A group is `<Fieldset.Root>` with `<Fieldset.Legend>`. Swapping help for a message is internal.
+**API.** Compound, on Base UI Field: `<Field.Root name invalid disabled orientation="vertical | horizontal" validationMode="onBlur">`, `<Field.Label optional>`, `<Field.Control>` or any control, `<Field.Help>` (the icon and its tip, wired to the control as its description), `<Field.Error>`, `<Field.Warning>`. A group is `<Fieldset.Root>` with `<Fieldset.Legend>`.
 
 ## 5. Text field
 
@@ -292,7 +295,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 | Warning | Same | `color-field-border-warning` | Message below |
 | Selected | n/a | | Selected text uses the browser's own colour |
 
-**Behaviour.** A placeholder shows a format, never the label or an instruction people need later. Passwords can be pasted. A new password needs 12 characters or more and is refused when it appears in the breached-password list (R0-09 AC2, PRD D34). The length is checked as the person leaves the field and again on submit. The breach check comes back from the server on submit, as a `validation_failed` issue on the password, and the message never says how many breaches. No rules about capitals, digits or symbols, and no strength meter: the help line asks for length and suggests a few words. Before it, a ring the size of `size-icon-small` shows how far along the length is. It fills by a twelfth with each character, at once, and at 12 becomes a tick in `color-status-success-icon` over `duration-hover`. It is hidden from screen readers, because the words beside it say the rule, and an error or the Caps Lock warning takes its place (decision 65). While a password field has focus and Caps Lock is on, its message line shows a warning, which goes when Caps Lock goes off. A password field with no help line has no room for it there, and a line that opened would push the button down at a key press, so on SI-1 the warning sits at the end of the row that holds "Forgot your password?" (decision 65). What a browser or a password manager fills in looks like any other text: `:autofill` takes the field's own fill and text colours, not the browser's tint. A search runs 200 ms after the last key. A press on the box whose target isn't the input or one of the box's buttons focuses the input, so the icon, the unit and the padding all count. Handle `mousedown` on those targets and prevent its default, so nothing else takes focus. Presses on the text itself are left alone, so the caret lands where the person clicks. Clear empties the field and puts focus back in it.
+**Behaviour.** A placeholder shows a format, never the label or an instruction people need later. Passwords can be pasted. A new password needs 12 characters or more and is refused when it appears in the breached-password list (R0-09 AC2, PRD D34). The length is checked as the person leaves the field and again on submit. The breach check comes back from the server on submit, as a `validation_failed` issue on the password, and the message never says how many breaches. No rules about capitals, digits or symbols, and no strength meter: the help tip asks for length and suggests a few words. From the first character its icon gives way to a ring the size of `size-icon-small`, in the same box, that shows how far along the length is. It fills by a twelfth with each character, at once, and at 12 becomes a tick in `color-status-success-icon` over `duration-hover`. It still opens the tip, and it is hidden from screen readers, because the description says the rule (decisions 65 and 84). While a password field has focus and Caps Lock is on, its message line shows a warning, which goes when Caps Lock goes off. A line that opened would push the button down at a key press, so on SI-1 the warning sits at the end of the row that holds "Forgot your password?" (decision 65). What a browser or a password manager fills in looks like any other text: `:autofill` takes the field's own fill and text colours, not the browser's tint. A search runs 200 ms after the last key. A press on the box whose target isn't the input or one of the box's buttons focuses the input, so the icon, the unit and the padding all count. Handle `mousedown` on those targets and prevent its default, so nothing else takes focus. Presses on the text itself are left alone, so the caret lands where the person clicks. Clear empties the field and puts focus back in it.
 
 **Keyboard and screen reader.** Escape clears a search field. The show password button is a toggle named "Show password" in both states, with `aria-pressed` carrying whether the password shows. It comes straight after its input in the focus order. A press on it leaves the cursor where it was in the password, and the icon opens like an eye over `duration-reveal` for a pointer; from the keyboard it changes at once. Set `type`, `autocomplete` and `inputmode` from this table, so phones show the right keyboard and browsers only fill in what belongs to the person:
 
@@ -313,7 +316,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Phone.** Full width, 44 high.
 
-**Example copy.** Placeholder "name@company.com". Search "Search [workers]". Error "Enter an address like ana@harbourgate.example". New password help "At least 12 characters. A few words you'll remember work well." Too short "Use at least 12 characters. This one has 9 characters." Breached "This password was found in a data breach elsewhere, so it isn't safe. Choose another." Caps Lock "Caps Lock is on". The sign-in pages' strings, with keys, are in the sign-in flow spec, section 12.
+**Example copy.** Placeholder "name@company.com". Search "Search [workers]". Error "Enter an address like ana@harbourgate.example". New password help "At least 12 characters. A few words you'll remember work well." Too short "Use at least 12 characters. This one has 9 characters." Breached "This password was found in a data breach elsewhere, so it isn't safe. Choose another." Caps Lock "Caps Lock is on". The sign-in pages' strings, with keys, are in [the sign-in flow spec](flows/r0-sign-in.md), section 12.
 
 **Builds on.** Base UI Input inside Field. We add the parts at each end, the count and the read-only look.
 
@@ -460,7 +463,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 | State | What changes |
 |---|---|
 | Default | `color-field-background-default`, `color-field-border-default` |
-| Hover | `color-field-border-hover`. Card fill `color-surface-hover` |
+| Hover | `color-field-border-hover`. Card fill `color-control-card-background-hover`, its outline as it was (decision 86) |
 | Focus | Ring round the circle, or round the card |
 | Pressed | Circle scales to `motion-scale-press` |
 | Selected | `color-control-checked-default`, dot `color-control-mark`. Card adds `border-width-selected` in `color-border-selected` |
@@ -653,7 +656,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 |---|---|
 | Default | Initials in `color-count-text-default` on `color-count-background-default`. Every avatar has the same fill, so it is never read as a position |
 | Photo | A `border-width-hairline` line in `color-border-image`, inside the edge, so a pale photo keeps its edge on any surface |
-| Hover, focus | Only if it is a link: the name is underlined |
+| Hover, focus | Only if it is a link: the name turns `color-link-default` |
 | Deactivated | Name `color-text-secondary`, neutral badge "Deactivated" |
 | Invited | Info badge "Invited" |
 | Unknown | icon `person` in the avatar, and "Former [worker]" |
@@ -810,7 +813,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 - A failed save puts it back and says why. Two managers on one shift: see Dialog (SCH-15).
 - Chips, cells and row headers can't be text-selected, so Shift and click and dragging never paint a selection. Names and times can be copied from the side panel.
 
-**Keyboard and screen reader.** One tab stop for the whole grid, then arrow keys. Enter opens, Space selects, Shift and F10 opens the menu, where "Move to…" and "Assign to…" replace dragging. The name says everything the colours do, in this order: position, time, publication state, problem, notes. For example: "Door supervisor, 22:00 to 06:00 next day, draft, licence expired". Open shifts start "[Open shift], 3 to fill". State words are always spoken, even when the chip shows only an icon.
+**Keyboard and screen reader.** One tab stop for the whole grid, then arrow keys. Enter opens, Space selects, Shift and F10 opens the menu, where "Move to…" and "Assign to…" replace dragging. The name starts with the words on the chip, in their order, then adds what they leave out: next day, how many to fill, publication state, the problem in full, notes. For example: "22:00–06:00 +1 Door supervisor, next day, draft, licence expired 10 May", and for an open shift "18:00–02:00 +1 Door supervisor ×2, next day, 2 to fill, published". People who work by voice say what they see, so the visible words have to be in the name, unbroken (WCAG 2.5.3 Label in Name, level A, decision 73). In code the name comes from the chip's content, with the additions in a visually hidden element at its end, never from an `aria-label` that repeats it in other words. State words are always spoken, even when the chip shows only an icon.
 
 **Content limits.** Works at the 120 px column with "22:00–06:00", "+1", "Senior residential care worker" and a problem. Time, "+1", quantity and problem never shorten. Only the position does. With colour removed: dashes show a draft, the name shows the position, and the icon and word show the problem.
 
@@ -839,7 +842,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 | State | What changes |
 |---|---|
 | Default | `color-surface-raised`, a line at the end in `color-schedule-header-line` |
-| Hover | `color-surface-hover`. The name is underlined, because it opens the profile |
+| Hover | `color-surface-hover`. The name turns `color-link-default`, because it opens the profile |
 | Focus | Ring drawn inside, at `border-offset-focus-inset` |
 | Pressed | `color-surface-pressed` |
 | Over their hours (contract or maximum) | Hours in `color-text-warning` with icon `warning` |
@@ -850,7 +853,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 | Group | `color-schedule-group-background`, name `type-caption-md-semibold` |
 | Selected, disabled, read-only, error | n/a. Shifts are selected, not rows |
 
-**Behaviour.** Sticks to the left at `z-grid-name-column`. Group rows stick under the day header at `size-schedule-sticky-group`, or `size-schedule-sticky-group-coverage` with the coverage strip, at `z-grid-group`. A group opens and closes at once, because the grid draws only visible rows and height never animates. Rows that appear fade in over `duration-reveal` with `ease-enter`. From the keyboard nothing fades. A person with two positions appears in both groups, with only that position's shifts in each.
+**Behaviour.** Sticks to the left at `z-grid-name-column`. Group rows stick under whatever sticks above them: the day header, the coverage strip when there is one, and the [Open shifts] row while that sticks (Schedule grid frame). `size-schedule-sticky-group` and `size-schedule-sticky-group-coverage` are the offsets without that row; add its measured height. Every sticky row across the grid sits above the name column, or names show through it. A group's name stays at the left edge when the grid scrolls sideways. In a row taller than one [shift], the name stays level with the first [shift]. A group opens and closes at once, because the grid draws only visible rows and height never animates. Rows that appear fade in over `duration-reveal` with `ease-enter`. From the keyboard nothing fades. A person with two positions appears in both groups, with only that position's shifts in each. Someone who works a [position] they don't hold, by an override (SET-08), goes in that group too (PRD 6). Put them there for the weeks they work it, and keep them when the grid is filtered by it. Otherwise their [shift] counts in the day's hours and shows nowhere.
 
 **Keyboard and screen reader.** `role="rowheader"`. Part of the grid's arrow keys. Reads "Ana Kowalska, 37 hours 30 minutes of 40". Groups use `aria-expanded`.
 
@@ -858,7 +861,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **Phone.** Not used. The person is the heading of their own list.
 
-**Example copy.** "Ana Kowalska" with "37 h 30 min of 40 h". "Open Duties" with "4 to fill". Until contracts exist in Release 4: "37 h 30 min". The hours a week in a worker's profile (SET-12) may stand in, which is an open question.
+**Example copy.** "Ana Kowalska" with "37 h 30 min of 40 h". "Uncovered duties" with "4 to fill". Until contracts exist in Release 4: "37 h 30 min", alone (decision 76). With hours at another [site]: "24 h + 8 h elsewhere" (decision 75).
 
 **Builds on.** Our own. Person, Position tag, Base UI Collapsible for the group button.
 
@@ -928,15 +931,16 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 | Can't take the shift | `color-drag-invalid-background`, hatched in `color-drag-invalid-hatch`. Under the pointer: icon `error` in `color-status-danger-icon` and the reason in `color-status-danger-text`, on a white label |
 | Unavailable (Release 2) | `color-schedule-unavailable-background`, hatched in `color-schedule-unavailable-hatch`, with the word "Unavailable" |
 | "4 more", month view | A button the full width of the cell, at least `size-control-target-min` high, `radius-shift`, text `type-caption-md-semibold` in `color-link-default`. Hover `color-surface-hover`, pressed `color-surface-pressed`, focus ring inside at `border-offset-focus-inset`. Opens the day's full list in a Popover (decision 34) |
+| Working elsewhere (decision 75) | No add button. The times, `type-caption-md-medium`, over "Another [site]" or the other [position], `type-caption-md-regular`, both in `color-text-secondary`. No fill and no outline, so it never looks like a chip. A tooltip gives the whole sentence: "Ana Kowalska works at another [site], 08:00–16:00" |
 | Read-only, offline or past | No add button. Chips still open |
 | Loading | One skeleton chip in about half the cells |
 | Selected, disabled, error | n/a. Chips hold these |
 
 **Behaviour.** Click an empty cell to add a shift with the person and day filled in. The server checks eligibility. While dragging, cells show the last known answer and the drop is confirmed by the server (PRD 22: the rule exists once, on the server). In month view, "4 more" opens a Popover from the cell, on Popover's rules (decision 34). Its title is the date, such as "Tue 15 Dec", and it lists every [shift] of that cell as month chips, in the cell's order. A chip there opens the side panel, as in the grid. Escape or a click outside closes it, and focus goes back to "4 more". On a phone the month view isn't shown, so this never becomes a sheet.
 
-**Keyboard and screen reader.** `role="gridcell"`. With one chip, focus lands on the chip. With several, focus lands on the cell: Enter goes in, Up and Down move between chips, Escape comes out. An empty cell reads "Ana Kowalska, Tuesday 15 December, no [shifts]". During a move: "Can't move here. Licence expired 10 May". In month view "4 more" is the last stop inside the cell, named "4 more [shifts], Tuesday 15 December", with `aria-haspopup="dialog"`.
+**Keyboard and screen reader.** `role="gridcell"`. With one chip, focus lands on the chip. With several, focus lands on the cell: Enter goes in, Up and Down move between chips, Escape comes out. Its name says whose, when and how many, then the chips' own names: "Ana Kowalska, Tuesday 15 December, 2 [shifts]: 06:00–10:00 Static guard, draft…". A month cell is the same: "Tuesday 15 December, 9 [shifts]: …". Both come from the content, as for the chip, not from an `aria-label`. An empty cell reads "Ana Kowalska, Tuesday 15 December, no [shifts]". During a move: "Can't move here. Licence expired 10 May". In month view "4 more" is the last stop inside the cell, named "4 more [shifts], Tuesday 15 December", with `aria-haspopup="dialog"`.
 
-**Content limits.** All chips show in week view and the row grows. In month view, three, then "4 more" as a button at least `size-control-target-min` high, the full width of the cell.
+**Content limits.** All chips show in week view and the row grows. In month view, three, then "4 more" as a button at least `size-control-target-min` high, the full width of the cell. The order in a day: places nobody holds, then problems, then by start time (decision 74). Names show in the full list only.
 
 **Phone.** Not used.
 
@@ -950,7 +954,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **Purpose and release.** Holds the week or month for one site: sticky names, sticky days, scrolling, states. Release 1, PRD 6 (SCH-01, 02) and 18.3 NFR-PERF-01.
 
-**When to use it.** The week or month of one [site], from `breakpoint-grid` up. Below it the grid isn't shown. A [worker]'s phone shows [shifts] as List rows, and what managers see there waits for both founders (App shell). Records to compare are Table row and header.
+**When to use it.** The week or month of one [site], from `breakpoint-grid` up. Below it the grid isn't shown. A [worker]'s phone shows [shifts] as List rows, and managers get the week as a list there (PRD D41, App shell). Records to compare are Table row and header.
 
 **Anatomy.** Corner, day headers, [Open shifts] row (sticky, always first), group rows, worker rows, scroll area.
 
@@ -967,14 +971,15 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 | Refreshing | Content stays as it is, at full colour, and can't be changed until the refresh ends. The thin progress line (Skeleton) runs over the day header's lower line, and the frame has `aria-busy="true"` |
 | Empty week | Headers and names stay. One Empty state over the rows |
 | Filter with no match | The same, naming the filter |
-| Error | Headers stay. One Empty state with icon `error` and "Try again" |
+| Refresh failed | The old copy stays, and a Banner, warning, above the grid gives its time: "The [schedule] didn't update. This is how it was at 14:20.", with "Try again" |
+| Error | Headers stay, with no hours and no skeletons. One Empty state with icon `error` and "Try again" |
 | Offline | Read-only. The offline strip (section 43) gives the time of the copy (decision 30) |
 | No access to the site | Not found page, so it never confirms the site exists (PRD 3) |
 | Dragging | Scrolls by itself within 48 px of an edge |
 | Scrolled sideways | The name column and corner gain `shadow-sticky-edge` on their right edge, beside their line |
 | Hover, focus, pressed, selected, disabled | n/a. Cells and chips hold these |
 
-**Behaviour.** Scrolls inside its own frame, both ways, so the headers stay. Only visible rows are drawn. A fast jump shows names before chips. After publishing, chips turn from white to blue over `duration-hover`, all at once.
+**Behaviour.** Scrolls inside its own frame, both ways, so the headers stay. The frame is as tall as its rows, up to what the window leaves, and a row is always as tall as its content, even when the frame is shorter. The [Open shifts] row sticks under the day header, because [shifts] are dragged from it to names further down. When it is taller than a third of the grid it scrolls away with the rest, so a bad week doesn't leave a slit to read through. The progress line belongs to the frame, not to what scrolls. Only visible rows are drawn. A fast jump shows names before chips. After publishing, chips turn from white to blue over `duration-hover`, all at once.
 
 **Keyboard and screen reader.** The WAI-ARIA grid pattern: `role="grid"`, one tab stop, remembers the last cell.
 
@@ -1158,7 +1163,7 @@ Mon 14                96 h
 | Danger | `color-status-danger-background-subtle`, `color-status-danger-border` | icon `error` in `color-status-danger-icon`, `color-status-danger-text` | Failed or blocked |
 | Offline | `color-status-neutral-background-subtle`, `color-status-neutral-border` | icon `wifi_off` in `color-status-neutral-icon`, `color-status-neutral-text` | No connection, only inside a dialog or phone sheet, where a scrim hides the offline strip (decision 30) |
 
-**Sizes.** Full width of the page or panel. Inset `space-inset-banner` at the sides, 12 above and below. `radius-banner`, line `border-width-hairline`. Icon `size-icon-default`, or `size-icon-large` with a title and text. Title `type-body-md-semibold`, text `type-body-md-regular` in `color-text-primary`. Text stops at `size-layout-text-max`. Action: a small secondary button, or a link. "Try again" has icon `refresh`.
+**Sizes.** Full width of the page or panel. Inset `space-inset-banner` at the sides, 12 above and below. `radius-banner`, line `border-width-hairline`. Icon `size-icon-default`, or `size-icon-large` with a title and text. Title `type-body-md-semibold`, text `type-body-md-regular` in `color-text-primary`. On a signed-out card the text takes the title's type and colour, with no gap between them, so an alert with a wait looks the same as one without (decision 87). Text stops at `size-layout-text-max`. Action: a small secondary button, or a link. "Try again" has icon `refresh`.
 
 **States.**
 
@@ -1170,7 +1175,7 @@ Mon 14                96 h
 | Trying again | The action shows the busy state |
 | Selected, read-only, error | n/a |
 
-**Behaviour.** Sits under the page header and pushes content down. It never covers anything. One at a time: the most serious first, then "2 more". Only info and success can be closed. A warning goes when its cause goes. It doesn't animate when the page loads, and fades in over `duration-hover` if it appears later. The component sets `data-appear` when it mounts after the page's first render, so a banner that is there at load doesn't fade.
+**Behaviour.** Sits under the page header, and on a signed-out card under the title and its line, and pushes content down. Every alert about the whole page or card is this box in this place, whichever button caused it: never loose red text by a button (decision 87). It never covers anything. If it opens above what is in view, the page scrolls just enough to show it. One at a time: the most serious first, then "2 more". Only info and success can be closed. A warning goes when its cause goes. It doesn't animate when the page loads, and fades in over `duration-hover` if it appears later. The component sets `data-appear` when it mounts after the page's first render, so a banner that is there at load doesn't fade.
 
 **Keyboard and screen reader.** `role="status"`, or `role="alert"` for danger that appears while working. Focus doesn't move to it. The close button is named "Close: " and the title.
 
@@ -1572,11 +1577,11 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Purpose and release.** A name or a full text, on hover and focus. Release 0, PRD 18.6.
 
-**When to use it.** To name an icon button or rail item, give a disabled control's reason, sum up a [shift], or show shortened text in full, on hover and focus. Never for anything a phone user needs, because phones have no tooltips: that goes in help text, the panel or a Popover.
+**When to use it.** To name an icon button or rail item, give a disabled control's reason, sum up a [shift], or show shortened text in full, on hover and focus. Never for anything a phone user needs, because a tooltip needs a pointer or a keyboard: that goes in a help tip, the panel or a Popover. A help tip is the one kind that opens on a tap.
 
 **Anatomy.** Box and text. No arrow.
 
-**Variants.** Name of an icon button, full text of something shortened, shift summary (up to four lines).
+**Variants.** Name of an icon button, full text of something shortened, shift summary (up to four lines), help tip (a field's help, on an `info` icon by its label; Form field, decision 84).
 
 **Sizes.** Widest `size-tooltip-max`, 320. Inset `space-inset-tooltip`. `radius-tooltip`. Text `type-body-sm-medium`, 13/20, so the full text is never smaller than what it reveals. 6 px from its trigger.
 
@@ -1588,13 +1593,13 @@ Without colour the two main levels still differ by icon shape and by the first w
 | Next one nearby | Opens at once, with no fade |
 | Every other state | n/a, it isn't interactive |
 
-**Behaviour.** Opens after `duration-tooltip-delay`, at once on keyboard focus, and fades over `duration-tooltip-open`. Escape closes it. The pointer can move onto it without closing it (WCAG 1.4.13).
+**Behaviour.** Opens after `duration-tooltip-delay`, at once on keyboard focus, and fades over `duration-tooltip-open`. A help tip opens at once, because its icon is there for nothing else, and a tap opens and closes it. Escape closes it. The pointer can move onto it without closing it (WCAG 1.4.13).
 
-**Keyboard and screen reader.** Adds nothing new: the name or description is already on the trigger.
+**Keyboard and screen reader.** Adds nothing new: the name or description is already on the trigger. A help tip's words are also the control's own description.
 
 **Content limits.** Up to 80 characters, or four short lines for a shift. No links or buttons inside.
 
-**Phone.** None. Never put anything in a tooltip that a phone user would miss: the shift summary is also in the panel.
+**Phone.** None, except the help tip, which opens on a tap. Never put anything else in a tooltip that a phone user would miss: the shift summary is also in the panel.
 
 **Example copy.** "Next week". "Senior residential care worker".
 
@@ -1608,23 +1613,23 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **When to use it.** For one place to go in the app, in the side navigation, the rail or the phone tab bar. Parts of one record are Tabs, and the way up from a page is Breadcrumb and back link.
 
-**Anatomy.** Bar at the start when current, icon, label, optional count.
+**Anatomy.** Icon, label, optional count. They hang from the first line, so a label on two lines keeps its icon level.
 
 **Variants.** Side navigation, rail (icon only, with a tooltip), phone tab bar (icon over label), group heading.
 
-**Sizes.** Side: `size-layout-nav` wide, item `size-row-nav-item` (40, 36, 48), sides `space-inset-field`, `radius-control-small`, `space-gap-tiny` between. Rail: `size-layout-nav-rail` wide, items 44 square. Tab bar: `size-layout-tab-bar` high plus the safe area, up to five items. Icon `size-icon-default`, or `size-icon-large` in the tab bar. Label `type-body-md-medium`, or `type-caption-md-medium` in the tab bar.
+**Sizes.** Side: `size-layout-nav` wide, item `size-row-nav-item` (36, touch 48), sides `space-inset-field`, `radius-control-small`, `space-gap-tiny` between, icon and label 10 px apart. Group heading `type-caption-md-medium` in `color-text-secondary`, 6 px over its items, with `space-gap-group` before the group. Rail: `size-layout-nav-rail` wide, items 44 wide and as high as in the open version, so the icons hold still. A heading becomes a short line there, in the same height. Tab bar: `size-layout-tab-bar` high plus the safe area, up to five items. Icon `size-icon-default`, or `size-icon-large` in the tab bar. Label `type-body-md-medium`, or `type-caption-md-medium` in the tab bar.
 
 **States.**
 
 | State | What changes |
 |---|---|
-| Default | `color-nav-text-default` for label and icon, on `color-surface-page` |
+| Default | `color-nav-text-default` for the label, `color-icon-default` for the outlined icon, on `color-surface-page` |
 | Hover | `color-nav-item-hover` |
 | Focus | Ring |
 | Pressed | `color-nav-item-hover` with `motion-scale-press` |
-| Current | `color-nav-item-selected`, `color-nav-text-selected`, semibold, filled icon, and a `border-width-marker` bar in `color-nav-marker`. The tab bar has no fill or bar: filled icon in `color-icon-selected`, label `color-text-selected` in semibold |
-| Needs attention | Count in `color-count-background-attention` and `color-count-text-attention` |
-| Plain count | `color-count-background-default` and `color-count-text-default` |
+| Current | `color-nav-item-selected`, with `color-nav-text-selected` for the label and a filled icon. The weight stays the same, so nothing shifts (decision 88). No bar at its side (decision 81). The tab bar has no fill: filled icon in `color-icon-selected`, label `color-text-selected` in semibold |
+| Needs attention | Count in `color-count-background-attention` and `color-count-text-attention`. Only when someone isn't where they should be right now (decision 88) |
+| Plain count | The number alone in `color-text-secondary`. In the rail, on the icon's corner: `color-count-background-default` and `color-count-text-default` |
 | Tab bar pressed, focus | Pressed: `color-nav-item-hover`. Focus: the ring drawn inside, at `border-offset-focus-inset` |
 | Loading | n/a. The item becomes current at once and the page shows its own skeleton |
 | Disabled | Not used. Leave out places the person can't go |
@@ -1636,9 +1641,9 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Content limits.** Labels wrap to two lines in the open version. The rail has only tooltips. The tab bar uses a label's short form if the plural is over 10 letters. The label renderer has no short form yet: the ticket that builds the tab bar adds it and decides what an empty one shows (R0-23).
 
-**Phone.** Tab bar for workers: [Schedule], Inbox, Profile. Managers need their own set, which depends on the open question about phones.
+**Phone.** Tab bar for workers in Release 1: [Schedule], Inbox, Profile. From Release 2: [Schedule], [Open shifts], Requests, Inbox, Profile (decision 78). "Open shifts" is over 10 letters, so it needs the short form above before Release 2. Managers need their own set, which depends on the open question about phones.
 
-**Example copy.** "[Schedule]" with icon `calendar_month`, "[Workers]" with icon `group`, "[Sites]" with icon `apartment`, "Licences" with icon `badge`, "Inbox" with icon `inbox`, "Reports" with icon `bar_chart`, "Settings" with icon `settings`.
+**Example copy.** "[Schedule]" with icon `calendar_month`, "[Workers]" with icon `group`, "[Sites]" with icon `location_on`, "Licences" with icon `badge`, "Inbox" with icon `inbox`, "My [shifts]" with icon `event_available`, "Requests" with icon `assignment`, "Reports" with icon `insert_chart`, "Settings" with icon `settings`. Requests and Reports join in Release 2 (decision 77). [Open shifts] has no icon yet: it gets one when its screen is designed.
 
 **Builds on.** The router's link in our own markup, with our Tooltip for the rail.
 
@@ -1650,14 +1655,17 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **When to use it.** Round every page: the signed-in frame with navigation, and the plain frame for the pages before sign-in.
 
-**Anatomy.** Skip link. Offline strip, only when offline. Navigation: company row with the navigation toggle, main items, a Settings group, account button. Main column: page header (breadcrumb or back link, title, up to three actions), optional toolbar, banner slot, page content. On a phone: page header, content, phone tab bar. Signed out: no navigation. From `breakpoint-grid` of the frame's own width, the day panel on the start side and the form bare on the page beside it; below that, the form alone. One other way in, when the card has one, sits in the top end corner (decisions 57 and 61).
+**Anatomy.** Skip link. Offline strip, only when offline. Navigation: company row, items in groups, then Settings and the account button at the foot. The page, a white sheet: page header (the navigation toggle, breadcrumb or back link, title, up to three actions), optional toolbar, banner slot, page content. On a phone: page header, content, phone tab bar. Signed out: no navigation. From `breakpoint-grid` of the frame's own width, the day panel on the start side and the form bare on the page beside it; below that, the form alone. One other way in, when the card has one, sits in the top end corner (decisions 57 and 61).
 
 ```
 [ Offline strip, only when offline, full width                         ]
-[ Navigation    ][ Page header: breadcrumb, title            actions   ]
-[  company  [<] ][ Toolbar, on pages that have one                     ]
-[  items        ][ Banners                                             ]
-[  Settings     ][ Page content                                        ]
+[  company      ][ Page header: [<] breadcrumb, title        actions   ]
+[  Inbox        ][ Toolbar, on pages that have one                     ]
+[  Planning     ][ Banners                                             ]
+[   items       ][ Page content                                        ]
+[  Records      ][                                                     ]
+[   items       ][                                                     ]
+[  Settings     ][                                                     ]
 [  account      ][                                                     ]
 ```
 
@@ -1667,7 +1675,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 |---|---|---|---|
 | Staff | Owner, admin, manager | Frame in Release 0, items arrive with their features in Release 1 | Navigation lists only the places the role can open (epic 0.4). Owners, admins and managers who hold a position also get "My [shifts]" after [Schedule], which opens the worker's views (decision 32) |
 | Worker | Worker | Release 1, epic 1.10 | Three items: [Schedule], Inbox, Profile |
-| Signed out | Anyone not signed in | Release 0, epic 0.3 | No navigation. The sign-in, sign-up, code, password reset and "Your account is ready" cards (R0-12, decision 62, flow in the sign-in flow spec), invites, and errors before sign-in |
+| Signed out | Anyone not signed in | Release 0, epic 0.3 | No navigation. The sign-in, sign-up, code, password reset and "Your account is ready" cards (R0-12, decision 62, flow in [the sign-in flow spec](flows/r0-sign-in.md)), invites, and errors before sign-in |
 | Client viewer | Client viewer | Release 4 | Not designed here. The client portal frame comes with its features (PRD 12.4) |
 | Platform admin | Platform super admin | Release 6 | Not designed here, nor the support-session banner (PRD 17) |
 
@@ -1675,7 +1683,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 |---|---|---|
 | `breakpoint-wide` and up | Navigation open | Navigation open |
 | `breakpoint-grid` to `breakpoint-wide` | Rail | Rail |
-| Below `breakpoint-grid` | Not designed yet. The designer chose the worker's phone frame with the staff's own tabs ([Schedule] as a week agenda, Inbox, [Workers], More). Waits for both founders to approve a proposed scope change of 14 December 2026 | Page header and phone tab bar |
+| Below `breakpoint-grid` | Drawn on 23 December 2026 with the sites and people pages (flows/r1-sites-and-people.md). The designer chose the worker's phone frame with the staff's own tabs: [Schedule], Inbox, [Workers], More. Both founders agreed the week as a list in December 2026 (PRD D41); that list is still to be drawn | Page header and phone tab bar |
 
 The signed-out frame splits at `breakpoint-grid` of its own width, not the window's: it is a size container, so a preview behaves as the app does (Sizes).
 
@@ -1683,17 +1691,19 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 
 | Part | Sizes |
 |---|---|
-| Navigation | `size-layout-nav` open, `size-layout-nav-rail` as a rail, full height, on `color-surface-page`. Sides 10 px in both, which is the rail less its 44 px item, halved, so icons don't move when it opens or closes. Items as Navigation item, with `space-gap-group` before the Settings group |
-| Company row | `size-layout-page-header` high, so it lines up with the page header. Name `type-body-md-semibold`. The toggle, a quiet icon button of `size-control-small`, sits at its end. In the rail only the toggle shows |
-| Account button | `size-row-nav-item` high, `radius-control-small`, avatar `size-avatar-small`, name `type-body-md-medium`, gap `space-gap-close`. In the rail, the avatar alone, in an item the size of a rail item (Navigation item). The name shortens on one line, and the account menu's header shows it in full |
-| Page header | At least `size-layout-page-header` high, sides `space-inset-page`, on `color-surface-page`. Title `type-heading-lg-semibold`, or `type-heading-md-semibold` on the schedule page. Buttons `size-control-default`, `space-gap-close` apart |
+| Navigation | `size-layout-nav` open, `size-layout-nav-rail` as a rail, full height, on `color-surface-page`, `space-gap-close` down from the top. Sides 10 px in both, which is the rail less its 44 px item, halved, so icons don't move when it opens or closes. Items as Navigation item. The groups scroll by themselves; the company row above and Settings and the account below stay in view |
+| The page | From `breakpoint-grid`: a white sheet on the frame, `color-surface-raised`, `radius-card`, `space-gap-close` in from the top, end and bottom, none beside the navigation. `shadow-raised` is its only edge (decision 88). Below, the page fills the screen |
+| Company row | `size-layout-page-header` high, so the name is level with the page title. The company's initials in a 24 square, `color-nav-company-mark` and `color-text-inverse`, then the name in `type-body-md-semibold`. From Release 1, for someone in more than one company, the row is a button with icon `unfold_more` that opens the company switcher. In the rail only the initials show |
+| Navigation toggle | A quiet icon button of `size-control-small`, first in the page header, 10 px from the sheet's side |
+| Account button | `size-control-default` high, `radius-control-small`, avatar `size-avatar-small`, name `type-body-md-medium`, gap `space-gap-close`. In the rail, the avatar alone, in an item the size of a rail item (Navigation item). The name shortens on one line, and the account menu's header shows it in full |
+| Page header | At least `size-layout-page-header` high, sides `space-inset-page`, on `color-surface-raised`. Title `type-heading-lg-semibold`, or `type-heading-md-semibold` on the schedule page. Buttons `size-control-default`, `space-gap-close` apart |
 | Toolbar | `size-layout-toolbar`. The page decides what it holds |
 | Content | `space-inset-page` at the sides and the bottom, nothing above. Forms, lists and reports stop at `size-layout-page-max`, from the same left edge as the page header. The schedule takes the full width |
 | Phone, worker | Page header as above, with `space-inset-page` sides. The tab bar's place is `size-layout-tab-bar` plus the safe area, and the content keeps that much space free at its foot |
-| Signed out, from `breakpoint-grid` | `color-surface-signed-out`. Two columns, 2 parts to 3. The panel, on the start side: `color-surface-signed-out-panel`, inset `space-inset-dialog`, a `border-width-hairline` line in `color-border-signed-out-panel` on its end side, its parts `space-gap-section` apart: the top row, the day, the promise. The form sits bare on the page, in the middle of its column across and down, with at least `space-gap-region` round it: no surface, radius or shadow, `size-dialog-small` less `space-gap-section` twice (352) wide. Its place is worked out when the card opens and when the height that can be seen changes, then held, so a message that arrives later pushes down and nothing a person is reading moves up (decision 61). It opens with its title, the page's level 1 heading, in `type-display-lg-semibold`, which decision 19 allows now the form is not in a card. An optional line sits under it, `space-gap-close` below, in `type-body-md-regular` and `color-text-secondary`. Only the title runs past the column, to `size-dialog-small` (400), from the same start edge. An email address in the line stays in one piece, moving to the next line when it doesn't fit. One over 40 characters would cost a phone a line and push the code boxes under the keyboard, so it breaks after its "@" or after a hyphen: it is written with a `<wbr>` after the "@", and `overflow-wrap: anywhere` breaks inside a part only when that part is still too wide. Lines and messages wrap so none ends on one stray word (`text-wrap`). Then `space-gap-section` to the first banner, field or button. A banner has `space-gap-section` after it too. Fields sit `space-gap-form` apart, measured from one field's help or message line to the next label, and the last field has `space-gap-section` before the main button. A link about a field, such as "Forgot your password?", sits `space-gap-field` under it, standalone, with the same `space-gap-section` before the button, measured from its words. Then `space-gap-group` to the links, standalone and stacked with no gap, and `space-gap-group` to the optional quiet line: a lead-in in `type-body-md-regular` and `color-text-secondary` with one inline link, or one inline button (section 1, Inline) when it does something, such as "Didn't get it? Check your spam folder. Send a new code". The link or button wraps as one piece, so its label is never split across lines. A status line for that button sits `space-gap-field` under the quiet line, looking as Button's reason line. Hints, messages, reasons and status lines are `type-body-sm-regular` (decision 69). A second quiet line sits `space-gap-close` below the first, so the two read as one group. An email address in a line is set in `type-body-md-medium` and `color-text-primary`, so the person can check it at a glance. The sign-in flow spec draws it (section 4.1) |
+| Signed out, from `breakpoint-grid` | `color-surface-signed-out`. Two columns, 2 parts to 3. The panel, on the start side: `color-surface-signed-out-panel`, inset `space-inset-dialog`, a `border-width-hairline` line in `color-border-signed-out-panel` on its end side, its parts `space-gap-section` apart: the top row, the day, the promise. The form sits bare on the page, in the middle of its column across and down, with at least `space-gap-region` round it: no surface, radius or shadow, `size-dialog-small` less `space-gap-section` twice (352) wide. Its place is worked out when the card opens and when the height that can be seen changes, then held, so a message that arrives later pushes down and nothing a person is reading moves up (decision 61). It opens with its title, the page's level 1 heading, in `type-display-lg-semibold`, which decision 19 allows now the form is not in a card. An optional line sits under it, `space-gap-close` below, in `type-body-md-regular` and `color-text-secondary`. Only the title runs past the column, to `size-dialog-small` (400), from the same start edge. An email address in the line stays in one piece, moving to the next line when it doesn't fit. One over 40 characters would cost a phone a line and push the code boxes under the keyboard, so it breaks after its "@" or after a hyphen: it is written with a `<wbr>` after the "@", and `overflow-wrap: anywhere` breaks inside a part only when that part is still too wide. Lines and messages wrap so none ends on one stray word (`text-wrap`). Then `space-gap-section` to the first banner, field or button. A banner has `space-gap-section` after it too. Fields sit `space-gap-form` apart, measured from one field's box, or its message when there is one, to the next label, and the last field has `space-gap-section` before the main button. A link about a field, such as "Forgot your password?", sits `space-gap-field` under it, standalone, with the same `space-gap-section` before the button, measured from its words. Under the main button there is one action at most (decision 85): a standalone link `space-gap-group` below, centred on the button, or a quiet line at the same distance, from the start edge: a lead-in in `type-body-md-regular` and `color-text-secondary` with one inline link, or one inline button (section 1, Inline) when it does something, such as "Didn't get it? Check your spam folder. Send a new code". The link or button wraps as one piece, so its label is never split across lines. A status line for that button sits `space-gap-field` under the quiet line, looking as Button's reason line. Hints, messages, reasons and status lines are `type-body-sm-regular` (decision 69). A second quiet line sits `space-gap-close` below the first, so the two read as one group. An email address in a line is set in `type-body-md-medium` and `color-text-primary`, so the person can check it at a glance. [The sign-in flow spec](flows/r0-sign-in.md) draws it (section 4.1) |
 | Signed out, below `breakpoint-grid` | No panel and nothing on top. The form alone, in the middle of what can be seen, full width less `space-inset-page` on each side, up to `size-dialog-small`. When a keyboard takes part of the height, the form moves to the middle of what is left over `duration-card-change`, or to the top when it doesn't fit, so every field stays above the keyboard (decision 44). Its title is `type-heading-lg-semibold`. The rest is as from `breakpoint-grid`, at full width |
-| Signed out, the corner | One line at most, in the top end corner: a lead-in in `type-body-md-regular` and `color-text-secondary` with one link, to signing up or signing in. The link is `type-body-md-medium` with no underline at rest and one on hover and focus: the weight is its second cue beside the colour (WCAG 1.4.1). From `breakpoint-grid` it is level with the panel's top row, `space-inset-dialog` from the edges; below, `space-inset-page` from the side, in a row `size-control-target-min` high, `space-gap-close` from the top. The link's target is `size-control-target-min` high at both. It wraps, balanced, when it doesn't fit (two lines at 320), and the form never starts closer than `space-gap-tight` under its row. In the page it comes before the form. When the next card has the same line it stays put; a different one fades in once the old one has gone (decision 61) |
-| Signed out, the day | The top row: the product's mark in `type-body-md-medium` at the start, the device's date at the end in `type-body-sm-regular`, `color-text-secondary` and tabular figures, as "Sun 20 Dec" in en-GB. The time isn't repeated here: it is on the now line. The day fills the space left: 24 hours, starting on the last 3-hour label at least 8 hours ago (03:00 at 13:40, 15:00 at 23:30), so there is always more ahead than behind (decision 68). A label every 3 hours down the start side in `type-caption-md-regular`, as "15:00", with the date at midnight instead, as "Tue 22", each with a `border-width-hairline` line in `color-border-divider`; three lanes of sample shifts, each on its position's background colour with a hairline ring of its dot colour at 16%, `radius-shift`, and its times in `type-caption-md-medium` in its text colour; and a now line, `border-width-hairline` in `color-border-selected`, with a dot at its start and the time near its end in `type-caption-md-semibold` and `color-text-selected`, `space-gap-close` twice in from the end, changing on the minute. The hours before now sit under a wash of the panel's own colour at 62%, with the shifts' times above it at full strength (decision 36). A shift's times step down when the now line would run through them. A shift that runs past either end of the day shown is cut square there and keeps its times. One that starts before the end and carries on from the start shows at both. A piece shorter than 2 hours isn't drawn. When someone is signed in with no employer yet (NC-1), the day is empty: the hours and the now line stay, and the shifts fade out over `duration-reveal` (decision 65). The shifts are fixed decoration, the same for everyone, in five position colours (teal, petrol, violet, magenta, brown), with no names and none of the renameable terms. Under the day, the promise in `type-heading-lg-semibold`, at most 18 characters a line |
+| Signed out, the corner | One line at most, in the top end corner: a lead-in in `type-body-md-regular` and `color-text-secondary` with one link, to signing up or signing in, or one inline button when it does something, such as "Wrong account? Sign out". The link is `type-body-md-medium` and takes `color-link-hover` under the pointer (decision 83): the weight is its second cue beside the colour (WCAG 1.4.1). From `breakpoint-grid` it is level with the panel's top row, `space-inset-dialog` from the edges; below, `space-inset-page` from the side, in a row `size-control-target-min` high, `space-gap-close` from the top. The link's target is `size-control-target-min` high at both. It wraps, balanced, when it doesn't fit (two lines at 320), and the form never starts closer than `space-gap-tight` under its row. In the page it comes before the form. When the next card has the same line it stays put; a different one fades in once the old one has gone (decision 61) |
+| Signed out, the day | The top row: the product's mark in `type-body-md-medium` at the start, the device's date at the end in `type-body-sm-regular`, `color-text-secondary` and tabular figures, as "Sun 20 Dec" in en-GB. The time isn't repeated here: it is on the now line. The day fills the space left: 24 hours, starting on the last 3-hour label at least 8 hours ago (03:00 at 13:40, 15:00 at 23:30), so there is always more ahead than behind (decision 68). A label every 3 hours down the start side in `type-caption-md-regular`, as "15:00", with the date at midnight instead, as "Tue 22", each with a `border-width-hairline` line in `color-border-divider`; three lanes of sample shifts, each on its position's background colour with a hairline ring of its dot colour at 16%, `radius-shift`, and its times in `type-caption-md-medium` in its text colour; and a now line, `border-width-hairline` in `color-border-selected`, with a dot at its start and the time near its end in `type-caption-md-semibold` and `color-text-selected`, `space-gap-close` twice in from the end, changing on the minute. The hours before now sit under a wash of the panel's own colour at 62%, with the shifts' times above it at full strength (decision 36). A shift's times step down when the now line would run through them. A shift that runs past either end of the day shown is cut square there and keeps its times. One that starts before the end and carries on from the start shows at both. A piece shorter than 2 hours isn't drawn. When someone is signed in with no employer yet (NC-1, CO-1) or their account has been deactivated (NC-2), the day is empty: the hours and the now line stay, and the shifts fade out over `duration-reveal` (decision 65). The shifts are fixed decoration, the same for everyone, in five position colours (teal, petrol, violet, magenta, brown), with no names and none of the renameable terms. Under the day, the promise in `type-heading-lg-semibold`, at most 18 characters a line |
 | Signed out, the error before sign-in | `plain`: no panel. The form column alone, in the middle |
 | Skip link | Hidden until it has focus. Then a small secondary button, `space-gap-close` from the top and start edges, at `z-skip-link` |
 | Layers | Navigation `z-nav`, page header `z-page-header`. Panels, dialogs, menus and toasts keep their own |
@@ -1702,8 +1712,8 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 
 | State | What changes |
 |---|---|
-| Navigation open | Labels, group heading, company name, account name. Toggle icon `left_panel_close`, named "Collapse navigation" |
-| Navigation as a rail | Icons only, each with a tooltip of its name. The account button shows the avatar only. Toggle icon `left_panel_open`, named "Expand navigation" |
+| Navigation open | Labels, group headings, company name, account name. Toggle icon `left_panel_close`, tooltip "Collapse menu" |
+| Navigation as a rail | Icons only, each with a tooltip of its name. The company row shows its initials and the account button the avatar. Toggle icon `left_panel_open`, tooltip "Expand menu" |
 | Toggle hover, focus, pressed | As Icon button |
 | Account button hover, pressed, open | `color-nav-item-hover`, then Menu open |
 | Page scrolled | The page header stays at the top and gains a `border-width-hairline` line in `color-border-divider` along its bottom |
@@ -1722,13 +1732,13 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 
 - The layout follows the width table. The toggle overrides it, and the choice is remembered on this device. From `breakpoint-grid` up the toggle is always there.
 - An open navigation pushes the page aside and never covers it. It changes width at once, because width never animates, and its labels fade in over `duration-hover` with `ease-enter`. From the keyboard, nothing fades. The toggle sets `data-nav-toggled` on the shell only when a pointer presses it, and removes it when the keyboard does, so the labels don't fade when the page loads or from the keyboard. The rail renders no labels, so a label that appears is a new element and can fade in.
-- The navigation sticks to the window and scrolls on its own if it is taller. The page scrolls the window, and the page header sticks to the top. When the offline strip shows, both stick just below it, and the page's scroll padding at the top covers the strip and the header, so a focused control is never hidden under them (WCAG 2.4.11).
+- From `breakpoint-grid`, the frame is as high as the window and never scrolls. The page scrolls inside its sheet, with its header stuck to the sheet's top, and the navigation's items scroll by themselves when they don't fit. The offline strip pushes both down. The sheet's scroll padding at the top covers the header, so a focused control is never hidden under it (WCAG 2.4.11). On a phone the page scrolls the window.
 - A new page moves focus to its title, a level 1 heading, and sets the document title to the page title and the company name. It starts at the top. Back restores the scroll position and filters.
 - The page header holds one primary button at most, and up to three actions. More go in a menu button with icon `more_vert`.
 - Banners sit under the page header, or under the toolbar, as Banner says. Toasts sit bottom right, and above the tab bar on a phone.
 - The account button opens Menu upwards: a header with the person's name, email and company in `type-caption-md-regular`, then "Your account" with icon `account_circle`, a divider, and "Sign out" with icon `logout`. Signing out asks nothing and opens the sign-in page.
-- The company row shows the company's name as text in Release 0. In Release 1, people in more than one company get the company switcher there (ACC-08), a separate component.
-- No product name or logo appears anywhere yet, because the product has none (overview.md).
+- The company row shows the company's name as text in Release 0. In Release 1, people in more than one company get the company switcher there (ACC-08), a separate component. Everyone else sees the name as text, with no `unfold_more`.
+- No product name or logo appears anywhere yet: `{product}` stands where the name goes (overview.md).
 - The page's `<html>` carries `lang` from the person's language setting (PRD 18.7), `en-GB` until there are others, so screen readers pick the right voice and browsers spell-check and hyphenate in British English.
 - The viewport tag is `width=device-width, initial-scale=1`, never with `maximum-scale` or `user-scalable=no`, so people can always zoom.
 - Every signed-out card has a title that names its step, and the document title is that title alone. On a computer (a pointer that hovers, from `breakpoint-grid` up) focus goes to the first empty field when a card opens, or to the first field when all are filled in. On a phone, and on a card with no field, it goes to the title, because a field with focus would open the keyboard over the page (decision 66). A card whose one task is the emailed code (SI-2, SU-2 and PW-2 in the flow spec) puts it in the code box on every device: it is the only thing to do there, and phones offer the number pad, and the code where they can, once the box has focus (section 39). The card's `<form>` is named by its title and described by its line, so a screen reader that lands in a field hears both.
@@ -1741,17 +1751,17 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 - No "Keep me signed in" box, and no copy that promises how long a session lasts: session lengths are open (PRD 18.1 NFR-SEC-04).
 - Signed-out pages don't load analytics (R0-28 AC6) and send no referrer (`Referrer-Policy: no-referrer`, as R0-13 AC7 sets for the API). A code or a token never sits in an address a person might share: a link's token is taken out of the address bar as soon as the page opens.
 
-**Keyboard and screen reader.** Tab order: skip link, the offline strip's action, navigation, page header, toolbar, content. The navigation is a `<nav>` named "Main". The page header and content sit inside `<main>`, so "Skip to content" lands on the page title. F6 and Shift with F6 move between the navigation, the page and, when open, the side panel and the toasts. The toggle's name says what it will do, and its tooltip matches. The account button is a menu button named "Niamh Kelly, account" in both states. The person's name comes first because it is the text a person sees beside the avatar in the open navigation, so speech input works by saying it (WCAG 2.5.3). The avatar's initials are drawn by CSS (Person, section 14), so the name holds all of the button's visible text. "Account" says what the menu holds. In the rail every item keeps its label as its name.
+**Keyboard and screen reader.** Tab order: skip link, the offline strip's action, navigation, page header, toolbar, content. The navigation is a `<nav>` named "Main". The page header and content sit inside `<main>`, so "Skip to content" lands on the page title. F6 and Shift with F6 move between the navigation, the page and, when open, the side panel and the toasts. The toggle is named "Menu" and says whether it is open with `aria-expanded`. Its tooltip says what it will do. The account button is a menu button named "Niamh Kelly, account" in both states. The person's name comes first because it is the text a person sees beside the avatar in the open navigation, so speech input works by saying it (WCAG 2.5.3). The avatar's initials are drawn by CSS (Person, section 14), so the name holds all of the button's visible text. "Account" says what the menu holds. In the rail every item keeps its label as its name.
 
 **Content limits.** The company name wraps to as many lines as it needs and the row grows. It is never shortened. Navigation labels follow Navigation item: two lines open, tooltips in the rail. The page title wraps to two lines and the header grows. Draw the navigation with a 3-letter label, "Spa", and a 30-letter one, "Night residential care workers". The navigation shows plurals, so this replaces design-system.md's singular test string, "Senior residential care worker", which is also 30 letters.
 
-**Phone.** The worker's frame is a page header on top, with the title and a back link on deeper pages, the content, and the phone tab bar at the bottom. **It depends on the phone tab bar, a Release 1 component.** This frame only reserves the bar's place, and Navigation item already sets its items, so the worker's phone frame ships with the tab bar in Release 1. For owners, admins and managers below `breakpoint-grid`, the frame waits for both founders, on the scope change named in the width table above. The signed-out frame works at 320 px.
+**Phone.** The worker's frame is a page header on top, with the title and a back link on deeper pages, the content, and the phone tab bar at the bottom. **It depends on the phone tab bar, a Release 1 component.** This frame only reserves the bar's place, and Navigation item already sets its items, so the worker's phone frame ships with the tab bar in Release 1. For owners, admins and managers below `breakpoint-grid`, the frame holds the week as a list (PRD D41) and isn't designed yet. The signed-out frame works at 320 px.
 
 **Example copy.**
 
 - Skip link: "Skip to content".
-- Toggle: "Collapse navigation", "Expand navigation".
-- Staff navigation for an admin: "[Schedule]", "[Workers]", "[Sites]", "Licences", "Inbox", then "Settings". Worker: "[Schedule]", "Inbox", "Profile".
+- Toggle: "Menu", with the tooltips "Collapse menu" and "Expand menu".
+- Staff navigation for an admin: "Inbox". Under "Planning": "[Schedule]". Under "Records": "[Workers]", "Licences", "[Sites]". At the foot, "Settings". The order and the group names are decision 88's. Worker in Release 1: "[Schedule]", "Inbox", "Profile". From Release 2: "[Schedule]", "[Open shifts]", "Requests", "Inbox", "Profile".
 - Account menu: "Niamh Kelly", "niamh.kelly@harbourgate.example", "Harbour Guard Security", then "Your account", "Sign out".
 - Sign-in page after the system signed someone out: info Banner "You were signed out. Sign in again to carry on."
 - Signed-out card titles: "Sign in". "Check your email", with the line "We've sent a code to niamh.kelly@harbourgate.example to check it's you." "Create your account". "Reset your password". "Set a new password". "Your account is ready". Every string, with its key, is in the flow spec, section 12.
@@ -1784,7 +1794,7 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 | State | What changes |
 |---|---|
 | Default | Links and separator `color-text-secondary`. Back link icon `color-icon-default` |
-| Hover | Link `color-text-primary`, underlined as Link |
+| Hover | Link `color-text-primary` |
 | Focus | Ring with `radius-inline-focus` corners |
 | Pressed | `color-text-primary` |
 | Current page | Not in the trail. It is the title after the last separator |
@@ -1868,11 +1878,11 @@ One look, so there are no variants in code. With form is a content choice. The s
 
 ## 39. One-time code field
 
-**Purpose and release.** Takes a 6-digit code from an email: after a right password on a device the product doesn't know, to finish signing up, and to choose a new password (decision 62, waiting for both founders). Release 0, epic 0.3, ACC-04, PRD D34, PRD 5.1, PRD 18.1 NFR-SEC-03 and NFR-SEC-05, R0-10, R0-11 and R0-12. The screens it sits on are in the sign-in flow spec. The code from an authenticator app and backup codes are not designed: the app is removed (PRD D35, 20 December 2026).
+**Purpose and release.** Takes a 6-digit code from an email: after a right password on a device the product doesn't know, to finish signing up, and to choose a new password (decision 62). Release 0, epic 0.3, ACC-04, PRD D34, PRD 5.1, PRD 18.1 NFR-SEC-03 and NFR-SEC-05, R0-10, R0-11 and R0-12. The screens it sits on are in [the sign-in flow spec](flows/r0-sign-in.md). The code from an authenticator app and backup codes are not designed: the app is removed (PRD D35, 20 December 2026).
 
 **When to use it.** Only for the 6-digit codes in MSG-03 and the sign-up and password reset emails (section 45). Other numbers and codes, such as a company code, go in a Text field.
 
-**Anatomy.** Label, six boxes in two groups of three, help line and message line (decision 56). One real input lies over the boxes and holds the whole code, so it types, pastes and autofills as one field. On a sign-in card it sits under the card's title and a line that names the address (section 36). Under the card's main button and its link, a quiet line says "Didn't get it? Check your spam folder." and ends in the inline button "Send a new code", with a status line under it, as the flow spec sets out in its section 4.1.
+**Anatomy.** Label, six boxes in two groups of three, help tip by the label, and message line (decisions 56 and 84). One real input lies over the boxes and holds the whole code, so it types, pastes and autofills as one field. On a sign-in card it sits under the card's title and a line that names the address (section 36). The way to another address, such as "Sign in as someone else", sits under that line, by the address it changes. Under the card's main button, a quiet line, from the start edge, says "Didn't get it? Check your spam folder." and ends in the inline button "Send a new code", with a status line under it, as the flow spec sets out in its section 4.1.
 
 **Variants.** One kind of code, used on three cards that differ only in their words and in how much a failed code says (Example copy):
 
@@ -1888,7 +1898,7 @@ One look, so there are no variants in code. With form is a content choice. The s
 
 | State | What changes |
 |---|---|
-| Default, empty | Six empty boxes with Text field's outline. No dots, dashes or placeholder: the help line gives the format |
+| Default, empty | Six empty boxes with Text field's outline. No dots, dashes or placeholder: the boxes show the format |
 | Hover | Every box's outline `color-field-border-hover`, because the whole row is one target |
 | Focus | The box that takes the next digit takes `color-field-border-active` and the ring: the first box while the whole code is selected, because the next digit replaces it, and the last once all 6 are in. The other boxes keep their outline. The caret shows in that box while it's empty |
 | Partly filled | The digits so far, one to a box, nothing checked yet. The outline that marks the next box moves on with each digit, at once |
@@ -1898,7 +1908,7 @@ One look, so there are no variants in code. With form is a content choice. The s
 | Code expired | Older than 10 minutes. Looks as Wrong code. SI-2 says it has expired; SU-2 and PW-2 don't tell it apart from a wrong code (Behaviour) |
 | Code stopped working | 5 wrong tries on this code (R0-10 AC2). Boxes disabled: `color-field-background-disabled`, `color-field-border-disabled`, digits `color-text-disabled`. The disabled outline wins over the error one. The message says the code has stopped working, the card's main button becomes "Send a new code" and takes the focus, and the quiet line with the inline one hides, so there is one way on. A new code opens the boxes again at once, with no wait, unless asking for codes hits its own limit (Too many requests) |
 | Too many requests | The server answers `429` with `Retry-After` (R0-10 AC4, R0-12 AC5), and the card says how long and the clock time, never a countdown (decision 42). When too many codes were asked for, it says so in the line under "Send a new code", as Code not sent, and only that button is disabled, pointing to the line: the boxes still work, because the last code may still be good. If checking codes is ever limited too (the flow spec's question 12), boxes and button are disabled as Code stopped working, the button points to the Banner, and the boxes open again at that time without a reload |
-| Code not sent | "Send a new code" didn't go through. The line under it says so, in Button's reason type and `color-text-error`, with icon `error` (`.ws-reason--error`). Nothing above the button moves, and the last code still works (decision 64). When the main button is "Send a new code", the line goes under that one |
+| Code not sent | "Send a new code" didn't go through, or was asked for too often. A danger Banner under the card's title and line says so (section 24, decision 87), whichever button sent it. The last code still works |
 | Sign-in timed out | SI-2 only: the step between password and code ran out of time. Boxes disabled and the message says so. As after 5 wrong tries, the quiet line hides and the main button is the one way on: it becomes "Sign in again" and takes the focus |
 | Check failed | The server didn't answer. The code stays, the message asks to try again, and the button works |
 | Offline | The field still takes typing, and no code starts a check by itself. The button is disabled, and the message says you're offline and to enter the code once back. That message is the button's reason, so nothing repeats under the button (Button) |
@@ -1911,7 +1921,7 @@ One look, so there are no variants in code. With form is a content choice. The s
 **Behaviour.**
 
 - Nothing in the field moves (decision 63). A digit is in its box the moment it's typed, and a pasted or filled code all at once. Checking, right and wrong change colour only.
-- The line under the boxes always keeps at least the help line's room (`data-hold` on `.ws-field__msg`), and no message takes more lines than the help does, so nothing under the boxes moves when one replaces the other.
+- Nothing sits under the boxes until there is a message. A message opens as on any field: what is under it slides down, and the boxes and everything above them hold still.
 - A check the sixth digit started is announced politely with the busy wording, because the focus is in the field and the button's new words aren't read out.
 - With reduced motion it all looks the same, because nothing here moves: the green stays for `duration-code-right` too.
 - Checking again after an error clears the error first, so the answer never lands on top of it. A press on the main button or on "Send a new code" leaves the focus in the field, so a phone's keyboard stays up and the card doesn't move.
@@ -1920,14 +1930,14 @@ One look, so there are no variants in code. With form is a content choice. The s
 - A pasted or autofilled code fills the boxes at once. The field takes the first group of 6 digits in what was pasted, with one space or hyphen allowed between the third and fourth, so "123 456", "123-456" and the whole subject line "482913 is your {product} sign-in code" all work (decision 46). If there is no such group, nothing is entered.
 - The try limit is 5 (R0-10 AC2), so decision 35's first case holds: the code is checked as soon as the 6th digit arrives, typed, pasted or filled (decision 40). An automatic check of a wrong code counts as one try, the same as a press.
   - Only when the code box is the form's only field. A form with another field checks on the button or Enter.
-  - The help line says beforehand what happens (WCAG 3.2.2), and the button stays for people who would rather press it.
-- Too many wrong codes ends one way (decision 41): the code stops working after 5 wrong tries, and the way on is a new code, at once. Asking for codes too often gets a `429`, and the line under "Send a new code" gives the wait from `Retry-After`. Neither counts down.
+  - The help tip, which is also the field's description, says beforehand what happens (WCAG 3.2.2), and the button stays for people who would rather press it.
+- Too many wrong codes ends one way (decision 41): the code stops working after 5 wrong tries, and the way on is a new code, at once. Asking for codes too often gets a `429`, and a danger Banner gives the wait from `Retry-After`. Neither counts down.
 - On SU-2 and PW-2, a wrong, expired or replaced code, a code for another purpose, and a code typed for an address that was sent none all get the same message, so the card never says whether an account exists (R0-10 AC3, AC5, decision 43). After 5 wrong tries the code stops working there too, whether or not one was sent. On SI-2 the person has given the right password, so wrong and expired can each say so.
 - A new code replaces the old one: the boxes empty, the field keeps focus, and the status line says when the new code was sent and that only the newest works.
 - After a wrong code, focus stays in the field with the code selected.
 - The code is never stored, logged, sent to analytics or shown again (PRD 18.1 SEC-12, R0-10 AC8), and never goes in the page's address.
 - When a card whose one task is a code opens, focus goes straight to the code field, not to the card's title (section 36). The title is still the page's level 1 heading and its document title.
-- Autofill of emailed codes is patchy and not tested on devices yet: Safari can offer a code from Apple Mail, and Chrome can offer one from Gmail when the person has turned that on (flow spec section 11). The design works for typing and paste first, which is why the help line says the code is at the start of the email's subject.
+- Autofill of emailed codes is patchy and not tested on devices yet: Safari can offer a code from Apple Mail, and Chrome can offer one from Gmail when the person has turned that on (flow spec section 11). The design works for typing and paste first, which is why the help tip says the code is at the start of the email's subject.
 - Whenever a button is disabled, the field's message line, the line under the button or the card's Banner is its reason, and the button points to it.
 - The caret blinks once a second, as the browser's own does, and stays still with reduced motion.
 
@@ -1954,7 +1964,7 @@ One look, so there are no variants in code. With form is a content choice. The s
 | Timed out | This sign-in timed out. Button: "Sign in again" | n/a | n/a |
 | Check failed | We couldn't check the code. Try again. | Same | Same |
 | Offline | You're offline. Once you're back, enter the code again. | Same | Same |
-| Button | Sign in. Busy: "Checking code" | Finish signing up. Busy the same | Continue. Busy the same |
+| Button | Sign in. Busy: "Checking code…" | Finish signing up. Busy the same | Continue. Busy the same |
 | New code sent | New code sent at 09:14. Only the newest code works. | Same | Same |
 
 **Builds on.** input-otp, inside Base UI Field and our Form field. Each of its six slots is drawn as a box with Text field's outline, and the slot input-otp marks active takes the focus styles. Its invisible input lies over the whole row. Our paste rule runs in input-otp's paste handling. We add the boxes, the grouping and every state. Never six separate inputs: they break paste, autofill and the screen reader's single field.
@@ -2050,7 +2060,7 @@ Only the page is a component (see API). Left out, Locked setting and Own record 
 
 **The rule that keeps companies and sites secret.** An address that holds a record or a [site] the person can't see always shows Not found (section 42), never this page, whether the record exists or not. This page only names parts of the product that every company has, so it says nothing about any company's data.
 
-**Sizes.** Page: the Error state page layout, with icon `lock_person` at `size-icon-display` in `color-icon-default`. Title `type-heading-lg-semibold`. Text `type-body-md-regular` in `color-text-secondary`. Signed-in line `type-caption-md-regular` in `color-text-secondary`, `space-gap-related` above it. A primary button and a quiet button, `space-gap-close` apart, `space-gap-group` above them. Locked setting: the reason sits in Form field's help line, `type-caption-md-regular` in `color-text-secondary`, after icon `lock` at `size-icon-small` in `color-icon-default` and `space-gap-tight`.
+**Sizes.** Page: the Error state page layout, with icon `lock_person` at `size-icon-display` in `color-icon-default`. Title `type-heading-lg-semibold`. Text `type-body-md-regular` in `color-text-secondary`. Signed-in line `type-caption-md-regular` in `color-text-secondary`, `space-gap-related` above it. A primary button and a quiet button, `space-gap-close` apart, `space-gap-group` above them. Locked setting: the reason sits under the field, where Form field's messages go, `type-caption-md-regular` in `color-text-secondary`, after icon `lock` at `size-icon-small` in `color-icon-default` and `space-gap-tight`.
 
 **States.**
 
@@ -2271,7 +2281,7 @@ Not designed here: phone app sessions, which arrive with the apps in Release 5 a
 - The row changes only once the server confirms, because a security action must show what really happened. The device finds out on its next request, within 1 minute, and opens the sign-in page with "You were signed out. Sign in again to carry on." (App shell, Signed out by the system).
 - Each sign-out is written to the audit log, as every change is (PRD 22).
 - The list loads when the page opens and doesn't update by itself. A device that signs in meanwhile shows on the next visit.
-- The help line gives the fix for a device the person doesn't know: sign it out, then change the password, which signs out every other device too (PRD 21 A17).
+- The card's line of text gives the fix for a device the person doesn't know: sign it out, then change the password, which signs out every other device too (PRD 21 A17).
 
 **Keyboard and screen reader.** The card's title is a level 2 heading. The rows are a list, and each row reads its title, "This device" where it applies, then the second line. The icon is hidden from screen readers. Each button's name says which device, "Sign out: Safari on iPhone, near Cork, Ireland", because several buttons would otherwise all read "Sign out". When a row turns to Signed out, focus moves to its title, which is made focusable for this, and the change is announced politely. Focus never jumps to the next row's button, so a second press can't sign out another device by mistake.
 
@@ -2302,7 +2312,7 @@ Not designed here: phone app sessions, which arrive with the apps in Release 5 a
 
 ## 45. Email message
 
-**Purpose and release.** An email the product sends to one person, saying what happened or what to do, in a layout that every email client shows the same way. Release 0, epic 0.3, sent through the notification pipeline from epic 0.6: MSG-03, the sign-in code (PRD D34, R0-10 AC1, NOTIFICATIONS.md), and the account emails around it: the sign-up code, the password reset code, and one that says an address already has an account (R0-09, PRD 21 A17, PRD 18.1 NFR-SEC-05). Sign-up and reset sent links until 21 December 2026, when the designer chose codes (decision 62, waiting for both founders). NOTIFICATIONS.md words none of those three, so their wording here is a proposal for the founders until it does. Release 1 builds the rest on this layout (PRD 11, and NOT-03 in the feature list).
+**Purpose and release.** An email the product sends to one person, saying what happened or what to do, in a layout that every email client shows the same way. Release 0, epic 0.3, sent through the notification pipeline from epic 0.6: MSG-03, the sign-in code (PRD D34, R0-10 AC1, NOTIFICATIONS.md), and the account emails around it: the sign-up code, the password reset code, and one that says an address already has an account (R0-09, PRD 21 A17, PRD 18.1 NFR-SEC-05). Sign-up and reset sent links until 21 December 2026, when the designer chose codes (decision 62, PRD D34). NOTIFICATIONS.md words none of those three, so their wording here is a proposal for the founders until it does. Release 1 builds the rest on this layout (PRD 11, and NOT-03 in the feature list).
 
 **When to use it.** For every email the product sends to one person, in a layout every email client shows the same way. What the app shows on screen uses Banner, Toast and the other components.
 
@@ -2333,7 +2343,7 @@ Plain-text version of all of it
 | Notice | Something that happened, with nothing to do unless it wasn't the person | Title, text, details, safety line. No button | None in Release 0: every candidate waits for an answer, under "Which emails" |
 | Company | About a company's [schedule], [sites] or [workers] | The company's name in the header, details, and a list of changes | Release 1, epics 1.8 and 1.12. Not designed here. The layout keeps room for the name, the details and a list |
 
-**Which emails.** Every email the sign-in work could send, with where it comes from. The flow they belong to is in the sign-in flow spec, section 7.
+**Which emails.** Every email the sign-in work could send, with where it comes from. The flow they belong to is in [the sign-in flow spec](flows/r0-sign-in.md), section 7.
 
 | Email | Variant | Source | Release | Status |
 |---|---|---|---|---|
@@ -2449,7 +2459,7 @@ The sign-up code (Code):
 | First line | `email.signUpCode.firstLine` | {code} is your {product} sign-up code. It expires in 10 minutes. Never share it. |
 | The code | | 482913 |
 | Safety line | `email.signUpCode.safety` | Didn't create an account? You can ignore this email. Nothing happens unless the code is used. |
-| Footer | `email.signUpCode.footer` | You got this email because someone created a {product} account with this address. Then `email.common.noReply` |
+| Footer | `email.signUpCode.footer` | You got this email because someone created an account on {product} with this address. Then `email.common.noReply` |
 
 The password reset code (Code):
 
@@ -2469,28 +2479,28 @@ You already have an account (Action):
 
 | Part | Key | Copy |
 |---|---|---|
-| Subject | `email.registered.subject` | You already have a {product} account |
+| Subject | `email.registered.subject` | You already have an account on {product} |
 | Preview text | `email.registered.preview` | Someone tried to make a new account with this address. |
 | Title | `email.registered.title` | You already have an account |
-| Text | `email.registered.text` | Someone tried to create a {product} account with niamh.kelly@harbourgate.example. This address already has one, so nothing new was made. Then, as a second paragraph: If it was you, sign in with the button below. |
+| Text | `email.registered.text` | Someone tried to create an account on {product} with niamh.kelly@harbourgate.example. This address already has one, so nothing new was made. Then, as a second paragraph: If it was you, sign in with the button below. |
 | Button | `email.registered.button` | Sign in |
 | Link line | `email.common.linkLine` | Then the sign-in page's link, written out |
 | Safety line | `email.registered.safety` | Wasn't you? You can ignore this email. Your account hasn't changed. |
-| Footer | `email.registered.footer` | You got this email because someone tried to create a {product} account with this address. Then `email.common.noReply` |
+| Footer | `email.registered.footer` | You got this email because someone tried to create an account on {product} with this address. Then `email.common.noReply` |
 
 Its plain-text version has the same words in the same order, with the button and the link line as one sentence and the link on its own line:
 
 ```
 You already have an account
 
-Someone tried to create a {product} account with niamh.kelly@harbourgate.example. This address already has one, so nothing new was made.
+Someone tried to create an account on {product} with niamh.kelly@harbourgate.example. This address already has one, so nothing new was made.
 
 If it was you, sign in with this link:
 https://app.example/sign-in
 
 Wasn't you? You can ignore this email. Your account hasn't changed.
 
-You got this email because someone tried to create a {product} account with this address. Replies to this address aren't read.
+You got this email because someone tried to create an account on {product} with this address. Replies to this address aren't read.
 ```
 
 The pages around these emails are the code cards in the flow spec (SI-2, SU-2 and PW-2), with their keys in its section 12.

@@ -24,12 +24,12 @@ The rules below are repeated in CLAUDE.md at the root of the repository, which b
 | Tenant isolation | Postgres row-level security | Each company's rows are kept apart by the database, not only by code |
 | Database access | Drizzle ORM | Typed queries and migrations in TypeScript |
 | Background jobs | pg-boss | Reminders, expiry alerts, imports and cover waves run on the same Postgres, no Redis |
-| Sign-in | Better Auth | Open source, runs in our API; passwords, email codes and an emailed second step (PRD D34), no authenticator app (PRD D35), SSO later; users stay in our database |
+| Sign-in | Better Auth | Open source, runs in our API; passwords, with an emailed code on a new device (PRD D34), no authenticator app (PRD D35), SSO later; users stay in our database |
 | Email | Resend | Free while building; paid plan from the first pilot |
 | SMS | Brevo | Cheaper than Twilio in the UK and Ireland, with no monthly minimum found; behind one wrapper. Replaced Plivo on 23 December 2026: Plivo's site now asks for at least $1,000 a month for UK SMS (R0-21) |
 | Push | Expo push | Free; sends through Apple's and Google's services |
 | File storage | Cloudflare R2 | Licence and qualification documents; S3-compatible |
-| Maps | Mapbox or Google Maps, picked after a pricing check (Release 0 checklist in SCOPE.md) | Site pins and radius; free allowance covers admin use |
+| Maps | Mapbox, subject to an address test: see Maps provider, below | Site pins and radius, from Release 3 (PRD D42); the free allowance should cover admin use, and permanent lookups cost $5 per 1,000 |
 | Calendar sync | Google Calendar API and Microsoft Graph | Worker calendars |
 | Payments | Stripe Billing and Stripe Tax | Per-seat subscriptions and VAT, from Release 6 |
 | Analytics, feature flags, error tracking | PostHog, EU cloud | One free vendor for all three |
@@ -40,16 +40,40 @@ The rules below are repeated in CLAUDE.md at the root of the repository, which b
 | Testing | Vitest and Playwright | Unit and integration tests; end-to-end tests on the web app |
 | Domain and DNS | Cloudflare |  |
 
-Pricing for Cloudflare R2 and the map providers has not been checked yet. Both checks are on the Release 0 checklist in SCOPE.md.
+Pricing for Cloudflare R2 has not been checked yet. The check is on the Release 0 checklist in SCOPE.md.
+
+## Maps provider
+
+**Mapbox, subject to the test below.** Decided 24 December 2026. The reasons were checked on 23 December 2026 against each provider's own pages. This is a reading of the terms, not legal advice.
+
+**Do Google's storage rules allow our pins? Not clearly.** We keep a site's coordinates for as long as the site exists, and the whole company uses them.
+
+- **Coordinates from an address lookup: no.** They must be deleted after 30 days. The one lasting exception needs the data kept apart for the single user it belongs to and never used across users ([service terms](https://cloud.google.com/maps-platform/terms/maps-service-terms) 6.3; [EEA terms](https://cloud.google.com/terms/maps-platform/eea/maps-service-terms) 6.2). A site is shared by everyone in the company.
+- **A pin an admin places by hand on a Google map: the terms don't say.** They forbid making content based on Google's maps ([agreement](https://cloud.google.com/maps-platform/terms), No Creating Content), and give no exception for a placed pin. Using Google would need its written answer first.
+
+**Mapbox allows lookups to be stored for good** when they are asked for as permanent ([geocoding](https://docs.mapbox.com/api/search/geocoding/)), at $5 per 1,000 with no free allowance ([pricing](https://www.mapbox.com/pricing)).
+
+| | Mapbox | Google Maps |
+| --- | --- | --- |
+| Web map loads, free each month | 50,000 | 10,000 |
+| Maps in the mobile apps | 25,000 monthly users free | Free |
+| Time zone lookup | None found | Yes |
+
+**Before epic 3.3 starts:**
+
+- **Test about 20 real Irish and UK addresses,** some by Eircode or postcode alone. Neither provider's pages confirm that Eircodes work. Proposed pass mark: 18 of 20 land within 150 metres, the default radius. An admin can move any pin by hand, so a near miss costs seconds.
+- **Read Mapbox's product terms,** a PDF that wasn't read for this check, for limits on storing lookups or on the map they are shown with.
+
+If either fails, this choice opens again. Google then needs its written answer on stored pins first.
 
 ## Rules every change follows
 
 1. **Vendors behind wrappers.** Email, SMS, push, maps, payments and file storage are each called from one module in the API (`sendEmail`, `sendSms`, `sendPush` and so on). No feature imports a vendor's library. Each wrapper holds the cost limits, logging, retries and a fake mode for tests.
 2. **Every customer row is tenant-scoped.** Every table holding customer data has `company_id`, and a row-level security policy that limits reads and writes to the signed-in user's company. No exceptions, including background jobs.
-3. **Contracts before code.** An API endpoint, a shared type or a database table another lane depends on is merged first as a contract: schema and types only. The other lane builds against it the same day. A change to a merged contract needs both founders' review.
+3. **Contracts before code.** An API endpoint, a shared type or a database table another lane depends on is merged first as a contract: schema and types only. The other lane builds against it the same day. A change to a merged contract is also its own small pull request, and updates every ticket it affects.
 4. **One ticket, one branch, one pull request.** Branch and commit names carry the ticket ID. The exception is a contract merged first, whose branch leaves the ID out (`docs/tickets/README.md`, Contracts to merge first). Nothing outside the ticket's scope is built; anything found along the way becomes a new ticket.
 5. **Blocked means stop.** If a ticket needs something that does not exist yet, the agent stops and says so. It does not build the missing piece itself.
-6. **The other founder reviews.** Every pull request is reviewed by the founder who did not write it, and merges only when CI passes: types, lint, tests and migrations.
+6. **CI decides what can merge, a founder decides when.** Every change goes through a pull request and merges only when CI passes: types, lint, tests and migrations. The other founder's approval is not needed (PRD D45).
 7. **Time is stored in UTC.** Shifts are shown in the site's time zone. Daylight saving changes are covered by tests.
 8. **Every change to a record is audited.** Writes go through the audit log (SEC-01); nothing approves its own change (SEC-02).
 9. **Words come from labels and resource files.** No user-facing string is typed into a screen; labels follow the company's settings.

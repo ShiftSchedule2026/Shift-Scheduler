@@ -17,6 +17,11 @@
         "$value": "{color.slate.100}",
         "$description": "Neutral. Text, lines, surfaces and icons. Step 100: Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
       },
+      "150": {
+        "$type": "color",
+        "$value": "{color.slate.150}",
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 150: Slate only. Lines of the schedule grid. Decorative, never the edge of a control."
+      },
       "200": {
         "$type": "color",
         "$value": "{color.slate.200}",
@@ -140,6 +145,11 @@
         "$type": "color",
         "$value": "{color.slate.100}",
         "$description": "Secondary. Secondary buttons. Step 100: Pale fill. A background only. Text and icons on it use step 600 or darker, icons may use 500."
+      },
+      "150": {
+        "$type": "color",
+        "$value": "{color.slate.150}",
+        "$description": "Secondary. Secondary buttons. Step 150: Slate only. Lines of the schedule grid. Decorative, never the edge of a control."
       },
       "200": {
         "$type": "color",
