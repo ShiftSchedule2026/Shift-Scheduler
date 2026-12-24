@@ -114,17 +114,18 @@ Its tickets are written as the release comes closer. So far:
 
 | Ticket | Title | Epic | Lane | Size | Blocked by |
 | --- | --- | --- | --- | --- | --- |
-| [R1-01](R1-01.md) | The week as a list below 768 px | 1.6 | A | M | R1-02, designer's drawing, R0-29 |
+| [R1-01](R1-01.md) | The week as a list below 768 px | 1.6 | A | M | R1-02, R1-10, designer's drawing |
 | [R1-02](R1-02.md) | Schedule grid: week, month and hours | 1.6 | A | L | R0-15, R0-23, R0-24, R0-29, R1-03, R1-06 |
-| [R1-03](R1-03.md) | Sites and positions | 1.3 | A | L | R0-08, R0-15, R0-16, R0-19, R0-23, R0-24, R0-29, designer's screens and phone frame |
-| [R1-04](R1-04.md) | Clients, for companies that staff other businesses' sites | 1.3 | A | S | R1-03, the settings endpoint (epic 1.2, no ticket yet), designer's screens |
+| [R1-03](R1-03.md) | Sites and positions | 1.3 | A | L | R0-08, R0-15, R0-16, R0-19, R0-23, R0-24, R0-29, R1-10 for its screens |
+| [R1-04](R1-04.md) | Clients, for companies that staff other businesses' sites | 1.3 | A | S | R1-03, the settings endpoint (epic 1.2, no ticket yet) |
 | [R1-05](R1-05.md) | Changing a site that already has shifts | 1.3 | A | S | R1-02, R1-03 |
-| [R1-06](R1-06.md) | People and their worker profiles | 1.4 | A | L | R1-03, designer's screens and phone frame |
-| [R1-07](R1-07.md) | Invites | 1.4 | A | L | R1-06, R0-09, R0-10, R0-11, R0-12, R0-16, R0-21, R0-22, designer's screens for sending |
+| [R1-06](R1-06.md) | People and their worker profiles | 1.4 | A | L | R1-03, R1-10 for its screens |
+| [R1-07](R1-07.md) | Invites | 1.4 | A | L | R1-06, R0-09, R0-10, R0-11, R0-12, R0-16, R0-21, R0-22 |
 | [R1-08](R1-08.md) | Import people from a CSV file | 1.4 | A | M | R1-06, designer's screens |
 | [R1-09](R1-09.md) | Deactivate a person | 1.4 | A | S | R1-02, R1-06, R1-07 |
+| [R1-10](R1-10.md) | The managers' phone frame and the tab bar | 1.10 | B | M | R0-12, R0-23, R0-29 |
 
-The order is R1-03, R1-06, then R1-02 with R1-07 and R1-08 alongside it. R1-01, R1-04, R1-05 and R1-09 follow.
+Lane A's order is R1-03, R1-06, then R1-02 with R1-07 and R1-08 alongside it. R1-01, R1-04, R1-05 and R1-09 follow. Lane B builds R1-10 first, because the screens of R1-03 and R1-06 need it.
 
 ## Not in Release 0
 

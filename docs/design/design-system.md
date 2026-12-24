@@ -1084,6 +1084,7 @@ Material Symbols Rounded, Google's Material icons, weight 400, grade 0. One set,
 | `progress_activity` | Working on it. Turns | Button, toast, combobox |
 | `wifi_off` | Offline | Banner, offline strip, error state |
 | `person` | A person with no name to show | Person |
+| `dashboard` | The dashboard. Release 4 | Navigation item |
 | `calendar_month` | The schedule | Navigation item, empty state |
 | `group` | Workers | Navigation item, empty state |
 | `location_on` | Sites | Navigation item |
@@ -1093,6 +1094,7 @@ Material Symbols Rounded, Google's Material icons, weight 400, grade 0. One set,
 | `event_available` | My shifts: the ones the signed-in person works | Navigation item |
 | `tune` | Options: how a page is shown | Icon button in the page header |
 | `assignment` | Requests. Release 2 | Navigation item |
+| `punch_clock` | Attendance. Release 3 | Navigation item |
 | `unfold_more` | Change company. Release 1 | App shell |
 | `settings` | Settings | Navigation item |
 | `left_panel_close` | Close the navigation to a rail | App shell, page header |
@@ -1104,6 +1106,13 @@ Material Symbols Rounded, Google's Material icons, weight 400, grade 0. One set,
 | `computer` | A computer: a desktop or laptop browser | Session row |
 | `mobile` | A phone or tablet: its browser, and later the app | Session row |
 | `devices` | A device that can't be told apart | Session row |
+| `grid_view` | More: the pages that don't fit in the phone's tab bar | Tab bar |
+| `mail` | Email | Invite |
+| `sms` | Text message (SMS) | Invite |
+| `send` | Send an invite | Button, bulk bar |
+| `filter_list` | Narrow a list | Button above a list |
+| `archive` | Archive | Menu |
+| `person_off` | Deactivate a person | Menu |
 <!-- /icons -->
 
 ## 19. Numbers and time
@@ -1138,7 +1147,7 @@ Fifteen terms can be renamed, up to 30 characters each, with a singular, a plura
 
 | Rule | How |
 |---|---|
-| Show a label as the company typed it | Never change its capitals, except that the renderer's sentence form raises a lower-case first letter (R0-23). Write strings so they read well either way |
+| Write a label as part of the sentence | "Add site", not "Add Site". Inside a sentence a label takes its lower-case form, and at the start of one, or standing alone, its sentence form, which raises only the first letter (R0-23). Words all in capitals, such as WBS, are never lowered. Agreed by both founders, December 2026; the pictures and prototypes drawn before then keep the capital |
 | No "a" or "an" before a label | "Add [shift]", not "Add a [shift]" |
 | Plural for any number but 1 | "1 Officer", "3 Officers", "0 Officers" |
 | Test every component with | A 3-letter name, **Spa**, and a 30-letter one, **Senior residential care worker** (167 px wide at 12 px medium) |
@@ -1315,6 +1324,7 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft 3:1 b
 | 88 | The menu sits on an off-white frame, and the page is a white sheet on it | Chosen by the designer on 23 December 2026 from five menus drawn round the real schedule: the grouped one, on the background of another. The navigation and the window's edge are `color-surface-page`. The page is `color-surface-raised`, `radius-card`, `space-gap-close` in from the top, end and bottom, edged by `shadow-raised` and nothing else, and it scrolls by itself. Items are 36 high, in up to two named groups. The current one has a soft grey fill, darker text and a filled icon. It keeps its weight, so nothing shifts, and blue stays for buttons and [shifts]. A number is grey, and red means one thing: someone isn't where they should be right now. The menu's button is first in the page header, so no icon moves when the menu folds. This replaces the blue fill in decisions 38 and 81, and the 40 high item in decision 52. Not chosen: a list with the person's own [sites] under it, a strip of areas with a panel beside it, a menu that says in words what is waiting, and a small calendar over the items. The order, and the group names "Planning" and "Records": agreed by both founders, December 2026 |
 | 89 | Icons are outlined, and filled only when selected | Confirmed by the designer on 23 December 2026, after seeing solid and outlined icons side by side in one menu. The rule was already here, but three icons couldn't follow it, because their two drawings are the same solid shape. [Sites] is now `location_on` in place of `apartment`, Reports `insert_chart` in place of `bar_chart`, and Requests, which had none, gets `assignment`. My [shifts] gets `event_available`. All come from Material Symbols Rounded |
 | 90 | The [schedule]'s header is one row, with its options behind one icon | Chosen by the designer on 23 December 2026 from five drawn headers, after finding two rows crowded. The row holds the menu's fold button, the [site], previous and next, the dates, then the options button (icon `tune`, tooltip "Options") and Publish. The dates open a small calendar where a week is one press. The options hold View, Rows, [Positions] and Copy last week, with ticks for what is on. Today shows only when today isn't on screen. A filter that is on also stands in the row, with a cross, because a filter nobody notices looks like missing [shifts]. The menu here may hold settings, and more than 8 items when a [site] has many [positions]: it scrolls. Cost: the view, the rows and the [positions] take two presses, and an icon alone is slower to find than a word. The time zone was drawn in the calendar and the dates' tooltip only. **Changed by the founders, December 2026:** it always shows in the row, beside the dates, as PRD NFR-TIME-01 asks (question 10 of the [schedule] spec) |
+| 91 | Charts on the web are drawn with Recharts | Chosen by the designer on 23 December 2026: "lets use recharts for all our charts". They take the chart tokens and rules of this file, with no animation. Recharts draws in a web page only, so the phone apps (React Native, PRD D13) need their own answer when Release 5 brings charts to them |
 
 ## 27. Later list
 

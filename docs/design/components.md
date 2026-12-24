@@ -6,7 +6,7 @@ Version 0.2, 19 December 2026: the crisp look and a "When to use it" paragraph i
 
 ## How to read this page
 
-**Labels.** Shift, worker, position and the other renameable terms are written [Shift], [worker] and so on in strings. The app puts in the company's own label, as typed (PRD 4, ACC-09). Examples use the Security preset, where Shift is Duty and Worker is Officer. All people and sites are invented.
+**Labels.** Shift, worker, position and the other renameable terms are written [Shift], [worker] and so on in strings. The app puts in the company's own label (PRD 4, ACC-09): in lower case inside a sentence, and with a capital at its start (design-system.md section 20). Examples use the Security preset, where Shift is Duty and Worker is Officer. All people and sites are invented.
 
 **Shared rules.** These hold for every component, so the sections don't repeat them.
 
@@ -1683,7 +1683,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 |---|---|---|
 | `breakpoint-wide` and up | Navigation open | Navigation open |
 | `breakpoint-grid` to `breakpoint-wide` | Rail | Rail |
-| Below `breakpoint-grid` | Not designed yet. The designer chose the worker's phone frame with the staff's own tabs ([Schedule] as a week agenda, Inbox, [Workers], More). Both founders agreed the week as a list in December 2026 (PRD D41); the rest of the frame is the designer's to draw | Page header and phone tab bar |
+| Below `breakpoint-grid` | Drawn on 23 December 2026 with the sites and people pages (flows/r1-sites-and-people.md). The designer chose the worker's phone frame with the staff's own tabs: [Schedule], Inbox, [Workers], More. Both founders agreed the week as a list in December 2026 (PRD D41); that list is still to be drawn | Page header and phone tab bar |
 
 The signed-out frame splits at `breakpoint-grid` of its own width, not the window's: it is a size container, so a preview behaves as the app does (Sizes).
 

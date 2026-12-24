@@ -250,7 +250,7 @@ Setup work outside the tickets. This list is the one place it lives; other docum
 | 1.7 | Shift form, templates, save-time checks, conflict protection, lock at start | SCH-03, 04, 15, 16, SET-15 | L | A |
 | 1.8 | Drafts, publish, email and in-app notifications | SCH-05, 06, NOT-02, 03, 07 | L | B |
 | 1.9 | Moving shifts: drag and drop, tap actions, gap-first, multi-select, undo, copy week | SCH-07 to 12 | L | A |
-| 1.10 | Worker views in the phone's browser: my schedule and inbox | Uses SCH-05, NOT-02 | M | B |
+| 1.10 | The phone's frame with its tab bar, for workers and for managers; worker views in the phone's browser: my schedule and inbox | Uses SCH-05, NOT-02 | M | B |
 | 1.11 | Exports, audit log screen, no self-approval, session revoke | SCH-17, SEC-01 to 03 | M | B |
 | 1.12 | Licence and qualification checks: module on or off per company, Required or Record only per type, expiry alerts (30 days, 7 days, on the day), renewals count only once an admin verifies them | SET-09 | M | A |
 | 1.13 | Import and switching: wizard, sites, positions, shifts, templates, preview, undo | MIG-01 to 06, MIG-11 | L | B |
