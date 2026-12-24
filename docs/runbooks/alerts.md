@@ -17,7 +17,7 @@ The thresholds are in `apps/api/src/alerts/thresholds.ts`, except for `new-error
 - **Threshold:** the first time an error is seen, or the first time after its issue was closed.
 - **Usually means:** a bug in the last deploy, or a page or job used in a way nobody tried.
 - **Check first:** the issue in PostHog. `release` is the commit and `requestId` is the request. Search Railway's
-  logs for that id: they hold the rest of the request. An error of the web app has no message, because a message
+  logs for `@requestId:<the id>`: they hold the rest of the request. An error of the web app has no message, because a message
   can quote what someone typed. Its type, route and script are there.
 
 ### error-rate
@@ -52,8 +52,8 @@ The thresholds are in `apps/api/src/alerts/thresholds.ts`, except for `new-error
 By the Lane A founder, in the project `shift-scheduler-staging`. Both founders need an account in its
 organisation, with a verified email address. Never put an address or a phone number in this repository.
 
-1. **Keep no IP addresses.** In the project's settings, turn on discarding client IP data. The web app's
-   reports come straight from the browser, so PostHog sees the address.
+1. **Keep no IP addresses.** In **Settings > Project > Privacy**, turn on **Discard client IP data**. The web app's
+   reports come straight from the browser, so PostHog sees the address. It was on when checked on 23 December 2026.
 2. **Slack.** Make a free Slack workspace with one private channel, `alerts`. Both founders join it, install Slack on
    their phone and turn on notifications for every message in that channel.
 3. **Our alerts, to Slack.** **Destinations > New destination > Slack > Create**. Choose **Connect to Slack** and allow
@@ -80,11 +80,20 @@ organisation, with a verified email address. Never put an address or a phone num
    Steps 2 to 4 were done on 23 December 2026, and test messages arrived for `alert_raised` and
    **Issue created**. **Issue reopened** was not tested. The Lane B founder still has to join.
 
-5. **Our alerts, by email.** Add a workflow that starts on each `alert_raised` and emails both founders with the same
-   text. PostHog's test sender reaches members of the organisation without a domain of our own. If the free plan
-   refuses it, use an insight that counts `alert_raised`, with an hourly alert by email when it is more than 0.
-6. **New errors, by email.** An insight that counts `$exception`, with an hourly alert by email when it is more than 0.
-   PostHog's own alert for a new error cannot send email.
+5. **Our alerts, by email.** In **Product analytics**, save a new **Trends** insight that counts `alert_raised`, grouped
+   by hour. On it, **Monitor > Alerts > New alert**: more than 0, every hour. Under **E-mail**, pick both founders from
+   the list. The email says only that there were alerts. Their text is in Slack.
+6. **New errors, by email.** The same, with an insight that counts `$exception`. It counts every error, not only new
+   ones. PostHog's own alert for a new error cannot send email.
+
+   Steps 5 and 6 were done on 23 December 2026, for the organisation's two members. **Test delivery**, in the alert,
+   emails everyone it notifies, at the address of their PostHog account. It was used for our alerts that day: the email
+   reached the Lane A founder, and the other member still has to confirm. It was not used for errors, but
+   the live check's emails reached the Lane A founder for both. The free plan allows 5 such alerts.
+
+   A workflow could email each alert at once, with its text. It was not used, because the addresses have to be typed
+   into it.
+
 7. **The keys.** `POSTHOG_KEY` on `api`, `web` and `worker` in Railway: see `environments.md`, Settings.
 
 ## Live check
@@ -97,8 +106,10 @@ curl -X POST https://<staging-api>/v1/test-error
 
 It answers `500` with a `requestId`. The route exists on staging only. Within 2 minutes the error is in PostHog's
 error tracking, with that request id, the commit in `release` and the company code `K7QX3M`. Both founders have it
-on their phone, and by email within the hour. In Railway's log view, the request's lines show their level and
-message, and searching for the request id finds them.
+on their phone, and by email within 15 minutes of the hour's end. In Railway's log view, the request's lines show
+their level and message. Search there for `@requestId:<the id>`: the id alone finds nothing.
+
+PostHog's lists can take 3 minutes to show the error. The button in the Slack message opens it sooner.
 
 PostHog alerts once for each new error, so close the issue before you try again.
 
@@ -111,7 +122,7 @@ for i in $(seq 20); do curl -s -o /dev/null -X POST https://<staging-api>/v1/tes
 
 | Check | Date | Result |
 | --- | --- | --- |
-| AC1 in PostHog within 2 minutes, with its id, version and company | | Waiting |
-| AC1 both founders alerted, by phone and by email | | Waiting |
-| AC6 `error-rate` reaches both founders, labelled `[staging]` | | Waiting |
-| AC7 the lines show in Railway's log view | | Waiting |
+| AC1 in PostHog within 2 minutes, with its id, version and company | 23 December 2026 | Partly. The issue was open and in Slack within 40 seconds. Its id, version and company were right, but could not be read yet after 2 minutes. They could after 3 |
+| AC1 both founders alerted, by phone and by email | 23 December 2026 | Partly. It reached the Slack channel, and the Lane A founder by email. Waiting: both phones, the Lane B founder's email, and the Lane B founder joining Slack |
+| AC6 `error-rate` reaches both founders, labelled `[staging]` | 23 December 2026 | Partly. Each of the two instances sent one to the Slack channel, with the label, the threshold and both links. The Lane A founder had the email. Waiting: as above |
+| AC7 the lines show in Railway's log view | 23 December 2026 | Passed for the API. The worker is off |

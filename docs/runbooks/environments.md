@@ -5,7 +5,7 @@ Where the product runs, how staging is set up, and the checks that only live sta
 | Environment | Web address | API address | Database | Vendors | Who can change it |
 | --- | --- | --- | --- | --- | --- |
 | Local | `http://localhost:3000` | `http://localhost:3001` | Postgres 18 from `compose.yaml`, seed data | Fake | Each founder, on their own machine |
-| Staging | `https://web-….up.railway.app` | `https://api-….up.railway.app` | Neon project `shift-scheduler-staging`, branch `staging`, Frankfurt. Seed data only | Test | Code: both founders, by merging to `main`. Settings: the Lane A founder, who owns the Railway and Neon accounts |
+| Staging | `https://web-staging-55772e26.up.railway.app` | `https://api-staging-ca0ee18b.up.railway.app` | Neon project `shift-scheduler-staging`, branch `staging`, Frankfurt. Seed data only | Test | Code: both founders, by merging to `main`. Settings: the Lane A founder, who owns the Railway and Neon accounts |
 | Production | Not created yet: before the first pilot, in its own ticket | Not created yet | Its own Neon project. Never copied to the others (OPS-04) | Real | Both founders, by merging; no change by hand (NFR-MNT-03) |
 
 ## How a change reaches staging
@@ -103,6 +103,8 @@ refuses. The numbers and prices are in `packages/vendors/src/sms-rules.ts`: chec
 
 ## Set up staging, once
 
+Done on 23 December 2026: the API and the web app run, and the worker is off.
+
 Never paste a password or a database address into a chat, a ticket or a screenshot.
 
 **1. Database roles.** In Neon, open the project, choose the `staging` branch, click **Connect**, pick the role
@@ -184,7 +186,7 @@ node scripts/watch-staging.ts https://<staging-api>/health 60
 
 | Check | Date | Result |
 | --- | --- | --- |
-| AC1 a merge deploys within 10 minutes | | Waiting |
+| AC1 a merge deploys within 10 minutes | 23 December 2026 | It deployed by itself, but took about 12.5 minutes. CI waited 8 of them for GitHub to start its jobs. Check again at a quieter time |
 | AC2, AC7 a failed migration deploys nothing | | Waiting |
 | AC2 a cancelled run deploys nothing | | Waiting |
 | AC5 one instance stops | | Waiting |
