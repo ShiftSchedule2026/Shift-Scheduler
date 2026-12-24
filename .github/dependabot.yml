@@ -1,4 +1,4 @@
-# Weekly, grouped update pull requests. They go through CI and review like any other;
+# Weekly, grouped update pull requests. They go through CI like any other;
 # nothing merges them automatically (R0-02.AC5).
 version: 2
 updates:

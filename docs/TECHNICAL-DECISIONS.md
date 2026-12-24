@@ -70,10 +70,10 @@ If either fails, this choice opens again. Google then needs its written answer o
 
 1. **Vendors behind wrappers.** Email, SMS, push, maps, payments and file storage are each called from one module in the API (`sendEmail`, `sendSms`, `sendPush` and so on). No feature imports a vendor's library. Each wrapper holds the cost limits, logging, retries and a fake mode for tests.
 2. **Every customer row is tenant-scoped.** Every table holding customer data has `company_id`, and a row-level security policy that limits reads and writes to the signed-in user's company. No exceptions, including background jobs.
-3. **Contracts before code.** An API endpoint, a shared type or a database table another lane depends on is merged first as a contract: schema and types only. The other lane builds against it the same day. A change to a merged contract needs both founders' review.
+3. **Contracts before code.** An API endpoint, a shared type or a database table another lane depends on is merged first as a contract: schema and types only. The other lane builds against it the same day. A change to a merged contract is also its own small pull request, and updates every ticket it affects.
 4. **One ticket, one branch, one pull request.** Branch and commit names carry the ticket ID. The exception is a contract merged first, whose branch leaves the ID out (`docs/tickets/README.md`, Contracts to merge first). Nothing outside the ticket's scope is built; anything found along the way becomes a new ticket.
 5. **Blocked means stop.** If a ticket needs something that does not exist yet, the agent stops and says so. It does not build the missing piece itself.
-6. **The other founder reviews.** Every pull request is reviewed by the founder who did not write it, and merges only when CI passes: types, lint, tests and migrations.
+6. **CI decides what can merge, a founder decides when.** Every change goes through a pull request and merges only when CI passes: types, lint, tests and migrations. The other founder's approval is not needed (PRD D45).
 7. **Time is stored in UTC.** Shifts are shown in the site's time zone. Daylight saving changes are covered by tests.
 8. **Every change to a record is audited.** Writes go through the audit log (SEC-01); nothing approves its own change (SEC-02).
 9. **Words come from labels and resource files.** No user-facing string is typed into a screen; labels follow the company's settings.

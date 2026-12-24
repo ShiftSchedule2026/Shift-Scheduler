@@ -208,7 +208,7 @@ Each epic is done when its check passes on staging. A check that says "a test" m
 
 | Epic | Exit check |
 | --- | --- |
-| 0.1 | Every pull request runs lint, type check, unit tests and the Pacific/Chatham time zone pass. Merging into main needs a passing run and one review. Main deploys to staging on its own. |
+| 0.1 | Every pull request runs lint, type check, unit tests and the Pacific/Chatham time zone pass. Merging into main needs a passing run. Main deploys to staging on its own. |
 | 0.2 | Migrations build an empty database up to the latest version in CI. A test fails if any company table lacks forced row-level security. A test proves no API call can read or change another company's data. |
 | 0.3 | A user can sign up, verify their email, sign in with a password and an emailed code on a new device, sign in with the password alone on a remembered one, reset their password and sign out. Sign-in attempts are rate limited. |
 | 0.4 | Every endpoint takes its input schema from packages/contracts. Endpoints deny by default, and a test fails if any endpoint has no permission check. |

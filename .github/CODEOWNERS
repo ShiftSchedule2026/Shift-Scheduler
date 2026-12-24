@@ -1,4 +1,4 @@
-# Both founders are requested on changes that need a person's approval (PRD 22, How Claude builds, rule 4).
+# Both founders are told about changes to these files. Their approval is not needed to merge (PRD D45).
 # GitHub skips the author, so the other founder is the one asked. Every rule names both founders:
 # the last matching rule wins, so a rule naming only one would drop the other.
 

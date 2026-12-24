@@ -67,7 +67,7 @@ describe('R0-04 Ticket and pull request templates', () => {
     const checklist = bullets(readText('.github/pull_request_template.md'), '## Review checklist');
     const done = bullets(readText('CLAUDE.md'), '## Definition of done');
     const forbidden = bullets(readText('docs/PRD.md'), '### Patterns this project forbids');
-    expect(done).toHaveLength(6);
+    expect(done).toHaveLength(5);
     expect(forbidden).toHaveLength(11);
     expect(checklist).toEqual([...done, ...forbidden].map((line) => `[ ] ${line}`));
   });

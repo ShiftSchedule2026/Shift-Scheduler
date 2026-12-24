@@ -18,14 +18,13 @@
 
 ## Review checklist
 
-<!-- The reviewing founder ticks each box: the Definition of done (CLAUDE.md), then the patterns PRD 22 forbids. -->
+<!-- The founder who merges ticks each box: the Definition of done (CLAUDE.md), then the patterns PRD 22 forbids. -->
 
 - [ ] Every acceptance criterion in the ticket is met and has a test named with its ID
 - [ ] CI green: types, lint, tests, migrations
 - [ ] New tables have `company_id` and a row-level security policy
 - [ ] No vendor called outside `packages/vendors`
 - [ ] No new user-facing string outside resource files
-- [ ] Reviewed and approved by the other founder
 - [ ] Access checks done only in the app, with the API trusting the client.
 - [ ] Record IDs accepted without checking they belong to the caller's company and sites.
 - [ ] Service keys, admin keys or secrets in a web or mobile bundle.
