@@ -43,6 +43,13 @@
       "when": 1798038082191,
       "tag": "0005_R0-21_message_log_functions",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798192816062,
+      "tag": "0006_R0-09_sign_in_tables",
+      "breakpoints": true
     }
   ]
 }
