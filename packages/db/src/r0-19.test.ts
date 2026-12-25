@@ -1,8 +1,10 @@
-import { asc, sql } from 'drizzle-orm';
+import { auditedRecords } from '@app/contracts';
+import { asc, getTableColumns, getTableName, sql } from 'drizzle-orm';
 import { type Client, Pool } from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { companyContext } from './company-context.js';
 import { auditEvent, membership, newId } from './index.js';
+import * as schema from './schema.js';
 import { createTestDatabase, noDatabase, rows } from '../test/test-database.js';
 import {
   auditEntry,
@@ -14,6 +16,19 @@ import {
 const harbour = { companyId: harbourGuard.id, personId: null };
 const meadowbrook = { companyId: meadowbrookCare.id, personId: null };
 const refused = { cause: { code: '42501' } };
+
+describe('R0-19 the record types', () => {
+  it.each(Object.entries(auditedRecords))(
+    'R0-19.AC8 %s is a table, and its sensitive fields are its columns',
+    (type, { sensitive }) => {
+      const table = Object.values(schema).find((one) => getTableName(one) === type);
+      expect(table).toBeDefined();
+      expect(Object.keys(table ? getTableColumns(table) : {})).toEqual(
+        expect.arrayContaining([...sensitive]),
+      );
+    },
+  );
+});
 
 describe.skipIf(noDatabase)('R0-19 audit_event', () => {
   let database: Awaited<ReturnType<typeof createTestDatabase>>;

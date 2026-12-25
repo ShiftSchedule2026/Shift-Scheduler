@@ -6,7 +6,7 @@ An alert's message starts with its environment, such as `[staging]`. `look` open
 Railway, and `runbook` opens the alert's entry below.
 
 Everything passes through PostHog: errors as issues in **Error tracking**, and our own alerts as the event
-`alert_raised`. `job-failed` comes for each failed job. `error-rate` and `jobs-waiting` come once, and again only after
+`alert_raised`. `job-failed` comes for each failed job, and `audit-chain` for each company. `error-rate` and `jobs-waiting` come once, and again only after
 the number has been back under its threshold.
 The thresholds are in `apps/api/src/alerts/thresholds.ts`, except for `new-error`, which is a setting in PostHog.
 
@@ -40,12 +40,23 @@ The thresholds are in `apps/api/src/alerts/thresholds.ts`, except for `new-error
 - **Usually means:** something the job needs has been down for all its tries, or the job has a bug.
 - **Check first:** the job's last `Job failed` line in the `worker` logs. The failed job is kept for 7 days.
 
+### audit-chain
+
+- **Threshold:** 1 entry in a company's audit log that no longer fits its chain. Checked each night at 03:00 UTC, and
+  sent again each night until the chain is whole.
+- **Usually means:** someone changed or removed an audit entry directly in the database. The app cannot. It can also be
+  a migration that touched `audit_event` or `audit_hash`.
+- **Check first:** the entry the alert names, and the one before it: one of them was changed, or one between them was
+  removed. Compare them with a Neon restore from before the last quiet night. Treat it as a security incident until it
+  is explained: ask who used the `app_owner` address, and do not correct the entry.
+
 ## What sends no alert
 
 - **A worker that is off.** Its checks run inside it. On staging it is off on purpose (`environments.md`, The
   worker). R0-27's monitor watches the API and the web app from outside.
 - **An API or worker that crashes or does not start.** Railway shows it as crashed.
-- **Failed sign-ins**, until R0-09, and **a break in the audit log**, until R0-19. Each adds its alert here.
+- **Failed sign-ins**, until R0-09, which adds its alert here.
+- **A closed company's audit log.** Its jobs no longer run.
 
 ## Set up PostHog, once
 
