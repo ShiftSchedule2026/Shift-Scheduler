@@ -18,5 +18,41 @@
   "validation": {
     "unknownField": "This field is not allowed",
     "cursor": "This page link no longer works. Go back to the first page"
+  },
+  "product": "Shift Scheduler",
+  "signIn": {
+    "wrongCode": "That code is not right, or it has expired",
+    "breachedPassword": "This password has appeared in a data breach. Choose another one"
+  },
+  "emails": {
+    "common": {
+      "linkLine": "If the button doesn't work, copy this link into your browser:",
+      "noReply": "Replies to this address aren't read."
+    },
+    "signUpCode": {
+      "subject": "{code} is your {product} sign-up code",
+      "preview": "It expires in 10 minutes. Never share it.",
+      "firstLine": "{code} is your {product} sign-up code. It expires in 10 minutes. Never share it.",
+      "safety": "Didn't create an account? You can ignore this email. Nothing happens unless the code is used.",
+      "footer": "You got this email because someone created an account on {product} with this address."
+    },
+    "resetCode": {
+      "subject": "{code} is your {product} password reset code",
+      "preview": "It expires in 10 minutes. Never share it.",
+      "firstLine": "{code} is your {product} password reset code. It expires in 10 minutes. Never share it.",
+      "safety": "Didn't ask for this? You can ignore this email, and your password won't change.",
+      "footer": "You got this email because someone asked to reset the password for this account on the sign-in page."
+    },
+    "registered": {
+      "subject": "You already have an account on {product}",
+      "preview": "Someone tried to make a new account with this address.",
+      "title": "You already have an account",
+      "text": "Someone tried to create an account on {product} with {email}. This address already has one, so nothing new was made.",
+      "ifYou": "If it was you, sign in with the button below.",
+      "ifYouPlain": "If it was you, sign in with this link:",
+      "button": "Sign in",
+      "safety": "Wasn't you? You can ignore this email. Your account hasn't changed.",
+      "footer": "You got this email because someone tried to create an account on {product} with this address."
+    }
   }
 }

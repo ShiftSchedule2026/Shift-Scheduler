@@ -30,3 +30,11 @@ export {
   recordDelivery,
 } from './message-log-queries.js';
 export { company, companyCounter, membership, messageLog } from './schema.js';
+export {
+  type Login,
+  type NewSecurityEvent,
+  type SignInCaller,
+  type SignInStore,
+  signInStore,
+} from './sign-in-store.js';
+export { authAccount, authSession, authVerification, person } from './sign-in-tables.js';

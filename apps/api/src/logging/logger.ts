@@ -54,7 +54,7 @@ export class JsonLogger implements LoggerService {
   ): void {
     const err =
       error instanceof Error
-        ? { name: error.name, message: error.message, stack: error.stack }
+        ? { name: error.name, message: noValues(error.message), stack: noValues(error.stack) }
         : { value: String(error) };
     this.write('error', msg, { ...fields, err });
     trackError(error, { app: this.app, job: fields.job, ...logContext.getStore() });
@@ -76,6 +76,11 @@ export class JsonLogger implements LoggerService {
   verbose(message: unknown, ...rest: unknown[]): void {
     this.write('debug', String(message), nestFields(rest));
   }
+}
+
+/** A failed query's error lists its values, such as a password's hash. No pattern would find those. */
+function noValues(text = ''): string {
+  return text.replace(/\bparams: [\s\S]*?(?=\n\s+at |$)/g, 'params: left out');
 }
 
 function nestFields(rest: unknown[]): Record<string, unknown> {

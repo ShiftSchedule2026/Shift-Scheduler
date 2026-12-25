@@ -9,6 +9,11 @@ export const thresholds = {
   'jobs-waiting': { over: 100, minutes: 10 },
   /** Every job that runs out of tries. */
   'job-failed': { atLeast: 1 },
+  /**
+   * Sign-ins with a wrong password or unknown address, and those refused for too many tries: more
+   * than `over` on the whole platform, or `forOneAddress` for one email address (R0-09.AC12).
+   */
+  'failed-sign-ins': { over: 20, forOneAddress: 10, minutes: 5 },
 } as const;
 
 export type AlertName = keyof typeof thresholds;

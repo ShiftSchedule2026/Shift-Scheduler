@@ -61,7 +61,13 @@ describe('R0-21 the environment', () => {
       ),
     );
     expect(() => read({ SMS_SENDER_NAME: 'Twelve chars' })).toThrow(/^SMS_SENDER_NAME must be/);
-    const api = { DATABASE_URL, PORT: '0', WEB_ORIGINS: 'https://app.example.test' };
+    const api = {
+      DATABASE_URL,
+      DATABASE_AUTH_URL: 'postgres://app_auth@localhost/app',
+      BETTER_AUTH_SECRET: 'local-local-local-local-local-local',
+      PORT: '0',
+      WEB_ORIGINS: 'https://app.example.test',
+    };
     expect(() => readEnv(apiEnvSchema, { ...api, RESEND_API_KEY: 'k' })).toThrow(
       /^EMAIL_FROM_ADDRESS is missing/,
     );

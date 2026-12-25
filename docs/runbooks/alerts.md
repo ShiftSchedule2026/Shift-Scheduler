@@ -6,8 +6,9 @@ An alert's message starts with its environment, such as `[staging]`. `look` open
 Railway, and `runbook` opens the alert's entry below.
 
 Everything passes through PostHog: errors as issues in **Error tracking**, and our own alerts as the event
-`alert_raised`. `job-failed` comes for each failed job. `error-rate` and `jobs-waiting` come once, and again only after
-the number has been back under its threshold.
+`alert_raised`. `job-failed` comes for each failed job, and `failed-sign-ins` at most once an hour for each of its two
+thresholds. `error-rate` and `jobs-waiting` come once, and again only after the number has been back under its
+threshold.
 The thresholds are in `apps/api/src/alerts/thresholds.ts`, except for `new-error`, which is a setting in PostHog.
 
 ## The alerts
@@ -40,12 +41,23 @@ The thresholds are in `apps/api/src/alerts/thresholds.ts`, except for `new-error
 - **Usually means:** something the job needs has been down for all its tries, or the job has a bug.
 - **Check first:** the job's last `Job failed` line in the `worker` logs. The failed job is kept for 7 days.
 
+### failed-sign-ins
+
+- **Threshold:** in 5 minutes, more than 20 failed sign-ins on the whole platform, or 10 for one email address. Tries
+  refused for coming too soon count too. Each of the two alerts at most once an hour.
+- **Usually means:** somebody is guessing passwords, or trying a list of leaked ones. For one address it can also be a
+  person who forgot theirs.
+- **Check first:** the table `security_event` in Neon, where `event` is `sign_in` and `outcome` is not `success`. Many
+  rows with one `ip_address` are one attacker. The alert and the table name no email address: the same `email_hash`
+  is the same address, and `person_id` is set when it has a login. If a guess was right, a `success` follows from the
+  same `ip_address`: that person needs a new password.
+
 ## What sends no alert
 
 - **A worker that is off.** Its checks run inside it. On staging it is off on purpose (`environments.md`, The
   worker). R0-27's monitor watches the API and the web app from outside.
 - **An API or worker that crashes or does not start.** Railway shows it as crashed.
-- **Failed sign-ins**, until R0-09, and **a break in the audit log**, until R0-19. Each adds its alert here.
+- **A break in the audit log**, until R0-19, which adds its alert here.
 
 ## Set up PostHog, once
 
