@@ -6,9 +6,9 @@ An alert's message starts with its environment, such as `[staging]`. `look` open
 Railway, and `runbook` opens the alert's entry below.
 
 Everything passes through PostHog: errors as issues in **Error tracking**, and our own alerts as the event
-`alert_raised`. `job-failed` comes for each failed job, and `failed-sign-ins` at most once an hour for each of its two
-thresholds. `error-rate` and `jobs-waiting` come once, and again only after the number has been back under its
-threshold.
+`alert_raised`. `job-failed` comes for each failed job, `audit-chain` for each company, and `failed-sign-ins` at most
+once an hour for each of its two thresholds. `error-rate` and `jobs-waiting` come once, and again only after the number
+has been back under its threshold.
 The thresholds are in `apps/api/src/alerts/thresholds.ts`, except for `new-error`, which is a setting in PostHog.
 
 ## The alerts
@@ -52,12 +52,22 @@ The thresholds are in `apps/api/src/alerts/thresholds.ts`, except for `new-error
   is the same address, and `person_id` is set when it has a login. If a guess was right, a `success` follows from the
   same `ip_address`: that person needs a new password.
 
+### audit-chain
+
+- **Threshold:** 1 entry in a company's audit log that no longer fits its chain. Checked each night at 03:00 UTC, and
+  sent again each night until the chain is whole.
+- **Usually means:** someone changed or removed an audit entry directly in the database. The app cannot. It can also be
+  a migration that touched `audit_event` or `audit_hash`.
+- **Check first:** the entry the alert names, and the one before it: one of them was changed, or one between them was
+  removed. Compare them with a Neon restore from before the last quiet night. Treat it as a security incident until it
+  is explained: ask who used the `app_owner` address, and do not correct the entry.
+
 ## What sends no alert
 
 - **A worker that is off.** Its checks run inside it. On staging it is off on purpose (`environments.md`, The
   worker). R0-27's monitor watches the API and the web app from outside.
 - **An API or worker that crashes or does not start.** Railway shows it as crashed.
-- **A break in the audit log**, until R0-19, which adds its alert here.
+- **A closed company's audit log.** Its jobs no longer run.
 
 ## Set up PostHog, once
 

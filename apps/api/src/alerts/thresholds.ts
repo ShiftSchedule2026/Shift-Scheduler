@@ -14,6 +14,8 @@ export const thresholds = {
    * than `over` on the whole platform, or `forOneAddress` for one email address (R0-09.AC12).
    */
   'failed-sign-ins': { over: 20, forOneAddress: 10, minutes: 5 },
+  /** One company's audit log with an entry that no longer fits its chain. */
+  'audit-chain': { atLeast: 1 },
 } as const;
 
 export type AlertName = keyof typeof thresholds;

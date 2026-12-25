@@ -8,7 +8,7 @@ import {
   type WorkerQueueOptions,
 } from '@app/db';
 import { jobWatch } from '../alerts/job-watch.js';
-import { JsonLogger } from '../logging/logger.js';
+import { JsonLogger, logContext } from '../logging/logger.js';
 import { type DefinedJob, definedJobs } from './define-job.js';
 import { checkPayload, jobOptions, retryOptions } from './enqueue.js';
 
@@ -48,12 +48,15 @@ export async function startWorker(options: WorkerOptions = {}): Promise<Worker> 
     const polling = { pollingIntervalSeconds, burstWhenBatchFull: true };
     await boss.work(queue, polling, async ([job]) => {
       if (!job) return;
-      try {
-        await run(job.data, job.id);
-      } catch (error) {
-        logger.failure('Job failed', error, { job: queue, jobId: job.id });
-        throw withoutMessage(error, job.id);
-      }
+      // Its log lines and its audit entries name the job, as those of an API call name the request.
+      await logContext.run({ requestId: `job_${job.id}` }, async () => {
+        try {
+          await run(job.data, job.id);
+        } catch (error) {
+          logger.failure('Job failed', error, { job: queue, jobId: job.id });
+          throw withoutMessage(error, job.id);
+        }
+      });
     });
   }
 

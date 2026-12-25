@@ -1,3 +1,4 @@
+export { type NewAuditEvent, addAuditEvent, firstBrokenAuditEvent } from './audit-queries.js';
 export { insertCompany, newCompanyCode, nextRecordCode } from './codes.js';
 export { archivedAt, createdAt, createdBy, id, updatedAt, versionColumn } from './columns.js';
 export {
@@ -29,7 +30,7 @@ export {
   logMessage,
   recordDelivery,
 } from './message-log-queries.js';
-export { company, companyCounter, membership, messageLog } from './schema.js';
+export { auditEvent, company, companyCounter, membership, messageLog } from './schema.js';
 export {
   type Login,
   type NewSecurityEvent,

@@ -1,4 +1,5 @@
 import {
+  auditActorKinds,
   companyStatuses,
   industryPresets,
   membershipStatuses,
@@ -109,6 +110,7 @@ const expectedConstraints = {
 };
 
 const stateColumns = {
+  'audit_event.actor_kind': auditActorKinds,
   'company.industry_preset': industryPresets,
   'company.status': companyStatuses,
   'company_counter.prefix': recordPrefixes,
