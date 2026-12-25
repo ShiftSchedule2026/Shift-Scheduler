@@ -652,7 +652,9 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
       ]);
       const stored = await rows<Record<string, unknown>>(admin, 'select * from security_event');
       for (const event of stored) {
-        expect(event).toMatchObject({ ip_address: '127.0.0.1', user_agent: 'Test browser' });
+        expect(event).toMatchObject({ user_agent: 'Test browser' });
+        // This machine's own address, in whichever form the test reached it.
+        expect(event['ip_address']).toMatch(/^(127\.0\.0\.1|0:0:0:0::\/64)$/);
       }
       expect(JSON.stringify(stored)).not.toContain('@');
     });

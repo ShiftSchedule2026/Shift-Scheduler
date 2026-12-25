@@ -10,3 +10,13 @@ engineStrict: true
 allowBuilds:
   esbuild: false
   core-js: false
+
+# Better Auth can work with these, and pnpm would link the copies our other packages use into it. The
+# API needs none of them, and they would double the size of its image (R0-03.AC3).
+overrides:
+  better-auth>next: '-'
+  better-auth>react: '-'
+  better-auth>react-dom: '-'
+  better-auth>@types/react: '-'
+  better-auth>drizzle-kit: '-'
+  better-auth>vitest: '-'
