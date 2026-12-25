@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { emailColours } from '../apps/api/src/notifications/email-layout.js';
+import { emailColours } from '../apps/api/src/notifications/email-colours.js';
 import { type Colour, hex, loadTokens } from '../packages/ui/scripts/tokens.js';
 
 it('R0-22.AC8 the colours of an email are the design tokens', () => {
