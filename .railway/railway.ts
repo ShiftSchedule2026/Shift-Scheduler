@@ -32,6 +32,8 @@ export default defineRailway(({ environment }) => {
     replicas: { [amsterdam]: 1 },
     // Longer than the 25 seconds the worker waits for its jobs.
     deploy: { drainingSeconds: 30 },
+    // Where the links in its messages go (R0-22).
+    env: { WEB_ORIGINS: 'https://${{web.RAILWAY_PUBLIC_DOMAIN}}' },
   });
 
   const web = service('web', {

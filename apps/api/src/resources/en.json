@@ -25,10 +25,6 @@
     "breachedPassword": "This password has appeared in a data breach. Choose another one"
   },
   "emails": {
-    "common": {
-      "linkLine": "If the button doesn't work, copy this link into your browser:",
-      "noReply": "Replies to this address aren't read."
-    },
     "signUpCode": {
       "subject": "{code} is your {product} sign-up code",
       "preview": "It expires in 10 minutes. Never share it.",
@@ -53,6 +49,33 @@
       "button": "Sign in",
       "safety": "Wasn't you? You can ignore this email. Your account hasn't changed.",
       "footer": "You got this email because someone tried to create an account on {product} with this address."
+    }
+  },
+  "days": "{from} to {to}",
+  "email": {
+    "from": "{company} via {product}",
+    "partOf": "Sent to you as part of {company}.",
+    "contact": "To reply, contact {company} directly.",
+    "noReply": "Replies to this address aren't read.",
+    "linkLine": "If the button doesn't work, copy this link into your browser:",
+    "details": {
+      "site": "{L:Site}",
+      "position": "{L:Position}",
+      "when": "When",
+      "person": "Who"
+    }
+  },
+  "notifications": {
+    "MSG-03": {
+      "subject": "{code} is your {product} sign-in code",
+      "firstLine": "{code} is your {product} sign-in code. It expires in 10 minutes. Never share it.",
+      "footer": "You got this email because someone asked to sign in to {product} with this address. You can't turn these emails off, because they keep your account safe."
+    },
+    "TEST": {
+      "push": "This is a test for {first_name}: the {L:shift} at {site}, {when}. Nothing to do.",
+      "subject": "Test message: {L:shift} at {site}, {date}",
+      "button": "View {L:schedule}",
+      "footer": "You can't turn this off because only the product's own team sends it."
     }
   }
 }

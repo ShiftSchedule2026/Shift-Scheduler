@@ -54,7 +54,8 @@ describe('R0-21 the environment', () => {
   const read = (env: Record<string, string>) => readEnv(workerEnvSchema, { DATABASE_URL, ...env });
 
   it('needs the sender of each provider that has a key', () => {
-    expect(() => read({ RESEND_API_KEY: 'k', BREVO_API_KEY: 'k' })).toThrow(
+    const WEB_ORIGINS = 'https://app.example.test';
+    expect(() => read({ RESEND_API_KEY: 'k', BREVO_API_KEY: 'k', WEB_ORIGINS })).toThrow(
       new InvalidEnv(
         'EMAIL_FROM_ADDRESS is missing: RESEND_API_KEY needs it.\n' +
           'SMS_SENDER_NAME is missing: BREVO_API_KEY needs it.',
@@ -66,7 +67,7 @@ describe('R0-21 the environment', () => {
       DATABASE_AUTH_URL: 'postgres://app_auth@localhost/app',
       BETTER_AUTH_SECRET: 'local-local-local-local-local-local',
       PORT: '0',
-      WEB_ORIGINS: 'https://app.example.test',
+      WEB_ORIGINS,
     };
     expect(() => readEnv(apiEnvSchema, { ...api, RESEND_API_KEY: 'k' })).toThrow(
       /^EMAIL_FROM_ADDRESS is missing/,

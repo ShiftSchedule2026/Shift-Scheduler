@@ -30,7 +30,7 @@ Each app checks its variables when it starts, and stops with the name of any tha
 | Variable | App | Where staging's value is |
 | --- | --- | --- |
 | `PORT` | Both | `.railway/railway.ts` |
-| `WEB_ORIGINS` | API | `.railway/railway.ts`: the web app's address |
+| `WEB_ORIGINS` | API, worker | `.railway/railway.ts`: the web app's address. The links in messages open it. The worker needs it once `RESEND_API_KEY` is set |
 | `CLIENT_IP_HEADER` | API | `.railway/railway.ts`: `x-real-ip` |
 | `NEXT_PUBLIC_API_URL` | Web | `.railway/railway.ts`: the API's address. Written into the app when it is built, so a change needs a new deploy |
 | `CATALOGUE_ENABLED` | Web | Not set |
@@ -41,7 +41,7 @@ Each app checks its variables when it starts, and stops with the name of any tha
 | `RESEND_WEBHOOK_SECRET`, `BREVO_WEBHOOK_TOKEN` | API | Railway, `api`, set by hand. Secret. Without one, that provider's delivery reports are answered `401` |
 | `RESEND_FULL_ACCESS_KEY` | None | Never on Railway. In your own `.env` for one check, then deleted: see Email and SMS |
 | `OUTBOX_PORT` | API, worker | Not set. For local runs: see Email and SMS |
-| `RAILWAY_ENVIRONMENT_NAME` | All | Set by Railway itself. The API's test error exists only where it is `staging` (`alerts.md`) |
+| `RAILWAY_ENVIRONMENT_NAME` | All | Set by Railway itself. The API's test error (`alerts.md`) and the test message (Email and SMS) work only where it is `staging` |
 | `RAILWAY_GIT_COMMIT_SHA`, `RAILWAY_PROJECT_ID`, `RAILWAY_ENVIRONMENT_ID` | All | Set by Railway itself. The version in error reports, and the link in alerts |
 | `DATABASE_URL` | API, worker | Railway, `api` service, Variables. Secret. On `worker` only while testing jobs: see The worker |
 | `DATABASE_AUTH_URL` | API | Railway, `api` service, Variables. Secret. Must sign in as `app_auth` |
@@ -88,6 +88,27 @@ While it is off, the API still queues jobs. They wait up to 14 days and run when
    ```
 
    It says that both are off, or which one to turn off. Then delete that key in Resend and in `.env`.
+
+**Check the whole pipeline** (R0-22.AC10, the exit check of epic 0.6). Not done yet: it needs the steps above, the
+worker's `WEB_ORIGINS` (`railway config apply`), and the worker on (The worker, above).
+
+1. From the repository's folder, send the internal test message to your own address:
+
+   ```bash
+   railway ssh --service worker node dist/notifications/send-test-message.js <your address>
+   ```
+
+   It makes a company for this check on staging, with your address on one person, and keeps both for the next time.
+2. The email arrives within a minute, from "Harbour Guard Security via Shift Scheduler" at `EMAIL_FROM_ADDRESS`. Read
+   it on a phone too.
+3. In Neon, on the `staging` branch, the newest row of `notification` says `delivered`:
+
+   ```sql
+   select state, error, sent_at from notification order by created_at desc limit 1;
+   ```
+
+   `sent` means that Resend's webhook has not arrived: check step 3 of Resend. `queued` means that the worker is off.
+4. Turn the worker off again.
 
 **Brevo**, before the first real SMS in Release 1. Not tried yet: it needs the account and Brevo's written answer
 (SCOPE.md, Release 0 checklist).

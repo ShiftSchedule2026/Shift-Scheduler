@@ -144,6 +144,10 @@ describe('R0-03 Railway settings', () => {
       drainingSeconds: 30,
       multiRegionConfig: { 'europe-west4-drams3a': { numReplicas: 1 } },
     });
+    // The links in its messages open the web app (R0-22).
+    expect(worker).toMatchObject({
+      variables: { WEB_ORIGINS: { value: 'https://${{web.RAILWAY_PUBLIC_DOMAIN}}' } },
+    });
     // It serves nothing, so a health check would fail every deploy.
     expect(worker['deploy']).not.toHaveProperty('healthcheckPath');
   });

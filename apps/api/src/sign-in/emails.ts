@@ -4,7 +4,7 @@ import { messages } from '../resources/messages.js';
 
 type Content = Pick<EmailMessage, 'fromName' | 'subject' | 'html' | 'text'>;
 
-const { product, emails } = messages;
+const { product, emails, email: everyEmail } = messages;
 
 /** Fills `{name}` in a text of the resource file. */
 const fill = (text: string, values: Record<string, string> = {}) =>
@@ -12,7 +12,7 @@ const fill = (text: string, values: Record<string, string> = {}) =>
 
 const paragraph = (text: string) => `<p>${escaped(text)}</p>`;
 
-/** The words of docs/NOTIFICATIONS.md, plainly set. R0-22 brings the one layout for every email. */
+/** The words of docs/NOTIFICATIONS.md, plainly set. R0-10 gives them the layout of the others. */
 function page(subject: string, preview: string, body: string[]): string {
   return [
     '<!doctype html><html lang="en-GB"><head><meta charset="utf-8">',
@@ -30,7 +30,7 @@ export function codeEmail(kind: 'signUpCode' | 'resetCode', code: string): Conte
   const words = emails[kind];
   const subject = fill(words.subject, { code });
   const firstLine = fill(words.firstLine, { code });
-  const footer = `${fill(words.footer)} ${emails.common.noReply}`;
+  const footer = `${fill(words.footer)} ${everyEmail.noReply}`;
   return {
     fromName: product,
     subject,
@@ -49,7 +49,7 @@ export function registeredEmail(email: string, signInUrl: string): Content {
   const words = emails.registered;
   const subject = fill(words.subject);
   const what = fill(words.text, { email });
-  const footer = `${fill(words.footer)} ${emails.common.noReply}`;
+  const footer = `${fill(words.footer)} ${everyEmail.noReply}`;
   const link = (label: string) => `<a href="${escaped(signInUrl)}">${escaped(label)}</a>`;
   return {
     fromName: product,
@@ -59,7 +59,7 @@ export function registeredEmail(email: string, signInUrl: string): Content {
       paragraph(what),
       paragraph(words.ifYou),
       `<p>${link(words.button)}</p>`,
-      `<p>${escaped(emails.common.linkLine)}<br>${link(signInUrl)}</p>`,
+      `<p>${escaped(everyEmail.linkLine)}<br>${link(signInUrl)}</p>`,
       paragraph(words.safety),
       paragraph(footer),
     ]),

@@ -21,7 +21,7 @@ Every message names the company, uses the company's labels, shows times in the s
 3. **Site time, no relative words.** Shift times show in the site's time zone with its abbreviation, in the recipient's 12 or 24-hour setting: "Tue 9 Feb, 18:00-06:00 GMT". Never "today", "tonight" or "tomorrow", because a message can be read hours later or in another zone.
 4. **Nothing sensitive.** No push, SMS, email subject or email body contains an absence category, absence note, sensitive time-off type, a worker's free-text note or pay. The message links to the screen, where access grants apply.
 5. **Colleague names follow colleague visibility.** Where colleague visibility (ACC-11) hides names from workers, a worker's message says "a colleague" instead of `{person}`. Managers always see names.
-6. **Length.** A push title is up to 30 characters. A push body aims for 120 characters and never exceeds 150; an email subject aims for 60 and never exceeds 78; an SMS never exceeds 160. When a filled message is over its limit, values are shortened in this order until it fits: site, position, people's names (to first name and initial), qualification, client. None is cut below 12 characters, and a cut ends with "…" ("..." in SMS).
+6. **Length.** A push title is up to 30 characters. A push body aims for 120 characters and never exceeds 150; an email subject aims for 60 and never exceeds 78; an SMS never exceeds 160. When a filled message is over its limit, values are shortened in this order until it fits: site, position, people's names (to first name and initial), qualification, client. None is cut below 12 characters, and a cut ends with "…" ("..." in SMS). A first name and initial can be shorter than that by itself. If the message is still too long, its end is cut the same way.
 7. **SMS is one segment.** At most 160 characters after filling, in the GSM-7 character set only. Accented letters are converted to plain ones (Zieliński becomes Zielinski), dashes and curly quotes to plain ones. One letter outside GSM-7 switches the whole text to a format that fits only 70 characters, which doubles or triples the cost. A filled SMS that is too long is shortened by rule 6.
 8. **One link, one purpose.** Every message links to the screen it is about: the app screen from Release 5, the web page before that. SMS links are short links on `{domain}`, valid until the thing they point to ends. Opening a link never accepts, approves or declines anything without a signed-in session.
 9. **Tone.** Plain, second person, present tense, sentence case, UK English. No exclamation marks, emoji or blame ("Your {L:shift} started at 18:00", not "You are late").
@@ -185,8 +185,9 @@ Notes:
 
 - MSG-01 goes by the channel the admin picks when inviting. The invite is single-use, bound to that email or number, and expires after 7 days (PRD 5.7). The email ends: "If you weren't expecting this, you can ignore it."
 - MSG-02 says the viewer will see only {client}'s sites.
-- MSG-03's email first line reads: "{code} is your {product} sign-in code. It expires in 10 minutes. Never share it." The code also goes in the subject, so it shows in the inbox list without opening the email.
+- MSG-03's email first line reads: "{code} is your {product} sign-in code. It expires in 10 minutes. Never share it." The code also goes in the subject, so it shows in the inbox list without opening the email. Its footer is the designer's proposal, not yet agreed by the founders (`docs/design/flows/r0-sign-in.md`, question 8): "You got this email because someone asked to sign in to {product} with this address. You can't turn these emails off, because they keep your account safe. Replies to this address aren't read."
 - MSG-61 to MSG-63 are worded in full below, under Sign-up and password reset emails.
+- The internal test message is not one of the 63. It exists for the exit check of epic 0.6 and is sent only on staging, by hand (`docs/runbooks/environments.md`, Email and SMS). By email. Subject: "Test message: {L:shift} at {site}, {date}". First line: "This is a test for {first_name}: the {L:shift} at {site}, {when}. Nothing to do." Details: {L:Site}, {L:Position}, When, Who. Button: "View {L:schedule}". Footer reason: "You can't turn this off because only the product's own team sends it."
 - MSG-04 goes to the old address or number, so a person whose account was taken over still hears about it.
 - Example, MSG-06 to an officer at Harbour Guard: "Book on is paused: this phone's face or fingerprint settings changed. Ask your supervisor to approve it again."
 
@@ -394,7 +395,7 @@ Every email uses one layout, so a template only supplies its subject, first line
 
 1. **From.** "{company} via {product}" for work messages, "{product}" for account messages (MSG-03, 04, 47 to 59, 61 to 63), both from `notifications@{domain}`. Replies go to a no-reply address.
 2. **Subject.** Up to 60 characters after filling. No company name, because it is in From.
-3. **Header.** The company name as text. No images, logos or tracking pixels.
+3. **Header.** The company name as text, or "{product}" for account messages. No images, logos or tracking pixels.
 4. **First line.** The push body for that message, or the line in the table for email-only messages.
 5. **Details.** One line per fact, with labels from the company: {L:Site}, {L:Position}, When, Who. Only the facts the message is about.
 6. **One button.** Its action matches the Opens column, such as "View {L:shift}" or "Approve". The link is also written out below the button for mail apps that hide buttons.
@@ -434,7 +435,7 @@ Every send is recorded, failures fall back to another channel, and a broken addr
 
 **Recording.** Each send stores the message ID, event, recipient, channel, company, provider ID, state (queued, sent, delivered, failed) and, for SMS, its cost. Delivery states come from Expo push receipts, Brevo and Resend webhooks. The text is deleted after 90 days and the delivery record kept (PRD 20.4). Admins see delivery state per person; the platform console sees failure rates (PRD 17).
 
-**Retries.** All sends run as background jobs keyed by event, recipient and channel, so a retry never sends twice. Provider errors retry with back-off for up to 15 minutes for urgent messages and 6 hours for others, then the send is marked failed.
+**Retries.** All sends run as background jobs keyed by event, recipient and channel, so a retry never sends twice. Provider errors retry with back-off for up to 15 minutes for urgent messages and about 6 hours for others, then the send is marked failed. For others that is 10 tries, the last one 4 to 8 hours after the first. The 15-minute rule comes with the first urgent message (Release 2).
 
 **Fallbacks.**
 
@@ -455,7 +456,7 @@ Every send is recorded, failures fall back to another channel, and a broken addr
 
 These apply across all messages; tests are named with these IDs. Each message's own trigger is tested in the ticket that builds its feature.
 
-- **MSG.AC1** Every template, filled with 20-character labels and 30-character names, sites, positions, qualifications and clients, stays within rule 6's limits after shortening, and every SMS is one GSM-7 segment. One test renders all 60 messages.
+- **MSG.AC1** Every template, filled with 20-character labels and 30-character names, sites, positions, qualifications and clients, stays within rule 6's limits after shortening, and every SMS is one GSM-7 segment. One test renders all 63 messages.
 - **MSG.AC2** Chidi Okafor gets a shift from each company. The Meadowbrook Care push title reads "Meadowbrook" and its SMS starts "Meadowbrook:"; the Harbour Guard ones read "Harbour Guard".
 - **MSG.AC3** Renaming Shift to Duty changes the wording of every new message (PRD 11).
 - **MSG.AC4** With test values in the absence category, absence note, a sensitive time-off type, worker notes and pay, no push, SMS, email subject or email body contains any of them.
