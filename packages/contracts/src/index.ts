@@ -106,6 +106,7 @@ export {
   endOfDay,
   endsOnOrBefore,
   formatDateTime,
+  formatDay,
   formatRange,
   formatTime,
   localToInstant,

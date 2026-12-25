@@ -205,6 +205,12 @@ function dayLabel(instant: Instant, zone: TimeZoneId): string {
   return `${part('weekday')} ${part('day')} ${part('month')}`;
 }
 
+/** `Tue 9 Feb`: a calendar day (`{date}`, `{range}`), or `9 Feb` without its weekday (`{period}`). */
+export function formatDay(day: DayInput, { weekday = true } = {}): string {
+  const label = dayLabel(startOfDay(day, 'UTC'), 'UTC');
+  return weekday ? label : label.slice(label.indexOf(' ') + 1);
+}
+
 /** `18:00 GMT`: a time in the site's zone with its abbreviation (`{time}`). */
 export function formatTime(instant: Instant, zone: TimeZoneId, hourCycle: HourCycle): string {
   return `${clockTime(instant, zone, hourCycle)} ${zoneAbbreviation(instant, zone)}`;

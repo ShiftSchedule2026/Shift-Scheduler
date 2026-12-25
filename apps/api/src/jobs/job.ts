@@ -31,6 +31,12 @@ interface JobBase<Payload extends z.ZodObject> {
   schedule?: string;
 }
 
+/** What a company job's functions get: `tx` reaches only that company's rows, with no person. */
+type InCompany<Payload extends z.ZodObject> = (
+  payload: z.output<Payload>,
+  tx: Transaction,
+) => Promise<void>;
+
 /** What every company job's payload holds; it may add more fields. */
 export type CompanyPayload = z.ZodObject<{ companyId: typeof idSchema }>;
 
@@ -41,7 +47,12 @@ export interface CompanyJob<Payload extends CompanyPayload> extends JobBase<Payl
    * company's rows, and a throw undoes them and counts as a failed try. It can run again after a
    * crash, so anything done outside `tx` must be safe to repeat.
    */
-  run: (payload: z.output<Payload>, tx: Transaction) => Promise<void>;
+  run: InCompany<Payload>;
+  /**
+   * Runs once the last try has failed, in a transaction of its own, so a record can say so. Not when
+   * the worker itself died on that try.
+   */
+  onLastFailure?: InCompany<Payload>;
 }
 
 /** For work that belongs to no single company, such as the nightly backup. */

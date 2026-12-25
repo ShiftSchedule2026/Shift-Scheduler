@@ -3,6 +3,7 @@ import {
   countJobs,
   openCompanyIds,
   queueOptions,
+  type Transaction,
   withCompany,
   workerQueue,
   type WorkerQueueOptions,
@@ -42,10 +43,18 @@ export async function startWorker(options: WorkerOptions = {}): Promise<Worker> 
   boss.on('warning', ({ message }) => logger.warn(message));
   await boss.start();
 
-  async function work(queue: string, run: (payload: unknown, jobId: string) => Promise<void>) {
+  async function work(
+    queue: string,
+    run: (payload: unknown, jobId: string) => Promise<void>,
+    onLastFailure?: (payload: unknown) => Promise<void>,
+  ) {
     await boss.createQueue(queue, queueOptions);
     // While jobs are waiting, the next one starts at once instead of at the next poll.
-    const polling = { pollingIntervalSeconds, burstWhenBatchFull: true };
+    const polling = {
+      pollingIntervalSeconds,
+      burstWhenBatchFull: true,
+      includeMetadata: true as const,
+    };
     await boss.work(queue, polling, async ([job]) => {
       if (!job) return;
       // Its log lines and its audit entries name the job, as those of an API call name the request.
@@ -54,6 +63,11 @@ export async function startWorker(options: WorkerOptions = {}): Promise<Worker> 
           await run(job.data, job.id);
         } catch (error) {
           logger.failure('Job failed', error, { job: queue, jobId: job.id });
+          if (onLastFailure && job.retryCount >= job.retryLimit) {
+            await onLastFailure(job.data).catch((failure: unknown) =>
+              logger.failure('Job failure was not saved', failure, { job: queue, jobId: job.id }),
+            );
+          }
           throw withoutMessage(error, job.id);
         }
       });
@@ -78,7 +92,12 @@ export async function startWorker(options: WorkerOptions = {}): Promise<Worker> 
   }
 
   for (const job of definedJobs.values()) {
-    await work(job.name, (payload) => runJob(job, payload));
+    const { onLastFailure } = job;
+    await work(
+      job.name,
+      (payload) => runJob(job, payload),
+      onLastFailure && ((payload) => inCompany(job, payload, onLastFailure)),
+    );
     if (job.schedule === undefined) continue;
     if (job.scope === 'platform') {
       await schedule(job.name, job.schedule, job);
@@ -133,8 +152,17 @@ async function runJob(job: DefinedJob, stored: unknown): Promise<void> {
   // Checked again: a release may have changed the schema since the job was queued.
   const payload = checkPayload(job, stored);
   if (job.scope === 'platform') return job.run(payload);
+  await inCompany(job, payload, job.run);
+}
+
+async function inCompany(
+  job: DefinedJob,
+  stored: unknown,
+  run: (payload: unknown, tx: Transaction) => Promise<void>,
+): Promise<void> {
+  const payload = checkPayload(job, stored);
   const companyId = String(payload['companyId']);
-  await withCompany({ companyId, personId: null }, (tx) => job.run(payload, tx));
+  await withCompany({ companyId, personId: null }, (tx) => run(payload, tx));
 }
 
 /**
