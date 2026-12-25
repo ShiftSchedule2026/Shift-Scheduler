@@ -12,6 +12,7 @@ export interface DefinedJob {
   retry: Retry;
   schedule?: string;
   run: (payload: unknown, tx?: Transaction) => Promise<void>;
+  onLastFailure?: (payload: unknown, tx: Transaction) => Promise<void>;
 }
 
 /** Every job of this process, by name. */
