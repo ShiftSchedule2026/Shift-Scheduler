@@ -77,6 +77,7 @@ describe('R0-03 deploys', () => {
     expect(variables?.ignore).toEqual([
       'api/DATABASE_URL',
       'api/DATABASE_AUTH_URL',
+      'api/BETTER_AUTH_SECRET',
       'api/POSTHOG_KEY',
       'api/RESEND_API_KEY',
       'api/EMAIL_FROM_ADDRESS',
@@ -91,7 +92,9 @@ describe('R0-03 deploys', () => {
       'worker/SMS_SENDER_NAME',
     ]);
     for (const name of ['api', 'web', 'worker']) {
-      expect(JSON.stringify(await service(name))).not.toMatch(/DATABASE|POSTHOG|RESEND|BREVO/);
+      expect(JSON.stringify(await service(name))).not.toMatch(
+        /DATABASE|SECRET|POSTHOG|RESEND|BREVO/,
+      );
     }
   });
 

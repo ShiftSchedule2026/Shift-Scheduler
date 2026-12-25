@@ -44,7 +44,8 @@ Each app checks its variables when it starts, and stops with the name of any tha
 | `RAILWAY_ENVIRONMENT_NAME` | All | Set by Railway itself. The API's test error (`alerts.md`) and the test message (Email and SMS) work only where it is `staging` |
 | `RAILWAY_GIT_COMMIT_SHA`, `RAILWAY_PROJECT_ID`, `RAILWAY_ENVIRONMENT_ID` | All | Set by Railway itself. The version in error reports, and the link in alerts |
 | `DATABASE_URL` | API, worker | Railway, `api` service, Variables. Secret. On `worker` only while testing jobs: see The worker |
-| `DATABASE_AUTH_URL` | API | Railway, `api` service, Variables. Secret. Read from R0-09 on |
+| `DATABASE_AUTH_URL` | API | Railway, `api` service, Variables. Secret. Must sign in as `app_auth` |
+| `BETTER_AUTH_SECRET` | API | Railway, `api` service, Variables, set by hand. Secret, at least 32 characters: `openssl rand -base64 32`. Another one for each environment. A new one signs everyone out and ends every code sent before it |
 | `DATABASE_MIGRATE_URL` | CI only | GitHub, environment `staging`. Secret. Never on Railway: the API refuses to start with it |
 
 The file cannot hold these. Set them by hand, on `api` and `web`: **Wait for CI**, and the generated domain. On
@@ -166,7 +167,7 @@ It creates the services `api`, `worker` and `web`. The first deploys fail, becau
 
 **4. Railway's website.** Railway collects changes and applies them only when you press **Deploy**.
 
-- `api` > **Variables**: add `DATABASE_URL` and `DATABASE_AUTH_URL` from `.env.staging`.
+- `api` > **Variables**: add `DATABASE_URL` and `DATABASE_AUTH_URL` from `.env.staging`, and a new `BETTER_AUTH_SECRET` (Settings, above).
 - `api` and `web` > **Settings > Networking**: **Generate Domain**, port `8080`.
 - `api` and `web` > **Settings > Source**: turn on **Wait for CI**.
 - `worker`: see The worker, above.
@@ -203,7 +204,17 @@ node scripts/watch-staging.ts https://<staging-api>/health 60
 
    `X-Real-Ip` must be your own address, not `203.0.113.9`. Open the same page on a phone with Wi-Fi off: the address
    must be a different one. Then delete the service. If either fails, stop and raise it: sign-in limits
-   could be dodged, or shared by everyone. R0-09 repeats this with real sign-in calls.
+   could be dodged, or shared by everyone. The next check repeats this with real sign-in calls.
+7. **Sign-in counts the real caller (R0-09, and the rest of AC10).** Each call below claims another address. The first
+   20 answer `401` and the rest `429`. If all are `401`, the limit can be dodged: stop and raise it.
+
+   ```bash
+   for i in $(seq 22); do curl -s -o /dev/null -w '%{http_code}\n' -H "X-Real-IP: 203.0.113.$i" -H "X-Forwarded-For: 203.0.113.$i" -H 'Content-Type: application/json' -d "{\"email\":\"check$i@example.com\",\"password\":\"not a real password\"}" https://<staging-api>/v1/auth/sign-in; done
+   ```
+
+   Within the same minute, run it once more from another network, such as a phone's hotspot. It starts with `401`: that
+   caller is counted alone. In Neon, `security_event` shows both real addresses and none that starts `203.0.113`. The
+   check also raises the `failed-sign-ins` alert, which is right.
 
 | Check | Date | Result |
 | --- | --- | --- |
@@ -213,3 +224,4 @@ node scripts/watch-staging.ts https://<staging-api>/health 60
 | AC5 one instance stops | | Waiting |
 | AC6 a bad deploy | | Waiting |
 | AC10 a forged address | | Waiting |
+| R0-09 sign-in counts the real caller | | Waiting |

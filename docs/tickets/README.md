@@ -97,10 +97,10 @@ Each is written in its ticket under **Decisions needed**, with a proposal. Both 
 | Ticket | Decision | When |
 | --- | --- | --- |
 | R0-05 | Postgres major version on Neon | In the pull request |
-| R0-09 | Server sessions instead of NFR-SEC-04's 15-minute tokens; PRD updated to match | Before the ticket starts |
-| R0-09 | Breached-password check as an outside call through a wrapper | In the pull request |
-| R0-09 | Wording of the sign-up, reset and "already registered" emails, added to NOTIFICATIONS.md | Before AC1, AC3 and AC5 are built |
-| R0-09 | Where security events are kept, and for how long | Before AC11 is built |
+| R0-09 | Server sessions instead of NFR-SEC-04's 15-minute tokens; PRD updated to match | Decided 25 December 2026 (PRD D47) |
+| R0-09 | Breached-password check as an outside call through a wrapper | Built through the wrapper in R0-09's pull request |
+| R0-09 | Wording of the sign-up, reset and "already registered" emails, added to NOTIFICATIONS.md | Decided 25 December 2026 (MSG-61 to MSG-63) |
+| R0-09 | Where security events are kept, and for how long | Decided 25 December 2026 (PRD D46) |
 | R0-29 | Who builds the account button and its menu | Decided 25 December 2026: R0-12 (Lane A founder) |
 | R0-14 | OpenAPI generator | In the pull request |
 | R0-16 | New `idempotency_key` table, with a nullable company for sign-up | In the pull request |

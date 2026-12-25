@@ -21,7 +21,7 @@ One JSON API over HTTPS serves the web app, the mobile apps and, later, customer
 
 Every request answers three questions before any business code runs: who is this person, which company are they acting in, and are they allowed to do this here.
 
-1. **Sign-in.** The web app uses Better Auth's session cookie (HttpOnly, Secure, SameSite=Lax, with Better Auth's origin checks). The mobile apps send the session token as `Authorization: Bearer`, kept in the phone's secure storage.
+1. **Sign-in.** The web app uses Better Auth's session cookie (HttpOnly, Secure, SameSite=Lax). A call that changes something is refused with `403` when its `Origin` is not the web app's, or when it has cookies and no `Origin` (`OriginGuard`; R0-15 extends it beyond `/v1/auth`). The mobile apps send the session token as `Authorization: Bearer`, kept in the phone's secure storage.
 2. **Company.** Every company request carries `X-Company-Id`. The API checks the person has an active membership there, then sets the database's company setting for the request. A company the person does not belong to answers `404`, not `403`, so the API never confirms another company exists. Sign-in and the company list (`GET /v1/me/memberships`) need no company header.
 3. **Permission.** Each endpoint declares one permission in a single place, as a NestJS guard decorator such as `@Requires('schedule.publish')`. The guard checks the access role against the PRD permission matrix, then the scope: a manager's sites, a client viewer's client. A record outside the caller's scope also answers `404`.
 

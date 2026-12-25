@@ -66,6 +66,7 @@ This PRD defines v1 of an independent, multi-tenant workforce scheduling product
 | D44 | Employment type names | Full-time, part-time, casual and contractor have fixed names in Release 1. Renaming them can come later without changing stored data. Decided 23 December 2026. |
 | D45 | Approval before merging | None needed: either founder may merge any pull request once every CI check passes. Why: two founders waiting on each other slows the build. Cost: a mistake the checks miss reaches staging without a second person seeing it, and SOC 2 needs approvals back before an audit period starts (20.1). One exception stays: the migration check asks for both founders before a migration that drops or renames something, or makes a column required (R0-05). Decided 24 December 2026. |
 | D46 | Security events | Every sign-up, sign-in, failed sign-in, password reset and sign-out is kept in a table of its own for 90 days, with the caller's IP address. Only the sign-in part of the API reads or writes it. Why: alerts and looking into a stolen account need the address, and logs may not hold one. Cost: one more place that holds personal data. The period is a proposal for the lawyer, like the others in 20.4. Decided 25 December 2026. |
+| D47 | How long a session lasts | A session is kept on the server and checked on every call. It ends 30 days after its last use for someone who is only a worker, and 12 hours after for everyone else: owners, admins, managers, client viewers and people in no company yet. Why: ending a session takes effect at once, which short tokens only come close to, and people who manage others' data are signed out sooner. Cost: every call reads the session from the database. Decided 25 December 2026. |
 
 ### Product vocabulary used in this document
 
@@ -1102,7 +1103,7 @@ Requirement IDs in this section start with NFR- so they never clash with feature
 | NFR-SEC-01 | Every table carries the company ID. Isolation is enforced twice: database row-level security and a server-side permission check on every request. | Automated suite that changes company, site and record IDs on every endpoint; all must be refused |
 | NFR-SEC-02 | Every access decision is made on the server. The web and mobile apps hold no secrets or service keys, and the database is never reachable from a client. | Review rule; CI scan of built bundles for keys |
 | NFR-SEC-03 | Sign-in: passwords of 12 or more characters checked against known breached passwords; Google and Microsoft sign-in; an emailed code for everyone on a device the product doesn't know, which is then remembered for 30 days (D34); no authenticator app (D35). | Tests |
-| NFR-SEC-04 | Sessions: access tokens last 15 minutes; refresh tokens rotate and a reused one revokes the whole session; users see their devices and can sign them out; mobile tokens live in the phone's secure store. | Tests |
+| NFR-SEC-04 | Sessions: kept on the server and checked on every call, so ending one takes effect at once; 30 days since last use for workers and 12 hours for everyone else (D47); a session token is signed, so one read from the database is useless; users see their devices and can sign them out; mobile tokens live in the phone's secure store. | Tests |
 | NFR-SEC-05 | Rate limits on sign-in, sign-up, invites, password reset, SMS sends, exports and claims; lockout with back-off; bot protection on public forms. | Load and abuse tests |
 | NFR-SEC-06 | Encryption: TLS 1.2 or later in transit; AES-256 at rest for the database, backups and files; calendar tokens and other third-party credentials encrypted again with a separate key. | Configuration review |
 | NFR-SEC-07 | Input and output: schema validation on every API input; parameterised queries only; output encoding; CSV exports neutralise cells that start with =, +, - or @; uploads limited by type and size, scanned for malware, stored privately and served through short-lived signed links. | Tests; static analysis |
@@ -1493,7 +1494,7 @@ The designer owns the design language and it is settled before feature screens a
 
 ## Appendix A: Notification catalogue
 
-This is the short list. The [notification spec](NOTIFICATIONS.md) holds all 60 messages with their wording and timings, including those added since: invites, sign-in codes, shift reminders, cover offers and approvals, swap and time-off outcomes, attendance summaries, qualification renewals, and billing and support notices. Where the two differ, the spec wins.
+This is the short list. The [notification spec](NOTIFICATIONS.md) holds all 63 messages with their wording and timings, including those added since: invites, sign-in codes, shift reminders, cover offers and approvals, swap and time-off outcomes, attendance summaries, qualification renewals, and billing and support notices. Where the two differ, the spec wins.
 
 | Event | Recipient | Channels | Worker can turn off |
 | --- | --- | --- | --- |

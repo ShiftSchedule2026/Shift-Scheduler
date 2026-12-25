@@ -11,6 +11,8 @@ const apiEnv = {
   PORT: '8080',
   WEB_ORIGINS: 'https://web.example.test',
   DATABASE_URL: 'postgres://app_api:hunter2@db.example.test/app',
+  DATABASE_AUTH_URL: 'postgres://app_auth:hunter2@db.example.test/app',
+  BETTER_AUTH_SECRET: 'local-local-local-local-local-local',
 };
 
 const started: string[] = [];
@@ -69,7 +71,9 @@ describe.skipIf(!api)('R0-03 the API container', () => {
   });
 
   it('R0-03.AC4 exits at once without DATABASE_URL, naming it and nothing else', () => {
-    const rest = { PORT: apiEnv.PORT, WEB_ORIGINS: apiEnv.WEB_ORIGINS };
+    const rest = Object.fromEntries(
+      Object.entries(apiEnv).filter(([name]) => name !== 'DATABASE_URL'),
+    );
     expect(docker('run', '--rm', ...flags(rest), api)).toEqual({
       status: 1,
       stdout: '',
