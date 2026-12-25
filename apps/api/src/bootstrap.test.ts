@@ -9,6 +9,8 @@ const env = {
   PORT: '0',
   WEB_ORIGINS: 'http://localhost:3000',
   DATABASE_URL: 'postgres://app_api:app_api@localhost:5433/shift_scheduler',
+  DATABASE_AUTH_URL: 'postgres://app_auth:app_auth@localhost:5433/shift_scheduler',
+  BETTER_AUTH_SECRET: 'local-local-local-local-local-local',
 };
 
 describe('R0-01 API skeleton', () => {
@@ -71,7 +73,7 @@ describe('R0-03 startup checks', () => {
     }
   };
 
-  it.each(['PORT', 'WEB_ORIGINS', 'DATABASE_URL'])(
+  it.each(['PORT', 'WEB_ORIGINS', 'DATABASE_URL', 'DATABASE_AUTH_URL', 'BETTER_AUTH_SECRET'])(
     'R0-03.AC4 a missing or empty %s is named, and nothing else is said',
     async (name) => {
       expect(problem({ [name]: undefined })).toBe(`${name} is missing.`);
@@ -86,6 +88,8 @@ describe('R0-03 startup checks', () => {
       WEB_ORIGINS: 'https://hunter2.example.test/path',
       CLIENT_IP_HEADER: 'x real hunter2',
       DATABASE_URL: 'mysql://app_api:hunter2@db.example.test/app',
+      DATABASE_AUTH_URL: 'postgres://app_owner:hunter2@db.example.test/app',
+      BETTER_AUTH_SECRET: 'hunter2',
       DATABASE_MIGRATE_URL: 'postgres://app_owner:hunter2@db.example.test/app',
       DATABASE_ADMIN_URL: 'postgres://admin:hunter2@db.example.test/app',
     };

@@ -1,7 +1,8 @@
 import { createServer, type Server } from 'node:http';
 import { fakeMessages } from '@app/vendors/messages';
 
-const escaped = (text: string) =>
+/** Text as it goes into HTML, between tags or in a double-quoted attribute. */
+export const escaped = (text: string) =>
   text.replace(/[&<>"]/g, (character) => `&#${character.charCodeAt(0)};`);
 
 /** What the fake wrappers kept, newest first. */

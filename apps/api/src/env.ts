@@ -25,6 +25,12 @@ export const envSchema = z.object({
     ),
   CLIENT_IP_HEADER: text.regex(/^[a-z0-9-]+$/i, 'must be the name of one header').optional(),
   DATABASE_URL: text.refine(isPostgres, 'must be a postgres:// address'),
+  DATABASE_AUTH_URL: text.refine(
+    (value) => isPostgres(value) && new URL(value).username === 'app_auth',
+    'must be a postgres:// address that signs in as app_auth',
+  ),
+  // Signs session cookies and hashes emailed codes. A new one signs everyone out.
+  BETTER_AUTH_SECRET: text.min(32, 'must be at least 32 characters'),
   DATABASE_MIGRATE_URL: migrationsOnly,
   DATABASE_ADMIN_URL: migrationsOnly,
   // Without a provider's key, its messages stay in memory (packages/vendors).

@@ -4,7 +4,7 @@ Dec 16, 2026 · @Michael
 
 ## Purpose
 
-This spec sets every message the product sends: what triggers it, who gets it, on which channel, and the exact words. It lists 60 messages, MSG-01 to MSG-60.
+This spec sets every message the product sends: what triggers it, who gets it, on which channel, and the exact words. It lists 63 messages, MSG-01 to MSG-63.
 
 - Agents build each template word for word from this spec. A ticket that adds or changes a message updates this spec in the same pull request.
 - PRD section 11 sets the channel rules and PRD Appendix A is the short list. Where either differs from this spec, this spec wins.
@@ -36,7 +36,7 @@ Push arrives in Release 5, but pilots start in Release 2. Until the app ships, e
 
 | Release | Channels in use | Messages that start |
 | --- | --- | --- |
-| 0 Foundation | Email | MSG-03 |
+| 0 Foundation | Email | MSG-03, 61 to 63 |
 | 1 Run a rota | In-app inbox, email; SMS for invites | MSG-01, 04, 07 to 09, 43 to 48 |
 | 2 Change a shift | SMS for urgent messages; preferences and quiet hours | MSG-10 to 16, 21 to 33, 49 |
 | 3 Clock in | No new channel | MSG-34 to 42 |
@@ -96,7 +96,7 @@ The other labels follow the same pattern: `{L:client}`, `{L:position}`, `{L:avai
 
 ## Event catalogue
 
-The product sends 60 messages, 8 of them urgent. Channels are as from Release 5; before it, urgent pushes go by SMS and other pushes by email (Channels by release). Every message except MSG-03 and MSG-04 also lands in the in-app inbox.
+The product sends 63 messages, 8 of them urgent. Channels are as from Release 5; before it, urgent pushes go by SMS and other pushes by email (Channels by release). Every message except MSG-03, MSG-04 and MSG-61 to 63 also lands in the in-app inbox.
 
 | ID | Message | To | Channels | Can turn off | Urgent | Release |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -160,6 +160,9 @@ The product sends 60 messages, 8 of them urgent. Channels are as from Release 5;
 | MSG-58 | Sub-processor change notice | Owner | Email | No |  | 6 |
 | MSG-59 | Personal data request due | Admins | Email | No |  | 6 |
 | MSG-60 | Monthly client report | Client viewers | Email | Yes |  | v1.1 |
+| MSG-61 | Sign-up code | Person signing up | Email | No |  | 0 |
+| MSG-62 | Password reset code | Person resetting a password | Email | No |  | 0 |
+| MSG-63 | You already have an account | The person whose address was used to sign up again | Email | No |  | 0 |
 
 Not in this spec: announcements (NOT-09, v1.1), whose wording the company writes.
 
@@ -183,9 +186,37 @@ Notes:
 - MSG-01 goes by the channel the admin picks when inviting. The invite is single-use, bound to that email or number, and expires after 7 days (PRD 5.7). The email ends: "If you weren't expecting this, you can ignore it."
 - MSG-02 says the viewer will see only {client}'s sites.
 - MSG-03's email first line reads: "{code} is your {product} sign-in code. It expires in 10 minutes. Never share it." The code also goes in the subject, so it shows in the inbox list without opening the email. Its footer is the designer's proposal, not yet agreed by the founders (`docs/design/flows/r0-sign-in.md`, question 8): "You got this email because someone asked to sign in to {product} with this address. You can't turn these emails off, because they keep your account safe. Replies to this address aren't read."
-- The internal test message is not one of the 60. It exists for the exit check of epic 0.6 and is sent only on staging, by hand (`docs/runbooks/environments.md`, Email and SMS). By email. Subject: "Test message: {L:shift} at {site}, {date}". First line: "This is a test for {first_name}: the {L:shift} at {site}, {when}. Nothing to do." Details: {L:Site}, {L:Position}, When, Who. Button: "View {L:schedule}". Footer reason: "You can't turn this off because only the product's own team sends it."
+- MSG-61 to MSG-63 are worded in full below, under Sign-up and password reset emails.
+- The internal test message is not one of the 63. It exists for the exit check of epic 0.6 and is sent only on staging, by hand (`docs/runbooks/environments.md`, Email and SMS). By email. Subject: "Test message: {L:shift} at {site}, {date}". First line: "This is a test for {first_name}: the {L:shift} at {site}, {when}. Nothing to do." Details: {L:Site}, {L:Position}, When, Who. Button: "View {L:schedule}". Footer reason: "You can't turn this off because only the product's own team sends it."
 - MSG-04 goes to the old address or number, so a person whose account was taken over still hears about it.
 - Example, MSG-06 to an officer at Harbour Guard: "Book on is paused: this phone's face or fingerprint settings changed. Ask your supervisor to approve it again."
+
+### Sign-up and password reset emails
+
+Sent by R0-09. The words are the designer's (`docs/design/components.md`, section 45), as the founders chose on 25 December 2026. The parts of each email come in this order, in HTML and in plain text.
+
+| Part | MSG-61 Sign-up code | MSG-62 Password reset code |
+| --- | --- | --- |
+| Subject | {code} is your {product} sign-up code | {code} is your {product} password reset code |
+| Preview | It expires in 10 minutes. Never share it. | It expires in 10 minutes. Never share it. |
+| First line | {code} is your {product} sign-up code. It expires in 10 minutes. Never share it. | {code} is your {product} password reset code. It expires in 10 minutes. Never share it. |
+| The code | {code} | {code} |
+| Safety line | Didn't create an account? You can ignore this email. Nothing happens unless the code is used. | Didn't ask for this? You can ignore this email, and your password won't change. |
+| Footer | You got this email because someone created an account on {product} with this address. Replies to this address aren't read. | You got this email because someone asked to reset the password for this account on the sign-in page. Replies to this address aren't read. |
+
+| Part | MSG-63 You already have an account |
+| --- | --- |
+| Subject | You already have an account on {product} |
+| Preview | Someone tried to make a new account with this address. |
+| Title | You already have an account |
+| Text | Someone tried to create an account on {product} with {email}. This address already has one, so nothing new was made. |
+| Second paragraph | If it was you, sign in with the button below. In plain text: If it was you, sign in with this link: |
+| Button | Sign in. It opens the web app's sign-in page, and the link holds no token |
+| Link line | If the button doesn't work, copy this link into your browser: |
+| Safety line | Wasn't you? You can ignore this email. Your account hasn't changed. |
+| Footer | You got this email because someone tried to create an account on {product} with this address. Replies to this address aren't read. |
+
+`{email}` is the address the email goes to. Until the product has a name, `{product}` is "Shift Scheduler", from one setting: `product` in `apps/api/src/resources/en.json`. An address with no account gets no MSG-62. The page says the same either way, so it never shows who has an account.
 
 ## Wording: schedule and shifts
 
@@ -362,7 +393,7 @@ Notes:
 
 Every email uses one layout, so a template only supplies its subject, first line, details and button.
 
-1. **From.** "{company} via {product}" for work messages, "{product}" for account messages (MSG-03, 04, 47 to 59), both from `notifications@{domain}`. Replies go to a no-reply address.
+1. **From.** "{company} via {product}" for work messages, "{product}" for account messages (MSG-03, 04, 47 to 59, 61 to 63), both from `notifications@{domain}`. Replies go to a no-reply address.
 2. **Subject.** Up to 60 characters after filling. No company name, because it is in From.
 3. **Header.** The company name as text, or "{product}" for account messages. No images, logos or tracking pixels.
 4. **First line.** The push body for that message, or the line in the table for email-only messages.
@@ -425,7 +456,7 @@ Every send is recorded, failures fall back to another channel, and a broken addr
 
 These apply across all messages; tests are named with these IDs. Each message's own trigger is tested in the ticket that builds its feature.
 
-- **MSG.AC1** Every template, filled with 20-character labels and 30-character names, sites, positions, qualifications and clients, stays within rule 6's limits after shortening, and every SMS is one GSM-7 segment. One test renders all 60 messages.
+- **MSG.AC1** Every template, filled with 20-character labels and 30-character names, sites, positions, qualifications and clients, stays within rule 6's limits after shortening, and every SMS is one GSM-7 segment. One test renders all 63 messages.
 - **MSG.AC2** Chidi Okafor gets a shift from each company. The Meadowbrook Care push title reads "Meadowbrook" and its SMS starts "Meadowbrook:"; the Harbour Guard ones read "Harbour Guard".
 - **MSG.AC3** Renaming Shift to Duty changes the wording of every new message (PRD 11).
 - **MSG.AC4** With test values in the absence category, absence note, a sensitive time-off type, worker notes and pay, no push, SMS, email subject or email body contains any of them.

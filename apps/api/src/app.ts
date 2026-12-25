@@ -15,6 +15,7 @@ import { API_PREFIX, UNPREFIXED } from './http/routes.js';
 import { securityHeaders } from './http/security-headers.js';
 import { JsonLogger, type LogSink } from './logging/logger.js';
 import { RateLimitGuard, rateLimiter } from './rate-limit/rate-limit.js';
+import { SignInModule } from './sign-in/sign-in.module.js';
 
 type Env = Readonly<Record<string, string | undefined>>;
 
@@ -44,7 +45,11 @@ export async function createApp(
   const logger = new JsonLogger(options.logSink);
 
   @Module({
-    imports: [AppModule, ...(options.imports ?? [])],
+    imports: [
+      SignInModule.with(env, { origins, logger, countHit: options.countHit }),
+      AppModule,
+      ...(options.imports ?? []),
+    ],
     controllers: testErrorsAllowed(env['RAILWAY_ENVIRONMENT_NAME']) ? [TestErrorController] : [],
   })
   class RootModule {}

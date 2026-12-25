@@ -12,9 +12,9 @@
 
 | Open point | Where |
 |---|---|
-| No wording in NOTIFICATIONS.md for the sign-up code, the reset code and "already registered" | components.md section 45, labelled as proposals |
+| The wording of the sign-up code, the reset code and "already registered" | **Settled 25 December 2026:** as in components.md section 45, now NOTIFICATIONS.md MSG-61 to MSG-63 |
 | Whether Google and Microsoft sign-in also ask for the code | Release 1. Not on these screens |
-| NFR-SEC-04: how long a session lasts | No string promises a length, and there is no "Keep me signed in" |
+| NFR-SEC-04: how long a session lasts | **Settled 25 December 2026 (PRD D47):** 30 days since last use for workers, 12 hours for everyone else. Still no string promises a length, and there is no "Keep me signed in" |
 | The soft outline on fields, about 1.3:1 | A proposed scope change of 19 December 2026 (design-system decision 49). The designer's prototype shows it; the design system keeps 3:1 until both founders decide |
 
 Other gaps are in section 9, each with a recommended answer.
@@ -64,7 +64,7 @@ Lines marked **E** are evidence, with the source. Lines marked **A** are assumpt
 4. **A new device is never let in with one factor.** After a right code this device is remembered for that person for 30 days, and their password is enough on it. A reset ends that on every other device. Signing out doesn't end it: on a shared computer the password is still needed.
 5. **Nothing to install** (R0-12 AC8). No card mentions an authenticator app, and the app itself is removed (PRD D35).
 6. **Plain words.** "Code". Never "second step", "two-factor", "2FA", "OTP", "MFA", "verification" or "recovery code" (design-system decision 45).
-7. **No session length.** No string says how long someone stays signed in or how long a device is remembered, and there is no "Keep me signed in" (NFR-SEC-04 waits for both founders).
+7. **No session length.** No string says how long someone stays signed in or how long a device is remembered, and there is no "Keep me signed in" (PRD D47 sets the lengths).
 8. **No renameable terms.** Before sign-in there is no company, so no labels. The strings avoid all 15 renameable terms (PRD 4), including "company": the no-company card says "employer".
 9. **Secrets stay out of addresses and analytics.**
    - An email address, code or password never goes in a URL. Cards pass the address in the page's own state.
@@ -525,13 +525,13 @@ Specified in [components.md](../components.md) section 45, on the Email message 
 | Email | Status |
 |---|---|
 | MSG-03, the sign-in code | Subject and first line word for word from NOTIFICATIONS.md. The code shown large, the safety line and the footer are proposals |
-| The sign-up code (R0-09 AC1) | Proposal |
-| The password reset code (R0-09 AC5) | Proposal |
-| You already have an account (R0-09 AC3) | Proposal |
+| The sign-up code (R0-09 AC1) | NOTIFICATIONS.md MSG-61 |
+| The password reset code (R0-09 AC5) | NOTIFICATIONS.md MSG-62 |
+| You already have an account (R0-09 AC3) | NOTIFICATIONS.md MSG-63 |
 
 Each code email starts its subject with the code and says what it is for: "482913 is your {product} sign-up code".
 
-Every proposal waits for the founders to add it to NOTIFICATIONS.md, which then wins.
+NOTIFICATIONS.md wins where the two differ. MSG-03's proposals still wait for the founders to add them there (question 8).
 
 ## 8. Settled: an owner or admin who asks for a sign-in code
 
@@ -578,7 +578,7 @@ Questions 7, 10, 11 and 14 went with the authenticator app. Questions 3 and 4, a
 | R0-12 AC8, no screen mentions an app, nothing to install | Rule 5 |
 | R0-09 AC1 | SU-1, SU-2; SI-1 with a right password before the code |
 | R0-09 AC2 | SU-1, PW-3: `field.newPassword.tooShort`, `field.newPassword.breached` |
-| R0-09 AC3 | SU-2, the same card; "already registered" email (proposal) |
+| R0-09 AC3 | SU-2, the same card; "already registered" email (MSG-63) |
 | R0-09 AC4 | SI-1: `auth.start.wrong`, 429 |
 | R0-09 AC5 | PW-1 to PW-3; `auth.newPassword.saved` |
 | R0-09 AC6 | SO, NC-1 |

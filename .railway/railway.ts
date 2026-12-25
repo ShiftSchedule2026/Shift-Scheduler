@@ -56,6 +56,7 @@ export default defineRailway(({ environment }) => {
       ignore: [
         'api/DATABASE_URL',
         'api/DATABASE_AUTH_URL',
+        'api/BETTER_AUTH_SECRET',
         'api/POSTHOG_KEY',
         'api/RESEND_API_KEY',
         'api/EMAIL_FROM_ADDRESS',

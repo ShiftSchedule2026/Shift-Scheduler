@@ -45,3 +45,11 @@ export {
   messageLog,
   notification,
 } from './schema.js';
+export {
+  type Login,
+  type NewSecurityEvent,
+  type SignInCaller,
+  type SignInStore,
+  signInStore,
+} from './sign-in-store.js';
+export { authAccount, authSession, authVerification, person } from './sign-in-tables.js';
