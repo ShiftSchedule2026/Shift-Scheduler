@@ -1,5 +1,7 @@
-import type { AuditRecordType } from '@app/contracts';
-import type { Transaction } from '@app/db';
+import { type AuditRecordType, auditedRecords } from '@app/contracts';
+import { addAuditEvent, type Transaction } from '@app/db';
+import { logContext } from '../logging/logger.js';
+import { changedFields } from './changed-fields.js';
 
 export interface AuditChange {
   /** The record and what happened to it: `membership.updated`, `shift.published`. */
@@ -25,3 +27,24 @@ export interface Audit {
    */
   record: (tx: Transaction, change: AuditChange) => Promise<void>;
 }
+
+export const audit: Audit = {
+  record: async (tx, { action, recordType, recordId, recordCode, ...change }) => {
+    const requestId = logContext.getStore()?.requestId;
+    if (!requestId) throw new Error('audit.record must run inside an API request or job.');
+    const { before, after } = changedFields(change.before, change.after);
+    const sensitive: readonly string[] = auditedRecords[recordType].sensitive;
+    await addAuditEvent(tx, {
+      action,
+      recordType,
+      recordId,
+      recordCode,
+      before,
+      after,
+      sensitiveFields: Object.keys({ ...before, ...after }).filter((field) =>
+        sensitive.includes(field),
+      ),
+      requestId,
+    });
+  },
+};

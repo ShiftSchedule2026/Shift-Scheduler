@@ -1,3 +1,4 @@
+export { type NewAuditEvent, addAuditEvent, firstBrokenAuditEvent } from './audit-queries.js';
 export { insertCompany, newCompanyCode, nextRecordCode } from './codes.js';
 export { archivedAt, createdAt, createdBy, id, updatedAt, versionColumn } from './columns.js';
 export {
