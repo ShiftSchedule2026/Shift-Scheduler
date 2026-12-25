@@ -6,6 +6,7 @@ import {
   messageLogStatuses,
   accessRoles,
   recordPrefixes,
+  securityOutcomes,
 } from '@app/contracts';
 import { eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
@@ -115,6 +116,7 @@ const stateColumns = {
   'membership.status': membershipStatuses,
   'message_log.channel': messageLogChannels,
   'message_log.status': messageLogStatuses,
+  'security_event.outcome': securityOutcomes,
 };
 
 const tables = Object.keys(expectedColumns) as (keyof typeof expectedColumns)[];

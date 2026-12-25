@@ -4,3 +4,10 @@ export { companyCounter } from './company-counter.js';
 export { membership } from './membership.js';
 export { messageLog } from './message-log.js';
 export { rateLimit } from './rate-limit.js';
+export {
+  authAccount,
+  authSession,
+  authVerification,
+  person,
+  securityEvent,
+} from './sign-in-tables.js';

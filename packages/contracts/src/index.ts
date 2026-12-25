@@ -59,6 +59,33 @@ export {
 } from './problem.js';
 export { REDACTED, redact, scrubText } from './redact.js';
 export {
+  type ChoosePasswordResponse,
+  type CodeNeededResponse,
+  type EmailCodeRequest,
+  type NewPasswordRequest,
+  type PasswordResetRequest,
+  type SecurityEventName,
+  type SecurityOutcome,
+  type SignedInResponse,
+  type SignedOutResponse,
+  type SignInRequest,
+  type SignInResponse,
+  type SignUpRequest,
+  choosePasswordResponseSchema,
+  codeNeededResponseSchema,
+  emailCodeRequestSchema,
+  newPasswordRequestSchema,
+  newPasswordSchema,
+  passwordResetRequestSchema,
+  securityEvents,
+  securityOutcomes,
+  signedInResponseSchema,
+  signedOutResponseSchema,
+  signInRequestSchema,
+  signInResponseSchema,
+  signUpRequestSchema,
+} from './sign-in.js';
+export {
   type DayInput,
   type HourCycle,
   type Instant,
