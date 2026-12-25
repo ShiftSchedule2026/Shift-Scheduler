@@ -384,11 +384,14 @@ for (const path of [owner, longLabels]) {
     await sheet(page).getByRole('link').last().focus();
     for (let press = 0; press < 30; press++) {
       await page.keyboard.press('Shift+Tab');
-      const [top, bottom] = await page.evaluate(() => [
-        document.activeElement?.getBoundingClientRect().top ?? 0,
-        document.querySelector('main header')?.getBoundingClientRect().bottom ?? 0,
-      ]);
-      expect(top).toBeGreaterThanOrEqual(bottom);
+      // WebKit can scroll a moment after focus moves. One that stays under the header still fails.
+      const gap = () =>
+        page.evaluate(
+          () =>
+            (document.activeElement?.getBoundingClientRect().top ?? 0) -
+            (document.querySelector('main header')?.getBoundingClientRect().bottom ?? 0),
+        );
+      await expect.poll(gap, { timeout: 1000 }).toBeGreaterThanOrEqual(0);
     }
     expect(await sheet(page).evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
   });
