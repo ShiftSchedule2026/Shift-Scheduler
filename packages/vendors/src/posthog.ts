@@ -10,7 +10,10 @@ export type Track = <Name extends EventName>(
 ) => void;
 
 export interface Flags {
-  /** Whether a feature is on for a company. Off when PostHog can't say within half a second. */
+  /**
+   * Whether a feature is on for a company. Waits half a second at most: until PostHog's answer
+   * comes, the last one counts, or off if there is none.
+   */
   isOn: (flag: string, company: { companyId: string }) => Promise<boolean>;
 }
 
@@ -22,7 +25,9 @@ export interface PostHogWrapper {
 }
 
 /** A request may wait 500 ms for flags at most (R0-28.AC5). This leaves some for our own work. */
-const flagsTimeoutMs = 400;
+const flagsWaitMs = 400;
+/** PostHog may take longer to answer: a new connection alone can use up the wait. */
+const flagsTimeoutMs = 3_000;
 /** PostHog's free plan counts flag requests, so each company's answer is kept for a minute. */
 const keepMs = 60_000;
 /** After a failure every flag is off, so ask again sooner. */
@@ -35,12 +40,24 @@ function keptFlags(load: (companyId: string) => Promise<ReadonlySet<string>>): F
   const kept = new Map<string, { until: number; on: Promise<ReadonlySet<string>> }>();
 
   const ask = (companyId: string) => {
-    const entry = { until: Date.now() + keepMs, on: withinTime(load(companyId)) };
-    entry.on = entry.on.catch(() => {
-      entry.until = Date.now() + keepFailureMs;
-      console.warn(`PostHog gave no flags: all are off for ${seconds(keepFailureMs)}.`);
-      return new Set<string>();
-    });
+    // While an answer is late, the last one still counts.
+    const last = kept.get(companyId)?.on ?? new Set<string>();
+    const answer = withinTime(load(companyId), flagsTimeoutMs).then(
+      (on) => {
+        entry.until = Date.now() + keepMs;
+        return on;
+      },
+      () => {
+        entry.until = Date.now() + keepFailureMs;
+        console.warn(`PostHog gave no flags: all are off for ${seconds(keepFailureMs)}.`);
+        return new Set<string>();
+      },
+    );
+    const entry = {
+      until: Date.now() + keepMs,
+      on: withinTime(answer, flagsWaitMs).catch(() => last),
+    };
+    void answer.then(() => (entry.on = answer));
     kept.set(companyId, entry);
     return entry;
   };
@@ -54,10 +71,10 @@ function keptFlags(load: (companyId: string) => Promise<ReadonlySet<string>>): F
   };
 }
 
-function withinTime<T>(work: Promise<T>): Promise<T> {
+function withinTime<T>(work: Promise<T>, ms: number): Promise<T> {
   let timer: NodeJS.Timeout;
   const late = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error('PostHog took too long.')), flagsTimeoutMs);
+    timer = setTimeout(() => reject(new Error('PostHog took too long.')), ms);
   });
   return Promise.race([work, late]).finally(() => clearTimeout(timer));
 }

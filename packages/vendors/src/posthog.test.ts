@@ -20,6 +20,8 @@ class PostHogStub {
   /** The companies `example-flag` is on for. */
   readonly on = new Set<string>();
   mode: 'answer' | 'hang' | 'stall' | 'fail' = 'answer';
+  /** How long an answer takes, in milliseconds. */
+  delay = 0;
   private readonly server: Server = createServer((request, response) => {
     const chunks: Buffer[] = [];
     request.on('data', (chunk: Buffer) => chunks.push(chunk));
@@ -34,7 +36,7 @@ class PostHogStub {
       if (this.mode === 'stall') return void response.write('{"flags":');
       if (this.mode === 'fail') return void response.writeHead(503).end('{}');
       const enabled = this.on.has(String(body['distinct_id']));
-      response.end(
+      const answer =
         path === '/flags/'
           ? JSON.stringify({
               flags: {
@@ -47,8 +49,8 @@ class PostHogStub {
               results: Object.fromEntries(
                 (body['batch'] as Body[]).map(({ uuid }) => [String(uuid), { result: 'ok' }]),
               ),
-            }),
-      );
+            });
+      setTimeout(() => response.end(answer), this.delay);
     });
   });
 
@@ -121,6 +123,54 @@ describe('R0-28 feature flags', () => {
     await posthog.flush();
     expect(stub.calls).toHaveLength(1);
   });
+
+  it('R0-28.AC4 an answer that comes too late for one read is kept for the next', async () => {
+    stub.on.add(harbourGuard);
+    stub.delay = 700;
+    const { flags } = live();
+    const isOn = () => flags.isOn('example-flag', { companyId: harbourGuard });
+    const started = performance.now();
+    expect(await isOn()).toBe(false);
+    expect(performance.now() - started).toBeLessThan(500);
+    await vi.waitFor(async () => expect(await isOn()).toBe(true), 2_000);
+    expect(stub.flagCalls).toHaveLength(1);
+  });
+
+  it('R0-28.AC4 a flag that is on stays on while the next answer is late', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      stub.on.add(harbourGuard);
+      const { flags } = live();
+      const isOn = () => flags.isOn('example-flag', { companyId: harbourGuard });
+      expect(await isOn()).toBe(true);
+      vi.setSystemTime(Date.now() + 61_000);
+      stub.on.clear();
+      stub.delay = 700;
+      expect(await isOn()).toBe(true);
+      await vi.waitFor(async () => expect(await isOn()).toBe(false), 2_000);
+      expect(stub.flagCalls).toHaveLength(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it.each(['hang', 'stall', 'fail'] as const)(
+    'R0-28.AC5 a flag that was on goes off when PostHog does %s',
+    async (mode) => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      try {
+        stub.on.add(harbourGuard);
+        const { flags } = live();
+        const isOn = () => flags.isOn('example-flag', { companyId: harbourGuard });
+        expect(await isOn()).toBe(true);
+        vi.setSystemTime(Date.now() + 61_000);
+        stub.mode = mode;
+        await vi.waitFor(async () => expect(await isOn()).toBe(false), 4_000);
+      } finally {
+        vi.useRealTimers();
+      }
+    },
+  );
 
   it('R0-28.AC5 in fake mode set to fail, every flag is off within 500 milliseconds', async () => {
     const posthog = createFakePostHog();
@@ -226,7 +276,4 @@ describe('R0-28 staging script', () => {
     stub.mode = 'fail';
     await expect(sendCatalogueEvents(env, host)).rejects.toThrow('PostHog');
   });
-
-  // By hand, once staging runs: the steps are in the ticket.
-  it.todo('R0-28.AC2 each event appears in the PostHog EU project');
 });
