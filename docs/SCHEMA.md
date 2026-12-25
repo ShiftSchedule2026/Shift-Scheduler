@@ -44,6 +44,7 @@ The database itself keeps companies apart: a query that forgets its company filt
 | A person's own memberships | `membership` | Its company, as above, or, while no company is set, the person themselves (`person_id = app.person_id`), read only, so they can list their companies before choosing one |
 | Invites being accepted | `invite` | Company rows as normal; accepting a link goes through one database function that checks the token and creates the membership |
 | Messages sent | `message_log` | Company rows as normal, but never changed or deleted by `app_api`. A message that belongs to a person, such as a sign-in code, has no company: `app_api` can add such a row while no company is set, and nobody signed in can read it. Delivery reports and the 90-day clean-up reach every row through two database functions, `record_delivery` and `clear_old_addresses` (R0-21). `app_auth` has no access |
+| Notifications | `notification` | Company rows as normal, but `app_api` can change only a row's state, times and error, and deletes none. `record_delivery` also moves the notification a message was sent for (R0-22) |
 | Rate limits | `rate_limit` | `app_api` only, with no company and no policy: calls are counted before any company is known. Holds no company data. `app_auth` has no access |
 | Background jobs | pg-boss's own tables, in the schema `pgboss` | `app_api` only, rows and not the tables themselves, with no company and no policy: it can read every company's jobs. So payloads and errors hold ids and no personal data (R0-20.AC7). `app_auth` has no access |
 | Platform | `plan`, `platform_staff`, `support_access_grant`, `company_health` | Platform role only, through the `/platform` API. Staff work inside a company only through a granted, time-limited, audited support session (PRD section 17), using the same company policies |
@@ -107,7 +108,7 @@ Version 1.0 needs 55 tables: 33 arrive in Releases 0 and 1 and are specified to 
 | `assignment` | Who works a shift, and for which part of it | Company | 1 |
 | `schedule_revision` | One publish action: site, period, who, when | Company | 1 |
 | `shift_version` | The published copy of a shift that workers see | Company | 1 |
-| `notification` | One message to one person on one channel, with its delivery state | Company | 1 |
+| `notification` | One message to one person on one channel, with its delivery state | Company | 0 |
 | `message_log` | Every email and SMS sent, with provider id and cost | Company, or none for a person's own messages | 0 |
 | `audit_event` | Append-only record of every change | Company | 1 |
 | `import_batch` | One import: files, mapping, counts, undo window | Company | 1 |
@@ -400,13 +401,14 @@ The chain shows an entry that was edited, or removed from the start or the middl
 | --- | --- | --- |
 | `membership_id` | `uuid` | Recipient |
 | `event_type` | `text` | Such as `schedule.published`, `qualification.expiring` |
-| `event_key` | `text` | Identifies the event instance; unique with recipient and channel, so a retry never sends twice |
+| `event_key` | `text` | Identifies the event instance, starting with its type; unique with recipient and channel, so a retry never sends twice |
 | `channel` | `text` | in\_app, email, sms, push |
-| `title`, `body` | `text` | Rendered with the company's labels at send time. Never absence reasons, time-off types or pay |
-| `link` | `text null` | Where tapping it goes |
+| `title`, `body` | `text` | Rendered with the company's labels when `notify` runs, in the business transaction, so every try of the send job carries the same words. An email's subject and first line; an SMS's whole text is its `body`. Never absence reasons, time-off types or pay |
+| `link` | `text null` | Where tapping it goes: a path in the web app |
+| `email_parts` | `jsonb null` | The rest of an email: who it is from, header, details, button and footer. Set for email only |
 | `state` | `text` | queued, sent, delivered, failed, read |
 | `sent_at`, `read_at` | `timestamptz null` |  |
-| `error` | `text null` | Last provider error |
+| `error` | `text null` | Why it was not sent or delivered, as a code. Never the provider's own words, which can quote an address |
 
 ### message\_log
 
@@ -414,7 +416,7 @@ One row per email or SMS handed to a provider, written by the vendor wrappers. `
 
 | Column | Type | Rules |
 | --- | --- | --- |
-| `notification_id` | `uuid null` | Null for sign-in codes and invites. R0-22 adds the foreign key with `notification` |
+| `notification_id` | `uuid null` | Null for sign-in codes and invites. A foreign key to `notification`, with `company_id` |
 | `channel`, `provider` | `text` | email or sms; resend or brevo |
 | `provider_message_id` | `text null` | For delivery receipts. Unique for each provider; null when the provider refused the message |
 | `to_address` | `text null` | Kept 90 days for delivery support, then cleared |
