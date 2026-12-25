@@ -50,6 +50,13 @@ export {
   webhookResponseSchema,
 } from './message-log.js';
 export {
+  type EmailParts,
+  type NotificationChannel,
+  type NotificationState,
+  notificationChannels,
+  notificationStates,
+} from './notification.js';
+export {
   type Problem,
   type ProblemCode,
   type ProblemIssue,

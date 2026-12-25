@@ -57,6 +57,13 @@
       "when": 1798194251249,
       "tag": "0007_R0-19_audit_event",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798197108121,
+      "tag": "0008_R0-22_notification",
+      "breakpoints": true
     }
   ]
 }

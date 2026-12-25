@@ -4,6 +4,7 @@ export { company } from './company.js';
 export { companyCounter } from './company-counter.js';
 export { membership } from './membership.js';
 export { messageLog } from './message-log.js';
+export { notification } from './notification.js';
 export { rateLimit } from './rate-limit.js';
 export {
   authAccount,

@@ -4,6 +4,7 @@ import {
   boolean,
   char,
   check,
+  foreignKey,
   index,
   integer,
   pgPolicy,
@@ -14,6 +15,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import { createdAt, createdBy, id, oneOf, updatedAt } from './columns.js';
 import { company } from './company.js';
+import { notification } from './notification.js';
 import { currentCompany } from './row-security.js';
 
 /**
@@ -27,7 +29,7 @@ export const messageLog = pgTable(
     id: id(),
     /** Null only for a message that belongs to a person rather than a company. */
     companyId: uuid('company_id').references(() => company.id, { onDelete: 'restrict' }),
-    /** R0-22 creates `notification` and adds the foreign key. */
+    /** Null for a sign-in code or an invite. */
     notificationId: uuid('notification_id'),
     channel: text('channel', { enum: messageLogChannels }).notNull(),
     /** Such as `resend`. No check, so a new provider needs no migration. */
@@ -55,6 +57,11 @@ export const messageLog = pgTable(
       'message_log_sms_cost_check',
       sql`${table.channel} <> 'sms' or num_nonnulls(${table.segments}, ${table.costMinor}, ${table.currency}) = 3`,
     ),
+    foreignKey({
+      name: 'message_log_notification_fk',
+      columns: [table.companyId, table.notificationId],
+      foreignColumns: [notification.companyId, notification.id],
+    }),
     // Delivery webhooks know only the provider's id.
     unique().on(table.provider, table.providerMessageId),
     // For the daily SMS cap and the spend report.

@@ -6,6 +6,7 @@ import {
   membership,
   messageLog,
   newId,
+  notification,
   type WithCompany,
 } from '../src/index.js';
 
@@ -77,11 +78,30 @@ export const auditEntry = (
   ...values,
 });
 
+/** An email waiting to be sent to one of the company's people. */
+export const queuedEmail = (companyId: string, membershipId: string) => ({
+  companyId,
+  membershipId,
+  eventType: 'shift.assigned',
+  eventKey: `shift.assigned/${randomUUID()}`,
+  channel: 'email' as const,
+  title: 'You have a new duty',
+  body: 'You have a new duty at Docklands Main Gate.',
+  emailParts: {
+    fromName: 'Harbour Guard Security via Example',
+    header: 'Harbour Guard Security',
+    details: [],
+    button: null,
+    footer: [],
+  },
+});
+
 /**
  * Harbour Guard and Meadowbrook, each with at least one row in every company table. A ticket
  * that adds a company table adds rows here: R0-07.AC1 fails until both companies have some.
  */
 export async function createTwoCompanies(withCompany: WithCompany): Promise<void> {
+  const [atHarbour, atMeadowbrook] = [newId(), newId()];
   const chidiOkafor = { personId: chidi, givenName: 'Chidi', familyName: 'Okafor' };
   await withCompany({ companyId: harbourGuard.id, personId: null }, async (tx) => {
     await insertCompany(tx, harbourGuard, () => 'K7QX3M');
@@ -93,10 +113,11 @@ export async function createTwoCompanies(withCompany: WithCompany): Promise<void
         personId: newId(),
         email: 'niamh.kelly@example.com',
       }),
-      person(chidiOkafor),
+      person({ id: atHarbour, ...chidiOkafor }),
     ]);
     await tx.insert(messageLog).values(sentEmail(harbourGuard.id));
     await tx.insert(auditEvent).values(auditEntry(harbourGuard.id));
+    await tx.insert(notification).values(queuedEmail(harbourGuard.id, atHarbour));
   });
   await withCompany({ companyId: meadowbrookCare.id, personId: null }, async (tx) => {
     await insertCompany(tx, meadowbrookCare);
@@ -108,9 +129,10 @@ export async function createTwoCompanies(withCompany: WithCompany): Promise<void
         familyName: 'Hughes',
         personId: newId(),
       }),
-      person({ companyId: meadowbrookCare.id, ...chidiOkafor }),
+      person({ id: atMeadowbrook, companyId: meadowbrookCare.id, ...chidiOkafor }),
     ]);
     await tx.insert(messageLog).values(sentEmail(meadowbrookCare.id));
     await tx.insert(auditEvent).values(auditEntry(meadowbrookCare.id));
+    await tx.insert(notification).values(queuedEmail(meadowbrookCare.id, atMeadowbrook));
   });
 }
