@@ -30,7 +30,7 @@
   },
   "dependencies": {
     "@app/contracts": "workspace:*",
-    "posthog-js": "^1.467.3",
+    "posthog-js": "^1.467.6",
     "posthog-node": "^6.13.3"
   },
   "devDependencies": {
