@@ -50,10 +50,21 @@ function needSenders(
   if (env.BREVO_API_KEY && !env.SMS_SENDER_NAME) missing('SMS_SENDER_NAME', 'BREVO_API_KEY');
 }
 
+/** A message links to the web app, whose address the worker otherwise does without. */
+function needWebAddress(
+  env: { RESEND_API_KEY?: string | undefined; WEB_ORIGINS?: string[] | undefined },
+  context: z.RefinementCtx,
+): void {
+  if (env.RESEND_API_KEY && !env.WEB_ORIGINS) {
+    const message = 'is missing: RESEND_API_KEY needs it';
+    context.addIssue({ code: 'custom', path: ['WEB_ORIGINS'], message });
+  }
+}
+
 /** What the API process checks before it starts. */
 export const apiEnvSchema = envSchema.superRefine(needSenders);
 
-/** What the worker process reads: it answers no calls, so it needs the database and the senders. */
+/** What the worker process reads: it answers no calls, but it sends messages. */
 export const workerEnvSchema = envSchema
   .pick({
     DATABASE_URL: true,
@@ -65,7 +76,9 @@ export const workerEnvSchema = envSchema
     SMS_SENDER_NAME: true,
     OUTBOX_PORT: true,
   })
-  .superRefine(needSenders);
+  .extend({ WEB_ORIGINS: envSchema.shape.WEB_ORIGINS.optional() })
+  .superRefine(needSenders)
+  .superRefine(needWebAddress);
 
 /** The environment does not fit its schema. The message names each variable, never its value. */
 export class InvalidEnv extends Error {}

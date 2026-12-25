@@ -5,7 +5,7 @@ import { compile } from 'tailwindcss';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { iconsModule } from '../scripts/build-icons.ts';
-import { type Colour, loadTokens, tokensCss } from '../scripts/tokens.ts';
+import { type Colour, linearRgb, loadTokens, tokensCss } from '../scripts/tokens.ts';
 
 const src = import.meta.dirname;
 const require = createRequire(import.meta.url);
@@ -122,18 +122,8 @@ describe('R0-17 design tokens', () => {
 });
 
 /** Contrast by WCAG 2.2, from the tokens' OKLCH values. */
-function luminance({ components: [l, chroma, hue] }: Colour): number {
-  const angle = (hue * Math.PI) / 180;
-  const a = chroma * Math.cos(angle);
-  const b = chroma * Math.sin(angle);
-  const long = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
-  const medium = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
-  const short = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
-  const [red = 0, green = 0, blue = 0] = [
-    4.0767416621 * long - 3.3077115913 * medium + 0.2309699292 * short,
-    -1.2684380046 * long + 2.6097574011 * medium - 0.3413193965 * short,
-    -0.0041960863 * long - 0.7034186147 * medium + 1.707614701 * short,
-  ].map((linear) => Math.min(1, Math.max(0, linear)));
+function luminance(colour: Colour): number {
+  const [red, green, blue] = linearRgb(colour);
   return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
 }
 

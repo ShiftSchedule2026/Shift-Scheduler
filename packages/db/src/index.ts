@@ -31,6 +31,13 @@ export {
   recordDelivery,
 } from './message-log-queries.js';
 export {
+  addNotifications,
+  type NewNotification,
+  recipientsFor,
+  setNotificationState,
+  takeQueuedNotification,
+} from './notification-queries.js';
+export {
   auditEvent,
   company,
   companyCounter,

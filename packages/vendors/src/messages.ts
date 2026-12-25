@@ -5,6 +5,7 @@ import { resend } from './resend.js';
 import { emailSender, smsSender } from './senders.js';
 
 export type { FakeMessages } from './fake-messages.js';
+export { gsm7Length, smsLimit } from './sms-rules.js';
 export { type DeliveryReport, readBrevoWebhook, readResendWebhook } from './webhooks.js';
 
 /**

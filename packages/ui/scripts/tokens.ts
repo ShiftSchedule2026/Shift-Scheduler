@@ -97,6 +97,33 @@ export function loadTokens(): Map<string, Token> {
 const rem = ({ value }: Dimension) => `${value / 16}rem`;
 const px = ({ value, unit }: Dimension) => `${value}${unit}`;
 
+/** Red, green and blue from 0 to 1, before gamma. */
+export function linearRgb({ components: [l, chroma, hue] }: Colour): [number, number, number] {
+  const angle = (hue * Math.PI) / 180;
+  const a = chroma * Math.cos(angle);
+  const b = chroma * Math.sin(angle);
+  const long = (l + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const medium = (l - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const short = (l - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const within = (linear: number) => Math.min(1, Math.max(0, linear));
+  return [
+    within(4.0767416621 * long - 3.3077115913 * medium + 0.2309699292 * short),
+    within(-1.2684380046 * long + 2.6097574011 * medium - 0.3413193965 * short),
+    within(-0.0041960863 * long - 0.7034186147 * medium + 1.707614701 * short),
+  ];
+}
+
+/** `#1a2b3c`, for emails: mail apps do not read OKLCH. */
+export function hex(value: Colour): string {
+  const parts = linearRgb(value).map((linear) => {
+    const channel = linear <= 0.0031308 ? 12.92 * linear : 1.055 * linear ** (1 / 2.4) - 0.055;
+    return Math.round(channel * 255)
+      .toString(16)
+      .padStart(2, '0');
+  });
+  return `#${parts.join('')}`;
+}
+
 function colour({ components, alpha }: Colour): string {
   return `oklch(${components.join(' ')}${alpha === undefined ? '' : ` / ${alpha}`})`;
 }
