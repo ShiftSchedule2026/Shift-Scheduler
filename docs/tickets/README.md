@@ -69,7 +69,7 @@ These tickets publish an interface the other lane builds against (CLAUDE.md rule
 | --- | --- | --- |
 | R0-07 | `withCompany`, `withPerson` | R0-15, R0-19, R0-20 |
 | R0-15 | Permission catalogue and `@Requires` | Every endpoint |
-| R0-19 | `audit.record(…)` and the `audit_event` migration | Every write |
+| R0-19 | `audit.record(tx, …)` and the `audit_event` migration | Every write |
 | R0-20 | `defineJob`, `enqueue` | R0-16, R0-19, R0-21, R0-22, R0-26 |
 | R0-21 | `sendEmail`, `sendSms` and the `message_log` migration | R0-09, R0-10, R0-22, R0-26 |
 | R0-09 | The sign-in tables, `security_event` and the sign-in calls' schemas | R0-08, R0-10, R0-11, R0-12, R0-15 |
@@ -104,7 +104,7 @@ Each is written in its ticket under **Decisions needed**, with a proposal. Both 
 | R0-29 | Who builds the account button and its menu | Before R0-12 starts |
 | R0-14 | OpenAPI generator | In the pull request |
 | R0-16 | New `idempotency_key` table, with a nullable company for sign-up | In the pull request |
-| R0-19 | `prev_hash` and `hash` columns on `audit_event` | In the pull request |
+| R0-19 | `prev_hash` and `hash` columns on `audit_event`, and `sensitive_fields` for AC8. Both agreed | In the contract's pull request |
 | R0-20 | Who creates pg-boss's tables; how a job lists every open company; the worker on staging and when to pay for Neon | In the pull request |
 | R0-21 | Nullable company on `message_log` for emailed sign-in codes; Brevo instead of Plivo for SMS; SMS limits and sender name | In the contract's pull request |
 | R0-23 | Preset plural and clock-out labels | In the pull request |

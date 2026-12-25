@@ -1,6 +1,13 @@
 import { randomUUID } from 'node:crypto';
 import { companySettingsSchema } from '@app/contracts';
-import { insertCompany, membership, messageLog, newId, type WithCompany } from '../src/index.js';
+import {
+  auditEvent,
+  insertCompany,
+  membership,
+  messageLog,
+  newId,
+  type WithCompany,
+} from '../src/index.js';
 
 const settings = companySettingsSchema.parse({ labels: {}, flags: {} });
 
@@ -53,6 +60,23 @@ export const sentEmail = (companyId: string | null) => ({
   status: 'sent' as const,
 });
 
+/** An audit entry of a background job, unless `values` say otherwise. */
+export const auditEntry = (
+  companyId: string,
+  values: Partial<typeof auditEvent.$inferInsert> = {},
+): typeof auditEvent.$inferInsert => ({
+  companyId,
+  actorKind: 'system',
+  action: 'company.created',
+  recordType: 'company',
+  recordId: companyId,
+  recordCode: 'K7QX3M',
+  after: { name: 'Harbour Guard Security' },
+  sensitiveFields: [],
+  requestId: 'job_seed',
+  ...values,
+});
+
 /**
  * Harbour Guard and Meadowbrook, each with at least one row in every company table. A ticket
  * that adds a company table adds rows here: R0-07.AC1 fails until both companies have some.
@@ -72,6 +96,7 @@ export async function createTwoCompanies(withCompany: WithCompany): Promise<void
       person(chidiOkafor),
     ]);
     await tx.insert(messageLog).values(sentEmail(harbourGuard.id));
+    await tx.insert(auditEvent).values(auditEntry(harbourGuard.id));
   });
   await withCompany({ companyId: meadowbrookCare.id, personId: null }, async (tx) => {
     await insertCompany(tx, meadowbrookCare);
@@ -86,5 +111,6 @@ export async function createTwoCompanies(withCompany: WithCompany): Promise<void
       person({ companyId: meadowbrookCare.id, ...chidiOkafor }),
     ]);
     await tx.insert(messageLog).values(sentEmail(meadowbrookCare.id));
+    await tx.insert(auditEvent).values(auditEntry(meadowbrookCare.id));
   });
 }

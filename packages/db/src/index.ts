@@ -29,4 +29,4 @@ export {
   logMessage,
   recordDelivery,
 } from './message-log-queries.js';
-export { company, companyCounter, membership, messageLog } from './schema.js';
+export { auditEvent, company, companyCounter, membership, messageLog } from './schema.js';
