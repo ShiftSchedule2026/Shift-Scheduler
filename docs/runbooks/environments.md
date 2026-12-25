@@ -48,8 +48,10 @@ Each app checks its variables when it starts, and stops with the name of any tha
 | `BETTER_AUTH_SECRET` | API | Railway, `api` service, Variables, set by hand. Secret, at least 32 characters: `openssl rand -base64 32`. Another one for each environment. A new one signs everyone out and ends every code sent before it |
 | `DATABASE_MIGRATE_URL` | CI only | GitHub, environment `staging`. Secret. Never on Railway: the API refuses to start with it |
 
-The file cannot hold these. Set them by hand, on `api` and `web`: **Wait for CI**, and the generated domain. On
-`worker`: automatic deploys off.
+Set these by hand: the generated domain on `api` and `web`, and automatic deploys off on `worker`.
+
+Read the list before you confirm. A setting made by hand that the file leaves out shows as `→ null`: applying turns
+it off. Say no, and add it to the file first. **Wait for CI** (`checkSuites`) was one until 25 December 2026.
 
 ## The worker
 
@@ -169,7 +171,7 @@ It creates the services `api`, `worker` and `web`. The first deploys fail, becau
 
 - `api` > **Variables**: add `DATABASE_URL` and `DATABASE_AUTH_URL` from `.env.staging`, and a new `BETTER_AUTH_SECRET` (Settings, above).
 - `api` and `web` > **Settings > Networking**: **Generate Domain**, port `8080`.
-- `api` and `web` > **Settings > Source**: turn on **Wait for CI**.
+- `api` and `web` > **Settings > Source**: check that **Wait for CI** is on. The file sets it.
 - `worker`: see The worker, above.
 
 **5. Clean up.** After the secret is in GitHub (first live check), delete `.env.staging`.

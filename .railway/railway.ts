@@ -2,7 +2,10 @@
 // this file by itself. What it cannot hold is in docs/runbooks/environments.md.
 import { defineRailway, github, project, service } from 'railway/iac';
 
-const source = github('ShiftSchedule2026/Shift-Scheduler', { branch: 'main' });
+const repository = 'ShiftSchedule2026/Shift-Scheduler';
+// Wait for CI, so that nothing deploys before its checks and its migration have passed. Without it
+// here, `railway config apply` turns that off (R0-03.AC2).
+const source = github(repository, { branch: 'main', checkSuites: true });
 const amsterdam = 'europe-west4-drams3a';
 
 export default defineRailway(({ environment }) => {
@@ -26,7 +29,8 @@ export default defineRailway(({ environment }) => {
   // Runs the background jobs (R0-20) and serves nothing, so it has no health check. It is off unless
   // jobs are being tested: see docs/runbooks/environments.md, The worker.
   const worker = service('worker', {
-    source,
+    // Deployed by hand only, so it waits for nothing.
+    source: github(repository, { branch: 'main' }),
     build: { builder: 'DOCKERFILE', dockerfilePath: 'apps/api/Dockerfile' },
     startCommand: 'node dist/worker.js',
     replicas: { [amsterdam]: 1 },

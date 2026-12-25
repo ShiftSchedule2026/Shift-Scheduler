@@ -138,7 +138,8 @@ describe('R0-03 Railway settings', () => {
   it('R0-20.AC8 the worker is the API image with its own command, and has time to finish its jobs', async () => {
     const [api, worker] = [await service('api'), await service('worker')];
     expect(worker['build']).toEqual(api['build']);
-    expect(worker['source']).toEqual(api['source']);
+    // Its automatic deploys are off, so it has no CI to wait for.
+    expect({ ...(worker['source'] as object), checkSuites: true }).toEqual(api['source']);
     expect(worker['deploy']).toMatchObject({
       startCommand: 'node dist/worker.js',
       drainingSeconds: 30,
@@ -150,6 +151,13 @@ describe('R0-03 Railway settings', () => {
     });
     // It serves nothing, so a health check would fail every deploy.
     expect(worker['deploy']).not.toHaveProperty('healthcheckPath');
+  });
+
+  it('R0-03.AC2 the API and the web app wait for CI, also after `railway config apply`', async () => {
+    // Left out of the file, it is turned off by the next apply.
+    for (const name of ['api', 'web']) {
+      expect(await service(name)).toMatchObject({ source: { checkSuites: true } });
+    }
   });
 
   it('R0-03.AC10 the API reads the caller from the header Railway sets', async () => {
