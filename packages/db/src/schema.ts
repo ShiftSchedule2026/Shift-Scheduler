@@ -1,4 +1,5 @@
 // Every table Drizzle Kit generates migrations from.
+export { auditEvent } from './audit-event.js';
 export { company } from './company.js';
 export { companyCounter } from './company-counter.js';
 export { membership } from './membership.js';

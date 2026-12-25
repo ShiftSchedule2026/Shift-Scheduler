@@ -1,3 +1,4 @@
+export { type AuditRecordType, auditActorKinds, auditedRecords } from './audit.js';
 export {
   type ListQuery,
   type Money,

@@ -50,6 +50,13 @@
       "when": 1798192816062,
       "tag": "0006_R0-09_sign_in_tables",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798194251249,
+      "tag": "0007_R0-19_audit_event",
+      "breakpoints": true
     }
   ]
 }

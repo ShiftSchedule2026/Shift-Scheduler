@@ -9,6 +9,8 @@ export const thresholds = {
   'jobs-waiting': { over: 100, minutes: 10 },
   /** Every job that runs out of tries. */
   'job-failed': { atLeast: 1 },
+  /** One company's audit log with an entry that no longer fits its chain. */
+  'audit-chain': { atLeast: 1 },
 } as const;
 
 export type AlertName = keyof typeof thresholds;

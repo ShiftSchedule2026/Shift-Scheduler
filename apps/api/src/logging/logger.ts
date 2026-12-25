@@ -6,8 +6,9 @@ import { redact } from './redact.js';
 export type LogLevel = 'debug' | 'info' | 'warn' | 'error';
 export type LogSink = (line: string) => void;
 
-/** What every log line written during a request is tagged with. */
+/** What every log line written during a request or a job is tagged with. */
 export interface LogContext {
+  /** `req_…`, or `job_…` in the worker. */
   requestId: string;
   /** Set once R0-15 resolves the company for the request. */
   companyCode?: string;
