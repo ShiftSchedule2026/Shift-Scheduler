@@ -42,11 +42,16 @@ const year = 60 * 60 * 24 * 365;
 
 export function Shell({
   company,
+  navigation,
+  settings,
   defaultNavOpen,
   children,
 }: {
   /** Shown once a page knows the person's company (R0-15); a switcher joins it with ACC-08. */
-  company?: ReactNode;
+  company?: string;
+  /** The places this person can go. Each arrives with its feature, from Release 1. */
+  navigation?: ReactNode;
+  settings?: ReactNode;
   defaultNavOpen?: boolean | undefined;
   children: ReactNode;
 }) {
@@ -54,12 +59,15 @@ export function Shell({
     <AppShell
       strip={<ConnectionStrip />}
       company={company}
+      navigation={navigation}
+      settings={settings}
       defaultNavOpen={defaultNavOpen}
       onNavOpenChange={(open) => {
         document.cookie = `${navCookie}=${open}; path=/; max-age=${year}; samesite=lax`;
       }}
       skipLabel={t('shell.skip')}
       navLabel={t('shell.navigation')}
+      toggleLabel={t('shell.toggle')}
       expandLabel={t('shell.expand')}
       collapseLabel={t('shell.collapse')}
     >

@@ -4,9 +4,16 @@ import { icons } from './icons.js';
 
 export type IconName = keyof typeof icons;
 
+/** Icons with a filled drawing, for something that can be current. */
+export type SelectableIconName = {
+  [Name in IconName]: (typeof icons)[Name] extends { filled: string } ? Name : never;
+}[IconName];
+
 export interface IconProps extends Omit<ComponentProps<'svg'>, 'name' | 'children'> {
   name: IconName;
   size?: 'small' | 'default' | 'large' | 'display';
+  /** Filled in, for the current place. Only a `SelectableIconName` has this drawing. */
+  filled?: boolean;
 }
 
 const sizes = {
@@ -17,7 +24,10 @@ const sizes = {
 };
 
 /** Always beside the words it stands for, so it is hidden from screen readers. */
-export function Icon({ name, size = 'default', className, ...props }: IconProps) {
+export function Icon({ name, size = 'default', filled = false, className, ...props }: IconProps) {
+  const icon = icons[name];
+  const drawing =
+    filled && 'filled' in icon ? icon.filled : icon[size === 'small' ? 'small' : 'regular'];
   return (
     <svg
       viewBox="0 -960 960 960"
@@ -25,7 +35,7 @@ export function Icon({ name, size = 'default', className, ...props }: IconProps)
       {...props}
       className={cx('shrink-0 fill-current', sizes[size], className)}
     >
-      <path d={icons[name][size === 'small' ? 'small' : 'regular']} />
+      <path d={drawing} />
     </svg>
   );
 }

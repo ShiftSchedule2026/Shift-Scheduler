@@ -1,8 +1,9 @@
 {
   "shell.skip": "Skip to content",
   "shell.navigation": "Main",
-  "shell.expand": "Expand navigation",
-  "shell.collapse": "Collapse navigation",
+  "shell.toggle": "Menu",
+  "shell.expand": "Expand menu",
+  "shell.collapse": "Collapse menu",
 
   "home.title": "Home",
   "home.empty.title": "Nothing here yet",

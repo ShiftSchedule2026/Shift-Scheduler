@@ -7,6 +7,8 @@ const desktop = { width: 1280, height: 800 };
 // The narrowest width we promise.
 const phone = { width: 360, height: 740 };
 
+const shell = /r0-(18|29)-shell\.spec\.ts$/;
+
 // Browser tests against the built app: `pnpm test:e2e` from the repository root.
 export default defineConfig({
   testDir: 'e2e',
@@ -24,18 +26,18 @@ export default defineConfig({
       // A finger, so the touch sizes apply.
       use: { ...devices['Pixel 7'], viewport: phone, ...browser },
     },
-    // The shell in the engines of Safari and Firefox (R0-18.AC1). Chrome and Edge share Chromium's.
+    // The shell in the engines of Safari and Firefox (R0-18.AC1, R0-29). Chrome and Edge share Chromium's.
     // In CI only: a laptop may not have these two.
     ...(process.env.CI
       ? (['webkit', 'firefox'] as const).flatMap((browserName) => [
           {
             name: `${browserName} desktop`,
-            testMatch: 'r0-18-shell.spec.ts',
+            testMatch: shell,
             use: { browserName, viewport: desktop },
           },
           {
             name: `${browserName} phone`,
-            testMatch: 'r0-18-shell.spec.ts',
+            testMatch: shell,
             use: { browserName, viewport: phone },
           },
         ])

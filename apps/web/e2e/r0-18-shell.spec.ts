@@ -44,8 +44,9 @@ test('R0-18.AC1 the signed-in shell shows the company, the page’s title and th
     expect(mainBox?.y).toBe(navBox?.height);
     await expect(nav.getByRole('button')).toHaveCount(0);
   } else {
-    // Side by side: a rail until the window is wide.
+    // Side by side: a rail until the window is wide, with the company's initials.
     await expect(company).toBeHidden();
+    await expect(nav.locator('[data-initials="HG"]')).toBeVisible();
     expect(navBox?.width).toBe(64);
     expect(mainBox?.x).toBe(64);
   }
@@ -61,20 +62,17 @@ test('R0-18.AC1 the navigation is open on a wide window, and remembers a choice'
   const nav = page.getByRole('navigation', { name: 'Main' });
   const width = async () => (await nav.boundingBox())?.width;
   expect(await width()).toBe(240);
-  const collapse = nav.getByRole('button', { name: 'Collapse navigation', exact: true });
-  const expand = nav.getByRole('button', { name: 'Expand navigation', exact: true });
-  await expect(async () => {
-    await collapse.click({ timeout: 500 });
-    await expect(expand).toBeVisible({ timeout: 500 });
-  }).toPass();
+  const toggle = page.getByRole('main').getByRole('button', { name: 'Menu', exact: true });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   expect(await width()).toBe(64);
   await page.reload();
   expect(await width()).toBe(64);
   await page.setViewportSize({ width: 800, height: 900 });
-  await expect(async () => {
-    await expand.click({ timeout: 500 });
-    await expect(collapse).toBeVisible({ timeout: 500 });
-  }).toPass();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   expect(await width()).toBe(240);
   await fits(page);
 });
@@ -114,13 +112,20 @@ for (const path of [
 
 test('R0-18.AC1 the page header stays in view, and the skip link comes first', async ({ page }) => {
   await page.goto('/catalogue/shell');
-  await page.evaluate(() => window.scrollTo(0, 600));
   const header = page.getByRole('heading', { level: 1 }).locator('xpath=ancestor::header');
-  await expect.poll(async () => (await header.boundingBox())?.y).toBe(0);
-  await page.evaluate(() => window.scrollTo(0, 0));
+  // The window scrolls on a phone, and the page inside its sheet beside a menu.
+  const scroll = (top: number) =>
+    page.evaluate((to) => {
+      window.scrollTo(0, to);
+      document.querySelector('main')?.scrollTo(0, to);
+    }, top);
+  await scroll(600);
+  await expect.poll(async () => (await header.boundingBox())?.y).toBe(isPhone(page) ? 0 : 8);
+  await expect(page.getByText('Line 1.', { exact: false }).first()).not.toBeInViewport();
+  await scroll(0);
   const skip = page.getByRole('link', { name: 'Skip to content' });
   await skip.focus();
   await expect(skip).toBeInViewport({ ratio: 1 });
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('main')).toBeFocused();
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
 });
