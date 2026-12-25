@@ -38,6 +38,8 @@ const people = await withCompany({ companyId, personId }, (tx) => tx.select().fr
   either undoes both. Any other nesting is refused.
 - To create a company, pass its new id to `withCompany` and call `insertCompany` inside.
 - `await` every query. One sent after the call has ended is refused.
+- `audit_event` is written through `audit.record` in `apps/api`, last in the transaction: a trigger
+  chains each entry, and the company's other changes wait there until the transaction ends.
 - `countHit` is the one exception: it counts calls for the API's rate limits in `rate_limit`, which
   has no company.
 - So are the four that pg-boss needs: `addJob`, `workerQueue`, `countJobs` and `openCompanyIds`. Only

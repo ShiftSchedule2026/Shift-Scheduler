@@ -375,19 +375,24 @@ Publishing is one transaction for the whole period: write the versions, move eac
 
 ### audit\_event
 
-Append-only: `app_api` may insert and read but holds no update or delete grant on this table.
+Append-only: `app_api` may insert and read but holds no update or delete grant on this table. A database trigger sets `occurred_at`, `prev_hash` and `hash` of every new entry, under a lock for its company, so a company's entries form one chain in the order of `occurred_at`.
 
 | Column | Type | Rules |
 | --- | --- | --- |
-| `occurred_at` | `timestamptz` |  |
-| `actor_membership_id` | `uuid null` | Null for system jobs |
+| `occurred_at` | `timestamptz` | Set by the database. Always later than the company's previous entry |
+| `actor_membership_id` | `uuid null` | Set exactly when `actor_kind` is person |
 | `actor_kind` | `text` | person, system, support\_session |
 | `action` | `text` | Dotted verb such as `shift.published`, `qualification.verified` |
-| `record_type`, `record_id`, `record_code` | `text`, `uuid`, `text` | What changed, with its readable code for support search |
+| `record_type`, `record_id`, `record_code` | `text`, `uuid`, `text` | What changed, with its readable code for support search. A record with no code of its own uses that of the record it belongs to |
 | `before`, `after` | `jsonb null` | Changed fields only. Fields marked sensitive are stored but shown only to people with the matching grant |
-| `request_id` | `text` | Ties the entry to the API request log |
+| `sensitive_fields` | `text[]` | The fields in `before` and `after` that are marked sensitive, kept on the entry so they stay hidden if the record type changes later |
+| `request_id` | `text` | Ties the entry to the log of the API request (`req_…`) or background job (`job_…`) |
+| `prev_hash` | `text null` | The `hash` of the company's previous entry. Null for its first |
+| `hash` | `text` | SHA-256 of `prev_hash` and every other column except `updated_at`, from the database function `audit_hash` |
 
-Erasure replaces a person's references with an anonymous marker through one privileged database function; nothing else rewrites history.
+Erasure replaces a person's references with an anonymous marker through one privileged database function; nothing else rewrites history. Erasure (Release 6) and the 2-year clean-up (PRD 20.4) both break the chain, so each must hash the company's remaining entries again.
+
+The chain shows an entry that was edited, or removed from the start or the middle. It cannot show that the newest entries were removed, or a change by someone with the owner's password who also hashed every later entry again.
 
 ### notification
 
@@ -480,7 +485,7 @@ The database enforces the rules that would be most expensive to get wrong; every
 | A person's companies at sign-in | `membership (person_id)` |
 | Accepting an invite | Unique `invite (token_hash)` |
 | Inbox | `notification (company_id, membership_id, state, created_at desc)` |
-| Record history and support search | `audit_event (company_id, record_type, record_id)`, `audit_event (company_id, occurred_at desc)`, unique `code` per company on each coded table |
+| Record history and support search | `audit_event (company_id, record_type, record_id)`, unique `audit_event (company_id, occurred_at desc)`, unique `code` per company on each coded table |
 
 ## Open questions for ticket 0.2
 
