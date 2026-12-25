@@ -20,10 +20,16 @@
     --size-list-max: 18rem;
     /* How far down the page starts: the height of the offline strip while it shows, which sets it. */
     --size-shell-offset: 0px;
+    /* How high the page header is. It sets this itself, because a long title makes it grow. */
+    --size-shell-header: var(--size-layout-page-header);
     --space-list-row-y: 10px;
     --space-banner-y: 12px;
     --space-toast-edge: 16px;
     --space-nav-side: 10px;
+    --space-nav-icon: 10px;
+    /* An item in the open menu, and in the rail. */
+    --size-nav-item: calc(var(--size-layout-nav) - 2 * var(--space-nav-side));
+    --size-nav-item-rail: calc(var(--size-layout-nav-rail) - 2 * var(--space-nav-side));
     /* Where a fade starts or ends. */
     --opacity-hidden: 0;
     /* Below this a shift shows the short form of a problem: "Licence", not "Licence expired". */
@@ -73,7 +79,7 @@
     color: var(--color-text-primary);
     background-color: var(--color-surface-page);
     /* A control that takes focus never hides under the offline strip or the page header. */
-    scroll-padding-top: calc(var(--size-shell-offset) + var(--size-layout-page-header));
+    scroll-padding-top: calc(var(--size-shell-offset) + var(--size-shell-header));
   }
 
   :is(h1, h2, h3) {
@@ -148,6 +154,13 @@
   animation: spinner-wait 300ms step-end;
 }
 
+/* The menu's words fade in when a pointer opens it. The shell sets the mark, never for the keyboard. */
+@utility nav-words {
+  [data-nav-toggled] & {
+    animation: nav-words var(--duration-hover) var(--ease-enter);
+  }
+}
+
 @utility skeleton-pulse {
   animation: skeleton-pulse var(--duration-skeleton-pulse) var(--ease-move) infinite alternate;
 }
@@ -169,6 +182,12 @@
 @keyframes spinner-wait {
   from {
     visibility: hidden;
+  }
+}
+
+@keyframes nav-words {
+  from {
+    opacity: var(--opacity-hidden);
   }
 }
 

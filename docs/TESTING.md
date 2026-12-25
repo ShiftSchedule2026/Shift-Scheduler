@@ -22,7 +22,7 @@ Most tests run against a real Postgres database, not a mock, because the databas
 | Unit | Vitest | Rules engine, eligibility, time maths, label rendering, code generation: pure logic | On every push, in seconds |
 | Integration | Vitest with Postgres: Docker on laptops, a Neon branch in CI | API endpoints through NestJS to the database, row-level security, constraints, background jobs, migrations | Every pull request |
 | Contract | Vitest | Every response matches its Zod schema; the generated OpenAPI document changes only where the pull request says | Every pull request |
-| Components and web shell | Playwright and axe on the component catalogue, the shell and the page states: `pnpm test:e2e`. CI also runs the shell in WebKit and Firefox | Layout at 360 px and desktop, accessibility, keyboard use, touch sizes, reduced motion, text at 200% | Every pull request |
+| Components and web shell | Playwright and axe on the component catalogue, the shell with its menu, and the page states: `pnpm test:e2e`. CI also runs the shell in WebKit and Firefox | Layout at 360 px and desktop, accessibility, keyboard use, touch sizes, reduced motion, text at 200% | Every pull request |
 | End to end, web | Playwright | The main journeys in a real browser | Smoke set on every pull request, on the built app in CI; full suite nightly on staging |
 | End to end, mobile | Chosen in Release 5 | Sign-in, my schedule, clock-in, offline clock-in | From Release 5 |
 | Vendors | Wrappers in fake mode for every level above; real sandbox calls in staging | Email, SMS, push, storage, maps, payments | Fake on every run; sandbox nightly |

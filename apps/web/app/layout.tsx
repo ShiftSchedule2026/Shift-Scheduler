@@ -1,6 +1,7 @@
 import { connection } from 'next/server';
 import type { ReactNode } from 'react';
 import { ErrorReports } from '../src/error-reports';
+import { Tooltips } from '../src/tooltips';
 import './globals.css';
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -10,7 +11,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html lang="en-GB">
       <body>
         <ErrorReports />
-        {children}
+        <Tooltips>{children}</Tooltips>
       </body>
     </html>
   );

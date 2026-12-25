@@ -1,15 +1,15 @@
-import { AppShellContent, Button, PageHeader } from '@app/ui';
+import { Button, PageHeader } from '@app/ui';
 import type { Metadata } from 'next';
-import { Shell } from '../../../src/shell';
 import { onlyWhenEnabled } from '../only-when-enabled';
+import { Lines, OwnerShell } from './menus';
 
 export const metadata: Metadata = { title: 'App shell' };
 
-/** The signed-in frame as it looks once a company's name is known. */
+/** The signed-in frame and its menu, as an owner of a security company sees them. */
 export default async function ShellPage() {
   await onlyWhenEnabled();
   return (
-    <Shell company="Harbour Guard Security">
+    <OwnerShell>
       <PageHeader
         title="Docklands Main Gate"
         actions={
@@ -19,13 +19,7 @@ export default async function ShellPage() {
           </>
         }
       />
-      <AppShellContent className="flex flex-col gap-(--space-gap-group)">
-        {Array.from({ length: 40 }, (_, index) => (
-          <p key={index}>
-            Line {index + 1}. <a href="#content">Back to the top</a>
-          </p>
-        ))}
-      </AppShellContent>
-    </Shell>
+      <Lines />
+    </OwnerShell>
   );
 }

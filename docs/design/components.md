@@ -1637,7 +1637,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Behaviour.** The rail is the default from `breakpoint-grid` to `breakpoint-wide`, and the open version above it. People can switch, and the choice is remembered. Order never changes. Navigation sits at `z-nav`.
 
-**Keyboard and screen reader.** Links in a `<nav>` named "Main". The current one has `aria-current="page"`. The count is part of the name: "Inbox, 3 unread". A "Skip to content" link comes first, at `z-skip-link`.
+**Keyboard and screen reader.** Links in a `<nav>` named "Main". The current one has `aria-current="page"`. The count is part of the name: "Inbox, 3 unread". The number itself is drawn by CSS from a `data-count` attribute, as an avatar's initials are (decision 58), so the visible label stays "Inbox" (WCAG 2.5.3). A "Skip to content" link comes first, at `z-skip-link`.
 
 **Content limits.** Labels wrap to two lines in the open version. The rail has only tooltips. The tab bar uses a label's short form if the plural is over 10 letters. The label renderer has no short form yet: the ticket that builds the tab bar adds it and decides what an empty one shows (R0-23).
 
@@ -1647,7 +1647,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Builds on.** The router's link in our own markup, with our Tooltip for the rail.
 
-**API.** `<Nav.Root label="Main" layout="open | rail | tabBar">` holding `<Nav.Item href icon label active count countTone="default | attention" render={<RouterLink />}>` and `<Nav.Group label>`. The layout reaches items through context, not a prop on each. `active` sets `aria-current="page"`.
+**API.** `<Nav.Root label="Main" layout="auto | open | rail">` holding `<Nav.Item href icon label active count countLabel="3 unread" countTone="default | attention" render={<RouterLink />}>` and `<Nav.Group label>`. `auto`, the default, follows the window: a rail, then open from `breakpoint-wide`. `tabBar` joins with the tab bar (R1-10). The app shell draws the `Nav.Root` itself. The layout reaches items through context, not a prop on each. `active` sets `aria-current="page"`.
 
 ## 36. App shell
 
@@ -1693,7 +1693,7 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 |---|---|
 | Navigation | `size-layout-nav` open, `size-layout-nav-rail` as a rail, full height, on `color-surface-page`, `space-gap-close` down from the top. Sides 10 px in both, which is the rail less its 44 px item, halved, so icons don't move when it opens or closes. Items as Navigation item. The groups scroll by themselves; the company row above and Settings and the account below stay in view |
 | The page | From `breakpoint-grid`: a white sheet on the frame, `color-surface-raised`, `radius-card`, `space-gap-close` in from the top, end and bottom, none beside the navigation. `shadow-raised` is its only edge (decision 88). Below, the page fills the screen |
-| Company row | `size-layout-page-header` high, so the name is level with the page title. The company's initials in a 24 square, `color-nav-company-mark` and `color-text-inverse`, then the name in `type-body-md-semibold`. From Release 1, for someone in more than one company, the row is a button with icon `unfold_more` that opens the company switcher. In the rail only the initials show |
+| Company row | `size-layout-page-header` high, so the name is level with the page title. The company's initials, the first letters of its first two words ("HG" for Harbour Guard Security), in a 24 square, `radius-control-small`, `type-caption-md-semibold`, `color-nav-company-mark` and `color-text-inverse`, then the name in `type-body-md-semibold`. From Release 1, for someone in more than one company, the row is a button with icon `unfold_more` that opens the company switcher. In the rail only the initials show |
 | Navigation toggle | A quiet icon button of `size-control-small`, first in the page header, 10 px from the sheet's side |
 | Account button | `size-control-default` high, `radius-control-small`, avatar `size-avatar-small`, name `type-body-md-medium`, gap `space-gap-close`. In the rail, the avatar alone, in an item the size of a rail item (Navigation item). The name shortens on one line, and the account menu's header shows it in full |
 | Page header | At least `size-layout-page-header` high, sides `space-inset-page`, on `color-surface-raised`. Title `type-heading-lg-semibold`, or `type-heading-md-semibold` on the schedule page. Buttons `size-control-default`, `space-gap-close` apart |
@@ -1731,7 +1731,7 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 **Behaviour.**
 
 - The layout follows the width table. The toggle overrides it, and the choice is remembered on this device. From `breakpoint-grid` up the toggle is always there.
-- An open navigation pushes the page aside and never covers it. It changes width at once, because width never animates, and its labels fade in over `duration-hover` with `ease-enter`. From the keyboard, nothing fades. The toggle sets `data-nav-toggled` on the shell only when a pointer presses it, and removes it when the keyboard does, so the labels don't fade when the page loads or from the keyboard. The rail renders no labels, so a label that appears is a new element and can fade in.
+- An open navigation pushes the page aside and never covers it. It changes width at once, because width never animates, and its labels fade in over `duration-hover` with `ease-enter`. From the keyboard, nothing fades. The toggle sets `data-nav-toggled` on the shell only when a pointer presses it, and removes it when the keyboard does, so the labels don't fade when the page loads or from the keyboard. The rail keeps every label and the company's name laid out in their open place, hidden: a label on two lines is then as high in both, and no icon moves (R0-29).
 - From `breakpoint-grid`, the frame is as high as the window and never scrolls. The page scrolls inside its sheet, with its header stuck to the sheet's top, and the navigation's items scroll by themselves when they don't fit. The offline strip pushes both down. The sheet's scroll padding at the top covers the header, so a focused control is never hidden under it (WCAG 2.4.11). On a phone the page scrolls the window.
 - A new page moves focus to its title, a level 1 heading, and sets the document title to the page title and the company name. It starts at the top. Back restores the scroll position and filters.
 - The page header holds one primary button at most, and up to three actions. More go in a menu button with icon `more_vert`.

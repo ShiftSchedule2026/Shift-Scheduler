@@ -15,8 +15,10 @@ export default async function StatePage({ params }: { params: Promise<{ state: s
   if (!example) notFound();
   return (
     <>
-      {/* These two replace the page's header too. */}
-      {example === 'no-permission' || example === 'not-found' ? null : <PageHeader title="Sites" />}
+      {/* These two bring the page's title themselves. */}
+      <PageHeader
+        title={example === 'no-permission' || example === 'not-found' ? undefined : 'Sites'}
+      />
       <Example name={example} />
     </>
   );

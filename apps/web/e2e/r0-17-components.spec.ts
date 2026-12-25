@@ -15,6 +15,7 @@ const sections = [
   'Shift chip',
   'Coverage strip',
   'Dialog, action sheet and toast',
+  'Tooltip',
 ];
 
 /** Everything that opens over the page: how to open it, and what shows when it has. */

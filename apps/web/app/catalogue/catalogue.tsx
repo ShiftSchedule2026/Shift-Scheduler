@@ -27,6 +27,7 @@ import {
   TextField,
   Toaster,
   toast,
+  Tooltip,
 } from '@app/ui';
 import { type ReactNode, useState } from 'react';
 
@@ -552,6 +553,21 @@ function Overlays() {
   );
 }
 
+function Tooltips() {
+  return (
+    <Section name="Tooltip">
+      <div className={row}>
+        <Tooltip label="Next week">
+          <Button>Next week</Button>
+        </Tooltip>
+        <Tooltip label={longPosition}>
+          <Button>{longPosition}</Button>
+        </Tooltip>
+      </div>
+    </Section>
+  );
+}
+
 export function Catalogue() {
   return (
     <>
@@ -572,6 +588,7 @@ export function Catalogue() {
           <Lists />
           <Schedule />
           <Overlays />
+          <Tooltips />
         </div>
       </main>
       <Toaster label="Notifications" closeLabel="Close notification" />
