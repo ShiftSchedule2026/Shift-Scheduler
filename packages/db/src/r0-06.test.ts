@@ -5,6 +5,8 @@ import {
   membershipStatuses,
   messageLogChannels,
   messageLogStatuses,
+  notificationChannels,
+  notificationStates,
   accessRoles,
   recordPrefixes,
   securityOutcomes,
@@ -118,6 +120,8 @@ const stateColumns = {
   'membership.status': membershipStatuses,
   'message_log.channel': messageLogChannels,
   'message_log.status': messageLogStatuses,
+  'notification.channel': notificationChannels,
+  'notification.state': notificationStates,
   'security_event.outcome': securityOutcomes,
 };
 
