@@ -72,6 +72,7 @@ These tickets publish an interface the other lane builds against (CLAUDE.md rule
 | R0-19 | `audit.record(…)` and the `audit_event` migration | Every write |
 | R0-20 | `defineJob`, `enqueue` | R0-16, R0-19, R0-21, R0-22, R0-26 |
 | R0-21 | `sendEmail`, `sendSms` and the `message_log` migration | R0-09, R0-10, R0-22, R0-26 |
+| R0-09 | The sign-in tables, `security_event` and the sign-in calls' schemas | R0-08, R0-10, R0-11, R0-12, R0-15 |
 | R0-22 | `notify(…)` and the `notification` migration | R0-10, every Release 1 message |
 
 ## Exit checks and the tickets that close them
@@ -99,6 +100,7 @@ Each is written in its ticket under **Decisions needed**, with a proposal. Both 
 | R0-09 | Server sessions instead of NFR-SEC-04's 15-minute tokens; PRD updated to match | Before the ticket starts |
 | R0-09 | Breached-password check as an outside call through a wrapper | In the pull request |
 | R0-09 | Wording of the sign-up, reset and "already registered" emails, added to NOTIFICATIONS.md | Before AC1, AC3 and AC5 are built |
+| R0-09 | Where security events are kept, and for how long | Before AC11 is built |
 | R0-29 | Who builds the account button and its menu | Before R0-12 starts |
 | R0-14 | OpenAPI generator | In the pull request |
 | R0-16 | New `idempotency_key` table, with a nullable company for sign-up | In the pull request |

@@ -4,5 +4,12 @@
     "notPlainText": "Use letters, numbers and symbols only",
     "duplicate": "Another term already uses this name",
     "reserved": "This word is used by the system. Choose another"
+  },
+  "signIn": {
+    "email": "Enter an address like name@example.com",
+    "passwordMissing": "Enter your password",
+    "passwordTooShort": "Use at least 12 characters",
+    "passwordTooLong": "Use 128 characters or fewer",
+    "code": "Enter all 6 digits of the code"
   }
 }

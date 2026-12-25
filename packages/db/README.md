@@ -13,7 +13,7 @@ new Neon project and a data copy.
 | Variable               | Signs in as        | Used by                                               |
 | ---------------------- | ------------------ | ----------------------------------------------------- |
 | `DATABASE_URL`         | `app_api`          | The API and jobs. Owns nothing, so policies apply     |
-| `DATABASE_AUTH_URL`    | `app_auth`         | The sign-in module only                               |
+| `DATABASE_AUTH_URL`    | `app_auth`         | The sign-in module only: logins and security events   |
 | `DATABASE_MIGRATE_URL` | `app_owner`        | `pnpm db:migrate`. Owns the tables                    |
 | `DATABASE_ADMIN_URL`   | the server's admin | `pnpm db:migrate`, once per database, to create roles |
 
