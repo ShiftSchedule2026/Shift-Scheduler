@@ -4,7 +4,7 @@
  * before any package is built, so this file imports none.
  */
 export const emailColours = {
-  'color-surface-page': '#f5f5f6',
+  'color-surface-page': '#fafafa',
   'color-surface-raised': '#ffffff',
   'color-border-divider': '#d6d7d9',
   'color-text-primary': '#1d1e20',
