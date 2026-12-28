@@ -89,7 +89,7 @@ Lightness is shared. Each cell is chroma, and the hue is fixed for the whole sca
 
 | Step | Lightness | Cobalt, hue 262 | Slate, hue 258 | Green, hue 152 | Amber, hue 76 | Red, hue 27 |
 |---|---|---|---|---|---|---|
-| 50 | 0.970 | 0.014 | 0.001 | 0.020 | 0.020 | 0.013 |
+| 50 | 0.970 | 0.014 | 0.000 at 0.985 | 0.020 | 0.020 | 0.013 |
 | 100 | 0.935 | 0.031 | 0.001 | 0.045 | 0.045 | 0.030 |
 | 200 | 0.880 | 0.058 | 0.002 | 0.080 | 0.085 | 0.060 |
 | 300 | 0.805 | 0.097 | 0.003 | 0.120 | 0.130 | 0.102 |
@@ -101,7 +101,7 @@ Lightness is shared. Each cell is chroma, and the hue is fixed for the whole sca
 | 900 | 0.310 | 0.115 | 0.005 | 0.070 | 0.062 | 0.110 |
 | 950 | 0.235 | 0.080 | 0.004 | 0.050 | 0.045 | 0.075 |
 
-Slate has two extra steps. 150 is the soft line of the schedule grid: lightness 0.907, chroma 0.002, 1.32 on white, so it only ever decorates (decision 72). 450: lightness 0.640, chroma 0.0044. It is the lightest slate that passes 3:1 on white (3.36) and on slate 50 (3.08), so fields, checkboxes and radios use it at rest. It fails on slate 100 (2.78), so a control on a 100 fill uses 500.
+Slate 50 is lighter than the other 50s, at lightness 0.985, which is #FAFAFA (decision 93). Slate has two extra steps. 150 is the soft line of the schedule grid: lightness 0.907, chroma 0.002, 1.32 on white, so it only ever decorates (decision 72). 450: lightness 0.640, chroma 0.0044. It is the lightest slate that passes 3:1 on white (3.36) and on slate 50 (3.23), so fields, checkboxes and radios use it at rest. It fails on slate 100 (2.78), so a control on a 100 fill uses 500.
 
 Slate is near-neutral since 19 December 2026: each step keeps its lightness and has a fifth of its earlier chroma, so it reads as grey with a trace of blue (decision 50). Contrast depends on lightness, so every measured pair held.
 
@@ -393,16 +393,16 @@ Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for 
 
 | Use | Colour | Needs | On, and measured |
 |---|---|---|---|
-| Main text | `color-text-primary` | 4.5 | surface-raised **16.67**, surface-page **15.28**, surface-signed-out **16.67**, surface-signed-out-panel **15.83**, surface-sunken **13.77**, surface-selected **15.29**, surface-hover **15.28**, surface-pressed **13.77**, control-card-background-hover **15.29**, field-background-default **16.67**, field-background-read-only **15.28**, status-neutral-background **13.77**, status-info-background **13.77**, status-success-background **13.99**, status-warning-background **13.73**, status-danger-background **13.64** |
-| Supporting text, placeholder | `color-text-secondary` | 4.5 | surface-raised **6.00**, surface-page **5.50**, surface-signed-out **6.00**, surface-signed-out-panel **5.70**, surface-sunken **4.96**, surface-selected **5.50**, surface-hover **5.50**, surface-pressed **4.96**, control-card-background-hover **5.50**, schedule-unavailable-background **5.50** |
-| Disabled text (exempt, held to 3:1) | `color-text-disabled` | 3 | surface-raised **3.95**, surface-page **3.62**, surface-sunken **3.26** |
-| Selected label | `color-text-selected` | 4.5 | surface-raised **8.11**, surface-page **7.43**, surface-signed-out-panel **7.70**, surface-selected **7.43** |
-| Error message | `color-text-error` | 4.5 | surface-raised **6.62**, surface-page **6.07**, surface-signed-out **6.62**, surface-signed-out-panel **6.29** |
-| Warning message | `color-text-warning` | 4.5 | surface-raised **7.89**, surface-page **7.23**, surface-signed-out **7.89**, surface-signed-out-panel **7.49** |
-| Link, default | `color-link-default` | 4.5 | surface-raised **6.27**, surface-page **5.74**, surface-signed-out **6.27**, surface-signed-out-panel **5.95** |
-| Link, hover | `color-link-hover` | 4.5 | surface-raised **10.54**, surface-page **9.67**, surface-signed-out **10.54**, surface-signed-out-panel **10.01** |
-| Link, pressed | `color-link-pressed` | 4.5 | surface-raised **13.41**, surface-page **12.29**, surface-signed-out **13.41**, surface-signed-out-panel **12.73** |
-| Link, in a banner | `color-link-default` | 4.5 | status-neutral-background-subtle **5.74**, status-info-background-subtle **5.75**, status-success-background-subtle **5.78**, status-warning-background-subtle **5.74**, status-danger-background-subtle **5.72** |
+| Main text | `color-text-primary` | 4.5 | surface-raised **16.67**, surface-page **15.97**, surface-signed-out **16.67**, surface-signed-out-panel **15.83**, surface-sunken **13.77**, surface-selected **15.29**, surface-hover **15.97**, surface-pressed **13.77**, control-card-background-hover **15.29**, field-background-default **16.67**, field-background-read-only **15.97**, status-neutral-background **13.77**, status-info-background **13.77**, status-success-background **13.99**, status-warning-background **13.73**, status-danger-background **13.64** |
+| Supporting text, placeholder | `color-text-secondary` | 4.5 | surface-raised **6.00**, surface-page **5.75**, surface-signed-out **6.00**, surface-signed-out-panel **5.70**, surface-sunken **4.96**, surface-selected **5.50**, surface-hover **5.75**, surface-pressed **4.96**, control-card-background-hover **5.50**, schedule-unavailable-background **5.75** |
+| Disabled text (exempt, held to 3:1) | `color-text-disabled` | 3 | surface-raised **3.95**, surface-page **3.78**, surface-sunken **3.26** |
+| Selected label | `color-text-selected` | 4.5 | surface-raised **8.11**, surface-page **7.76**, surface-signed-out-panel **7.70**, surface-selected **7.43** |
+| Error message | `color-text-error` | 4.5 | surface-raised **6.62**, surface-page **6.34**, surface-signed-out **6.62**, surface-signed-out-panel **6.29** |
+| Warning message | `color-text-warning` | 4.5 | surface-raised **7.89**, surface-page **7.56**, surface-signed-out **7.89**, surface-signed-out-panel **7.49** |
+| Link, default | `color-link-default` | 4.5 | surface-raised **6.27**, surface-page **6.00**, surface-signed-out **6.27**, surface-signed-out-panel **5.95** |
+| Link, hover | `color-link-hover` | 4.5 | surface-raised **10.54**, surface-page **10.10**, surface-signed-out **10.54**, surface-signed-out-panel **10.01** |
+| Link, pressed | `color-link-pressed` | 4.5 | surface-raised **13.41**, surface-page **12.84**, surface-signed-out **13.41**, surface-signed-out-panel **12.73** |
+| Link, in a banner | `color-link-default` | 4.5 | status-neutral-background-subtle **6.00**, status-info-background-subtle **5.75**, status-success-background-subtle **5.78**, status-warning-background-subtle **5.74**, status-danger-background-subtle **5.72** |
 | Tooltip text | `color-tooltip-text` | 4.5 | tooltip-background **16.67** |
 | Inverse text | `color-text-inverse` | 4.5 | tooltip-background **16.67**, button-primary-background-default **6.27**, button-danger-background-default **6.62** |
 
@@ -412,66 +412,66 @@ Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for 
 |---|---|---|---|
 | Primary button label | `color-button-primary-text` | 4.5 | button-primary-background-default **6.27**, button-primary-background-hover **8.11**, button-primary-background-pressed **10.54** |
 | Danger button label | `color-button-danger-text` | 4.5 | button-danger-background-default **6.62**, button-danger-background-hover **8.48**, button-danger-background-pressed **10.95** |
-| Secondary button label | `color-button-secondary-text` | 4.5 | button-secondary-background-default **16.67**, button-secondary-background-hover **15.28**, button-secondary-background-pressed **13.77** |
-| Quiet button label | `color-button-quiet-text` | 4.5 | surface-raised **10.22**, surface-page **9.37**, surface-signed-out **10.22**, surface-signed-out-panel **9.70**, button-quiet-background-hover **8.44**, button-quiet-background-pressed **7.12** |
+| Secondary button label | `color-button-secondary-text` | 4.5 | button-secondary-background-default **16.67**, button-secondary-background-hover **15.97**, button-secondary-background-pressed **13.77** |
+| Quiet button label | `color-button-quiet-text` | 4.5 | surface-raised **10.22**, surface-page **9.79**, surface-signed-out **10.22**, surface-signed-out-panel **9.70**, button-quiet-background-hover **8.44**, button-quiet-background-pressed **7.12** |
 | Quiet button, switched on | `color-button-quiet-text-selected` | 4.5 | button-quiet-background-selected **6.70** |
 | Disabled button label (exempt, held to 3:1) | `color-button-disabled-text` | 3 | button-disabled-background **3.26** |
-| Sign in with Google label | `color-button-google-text` | 4.5 | button-secondary-background-default **16.50**, button-secondary-background-hover **15.12**, button-secondary-background-pressed **13.63** |
-| Sign in with Google stroke, at rest | `color-button-google-border` | 3 | surface-raised **4.53**, surface-page **4.15**, surface-signed-out **4.53**, surface-signed-out-panel **4.30** |
-| Sign in with Microsoft label | `color-button-microsoft-text` | 4.5 | button-secondary-background-default **6.48**, button-secondary-background-hover **5.94**, button-secondary-background-pressed **5.36** |
-| Sign in with Microsoft border, at rest | `color-button-microsoft-border` | 3 | surface-raised **3.36**, surface-page **3.08**, surface-signed-out **3.36**, surface-signed-out-panel **3.19** |
-| Field, checkbox and radio outline | `color-field-border-default` | 3 | surface-raised **3.36**, surface-page **3.08**, surface-signed-out **3.36**, surface-signed-out-panel **3.19**, field-background-read-only **3.08** |
+| Sign in with Google label | `color-button-google-text` | 4.5 | button-secondary-background-default **16.50**, button-secondary-background-hover **15.80**, button-secondary-background-pressed **13.63** |
+| Sign in with Google stroke, at rest | `color-button-google-border` | 3 | surface-raised **4.53**, surface-page **4.34**, surface-signed-out **4.53**, surface-signed-out-panel **4.30** |
+| Sign in with Microsoft label | `color-button-microsoft-text` | 4.5 | button-secondary-background-default **6.48**, button-secondary-background-hover **6.21**, button-secondary-background-pressed **5.36** |
+| Sign in with Microsoft border, at rest | `color-button-microsoft-border` | 3 | surface-raised **3.36**, surface-page **3.22**, surface-signed-out **3.36**, surface-signed-out-panel **3.19** |
+| Field, checkbox and radio outline | `color-field-border-default` | 3 | surface-raised **3.36**, surface-page **3.22**, surface-signed-out **3.36**, surface-signed-out-panel **3.19**, field-background-read-only **3.22** |
 | Field outline, in a field check | `color-field-border-default` | 3 | status-warning-background-subtle **3.08** |
-| Field outline, hover | `color-field-border-hover` | 3 | surface-raised **7.77**, surface-page **7.12**, surface-signed-out **7.77**, surface-signed-out-panel **7.37** |
-| Field outline, open | `color-field-border-active` | 3 | surface-raised **6.27**, surface-page **5.74**, surface-signed-out **6.27**, surface-signed-out-panel **5.95** |
-| Field outline, error | `color-field-border-error` | 3 | surface-raised **6.62**, surface-page **6.07**, surface-signed-out **6.62**, surface-signed-out-panel **6.29** |
-| Field outline, warning | `color-field-border-warning` | 3 | surface-raised **6.11**, surface-page **5.60**, surface-signed-out **6.11**, surface-signed-out-panel **5.80** |
-| Checked fill | `color-control-checked-default` | 3 | surface-raised **6.27**, surface-page **5.74**, surface-signed-out **6.27**, surface-signed-out-panel **5.95** |
-| Checked fill, hover | `color-control-checked-hover` | 3 | surface-raised **8.11**, surface-page **7.43**, surface-signed-out **8.11**, surface-signed-out-panel **7.70** |
+| Field outline, hover | `color-field-border-hover` | 3 | surface-raised **7.77**, surface-page **7.44**, surface-signed-out **7.77**, surface-signed-out-panel **7.37** |
+| Field outline, open | `color-field-border-active` | 3 | surface-raised **6.27**, surface-page **6.00**, surface-signed-out **6.27**, surface-signed-out-panel **5.95** |
+| Field outline, error | `color-field-border-error` | 3 | surface-raised **6.62**, surface-page **6.34**, surface-signed-out **6.62**, surface-signed-out-panel **6.29** |
+| Field outline, warning | `color-field-border-warning` | 3 | surface-raised **6.11**, surface-page **5.85**, surface-signed-out **6.11**, surface-signed-out-panel **5.80** |
+| Checked fill | `color-control-checked-default` | 3 | surface-raised **6.27**, surface-page **6.00**, surface-signed-out **6.27**, surface-signed-out-panel **5.95** |
+| Checked fill, hover | `color-control-checked-hover` | 3 | surface-raised **8.11**, surface-page **7.76**, surface-signed-out **8.11**, surface-signed-out-panel **7.70** |
 | Tick, dash or thumb | `color-control-mark` | 3 | control-checked-default **6.27**, control-checked-hover **8.11**, control-track-off **3.95** |
-| Switch track, off | `color-control-track-off` | 3 | surface-raised **3.95**, surface-page **3.62**, surface-signed-out **3.95**, surface-signed-out-panel **3.75** |
+| Switch track, off | `color-control-track-off` | 3 | surface-raised **3.95**, surface-page **3.78**, surface-signed-out **3.95**, surface-signed-out-panel **3.75** |
 | Segment label | `color-segment-text-default` | 4.5 | segment-track **6.42** |
 | Selected segment label | `color-text-selected` | 4.5 | segment-thumb **8.11** |
-| Selected outline | `color-border-selected` | 3 | surface-raised **6.27**, surface-page **5.74**, surface-signed-out **6.27**, surface-signed-out-panel **5.95**, surface-selected **5.75**, segment-track **5.18** |
-| Navigation label | `color-nav-text-default` | 4.5 | surface-page **7.12**, nav-item-hover **6.42** |
+| Selected outline | `color-border-selected` | 3 | surface-raised **6.27**, surface-page **6.00**, surface-signed-out **6.27**, surface-signed-out-panel **5.95**, surface-selected **5.75**, segment-track **5.18** |
+| Navigation label | `color-nav-text-default` | 4.5 | surface-page **7.44**, nav-item-hover **6.42** |
 | Current navigation label | `color-nav-text-selected` | 4.5 | nav-item-selected **10.87** |
 | Company initials | `color-text-inverse` | 4.5 | nav-company-mark **13.16** |
-| Number and heading in the navigation | `color-text-secondary` | 4.5 | surface-page **5.50**, nav-item-hover **4.96**, nav-item-selected **4.96** |
+| Number and heading in the navigation | `color-text-secondary` | 4.5 | surface-page **5.75**, nav-item-hover **4.96**, nav-item-selected **4.96** |
 | Count | `color-count-text-default` | 4.5 | count-background-default **7.12** |
 | Count that needs action | `color-count-text-attention` | 4.5 | count-background-attention **6.62** |
-| Unread dot | `color-count-unread-dot` | 3 | surface-raised **6.27**, surface-page **5.74**, surface-signed-out **6.27**, surface-signed-out-panel **5.95** |
+| Unread dot | `color-count-unread-dot` | 3 | surface-raised **6.27**, surface-page **6.00**, surface-signed-out **6.27**, surface-signed-out-panel **5.95** |
 
 **Icons**
 
 | Use | Colour | Needs | On, and measured |
 |---|---|---|---|
-| Default icon | `color-icon-default` | 3 | surface-raised **6.00**, surface-page **5.50**, surface-signed-out **6.00**, surface-signed-out-panel **5.70**, surface-sunken **4.96**, surface-selected **5.50** |
-| Strong icon | `color-icon-strong` | 3 | surface-raised **16.67**, surface-page **15.28**, surface-signed-out **16.67**, surface-signed-out-panel **15.83** |
-| Selected icon | `color-icon-selected` | 3 | surface-raised **6.27**, surface-page **5.74**, surface-selected **5.75** |
-| Disabled icon | `color-icon-disabled` | 3 | surface-raised **3.95**, surface-page **3.62**, surface-sunken **3.26** |
+| Default icon | `color-icon-default` | 3 | surface-raised **6.00**, surface-page **5.75**, surface-signed-out **6.00**, surface-signed-out-panel **5.70**, surface-sunken **4.96**, surface-selected **5.50** |
+| Strong icon | `color-icon-strong` | 3 | surface-raised **16.67**, surface-page **15.97**, surface-signed-out **16.67**, surface-signed-out-panel **15.83** |
+| Selected icon | `color-icon-selected` | 3 | surface-raised **6.27**, surface-page **6.00**, surface-selected **5.75** |
+| Disabled icon | `color-icon-disabled` | 3 | surface-raised **3.95**, surface-page **3.78**, surface-sunken **3.26** |
 | Inverse icon | `color-icon-inverse` | 3 | tooltip-background **16.67**, button-primary-background-default **6.27**, button-danger-background-default **6.62** |
 
 **Focus ring**
 
 | Use | Colour | Needs | On, and measured |
 |---|---|---|---|
-| Dark line against what is around it | `color-focus-ring` | 3 | surface-raised **16.67**, surface-page **15.28**, surface-signed-out **16.67**, surface-signed-out-panel **15.83**, surface-sunken **13.77**, surface-selected **15.29**, shift-published-background-default **13.77**, shift-published-background-hover **11.61**, surface-overlay **16.67**, drag-target-background **15.29**, surface-hover **15.28**, status-neutral-background **13.77** |
+| Dark line against what is around it | `color-focus-ring` | 3 | surface-raised **16.67**, surface-page **15.97**, surface-signed-out **16.67**, surface-signed-out-panel **15.83**, surface-sunken **13.77**, surface-selected **15.29**, shift-published-background-default **13.77**, shift-published-background-hover **11.61**, surface-overlay **16.67**, drag-target-background **15.29**, surface-hover **15.97**, status-neutral-background **13.77** |
 | White line against strong fills | `color-focus-gap` | 3 | focus-ring **16.67**, button-primary-background-default **6.27**, button-primary-background-pressed **10.54**, button-danger-background-default **6.62** |
 
 **Status**
 
 | Use | Colour | Needs | On, and measured |
 |---|---|---|---|
-| Neutral text | `color-status-neutral-text` | 4.5 | status-neutral-background **6.42**, status-neutral-background-subtle **7.12**, surface-raised **7.77**, surface-page **7.12** |
-| Neutral icon | `color-status-neutral-icon` | 3 | status-neutral-background **4.96**, status-neutral-background-subtle **5.50**, surface-raised **6.00**, surface-page **5.50** |
-| Info text | `color-status-info-text` | 4.5 | status-info-background **6.70**, status-info-background-subtle **7.43**, surface-raised **8.11**, surface-page **7.43** |
-| Info icon | `color-status-info-icon` | 3 | status-info-background **5.18**, status-info-background-subtle **5.75**, surface-raised **6.27**, surface-page **5.74** |
-| Success text | `color-status-success-text` | 4.5 | status-success-background **6.20**, status-success-background-subtle **6.82**, surface-raised **7.39**, surface-page **6.77** |
-| Success icon | `color-status-success-icon` | 3 | status-success-background **4.76**, status-success-background-subtle **5.23**, surface-raised **5.67**, surface-page **5.20** |
-| Warning text | `color-status-warning-text` | 4.5 | status-warning-background **6.50**, status-warning-background-subtle **7.22**, surface-raised **7.89**, surface-page **7.23** |
-| Warning icon | `color-status-warning-icon` | 3 | status-warning-background **3.32**, status-warning-background-subtle **3.69**, surface-raised **4.03**, surface-page **3.69** |
-| Danger text | `color-status-danger-text` | 4.5 | status-danger-background **6.94**, status-danger-background-subtle **7.75**, surface-raised **8.48**, surface-page **7.78** |
-| Danger icon | `color-status-danger-icon` | 3 | status-danger-background **5.42**, status-danger-background-subtle **6.05**, surface-raised **6.62**, surface-page **6.07** |
+| Neutral text | `color-status-neutral-text` | 4.5 | status-neutral-background **6.42**, status-neutral-background-subtle **7.44**, surface-raised **7.77**, surface-page **7.44** |
+| Neutral icon | `color-status-neutral-icon` | 3 | status-neutral-background **4.96**, status-neutral-background-subtle **5.75**, surface-raised **6.00**, surface-page **5.75** |
+| Info text | `color-status-info-text` | 4.5 | status-info-background **6.70**, status-info-background-subtle **7.43**, surface-raised **8.11**, surface-page **7.76** |
+| Info icon | `color-status-info-icon` | 3 | status-info-background **5.18**, status-info-background-subtle **5.75**, surface-raised **6.27**, surface-page **6.00** |
+| Success text | `color-status-success-text` | 4.5 | status-success-background **6.20**, status-success-background-subtle **6.82**, surface-raised **7.39**, surface-page **7.07** |
+| Success icon | `color-status-success-icon` | 3 | status-success-background **4.76**, status-success-background-subtle **5.23**, surface-raised **5.67**, surface-page **5.43** |
+| Warning text | `color-status-warning-text` | 4.5 | status-warning-background **6.50**, status-warning-background-subtle **7.22**, surface-raised **7.89**, surface-page **7.56** |
+| Warning icon | `color-status-warning-icon` | 3 | status-warning-background **3.32**, status-warning-background-subtle **3.69**, surface-raised **4.03**, surface-page **3.86** |
+| Danger text | `color-status-danger-text` | 4.5 | status-danger-background **6.94**, status-danger-background-subtle **7.75**, surface-raised **8.48**, surface-page **8.13** |
+| Danger icon | `color-status-danger-icon` | 3 | status-danger-background **5.42**, status-danger-background-subtle **6.05**, surface-raised **6.62**, surface-page **6.34** |
 
 **Coverage**
 
@@ -489,8 +489,8 @@ Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for 
 | Not measured word | `color-coverage-not-measured-text` | 4.5 | surface-raised **7.77**, coverage-not-measured-background **6.42** |
 | Not measured bar or line | `color-coverage-not-measured-bar` | 3 | surface-raised **3.95**, coverage-not-measured-background **3.26** |
 | Not measured icon | `color-coverage-not-measured-icon` | 3 | surface-raised **6.00**, coverage-not-measured-background **4.96** |
-| Not scheduled word | `color-coverage-not-scheduled-text` | 4.5 | surface-raised **7.77**, coverage-not-scheduled-background **7.12** |
-| Not scheduled bar or line | `color-coverage-not-scheduled-bar` | 3 | surface-raised **3.95**, coverage-not-scheduled-background **3.62** |
+| Not scheduled word | `color-coverage-not-scheduled-text` | 4.5 | surface-raised **7.77**, coverage-not-scheduled-background **7.44** |
+| Not scheduled bar or line | `color-coverage-not-scheduled-bar` | 3 | surface-raised **3.95**, coverage-not-scheduled-background **3.78** |
 
 **Shifts**
 
@@ -498,25 +498,25 @@ Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for 
 |---|---|---|---|
 | Published, time | `color-shift-published-text` | 4.5 | shift-published-background-default **11.08**, shift-published-background-hover **9.34** |
 | Published, second line | `color-shift-published-text-secondary` | 4.5 | shift-published-background-default **8.71**, shift-published-background-hover **7.34** |
-| Draft, time | `color-shift-draft-text` | 4.5 | shift-draft-background-default **16.67**, shift-draft-background-hover **15.28** |
-| Draft, second line | `color-shift-draft-text-secondary` | 4.5 | shift-draft-background-default **7.77**, shift-draft-background-hover **7.12** |
-| Draft outline, dashed | `color-shift-draft-border` | 3 | shift-draft-background-default **3.95**, shift-draft-background-hover **3.62** |
-| Removed text | `color-shift-removed-text` | 4.5 | shift-draft-background-default **6.00**, shift-draft-background-hover **5.50** |
+| Draft, time | `color-shift-draft-text` | 4.5 | shift-draft-background-default **16.67**, shift-draft-background-hover **15.97** |
+| Draft, second line | `color-shift-draft-text-secondary` | 4.5 | shift-draft-background-default **7.77**, shift-draft-background-hover **7.44** |
+| Draft outline, dashed | `color-shift-draft-border` | 3 | shift-draft-background-default **3.95**, shift-draft-background-hover **3.78** |
+| Removed text | `color-shift-removed-text` | 4.5 | shift-draft-background-default **6.00**, shift-draft-background-hover **5.75** |
 | Locked text | `color-shift-locked-text` | 4.5 | shift-locked-background **7.12** |
-| Problem that blocks, word | `color-shift-problem-text-blocks` | 4.5 | shift-published-background-default **7.01**, shift-published-background-hover **5.91**, shift-draft-background-default **8.48**, shift-draft-background-hover **7.78**, shift-locked-background **7.78** |
-| Problem that blocks, icon | `color-shift-problem-icon-blocks` | 3 | shift-published-background-default **5.47**, shift-published-background-hover **4.61**, shift-draft-background-default **6.62**, shift-draft-background-hover **6.07**, shift-locked-background **6.07** |
-| Problem that warns, word | `color-shift-problem-text-warns` | 4.5 | shift-published-background-default **6.52**, shift-published-background-hover **5.49**, shift-draft-background-default **7.89**, shift-draft-background-hover **7.23**, shift-locked-background **7.23** |
-| Problem that warns, icon | `color-shift-problem-icon-warns` | 3 | shift-published-background-default **5.04**, shift-published-background-hover **4.25**, shift-draft-background-default **6.11**, shift-draft-background-hover **5.60**, shift-locked-background **5.60** |
-| Selected outline | `color-shift-selected-border` | 3 | shift-published-background-default **5.18**, shift-published-background-hover **4.36**, shift-draft-background-default **6.27**, shift-draft-background-hover **5.74** |
-| Selected check | `color-shift-selected-icon` | 3 | shift-published-background-default **5.18**, shift-published-background-hover **4.36**, shift-draft-background-default **6.27**, shift-draft-background-hover **5.74** |
+| Problem that blocks, word | `color-shift-problem-text-blocks` | 4.5 | shift-published-background-default **7.01**, shift-published-background-hover **5.91**, shift-draft-background-default **8.48**, shift-draft-background-hover **8.13**, shift-locked-background **7.78** |
+| Problem that blocks, icon | `color-shift-problem-icon-blocks` | 3 | shift-published-background-default **5.47**, shift-published-background-hover **4.61**, shift-draft-background-default **6.62**, shift-draft-background-hover **6.34**, shift-locked-background **6.07** |
+| Problem that warns, word | `color-shift-problem-text-warns` | 4.5 | shift-published-background-default **6.52**, shift-published-background-hover **5.49**, shift-draft-background-default **7.89**, shift-draft-background-hover **7.56**, shift-locked-background **7.23** |
+| Problem that warns, icon | `color-shift-problem-icon-warns` | 3 | shift-published-background-default **5.04**, shift-published-background-hover **4.25**, shift-draft-background-default **6.11**, shift-draft-background-hover **5.85**, shift-locked-background **5.60** |
+| Selected outline | `color-shift-selected-border` | 3 | shift-published-background-default **5.18**, shift-published-background-hover **4.36**, shift-draft-background-default **6.27**, shift-draft-background-hover **6.00** |
+| Selected check | `color-shift-selected-icon` | 3 | shift-published-background-default **5.18**, shift-published-background-hover **4.36**, shift-draft-background-default **6.27**, shift-draft-background-hover **6.00** |
 
 **Schedule and dragging**
 
 | Use | Colour | Needs | On, and measured |
 |---|---|---|---|
 | Today's date | `color-schedule-today-text` | 4.5 | schedule-today-marker **6.27** |
-| Group name | `color-text-primary` | 4.5 | schedule-group-background **15.28** |
-| Group support text | `color-text-secondary` | 4.5 | schedule-group-background **5.50** |
+| Group name | `color-text-primary` | 4.5 | schedule-group-background **15.97** |
+| Group support text | `color-text-secondary` | 4.5 | schedule-group-background **5.75** |
 | Valid target outline | `color-drag-target-border` | 3 | drag-target-background **5.75**, surface-raised **6.27** |
 | Reason on an invalid cell | `color-status-danger-text` | 4.5 | surface-raised **8.48** |
 | Outline of the gap left behind | `color-drag-origin-border` | 3 | surface-raised **3.95** |
@@ -539,25 +539,25 @@ Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for 
 
 | Use | Colour | Needs | On, and measured |
 |---|---|---|---|
-| Teal dot | `color-position-teal-dot` | 3 | surface-raised **4.88**, surface-page **4.48**, surface-signed-out **4.88**, surface-signed-out-panel **4.64**, surface-sunken **4.03**, shift-published-background-default **4.03**, shift-published-background-hover **3.40**, shift-draft-background-default **4.88**, shift-draft-background-hover **4.48**, shift-locked-background **4.48**, position-teal-background **4.32** |
+| Teal dot | `color-position-teal-dot` | 3 | surface-raised **4.88**, surface-page **4.68**, surface-signed-out **4.88**, surface-signed-out-panel **4.64**, surface-sunken **4.03**, shift-published-background-default **4.03**, shift-published-background-hover **3.40**, shift-draft-background-default **4.88**, shift-draft-background-hover **4.68**, shift-locked-background **4.48**, position-teal-background **4.32** |
 | Teal tag text | `color-position-teal-text` | 4.5 | position-teal-background **11.81** |
-| Violet dot | `color-position-violet-dot` | 3 | surface-raised **4.78**, surface-page **4.38**, surface-signed-out **4.78**, surface-signed-out-panel **4.54**, surface-sunken **3.95**, shift-published-background-default **3.95**, shift-published-background-hover **3.33**, shift-draft-background-default **4.78**, shift-draft-background-hover **4.38**, shift-locked-background **4.38**, position-violet-background **4.17** |
+| Violet dot | `color-position-violet-dot` | 3 | surface-raised **4.78**, surface-page **4.57**, surface-signed-out **4.78**, surface-signed-out-panel **4.54**, surface-sunken **3.95**, shift-published-background-default **3.95**, shift-published-background-hover **3.33**, shift-draft-background-default **4.78**, shift-draft-background-hover **4.57**, shift-locked-background **4.38**, position-violet-background **4.17** |
 | Violet tag text | `color-position-violet-text` | 4.5 | position-violet-background **12.23** |
-| Brown dot | `color-position-brown-dot` | 3 | surface-raised **11.08**, surface-page **10.15**, surface-signed-out **11.08**, surface-signed-out-panel **10.52**, surface-sunken **9.15**, shift-published-background-default **9.15**, shift-published-background-hover **7.71**, shift-draft-background-default **11.08**, shift-draft-background-hover **10.15**, shift-locked-background **10.16**, position-brown-background **9.68** |
+| Brown dot | `color-position-brown-dot` | 3 | surface-raised **11.08**, surface-page **10.61**, surface-signed-out **11.08**, surface-signed-out-panel **10.52**, surface-sunken **9.15**, shift-published-background-default **9.15**, shift-published-background-hover **7.71**, shift-draft-background-default **11.08**, shift-draft-background-hover **10.61**, shift-locked-background **10.16**, position-brown-background **9.68** |
 | Brown tag text | `color-position-brown-text` | 4.5 | position-brown-background **12.11** |
-| Magenta dot | `color-position-magenta-dot` | 3 | surface-raised **4.82**, surface-page **4.42**, surface-signed-out **4.82**, surface-signed-out-panel **4.58**, surface-sunken **3.99**, shift-published-background-default **3.99**, shift-published-background-hover **3.36**, shift-draft-background-default **4.82**, shift-draft-background-hover **4.42**, shift-locked-background **4.42**, position-magenta-background **4.20** |
+| Magenta dot | `color-position-magenta-dot` | 3 | surface-raised **4.82**, surface-page **4.62**, surface-signed-out **4.82**, surface-signed-out-panel **4.58**, surface-sunken **3.99**, shift-published-background-default **3.99**, shift-published-background-hover **3.36**, shift-draft-background-default **4.82**, shift-draft-background-hover **4.62**, shift-locked-background **4.42**, position-magenta-background **4.20** |
 | Magenta tag text | `color-position-magenta-text` | 4.5 | position-magenta-background **12.33** |
-| Petrol dot | `color-position-petrol-dot` | 3 | surface-raised **9.80**, surface-page **8.99**, surface-signed-out **9.80**, surface-signed-out-panel **9.31**, surface-sunken **8.10**, shift-published-background-default **8.10**, shift-published-background-hover **6.83**, shift-draft-background-default **9.80**, shift-draft-background-hover **8.99**, shift-locked-background **8.99**, position-petrol-background **8.65** |
+| Petrol dot | `color-position-petrol-dot` | 3 | surface-raised **9.80**, surface-page **9.39**, surface-signed-out **9.80**, surface-signed-out-panel **9.31**, surface-sunken **8.10**, shift-published-background-default **8.10**, shift-published-background-hover **6.83**, shift-draft-background-default **9.80**, shift-draft-background-hover **9.39**, shift-locked-background **8.99**, position-petrol-background **8.65** |
 | Petrol tag text | `color-position-petrol-text` | 4.5 | position-petrol-background **11.86** |
-| Sky dot | `color-position-sky-dot` | 3 | surface-raised **4.55**, surface-page **4.17**, surface-signed-out **4.55**, surface-signed-out-panel **4.32**, surface-sunken **3.76**, shift-published-background-default **3.76**, shift-published-background-hover **3.17**, shift-draft-background-default **4.55**, shift-draft-background-hover **4.17**, shift-locked-background **4.17**, position-sky-background **4.01** |
+| Sky dot | `color-position-sky-dot` | 3 | surface-raised **4.55**, surface-page **4.36**, surface-signed-out **4.55**, surface-signed-out-panel **4.32**, surface-sunken **3.76**, shift-published-background-default **3.76**, shift-published-background-hover **3.17**, shift-draft-background-default **4.55**, shift-draft-background-hover **4.36**, shift-locked-background **4.17**, position-sky-background **4.01** |
 | Sky tag text | `color-position-sky-text` | 4.5 | position-sky-background **11.89** |
-| Graphite dot | `color-position-graphite-dot` | 3 | surface-raised **7.13**, surface-page **6.53**, surface-signed-out **7.13**, surface-signed-out-panel **6.77**, surface-sunken **5.89**, shift-published-background-default **5.89**, shift-published-background-hover **4.96**, shift-draft-background-default **7.13**, shift-draft-background-hover **6.53**, shift-locked-background **6.53**, position-graphite-background **6.25** |
+| Graphite dot | `color-position-graphite-dot` | 3 | surface-raised **7.13**, surface-page **6.83**, surface-signed-out **7.13**, surface-signed-out-panel **6.77**, surface-sunken **5.89**, shift-published-background-default **5.89**, shift-published-background-hover **4.96**, shift-draft-background-default **7.13**, shift-draft-background-hover **6.83**, shift-locked-background **6.53**, position-graphite-background **6.25** |
 | Graphite tag text | `color-position-graphite-text` | 4.5 | position-graphite-background **11.96** |
-| Orchid dot | `color-position-orchid-dot` | 3 | surface-raised **6.18**, surface-page **5.66**, surface-signed-out **6.18**, surface-signed-out-panel **5.87**, surface-sunken **5.10**, shift-published-background-default **5.10**, shift-published-background-hover **4.30**, shift-draft-background-default **6.18**, shift-draft-background-hover **5.66**, shift-locked-background **5.66**, position-orchid-background **5.38** |
+| Orchid dot | `color-position-orchid-dot` | 3 | surface-raised **6.18**, surface-page **5.92**, surface-signed-out **6.18**, surface-signed-out-panel **5.87**, surface-sunken **5.10**, shift-published-background-default **5.10**, shift-published-background-hover **4.30**, shift-draft-background-default **6.18**, shift-draft-background-hover **5.92**, shift-locked-background **5.66**, position-orchid-background **5.38** |
 | Orchid tag text | `color-position-orchid-text` | 4.5 | position-orchid-background **12.30** |
-| Plum dot | `color-position-plum-dot` | 3 | surface-raised **12.58**, surface-page **11.53**, surface-signed-out **12.58**, surface-signed-out-panel **11.95**, surface-sunken **10.39**, shift-published-background-default **10.39**, shift-published-background-hover **8.76**, shift-draft-background-default **12.58**, shift-draft-background-hover **11.53**, shift-locked-background **11.53**, position-plum-background **10.94** |
+| Plum dot | `color-position-plum-dot` | 3 | surface-raised **12.58**, surface-page **12.05**, surface-signed-out **12.58**, surface-signed-out-panel **11.95**, surface-sunken **10.39**, shift-published-background-default **10.39**, shift-published-background-hover **8.76**, shift-draft-background-default **12.58**, shift-draft-background-hover **12.05**, shift-locked-background **11.53**, position-plum-background **10.94** |
 | Plum tag text | `color-position-plum-text` | 4.5 | position-plum-background **12.32** |
-| Grape dot | `color-position-grape-dot` | 3 | surface-raised **12.88**, surface-page **11.81**, surface-signed-out **12.88**, surface-signed-out-panel **12.23**, surface-sunken **10.64**, shift-published-background-default **10.64**, shift-published-background-hover **8.97**, shift-draft-background-default **12.88**, shift-draft-background-hover **11.81**, shift-locked-background **11.81**, position-grape-background **11.24** |
+| Grape dot | `color-position-grape-dot` | 3 | surface-raised **12.88**, surface-page **12.33**, surface-signed-out **12.88**, surface-signed-out-panel **12.23**, surface-sunken **10.64**, shift-published-background-default **10.64**, shift-published-background-hover **8.97**, shift-draft-background-default **12.88**, shift-draft-background-hover **12.33**, shift-locked-background **11.81**, position-grape-background **11.24** |
 | Grape tag text | `color-position-grape-text` | 4.5 | position-grape-background **12.26** |
 
 Decorative lines (dividers, day lines, banner borders, hatching) are left out, because nothing depends on seeing them.
@@ -862,9 +862,9 @@ Headers and columns that stick must never fully hide the focused shift (WCAG 2.4
 | Focus on | What makes it visible | Measured |
 |---|---|---|
 | White card | The dark line against the background | 16.67 |
-| Page, slate 50 | The dark line against the background | 15.28 |
+| Page, slate 50 | The dark line against the background | 15.97 |
 | Published shift, blue 100 | The dark line against the background | 13.77 |
-| Cobalt button | The white line against the button, then the dark line against the page | 6.27, then 15.28 |
+| Cobalt button | The white line against the button, then the dark line against the page | 6.27, then 15.97 |
 | Danger button | The same | 6.62, then 16.67 |
 
 **Focus is ink. Selection is cobalt.** A selected shift has a 2 px cobalt line inside its edge and a check. A focused shift has the dark ring outside. Both can show at once, and they never look alike.
@@ -1261,7 +1261,7 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft 3:1 b
 | 25 | A shift without the position says "Override" on a narrow day | "Outside position" is 93 px and needs 80 or less. The full words are in the tooltip, the screen reader name and the panel. "Position override" is the PRD's name for the setting |
 | 26 | Grouping by position keeps the dot and name on every shift | SCH-02 asks for both on the chip, and one chip that never changes is quicker to learn |
 | 27 | `z-dragged` sits under toasts | A refusal message must stay readable during the next drag |
-| 28 | Fields have a soft slate 450 border | Chosen by the designer on 14 December 2026: softer than slate 500, and still 3:1, at 3.36 on white and 3.08 on the page. Field hover stays `color-field-border-hover`. Secondary buttons had it too until 19 December 2026 (decision 48). Text fields may move to a hairline if both founders agree (decision 49) |
+| 28 | Fields have a soft slate 450 border | Chosen by the designer on 14 December 2026: softer than slate 500, and still 3:1, at 3.36 on white and 3.23 on the page (3.08 until decision 93). Field hover stays `color-field-border-hover`. Secondary buttons had it too until 19 December 2026 (decision 48). Text fields may move to a hairline if both founders agree (decision 49) |
 | 29 | Read-only fields keep the normal field border | They can be read and copied, so they must not look disabled. The pale fill and the `lock` icon say they can't be changed. Chosen by the designer on 14 December 2026 |
 | 30 | The offline strip is the only offline message on a page | Chosen by the designer on 14 December 2026. Saying "You're offline" twice adds nothing. The Banner's Offline variant stays only inside a dialog or phone sheet, where the scrim hides the strip |
 | 31 | Not found adds a company line for people in more than one company | Chosen by the designer on 14 December 2026. The line shows on every Not found page for those people, whatever the link, so it never confirms that a record exists |
@@ -1326,6 +1326,7 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft 3:1 b
 | 90 | The [schedule]'s header is one row, with its options behind one icon | Chosen by the designer on 23 December 2026 from five drawn headers, after finding two rows crowded. The row holds the menu's fold button, the [site], previous and next, the dates, then the options button (icon `tune`, tooltip "Options") and Publish. The dates open a small calendar where a week is one press. The options hold View, Rows, [Positions] and Copy last week, with ticks for what is on. Today shows only when today isn't on screen. A filter that is on also stands in the row, with a cross, because a filter nobody notices looks like missing [shifts]. The menu here may hold settings, and more than 8 items when a [site] has many [positions]: it scrolls. Cost: the view, the rows and the [positions] take two presses, and an icon alone is slower to find than a word. The time zone was drawn in the calendar and the dates' tooltip only. **Changed by the founders, December 2026:** it always shows in the row, beside the dates, as PRD NFR-TIME-01 asks (question 10 of the [schedule] spec) |
 | 91 | Charts on the web are drawn with Recharts | Chosen by the designer on 23 December 2026: "lets use recharts for all our charts". They take the chart tokens and rules of this file, with no animation. Recharts draws in a web page only, so the phone apps (React Native, PRD D13) need their own answer when Release 5 brings charts to them |
 | 92 | The text in a form field is medium | Chosen by the designer on 28 December 2026, in place of regular. It covers what is typed, the placeholder, a chosen value, search, a text area and a prefix or unit, all `type-body-md-medium`; the time boxes were medium already, and a code's digits keep their own larger style. The placeholder still differs from an answer by its colour, `color-text-secondary`. "(optional)", help, messages, the options in a list and the words beside a checkbox or radio keep their styles |
+| 93 | The off-white is #FAFAFA | Chosen by the designer on 28 December 2026: "the fafafa is right". Slate 50 goes from lightness 0.970 to 0.985, as they had it in Figma. It is the frame round the page, a row under the pointer, a read-only field and the group rows of the [schedule]. Text and outlines on it gain contrast. The step from white is smaller, so a hover shows less than it did |
 
 ## 27. Later list
 
