@@ -112,7 +112,7 @@
         "$type": "color",
         "$value": {
           "colorSpace": "oklch",
-          "components": [0.97, 0.0008, 258]
+          "components": [0.985, 0.0004, 258]
         },
         "$description": "Slate 50. Palest tint. A background only: white, 50 and 100 are the three backgrounds text may sit on."
       },
