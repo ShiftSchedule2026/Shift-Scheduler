@@ -170,13 +170,16 @@ const displayLocale = 'en-GB';
 // the first one that names it wins, otherwise the GMT offset is shown.
 const abbreviationLocales = ['en-US', 'en-GB', 'en-IE', 'en-AU', 'en-CA', 'en-NZ'] as const;
 const gmtOffset = /^(GMT|UTC)[+\-−]/;
+// Newer browsers write "GMT+0" for London and Dublin in winter, where the name is "GMT".
+const zeroOffset = /^(GMT|UTC)[+\-−]0$/;
 
 function zoneAbbreviation(instant: Instant, zone: TimeZoneId): string {
   let fallback = '';
   for (const locale of abbreviationLocales) {
     const name = new Intl.DateTimeFormat(locale, { timeZone: zone, timeZoneName: 'short' })
       .formatToParts(instant.epochMilliseconds)
-      .find((part) => part.type === 'timeZoneName')?.value;
+      .find((part) => part.type === 'timeZoneName')
+      ?.value.replace(zeroOffset, '$1');
     if (name === undefined) continue;
     if (!gmtOffset.test(name)) return name;
     fallback ||= name;
