@@ -734,7 +734,7 @@ Control heights, icons, rows and overlays. Schedule sizes are in section 14 and 
 | 10 px | List row inset above and below. With a 20 px title line and a 16 px second line it makes the 56 px row |
 | 400 | Widest empty state, and the error, no permission and not found pages built on its layout, so a centred sentence stays easy to read |
 | 36 by 4 | Handle at the top of a phone sheet. A mark only, hidden from screen readers, because Cancel does the same, so it has no target size |
-| 44 by 44 | Navigation item in the icon rail: a finger's target at every pointer, and the size the navigation's side inset is worked out from |
+| 44 wide | Navigation item in the icon rail, as high as in the open version, 48 on touch. The navigation's side inset is worked out from it |
 | 10 px | Side inset of the navigation, open and as a rail, so icons don't move when it opens or closes (app shell) |
 | 1 px | Width of the caret in the one-time code field |
 | 1 s | One blink of the caret in the one-time code field, as the browser's own caret blinks. Still with reduced motion |

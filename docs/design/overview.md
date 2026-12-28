@@ -42,7 +42,7 @@ Write like a good shift supervisor: calm, exact, and quick to say what to do nex
 - **Errors say what happened, then what to do.** "Nothing was published. The connection dropped, so your 12 changes are still drafts. Try again."
 - **Use numbers people can check.** "Ben already works 18:00 to 02:00 at Quay Street."
 - **Never guess at blame or cause.** Say "That didn't save", not "You entered something wrong".
-- **Use the company's own words.** Fifteen terms can be renamed, so strings hold a label such as [shift], shown as the company typed it. State names such as Draft and Published never change (PRD 4).
+- **Use the company's own words.** Fifteen terms can be renamed, so strings hold a label such as [shift], in lower case inside a sentence and with a capital at its start. State names such as Draft and Published never change (PRD 4).
 - **Keep private things private.** Colleagues see "Unavailable", never the reason (PRD 8).
 - **Sentence case, British spelling, no exclamation marks.** Times are 22:00–06:00 in the interface and "22:00 to 06:00" in a sentence.
 
