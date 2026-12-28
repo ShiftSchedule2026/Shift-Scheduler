@@ -150,6 +150,23 @@ test('R0-17.AC2 a field with an error has the error outline', async ({ page }) =
   );
 });
 
+test('R0-17.AC2 the text in a field is medium, and a list’s options stay regular', async ({
+  page,
+}) => {
+  const medium = '500';
+  // Typed, a placeholder, read only, disabled, a unit after the box, and a list's trigger.
+  for (const name of ['Site name', /^Find an officer/, 'Company code', 'Mobile number']) {
+    await expect(page.getByRole('textbox', { name })).toHaveCSS('font-weight', medium);
+  }
+  await expect(page.getByText('min', { exact: true })).toHaveCSS('font-weight', medium);
+  await expect(select(page).getByText('Choose position')).toHaveCSS('font-weight', medium);
+  await openSelect(page);
+  const option = page.getByRole('option', { name: 'Door supervisor' });
+  await expect(option).toHaveCSS('font-weight', '400');
+  await option.click();
+  await expect(select(page).getByText('Door supervisor')).toHaveCSS('font-weight', medium);
+});
+
 test('R0-17.AC2 dialogs, the sheet, the list and toasts stay inside the screen', async ({
   page,
 }) => {

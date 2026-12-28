@@ -17,7 +17,7 @@ export interface TextFieldRootProps extends Shared, Omit<ComponentProps<'div'>, 
 }
 
 export const fieldBox = cx(
-  'flex w-full items-center gap-(--space-gap-icon) px-(--space-inset-field) type-body-md-regular',
+  'flex w-full items-center gap-(--space-gap-icon) px-(--space-inset-field) type-body-md-medium',
   'min-h-(--size-control-default) rounded-control border-(length:--border-width-control)',
   'border-field-border-default bg-field-background-default text-text-primary',
   'transition-colors duration-(--duration-hover) ease-feedback hover:border-field-border-hover',
