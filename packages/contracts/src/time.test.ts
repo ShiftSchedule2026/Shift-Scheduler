@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { frozenNow } from './test-setup.js';
 import {
   dayOf,
@@ -159,6 +159,36 @@ describe('R0-24 time zone and duration utilities', () => {
         '24h',
       ),
     ).toBe('Sat 27 Mar, 22:00 GMT-06:00 IST');
+  });
+
+  it('R0-24.AC7 says GMT in winter in a browser that writes it as "GMT+0"', () => {
+    // Chromium 161 does. This Node doesn't, so the browser's answer is put in its place.
+    class BrowserFormat extends Intl.DateTimeFormat {
+      override formatToParts(date?: Date | number): Intl.DateTimeFormatPart[] {
+        return super
+          .formatToParts(date)
+          .map((part) =>
+            part.type === 'timeZoneName' && part.value === 'GMT'
+              ? { ...part, value: 'GMT+0' }
+              : part,
+          );
+      }
+    }
+    vi.stubGlobal('Intl', Object.create(Intl, { DateTimeFormat: { value: BrowserFormat } }));
+    try {
+      expect(formatTime(exact('2027-02-09', '18:00', london), london, '24h')).toBe('18:00 GMT');
+      // Across the change: winter's name at the start, summer's at the end.
+      expect(
+        formatRange(
+          exact('2027-03-27', '22:00', dublin),
+          exact('2027-03-28', '06:00', dublin),
+          dublin,
+          '24h',
+        ),
+      ).toBe('Sat 27 Mar, 22:00 GMT-06:00 IST');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('R0-24.AC8 a Sunday company week containing Wednesday 17 March 2027 runs 14 to 21 March', () => {
