@@ -277,7 +277,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Variants.** Plain, email, password with a show password toggle (icon `visibility`, outline while the password is hidden and filled while it shows, as every switched-on icon), search (icon `search`, with icon `close` to clear), with prefix or unit, text area (same look, at least three lines, with a count when there is a limit).
 
-**Sizes.** Height `size-control-default` (40, 32, 44). Sides `space-inset-field`. Corners `radius-control`. Text `type-body-md-regular`, which is 16 px on touch so iOS doesn't zoom. Icon `size-icon-default`.
+**Sizes.** Height `size-control-default` (40, 32, 44). Sides `space-inset-field`. Corners `radius-control`. Text `type-body-md-medium` (decision 92), for what is typed, the placeholder and a prefix or unit; it is 16 px on touch so iOS doesn't zoom. Icon `size-icon-default`.
 
 **States.**
 
