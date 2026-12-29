@@ -10,7 +10,7 @@ This spec sets every message the product sends: what triggers it, who gets it, o
 - PRD section 11 sets the channel rules and PRD Appendix A is the short list. Where either differs from this spec, this spec wins.
 - Tests are named with the message ID, for example `it('MSG-07 sends one combined message per publish')`.
 - Examples use the seed companies from the test plan. Harbour Guard Security uses the Security preset (Officer, Supervisor, Duty, Uncovered duty, Book on). Meadowbrook Care uses the Care preset (Staff member, Shift lead, Unit, Vacant shift, Sign in). Chidi Okafor works for both.
-- `{product}` and `{domain}` stand for the product name and sending domain, which are not chosen yet.
+- `{product}` stands for the product name, which is not chosen yet. `{domain}` stands for the sending domain, `getokwa.com`.
 
 ## Rules every message follows
 
@@ -474,7 +474,7 @@ These apply across all messages; tests are named with these IDs. Each message's 
 
 ## Open questions
 
-- [ ] Product name and sending domain. They fill `{product}` and `{domain}` in every message, and Resend needs the verified domain before any real email goes out.
+- [ ] Product name. It fills `{product}` in every message.
 - [ ] Confirm SMS for urgent messages before Release 5. The main cost is cover offers: up to about 15 SMS per search before someone accepts, about $0.90 a search at Brevo's Irish rate of about $0.06.
 - [ ] Accepting cover by SMS reply (PRD 14 edge case) needs a two-way number in each country. Proposed: a link only at launch, replies later.
 - [ ] At 100% of the SMS allowance: stop SMS and fall back to push and email, or keep sending and charge per message.

@@ -229,8 +229,8 @@ Setup work outside the tickets. This list is the one place it lives; other docum
 | [ ] | Open the Railway and Neon accounts in the EU region, and connect Railway to the GitHub repository | Michael | Ticket R0-03 |
 | [x] | Decide which founder takes Lane A and which takes Lane B: Lane A is `ShiftSchedule2026`, Lane B is `hermers` (GitHub accounts) | Both founders | Before epic 0.2 starts |
 | [ ] | Pick the product name | Both founders, Michael leads | Before the domain is bought |
-| [ ] | Buy the product domain and set up its DNS in Cloudflare | Michael | Before epic 0.6 |
-| [ ] | Verify the domain in Resend so email can be sent from it, with open and click tracking off | Lane B builder | Epic 0.6 |
+| [x] | Buy the product domain and set up its DNS in Cloudflare: `getokwa.com` | Michael | Before epic 0.6 |
+| [x] | Verify the domain in Resend so email can be sent from it, with open and click tracking off | Lane B builder | Epic 0.6 |
 | [ ] | Open the Brevo account, ask Brevo in writing whether our software may send work SMS to our customers' staff under one sender name, and register that name for the UK and Ireland (R0-21) | Both founders | Before the first real SMS, in Release 1 |
 | [ ] | Test Mapbox with about 20 real Irish and UK addresses, and read its product terms (TECHNICAL-DECISIONS.md, Maps provider) | Lane A builder | Before epic 3.3 |
 | [ ] | Check Cloudflare R2 pricing | Lane A builder | Before Release 0 ends |
