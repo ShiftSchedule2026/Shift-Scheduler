@@ -7,67 +7,20 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { thresholds } from '../alerts/thresholds.js';
 import { createApp } from '../app.js';
+import { accountEmail } from '../notifications/account-email.js';
 import { neverLimited } from '../test-setup.js';
+import { answer, sessionCookie, stepCookie, visitor, webOrigin } from '../test-visitor.js';
 import { waitAfter } from './back-off.js';
-import { codeEmail, registeredEmail } from './emails.js';
 
-const webOrigin = 'https://app.example.test';
 const niamh = 'niamh.kelly@example.com';
 const chidi = 'chidi.okafor@example.com';
 const sean = 'sean.murphy@example.com';
 const password = 'harbour gate lamp';
 const otherPassword = 'quiet river stone';
 
-const stepCookie = '__Secure-sign_in_step';
-const sessionCookie = '__Secure-better-auth.session_token';
-
-type Body = Record<string, unknown> & { issues?: { field: string; message: string }[] };
-
-interface Reply {
-  status: number;
-  body: Body;
-  headers: Headers;
-}
-
-/** The answer without what differs on every call. */
-const answer = ({ status, body }: Reply) => ({ status, body: { ...body, requestId: undefined } });
-
-/** One browser, or with `origin: null` a client that is not one. It keeps its cookies. */
-function visitor(url: string, origin: string | null = webOrigin) {
-  const cookies = new Map<string, string>();
-  async function call(method: string, path: string, body?: object, extra = {}): Promise<Reply> {
-    const cookie = [...cookies].map(([name, value]) => `${name}=${value}`).join('; ');
-    const response = await fetch(`${url}/v1/auth/${path}`, {
-      method,
-      headers: {
-        'User-Agent': 'Test browser',
-        ...(origin === null ? {} : { Origin: origin }),
-        ...(cookie ? { Cookie: cookie } : {}),
-        ...extra,
-      },
-      ...(body ? { body: JSON.stringify(body) } : {}),
-    });
-    for (const line of response.headers.getSetCookie()) {
-      const [, name = '', value = ''] = /^([^=]+)=([^;]*)/.exec(line) ?? [];
-      if (/max-age=0/i.test(line)) cookies.delete(name);
-      else cookies.set(name, value);
-    }
-    return {
-      status: response.status,
-      body: (await response.json()) as Body,
-      headers: response.headers,
-    };
-  }
-  return {
-    cookies,
-    post: (path: string, body?: object, extra?: object) => call('POST', path, body, extra),
-    session: (extra?: object) => call('GET', 'session', undefined, extra),
-  };
-}
-
 describe('R0-09 the emails', () => {
   it('R0-09.AC1 the sign-up code has the wording of the notification spec', () => {
-    const email = codeEmail('signUpCode', '482913');
+    const email = accountEmail('MSG-61', { code: '482913' });
     expect(email.fromName).toBe('Okwa');
     expect(email.subject).toBe('482913 is your Okwa sign-up code');
     expect(email.text).toBe(
@@ -77,13 +30,14 @@ describe('R0-09 the emails', () => {
 
 Didn't create an account? You can ignore this email. Nothing happens unless the code is used.
 
-You got this email because someone created an account on Okwa with this address. Replies to this address aren't read.`,
+You got this email because someone created an account on Okwa with this address. Replies to this address aren't read.
+`,
     );
-    expect(email.html).toContain('<p>482913 is your Okwa sign-up code.');
+    expect(email.html).toContain('>482913 is your Okwa sign-up code.');
   });
 
   it('R0-09.AC5 the reset code has the wording of the notification spec', () => {
-    const email = codeEmail('resetCode', '482913');
+    const email = accountEmail('MSG-62', { code: '482913' });
     expect(email.subject).toBe('482913 is your Okwa password reset code');
     expect(email.text).toContain(
       "Didn't ask for this? You can ignore this email, and your password won't change.",
@@ -91,7 +45,10 @@ You got this email because someone created an account on Okwa with this address.
   });
 
   it('R0-09.AC3 the one for a registered address links to sign-in and escapes the address', () => {
-    const email = registeredEmail('"<b>"@example.com', `${webOrigin}/sign-in`);
+    const email = accountEmail('MSG-63', {
+      email: '"<b>"@example.com',
+      url: `${webOrigin}/sign-in`,
+    });
     expect(email.subject).toBe('You already have an account on Okwa');
     expect(email.text).toContain(
       `If it was you, sign in with this link:\n${webOrigin}/sign-in\n\nWasn't you?`,
@@ -102,9 +59,9 @@ You got this email because someone created an account on Okwa with this address.
 
   it('R0-09.AC1 no subject is longer than 60 characters, and no token is left unfilled', () => {
     const all = [
-      codeEmail('signUpCode', '482913'),
-      codeEmail('resetCode', '482913'),
-      registeredEmail(niamh, webOrigin),
+      accountEmail('MSG-61', { code: '482913' }),
+      accountEmail('MSG-62', { code: '482913' }),
+      accountEmail('MSG-63', { email: niamh, url: webOrigin }),
     ];
     for (const { subject, html, text } of all) {
       expect(subject.length).toBeLessThanOrEqual(60);
@@ -559,6 +516,8 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
         'sign-up',
         'sign-up/code',
         'sign-in',
+        'sign-in/code',
+        'code',
         'password-reset',
         'password-reset/code',
         'password-reset/password',
