@@ -57,6 +57,7 @@
                         "invite_expired",
                         "payload_too_large",
                         "validation_failed",
+                        "code_stopped",
                         "not_eligible",
                         "rule_breach",
                         "app_upgrade_required",
@@ -142,6 +143,7 @@
                     "codeFor": {
                       "type": "string",
                       "enum": [
+                        "sign_in",
                         "sign_up",
                         "password_reset"
                       ]
@@ -185,6 +187,7 @@
                         "invite_expired",
                         "payload_too_large",
                         "validation_failed",
+                        "code_stopped",
                         "not_eligible",
                         "rule_breach",
                         "app_upgrade_required",
@@ -303,6 +306,7 @@
                         "invite_expired",
                         "payload_too_large",
                         "validation_failed",
+                        "code_stopped",
                         "not_eligible",
                         "rule_breach",
                         "app_upgrade_required",
@@ -434,6 +438,7 @@
                         "invite_expired",
                         "payload_too_large",
                         "validation_failed",
+                        "code_stopped",
                         "not_eligible",
                         "rule_breach",
                         "app_upgrade_required",
@@ -544,6 +549,7 @@
                         "invite_expired",
                         "payload_too_large",
                         "validation_failed",
+                        "code_stopped",
                         "not_eligible",
                         "rule_breach",
                         "app_upgrade_required",
@@ -661,6 +667,7 @@
                         "codeFor": {
                           "type": "string",
                           "enum": [
+                            "sign_in",
                             "sign_up",
                             "password_reset"
                           ]
@@ -706,6 +713,7 @@
                         "invite_expired",
                         "payload_too_large",
                         "validation_failed",
+                        "code_stopped",
                         "not_eligible",
                         "rule_breach",
                         "app_upgrade_required",
@@ -804,6 +812,7 @@
                         "invite_expired",
                         "payload_too_large",
                         "validation_failed",
+                        "code_stopped",
                         "not_eligible",
                         "rule_breach",
                         "app_upgrade_required",
@@ -895,6 +904,7 @@
                     "codeFor": {
                       "type": "string",
                       "enum": [
+                        "sign_in",
                         "sign_up",
                         "password_reset"
                       ]
@@ -938,6 +948,7 @@
                         "invite_expired",
                         "payload_too_large",
                         "validation_failed",
+                        "code_stopped",
                         "not_eligible",
                         "rule_breach",
                         "app_upgrade_required",
@@ -1068,6 +1079,7 @@
                         "invite_expired",
                         "payload_too_large",
                         "validation_failed",
+                        "code_stopped",
                         "not_eligible",
                         "rule_breach",
                         "app_upgrade_required",
@@ -1166,6 +1178,7 @@
                         "invite_expired",
                         "payload_too_large",
                         "validation_failed",
+                        "code_stopped",
                         "not_eligible",
                         "rule_breach",
                         "app_upgrade_required",
@@ -1264,6 +1277,7 @@
                         "invite_expired",
                         "payload_too_large",
                         "validation_failed",
+                        "code_stopped",
                         "not_eligible",
                         "rule_breach",
                         "app_upgrade_required",

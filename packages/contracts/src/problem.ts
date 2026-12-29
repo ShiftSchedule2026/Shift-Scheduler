@@ -14,6 +14,7 @@ export const problemCodes = [
   'invite_expired',
   'payload_too_large',
   'validation_failed',
+  'code_stopped',
   'not_eligible',
   'rule_breach',
   'app_upgrade_required',
