@@ -1,6 +1,6 @@
 # Employer onboarding: from the sign-up code to a first [schedule]
 
-**Status.** First version, 23 December 2026, drawn by the designer. Both founders agreed questions 1, 3 and 10 in section 7 in December 2026. Questions 2 and 4 to 9 are open.
+**Status.** First version, 23 December 2026, drawn by the designer. Both founders agreed questions 1, 3 and 10 in section 7 in December 2026.
 
 **What it covers.** What an employer sees after the sign-up code is right, up to the page that tells them what to do first: [Schedule] in Release 1, the Dashboard in Release 6.
 
@@ -83,14 +83,14 @@ The [company] exists by now, so this page can be skipped and picked up from the 
 
 **Release 1: [Schedule], still empty. Release 6: the Dashboard** (the designer, 23 December 2026). The dashboard is the first page from Release 4, so the checklist belongs there and no longer on [Schedule]. Once the first [schedule] is published the normal dashboard takes over: [r4-dashboard.md](r4-dashboard.md). Steps still skipped by then stay reachable on their own pages. In Releases 4 and 5, before the checklist exists, the new [company]'s dashboard has one message, "Add your first [site]".
 
-**The look (the designer, 23 December 2026).** A pure white page, set as a sheet on the app's off-white frame with the menu (design-system decision 88, chosen the same day). Every outline is the text field's soft light grey, with nothing heavier beside it and never a line down one side of a box. The page is the week itself: this week's seven days in the [company]'s time zone, starting on the company's first day of the week (PRD D39), with today marked by the sign-in panel's blue dot and the time. Its empty rows fade out: five under Release 1's prompt, ten beside the checklist, so the week runs about as far down as the list.
+**The look (the designer, 23 December 2026).** A pure white page, set as a sheet on the app's off-white frame with the menu (design-system decision 88, chosen the same day). Every outline is the text field's soft light grey, with nothing heavier beside it and never a line down one side of a box. The page is the week itself: this week's seven days in the [company]'s time zone, starting on the company's first day of the week (PRD D39), with today in the schedule's own blue pill. Since 28 December 2026 it has the calmer week's look (design-system decisions 94 and 95): lines between rows only, rows of 60, no tint on today. Its empty rows fade out: five under Release 1's prompt, ten beside the checklist, so the week runs about as far down as the list.
 
 - **Release 1.** The week's first row is the prompt, set to the left where the first row's name would be. There is no icon and no card in the middle.
-- **Release 6.** The checklist sits beside the week, and the week fills in as steps are done: the [site] in its corner, then people, then [shifts] as dashed drafts in the [position] colours, then filled once published. Shapes only, never made-up names. Below 880 px of room the week gives way to the checklist.
+- **Release 6.** The checklist sits beside the week, and the week fills in as steps are done: the [site] in its corner, then people, then [shifts] as outlined drafts with a dot in the [position]'s colour, then filled light blue once published. Shapes only, never made-up names. Below 880 px of room the week gives way to the checklist.
 - **What moves.** When a step's button is pressed, the bar grows from where it was, the new tick settles, and the week's new pieces fade in. Transform and opacity only, on the design system's reveal time and curve. The week's pieces arrive a row at a time (0, 40 and 70 ms), the bar takes 280 ms and starts from where it is on screen, and the last step's "ready" line fades in. Skip moves nothing, a press from the keyboard changes at once, and with reduced motion only the fade is left. An independent motion review on 23 Dec passed this with fixes, all applied. The bar's 280 ms is its own token, `duration-progress` (design-system decision 82).
 - **The menu.** As every page of the app has it from Release 1: Inbox; "Planning" with [Schedule]; "Records" with [Workers], Licences and [Sites]; Settings and the account at the foot. Release 6 adds the pages built by then: Dashboard at the top, Requests and Attendance under Planning, Reports under Records. The open page is marked by a soft grey fill, darker text and a filled icon, with no line on its left. Every other icon is outlined (design-system decisions 81, 88 and 89). The order and the two group names are agreed.
 - **The checklist's rows.** Done: a tick and its name. Next: its one line, the filled button and Skip. Every other step is one quiet row to press, with "Skipped" or the reason it can't start at its end. A step that can't start is in the quieter text colour; one that can is in the main one. Offline, no step can be pressed, so they all go quiet and lose their arrows.
-- **Today in a narrow week.** Where a day is too narrow for the time (under about 72 px, which includes the week beside the checklist at 1280), today keeps its blue dot and drops the time.
+- **A narrow week.** Beside the checklist the name column is 132 instead of 204, and 96 under 560 px, so every day's name stays inside its column.
 
 The app's own frame. The words follow the [company]'s labels, so a General [company] reads "Add your first location" and a Security one "Add your first site".
 
@@ -137,15 +137,27 @@ The checklist is a new part: the design system has no checklist row or progress 
 | # | For | Question | Proposed |
 |---|---|---|---|
 | 1 | Both founders | Nothing asks a new owner for their name. Sign-up takes an email and a password, and the app's menu, the audit log and the invites they send all need a name. | **Agreed, December 2026** (PRD 5.1): ask on CO-1, as the invite's page asks a [worker] |
-| 2 | Both founders | The PRD doesn't say what country and time zone start as | The device's time zone, and the country it belongs to, both changeable. Until a design review on 23 December the country came from the device's language |
+| 2 | Both founders | The PRD doesn't say what country and time zone start as | **Decided by the designer, 28 Dec 2026.** The device's time zone, and the country it belongs to, both changeable. Until a design review on 23 December the country came from the device's language |
 | 3 | Both founders | The employer map puts the data agreement on "Choose your industry", after the [company] exists, and PRD 5.1 says every checklist step can be skipped. An agreement can't be skipped | **Agreed, December 2026** (PRD 5.1): accept it on CO-1 in Release 6, before any data, and leave the industry page free to skip |
-| 4 | Both founders | How long can a [company] name be, and may two share a name? | Not drawn. The prototype only refuses an empty name |
+| 4 | Both founders | How long can a [company] name be, and may two share a name? | **Decided by the designer, 28 Dec 2026.** Up to 100 characters, and two may share a name. The message for a longer one isn't drawn. The prototype only refuses an empty name |
 | 5 | Both founders | Where does the checklist live once the [schedule] has [shifts], and when does it go away for good? | **Answered by the designer, 23 Dec 2026:** on the Dashboard, until the first [schedule] is published. **Agreed by both founders, December 2026** |
-| 6 | Both founders | Which steps need another first? Only one is certain: a [schedule] needs a [site] | Draw only that one |
-| 7 | Both founders | The plural words for Hospitality, Retail, Cleaning and Staffing agency come with ACC-10. The menu needs them | The prototype adds an "s". Not for the build |
-| 8 | Both founders | Is the trial's wording right? The PRD marks the trial "proposed" | As `onb.trial.line` |
+| 6 | Both founders | Which steps need another first? Only one is certain: a [schedule] needs a [site] | **Decided by the designer, 28 Dec 2026.** Draw only that one |
+| 7 | Both founders | The plural words for Hospitality, Retail, Cleaning and Staffing agency come with ACC-10. The menu needs them | **Decided by the designer, 28 Dec 2026.** The plain plurals of Appendix B's words, in the table below. The prototype adds an "s". Not for the build |
+| 8 | Both founders | Is the trial's wording right? The PRD marks the trial "proposed" | **Decided by the designer, 28 Dec 2026.** As `onb.trial.line` |
 | 9 | The designer | The lists for country and time zone are the device's own in the prototype. The build would use the design system's Select with search | The design system's Select |
 | 10 | Both founders | Someone removed from their only [company], with no new invite, signs in and has no [company]. What do they see? | **Answered by the designer, 23 Dec 2026:** a page of their own, NC-2, with Sign out only. Agreed by both founders, December 2026 (PRD D37) |
+| 11 | Both founders | Where do "Read the agreement" and "Sub-processors" open: a new tab or a panel? Each needs a page of its own | **Decided by the designer, 28 Dec 2026.** A new tab for each, so what is typed stays. The two pages aren't drawn |
+| 12 | Both founders | Which tab holds the Dashboard on a phone? The four agreed tabs are [Schedule], Inbox, [Workers] and More | **Decided by the designer, 28 Dec 2026.** None of its own. The Dashboard is the first item in More, and More is marked while it's open. The Figma screens mark More; the More page isn't drawn with it yet |
+
+**Plurals for question 7.** The singular words are in PRD Appendix B, which gives plurals only for General, Care and Security.
+
+| Term | Hospitality | Retail | Cleaning and facilities | Staffing agency |
+|---|---|---|---|---|
+| Worker | Team members | Colleagues | Operatives | Workers |
+| Manager | Managers | Store managers | Supervisors | Coordinators |
+| Site | Venues | Stores | Sites | Client sites |
+| Shift | Shifts | Shifts | Shifts | Shifts |
+| Open shift | Open shifts | Open shifts | Vacant shifts | Open shifts |
 
 ## 8. Strings
 

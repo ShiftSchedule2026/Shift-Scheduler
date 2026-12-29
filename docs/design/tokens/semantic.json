@@ -12,6 +12,11 @@
         "$value": "{color.neutral.0}",
         "$description": "Page behind the signed-out cards: sign in, create an account, reset a password. White, so the form is the plainest thing on the screen. Takes every text token."
       },
+      "row-selected": {
+        "$type": "color",
+        "$value": "{color.neutral.75}",
+        "$description": "A ticked row in a table or list, always with its ticked box. Takes primary and secondary text."
+      },
       "signed-out-panel": {
         "$type": "color",
         "$value": "{color.primary.25}",
@@ -204,7 +209,7 @@
         },
         "border": {
           "$type": "color",
-          "$value": "{color.secondary.200}",
+          "$value": "{color.secondary.100}",
           "$description": "Hairline outline of the secondary and bordered icon buttons at rest. Decorative: the label or icon is what shows it is a button (WCAG 1.4.11, Boundaries). On raised, overlay, page and the subtle status fills."
         },
         "border-hover": {
@@ -327,13 +332,13 @@
       },
       "border-default": {
         "$type": "color",
-        "$value": "{color.neutral.450}",
-        "$description": "Outline that marks a field, checkbox or radio, editable or read-only. The lightest slate at 3:1 on raised, page and the read-only fill. A hairline for text fields waits for both founders (a proposed scope change of 19 Dec 2026); checkboxes and radios stay at 3:1 either way."
+        "$value": "{color.neutral.200}",
+        "$description": "Outline that marks a field, checkbox or radio, editable or read-only. Soft on purpose, under the 3:1 of WCAG 1.4.11 (decision 108)."
       },
       "border-hover": {
         "$type": "color",
-        "$value": "{color.neutral.700}",
-        "$description": "Field outline under the pointer."
+        "$value": "{color.neutral.400}",
+        "$description": "Field outline under the pointer. Soft on purpose, as at rest (decision 108)."
       },
       "border-active": {
         "$type": "color",
@@ -347,12 +352,12 @@
       },
       "border-warning": {
         "$type": "color",
-        "$value": "{color.warning.600}",
+        "$value": "{color.warning.500}",
         "$description": "Field outline when the value is allowed with a warning. With an icon and a message."
       },
       "border-disabled": {
         "$type": "color",
-        "$value": "{color.neutral.300}",
+        "$value": "{color.neutral.200}",
         "$description": "Outline of a disabled field, checkbox or radio, and of a disabled switch's track when off. Decorative, because it can't be used."
       }
     },
@@ -439,8 +444,8 @@
       },
       "item-selected": {
         "$type": "color",
-        "$value": "{color.neutral.100}",
-        "$description": "Current navigation item, on the frame. Always with a filled icon and darker text."
+        "$value": "{color.primary.100}",
+        "$description": "Current navigation item, on the frame. Always with a filled icon and blue text."
       },
       "text-default": {
         "$type": "color",
@@ -449,7 +454,7 @@
       },
       "text-selected": {
         "$type": "color",
-        "$value": "{color.neutral.900}",
+        "$value": "{color.primary.600}",
         "$description": "Label and filled icon of the current item, on its fill."
       },
       "company-mark": {
@@ -458,16 +463,43 @@
         "$description": "Square with the company's initials, at the top of the navigation. Takes inverse text."
       }
     },
+    "bulk-bar": {
+      "background": {
+        "$type": "color",
+        "$value": "{color.neutral.950}",
+        "$description": "The dark bar for the rows that are ticked. Floats over the page."
+      },
+      "item-hover": {
+        "$type": "color",
+        "$value": "{color.neutral.800}",
+        "$description": "An item of the bar under the pointer."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Words in the bar."
+      },
+      "icon": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$description": "Icon in front of an item in the bar."
+      },
+      "divider": {
+        "$type": "color",
+        "$value": "{color.neutral.700}",
+        "$description": "Line after the count. Decorative."
+      }
+    },
     "count": {
       "background-default": {
         "$type": "color",
         "$value": "{color.neutral.200}",
-        "$description": "Pill behind a plain count, and the fill of an avatar with initials. On raised and page."
+        "$description": "Pill behind a plain count, and the fill of an avatar that shows an icon. On raised and page."
       },
       "text-default": {
         "$type": "color",
         "$value": "{color.neutral.800}",
-        "$description": "Number in a plain count, and an avatar's initials."
+        "$description": "Number in a plain count, and the icon in an avatar with no name."
       },
       "background-attention": {
         "$type": "color",
@@ -504,7 +536,7 @@
         },
         "border": {
           "$type": "color",
-          "$value": "{color.neutral.300}",
+          "$value": "{color.neutral.100}",
           "$description": "Plain state: thin line round a banner. Decorative."
         },
         "icon": {
@@ -733,22 +765,22 @@
       "published": {
         "background-default": {
           "$type": "color",
-          "$value": "{color.primary.100}",
+          "$value": "{color.primary.50}",
           "$description": "Published shift fill. No outline. On a schedule cell."
         },
         "background-hover": {
           "$type": "color",
-          "$value": "{color.primary.200}",
+          "$value": "{color.primary.100}",
           "$description": "Published shift under the pointer or pressed."
         },
         "text": {
           "$type": "color",
-          "$value": "{color.primary.900}",
+          "$value": "{color.neutral.950}",
           "$description": "Time on a published shift, both fills."
         },
         "text-secondary": {
           "$type": "color",
-          "$value": "{color.primary.800}",
+          "$value": "{color.neutral.600}",
           "$description": "Position or worker name on a published shift, both fills."
         }
       },
@@ -756,7 +788,7 @@
         "background-default": {
           "$type": "color",
           "$value": "{color.neutral.0}",
-          "$description": "Draft, changed or removed shift fill: white, always with the dashed outline."
+          "$description": "Draft, changed or removed shift fill: white, always with its outline."
         },
         "background-hover": {
           "$type": "color",
@@ -765,8 +797,8 @@
         },
         "border": {
           "$type": "color",
-          "$value": "{color.neutral.500}",
-          "$description": "Dashed outline of a shift that is not published. 3:1 or better on white and neutral 50."
+          "$value": "{color.neutral.300}",
+          "$description": "Solid outline of a shift that is not published. Under 3:1, so the white fill, the key under the week and the spoken state say it too (decision 94)."
         },
         "text": {
           "$type": "color",
@@ -775,7 +807,7 @@
         },
         "text-secondary": {
           "$type": "color",
-          "$value": "{color.neutral.700}",
+          "$value": "{color.neutral.600}",
           "$description": "Position or worker name on a draft or changed shift."
         }
       },
@@ -789,17 +821,17 @@
       "locked": {
         "background": {
           "$type": "color",
-          "$value": "{color.primary.50}",
-          "$description": "Published shift that has started, so it is locked. On a schedule cell."
+          "$value": "{color.neutral.50}",
+          "$description": "Published shift that has started, so it is locked. Quiet, because nothing can be done to it. On a schedule cell."
         },
         "border": {
           "$type": "color",
-          "$value": "{color.primary.200}",
-          "$description": "Solid outline of a locked shift. Decorative."
+          "$value": "{color.neutral.50}",
+          "$description": "The same as its fill, so a locked shift shows no outline."
         },
         "text": {
           "$type": "color",
-          "$value": "{color.neutral.700}",
+          "$value": "{color.neutral.600}",
           "$description": "All text and the lock icon on a locked shift."
         }
       },
@@ -842,12 +874,17 @@
       "day-line": {
         "$type": "color",
         "$value": "{color.neutral.150}",
-        "$description": "Thin line between days and between rows, on the raised frame. Decorative."
+        "$description": "Thin line under the band of places to fill, round its counts, and between the days of the month. On the raised frame. Decorative."
+      },
+      "row-line": {
+        "$type": "color",
+        "$value": "{color.neutral.100}",
+        "$description": "Thin line between people, and between the two rows of totals. The week has no lines between days. Decorative."
       },
       "header-line": {
         "$type": "color",
         "$value": "{color.neutral.150}",
-        "$description": "Line under the sticky day header and beside the sticky name column. The same soft line as between the days. Decorative."
+        "$description": "Line under the sticky day header. Decorative."
       },
       "group-background": {
         "$type": "color",
@@ -959,6 +996,78 @@
         "$type": "color",
         "$value": "{color.neutral.0}",
         "$description": "Every printed fill. Paper stays white."
+      }
+    },
+    "avatar": {
+      "blue-background": {
+        "$type": "color",
+        "$value": "{color.person-blue.200}",
+        "$description": "Name tag, blue: its fill. Chosen from the person, never from what they do. On raised, page, hover and pressed."
+      },
+      "blue-text": {
+        "$type": "color",
+        "$value": "{color.person-blue.800}",
+        "$description": "Name tag, blue: the initials."
+      },
+      "orange-background": {
+        "$type": "color",
+        "$value": "{color.person-orange.200}",
+        "$description": "Name tag, orange: its fill. Chosen from the person, never from what they do. On raised, page, hover and pressed."
+      },
+      "orange-text": {
+        "$type": "color",
+        "$value": "{color.person-orange.800}",
+        "$description": "Name tag, orange: the initials."
+      },
+      "green-background": {
+        "$type": "color",
+        "$value": "{color.person-green.200}",
+        "$description": "Name tag, green: its fill. Chosen from the person, never from what they do. On raised, page, hover and pressed."
+      },
+      "green-text": {
+        "$type": "color",
+        "$value": "{color.person-green.800}",
+        "$description": "Name tag, green: the initials."
+      },
+      "yellow-background": {
+        "$type": "color",
+        "$value": "{color.person-yellow.200}",
+        "$description": "Name tag, yellow: its fill. Chosen from the person, never from what they do. On raised, page, hover and pressed."
+      },
+      "yellow-text": {
+        "$type": "color",
+        "$value": "{color.person-yellow.800}",
+        "$description": "Name tag, yellow: the initials."
+      },
+      "cyan-background": {
+        "$type": "color",
+        "$value": "{color.person-cyan.200}",
+        "$description": "Name tag, cyan: its fill. Chosen from the person, never from what they do. On raised, page, hover and pressed."
+      },
+      "cyan-text": {
+        "$type": "color",
+        "$value": "{color.person-cyan.800}",
+        "$description": "Name tag, cyan: the initials."
+      },
+      "pink-background": {
+        "$type": "color",
+        "$value": "{color.person-pink.200}",
+        "$description": "Name tag, pink: its fill. Chosen from the person, never from what they do. On raised, page, hover and pressed."
+      },
+      "pink-text": {
+        "$type": "color",
+        "$value": "{color.person-pink.800}",
+        "$description": "Name tag, pink: the initials."
+      },
+      "purple-background": {
+        "$type": "color",
+        "$value": "{color.person-purple.200}",
+        "$description": "Name tag, purple: its fill. Chosen from the person, never from what they do. On raised, page, hover and pressed."
+      },
+      "purple-text": {
+        "$type": "color",
+        "$value": "{color.person-purple.800}",
+        "$description": "Name tag, purple: the initials."
       }
     },
     "position": {
@@ -1705,7 +1814,18 @@
           "letterSpacing": "{letter-spacing.0}",
           "lineHeight": "{line-height.133}"
         },
-        "$description": "Position, worker or problem word on a shift."
+        "$description": "Problem word, count and month line on a shift."
+      },
+      "support": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font-family.manrope}",
+          "fontSize": "{font-size.12}",
+          "fontWeight": "{font-weight.400}",
+          "letterSpacing": "{letter-spacing.0}",
+          "lineHeight": "{line-height.133}"
+        },
+        "$description": "Position and next-day mark on a shift: lighter than the time, so the time is read first."
       }
     },
     "print": {
@@ -1947,7 +2067,7 @@
       },
       "shift-x": {
         "$type": "dimension",
-        "$value": "{space.6}",
+        "$value": "{space.8}",
         "$description": "Left and right inside a shift, its outline included."
       },
       "shift-y": {
@@ -2166,27 +2286,27 @@
       },
       "row-min": {
         "$type": "dimension",
-        "$value": "{size.48}",
+        "$value": "{size.60}",
         "$description": "Schedule row holding one shift, lines included.",
         "$extensions": {
           "mode": {
-            "touch": "{size.56}"
+            "touch": "{size.64}"
           }
         }
       },
       "row-min-problem": {
         "$type": "dimension",
-        "$value": "{size.64}",
+        "$value": "{size.76}",
         "$description": "Schedule row holding one shift with a problem line.",
         "$extensions": {
           "mode": {
-            "touch": "{size.72}"
+            "touch": "{size.80}"
           }
         }
       },
       "shift": {
         "$type": "dimension",
-        "$value": "{size.40}",
+        "$value": "{size.44}",
         "$description": "Shift with two lines: time, then position or worker.",
         "$extensions": {
           "mode": {
@@ -2196,7 +2316,7 @@
       },
       "shift-problem": {
         "$type": "dimension",
-        "$value": "{size.56}",
+        "$value": "{size.60}",
         "$description": "Shift with a third line for a problem.",
         "$extensions": {
           "mode": {
@@ -2216,8 +2336,13 @@
       },
       "day-header": {
         "$type": "dimension",
-        "$value": "{size.48}",
+        "$value": "{size.40}",
         "$description": "Sticky day header."
+      },
+      "foot-row": {
+        "$type": "dimension",
+        "$value": "{size.36}",
+        "$description": "One row of totals at the foot of the week, and a message on the key's line."
       },
       "group-header": {
         "$type": "dimension",
@@ -2256,16 +2381,16 @@
       },
       "sticky-group": {
         "$type": "dimension",
-        "$value": "{size.48}",
+        "$value": "{size.40}",
         "$description": "Where a sticky group row stops: day header height."
       },
       "sticky-group-coverage": {
         "$type": "dimension",
-        "$value": "{size.76}",
-        "$description": "The same with the coverage strip added: 48 plus 28, or 48 plus 44 on touch. Release 4.",
+        "$value": "{size.68}",
+        "$description": "The same with the coverage strip added: 40 plus 28, or 40 plus 44 on touch. Release 4.",
         "$extensions": {
           "mode": {
-            "touch": "{size.92}"
+            "touch": "{size.84}"
           }
         }
       }
@@ -2285,6 +2410,11 @@
         "$type": "dimension",
         "$value": "{size.56}",
         "$description": "Bar at the top of a page."
+      },
+      "page-top": {
+        "$type": "dimension",
+        "$value": "{size.40}",
+        "$description": "Room above a page's title and the company's name, from `breakpoint-grid`. It scrolls away; the bar stays."
       },
       "toolbar": {
         "$type": "dimension",
@@ -2337,7 +2467,7 @@
     "panel": {
       "default": {
         "$type": "dimension",
-        "$value": "{size.400}",
+        "$value": "{size.480}",
         "$description": "Side panel width."
       },
       "wide": {
@@ -2464,7 +2594,7 @@
     "width-shift": {
       "$type": "dimension",
       "$value": "{border-width.1}",
-      "$description": "Dashed outline of a draft."
+      "$description": "Outline of a draft."
     },
     "width-selected": {
       "$type": "dimension",
@@ -2504,7 +2634,7 @@
     "style-unconfirmed": {
       "$type": "strokeStyle",
       "$value": "{border-style.dashed}",
-      "$description": "Lines of anything not confirmed yet: drafts, not scheduled yet, estimated figures."
+      "$description": "Lines of what is not there yet: not scheduled yet, estimated figures, and the gap a lifted shift leaves behind. Not drafts, since decision 94."
     }
   },
   "shadow": {

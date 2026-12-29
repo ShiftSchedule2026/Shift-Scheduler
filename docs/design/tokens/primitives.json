@@ -162,7 +162,7 @@
           "colorSpace": "oklch",
           "components": [0.64, 0.0044, 258]
         },
-        "$description": "Slate 450. Slate only. Outline of fields, checkboxes and radios at rest: the lightest step at 3:1 on white and 50. Fails on 100, so a control on a 100 fill uses 500."
+        "$description": "Slate 450. Slate only. The lightest step at 3:1 on white and 50, for an edge that has to pass. Not in use since decision 108. Fails on 100."
       },
       "500": {
         "$type": "color",
@@ -211,6 +211,14 @@
           "components": [0.235, 0.0044, 258]
         },
         "$description": "Slate 950. Darkest step. Rings and print, on white, 50, 100 and 200. Slate 950 is also the main text colour, since 19 Dec 2026."
+      },
+      "75": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.965, 0.0006, 258]
+        },
+        "$description": "Slate 75. A background only: a ticked row, a step darker than one under the pointer and a step lighter than a grey badge on it."
       }
     },
     "green": {
@@ -808,6 +816,132 @@
         "$description": "Grape text. For use on its own 100 tint, white and slate 50."
       }
     },
+    "pastel-blue": {
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.915, 0.04, 258]
+        },
+        "$description": "Pastel blue. Background only. Takes pastel blue 800."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.44, 0.12, 258]
+        },
+        "$description": "Pastel blue, dark. Text on its own 200."
+      }
+    },
+    "pastel-orange": {
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.915, 0.052, 62]
+        },
+        "$description": "Pastel orange. Background only. Takes pastel orange 800."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.44, 0.096, 62]
+        },
+        "$description": "Pastel orange, dark. Text on its own 200."
+      }
+    },
+    "pastel-green": {
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.915, 0.052, 155]
+        },
+        "$description": "Pastel green. Background only. Takes pastel green 800."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.44, 0.103, 155]
+        },
+        "$description": "Pastel green, dark. Text on its own 200."
+      }
+    },
+    "pastel-yellow": {
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.945, 0.06, 95]
+        },
+        "$description": "Pastel yellow. Background only. Takes pastel yellow 800."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.44, 0.086, 95]
+        },
+        "$description": "Pastel yellow, dark. Text on its own 200."
+      }
+    },
+    "pastel-cyan": {
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.915, 0.052, 205]
+        },
+        "$description": "Pastel cyan. Background only. Takes pastel cyan 800."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.44, 0.071, 205]
+        },
+        "$description": "Pastel cyan, dark. Text on its own 200."
+      }
+    },
+    "pastel-pink": {
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.915, 0.052, 345]
+        },
+        "$description": "Pastel pink. Background only. Takes pastel pink 800."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.44, 0.12, 345]
+        },
+        "$description": "Pastel pink, dark. Text on its own 200."
+      }
+    },
+    "pastel-purple": {
+      "200": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.915, 0.046, 300]
+        },
+        "$description": "Pastel purple. Background only. Takes pastel purple 800."
+      },
+      "800": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [0.44, 0.12, 300]
+        },
+        "$description": "Pastel purple, dark. Text on its own 200."
+      }
+    },
     "google": {
       "500": {
         "$type": "color",
@@ -1180,6 +1314,11 @@
       "$value": { "value": 64, "unit": "px" },
       "$description": "64 px for a width or height."
     },
+    "68": {
+      "$type": "dimension",
+      "$value": { "value": 68, "unit": "px" },
+      "$description": "68 px for a width or height."
+    },
     "72": {
       "$type": "dimension",
       "$value": { "value": 72, "unit": "px" },
@@ -1189,6 +1328,16 @@
       "$type": "dimension",
       "$value": { "value": 76, "unit": "px" },
       "$description": "76 px for a width or height."
+    },
+    "80": {
+      "$type": "dimension",
+      "$value": { "value": 80, "unit": "px" },
+      "$description": "80 px for a width or height."
+    },
+    "84": {
+      "$type": "dimension",
+      "$value": { "value": 84, "unit": "px" },
+      "$description": "84 px for a width or height."
     },
     "92": {
       "$type": "dimension",
@@ -1239,6 +1388,11 @@
       "$type": "dimension",
       "$value": { "value": 400, "unit": "px" },
       "$description": "400 px for a width or height."
+    },
+    "480": {
+      "$type": "dimension",
+      "$value": { "value": 480, "unit": "px" },
+      "$description": "480 px for a width or height."
     },
     "560": {
       "$type": "dimension",

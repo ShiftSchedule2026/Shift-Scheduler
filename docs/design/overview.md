@@ -16,7 +16,7 @@ The product is called Okwa, chosen on 29 December 2026. It has no logo yet, so n
 | Rows | Three, with `space-gap-section` above, between and below |
 | Published blocks | Solid `color-shift-published-background-default`, `radius-card`. Row 1: days 1 to 2 and 4. Row 2: days 2, 3 and 6. Row 3: day 1 and days 5 to 6 |
 | One strong block | Row 2, day 4 and half of day 5, in `color-button-primary-background-default`. It crosses a day line, as a night shift does |
-| Draft blocks | `color-shift-draft-background-default` with a dashed line, `border-style-unconfirmed`, in `color-shift-draft-border`. Row 1: day 6. Row 3: day 3 |
+| Draft blocks | `color-shift-draft-background-default` with a solid line in `color-shift-draft-border`. Row 1: day 6. Row 3: day 3 |
 | Position dots | One 12 px dot at the start of four blocks: `color-position-teal-dot`, `color-position-violet-dot`, `color-position-brown-dot`, `color-position-magenta-dot`. Not on the strong block |
 | Text in the band | None. The picture is decorative, with an empty alt text |
 | Under the band | "Workforce scheduling design system" in `type-display-lg-semibold` (`type-display-md-semibold` on a phone), then the idea sentence in `type-body-lg-regular`, `color-text-secondary`, up to `size-layout-text-max` wide |
@@ -28,7 +28,7 @@ Security contractors and residential care providers use this product to decide w
 
 ## Principles
 
-1. **Show what's live and what isn't.** A published shift is solid pale blue, `color-shift-published-background-default`. Anything unpublished is white with a dashed outline, `color-shift-draft-border`. Never use either look for anything else.
+1. **Show what's live and what isn't.** A published shift is solid pale blue, `color-shift-published-background-default`. Anything unpublished is white with a thin outline, `color-shift-draft-border`. Never use either look for anything else.
 2. **One signal, one meaning.** The fill says published or draft, the dot says position, and an icon with a word says there's a problem. A position colour such as `color-position-teal-dot` never marks a status, and `color-status-danger-icon` never marks a position.
 3. **Say it without colour.** Every state also has a word, an icon or a shape. Selected means `color-border-selected` plus a check. Short cover means `color-coverage-short-bar` plus a part-filled bar and the word Short. Print it in black and white to check.
 4. **Fit the week, keep it crisp.** Small corners and a hairline edge belong to the frame (`radius-card`, `shadow-raised`). Inside it, space is for shifts: rows are `size-schedule-row-min` high and lines are one pixel of `color-schedule-day-line`. Fourteen workers fit in a 1440 by 900 window.

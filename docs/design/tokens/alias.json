@@ -40,7 +40,7 @@
       "450": {
         "$type": "color",
         "$value": "{color.slate.450}",
-        "$description": "Neutral. Text, lines, surfaces and icons. Step 450: Slate only. Outline of fields, checkboxes and radios at rest: the lightest step at 3:1 on white and 50. Fails on 100, so a control on a 100 fill uses 500."
+        "$description": "Neutral. Text, lines, surfaces and icons. Step 450: Slate only. The lightest step at 3:1 on white and 50, for an edge that has to pass. Not in use since decision 108. Fails on 100."
       },
       "500": {
         "$type": "color",
@@ -71,6 +71,11 @@
         "$type": "color",
         "$value": "{color.slate.950}",
         "$description": "Neutral. Text, lines, surfaces and icons. Step 950: Darkest step. Rings and print, on white, 50, 100 and 200."
+      },
+      "75": {
+        "$type": "color",
+        "$value": "{color.slate.75}",
+        "$description": "Neutral, step 75. A ticked row. Text on it as on step 50."
       }
     },
     "primary": {
@@ -169,7 +174,7 @@
       "450": {
         "$type": "color",
         "$value": "{color.slate.450}",
-        "$description": "Secondary. Secondary buttons. Step 450: Slate only. Outline of fields, checkboxes and radios at rest: the lightest step at 3:1 on white and 50. Fails on 100, so a control on a 100 fill uses 500."
+        "$description": "Secondary. Secondary buttons. Step 450: Slate only. The lightest step at 3:1 on white and 50, for an edge that has to pass. Not in use since decision 108. Fails on 100."
       },
       "500": {
         "$type": "color",
@@ -620,6 +625,90 @@
         "$type": "color",
         "$value": "{color.grape.800}",
         "$description": "Category grape: text, on its own tint, white and neutral 50."
+      }
+    },
+    "person-blue": {
+      "200": {
+        "$type": "color",
+        "$value": "{color.pastel-blue.200}",
+        "$description": "Person blue: fill of a name tag."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.pastel-blue.800}",
+        "$description": "Person blue: initials on it."
+      }
+    },
+    "person-orange": {
+      "200": {
+        "$type": "color",
+        "$value": "{color.pastel-orange.200}",
+        "$description": "Person orange: fill of a name tag."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.pastel-orange.800}",
+        "$description": "Person orange: initials on it."
+      }
+    },
+    "person-green": {
+      "200": {
+        "$type": "color",
+        "$value": "{color.pastel-green.200}",
+        "$description": "Person green: fill of a name tag."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.pastel-green.800}",
+        "$description": "Person green: initials on it."
+      }
+    },
+    "person-yellow": {
+      "200": {
+        "$type": "color",
+        "$value": "{color.pastel-yellow.200}",
+        "$description": "Person yellow: fill of a name tag."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.pastel-yellow.800}",
+        "$description": "Person yellow: initials on it."
+      }
+    },
+    "person-cyan": {
+      "200": {
+        "$type": "color",
+        "$value": "{color.pastel-cyan.200}",
+        "$description": "Person cyan: fill of a name tag."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.pastel-cyan.800}",
+        "$description": "Person cyan: initials on it."
+      }
+    },
+    "person-pink": {
+      "200": {
+        "$type": "color",
+        "$value": "{color.pastel-pink.200}",
+        "$description": "Person pink: fill of a name tag."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.pastel-pink.800}",
+        "$description": "Person pink: initials on it."
+      }
+    },
+    "person-purple": {
+      "200": {
+        "$type": "color",
+        "$value": "{color.pastel-purple.200}",
+        "$description": "Person purple: fill of a name tag."
+      },
+      "800": {
+        "$type": "color",
+        "$value": "{color.pastel-purple.800}",
+        "$description": "Person purple: initials on it."
       }
     },
     "provider-google": {
