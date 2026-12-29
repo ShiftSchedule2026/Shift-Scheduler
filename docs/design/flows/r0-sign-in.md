@@ -614,7 +614,7 @@ Checked on 18 December 2026 with web search, as the brief asked. Not tested on d
 
 ## 12. Strings
 
-Every user-facing string, by key, for the resource files (R0-12 AC6, PRD 18.7). English (UK), sentence case, curly apostrophes and the ellipsis character as written. `{email}`, `{time}`, `{product}` and the counts are filled in by the app; plural forms use ICU message format. `{product}` is the product's name, read from one setting. No string holds a renameable term.
+Every user-facing string, by key, for the resource files (R0-12 AC6, PRD 18.7). English (UK), sentence case, curly apostrophes and the ellipsis character as written. `{email}`, `{time}`, `{product}` and the counts are filled in by the app; plural forms use ICU message format. `{product}` is the product's name, Okwa, read from one setting. No string holds a renameable term.
 
 ### Shared
 

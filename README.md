@@ -1,4 +1,4 @@
-# Shift-Scheduler
+# Okwa
 
 Workforce scheduling for security contractors and residential care providers: a web app,
 iOS and Android apps (from Release 5) and one API. Read `CLAUDE.md` first; product and

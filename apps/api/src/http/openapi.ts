@@ -80,5 +80,5 @@ export function openApiDocument(routes: readonly Route[]): OpenApiDocument {
     const path = route.path.replace(/:(\w+)/g, '{$1}');
     (paths[path] ??= {})[route.method.toLowerCase()] = operation(route);
   }
-  return { openapi: '3.1.1', info: { title: 'Shift Scheduler API', version: 'v1' }, paths };
+  return { openapi: '3.1.1', info: { title: 'Okwa API', version: 'v1' }, paths };
 }

@@ -126,7 +126,7 @@ Both founders have answered all fourteen.
 
 ## 8. Strings
 
-Every string by key. `{L:site}` and the like are the [company]'s own labels, in the lower-case form inside a sentence and the sentence form at its start (design-system.md section 20). English (UK), sentence case. `{product}` stands where the product's name goes, until both founders agree on it.
+Every string by key. `{L:site}` and the like are the [company]'s own labels, in the lower-case form inside a sentence and the sentence form at its start (design-system.md section 20). English (UK), sentence case. `{product}` stands where the product's name, Okwa, goes.
 
 | Key | English | Where |
 |---|---|---|

@@ -327,7 +327,7 @@ describe('R0-22 emails', () => {
 
   it('R0-22.AC8 is HTML and plain text, with every part of the layout in order', () => {
     const { parts, subject, html, text } = email();
-    expect(parts.fromName).toBe('Harbour Guard Security via Shift Scheduler');
+    expect(parts.fromName).toBe('Harbour Guard Security via Okwa');
     expect(subject).toBe('Test message: duty at Docklands Main Gate, Tue 9 Feb');
     const url = 'https://app.example.test/schedule?week=2027-02-08&view=mine';
     const inOrder = [
@@ -404,10 +404,9 @@ describe('R0-22 emails', () => {
 
   it('MSG-03 has the exact words of the spec, from the product and not a company', () => {
     const { fromName, subject, text, html } = accountEmail('MSG-03', { code: '482913' });
-    expect(fromName).toBe('Shift Scheduler');
-    expect(subject).toBe('482913 is your Shift Scheduler sign-in code');
-    const firstLine =
-      '482913 is your Shift Scheduler sign-in code. It expires in 10 minutes. Never share it.';
+    expect(fromName).toBe('Okwa');
+    expect(subject).toBe('482913 is your Okwa sign-in code');
+    const firstLine = '482913 is your Okwa sign-in code. It expires in 10 minutes. Never share it.';
     expect(text).toContain(firstLine);
     expect(html).toContain(firstLine);
     expect(text).not.toContain('as part of');
