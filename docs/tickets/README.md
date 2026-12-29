@@ -102,6 +102,7 @@ Each is written in its ticket under **Decisions needed**, with a proposal. Both 
 | R0-09 | Breached-password check as an outside call through a wrapper | Built through the wrapper in R0-09's pull request |
 | R0-09 | Wording of the sign-up, reset and "already registered" emails, added to NOTIFICATIONS.md | Decided 25 December 2026 (MSG-61 to MSG-63) |
 | R0-09 | Where security events are kept, and for how long | Decided 25 December 2026 (PRD D46) |
+| R0-11 | The company setting "require the second step for everyone" is left out | Waiting for both founders |
 | R0-29 | Who builds the account button and its menu | Decided 25 December 2026: R0-12 (Lane A founder) |
 | R0-14 | OpenAPI generator | In the pull request |
 | R0-16 | New `idempotency_key` table, with a nullable company for sign-up | In the pull request |
