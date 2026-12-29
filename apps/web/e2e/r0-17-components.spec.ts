@@ -94,9 +94,20 @@ test('R0-17.AC2 the styles are the designer’s: Geist, and the token for a prim
   });
   expect(background).toBe(token);
   expect(background).not.toBe('rgba(0, 0, 0, 0)');
-  expect(await page.evaluate(() => document.fonts.check('500 14px Geist', 'Kowalska ł'))).toBe(
-    true,
+  // Both files, Latin and Latin Extended (Polish letters): document.fonts.check() is also true
+  // when a font isn't declared at all.
+  const loaded = await page.evaluate(
+    () => [...document.fonts].filter((f) => f.family === 'Geist' && f.status === 'loaded').length,
   );
+  expect(loaded).toBe(2);
+});
+
+test('R0-17.AC2 the app serves Geist’s licence, as the Open Font License asks', async ({
+  request,
+}) => {
+  const licence = await request.get('/geist-license.txt');
+  expect(licence.ok()).toBe(true);
+  expect(await licence.text()).toContain('SIL Open Font License, Version 1.1');
 });
 
 test('R0-17.AC2 no two classes on an element set the same property', async ({ page }) => {
