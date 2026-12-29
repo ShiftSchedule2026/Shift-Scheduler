@@ -11,7 +11,6 @@ import { listRoutes } from '../http/routes.js';
 import { accountEmail } from '../notifications/account-email.js';
 import { neverLimited } from '../test-setup.js';
 import { answer, sessionCookie, stepCookie, visitor, webOrigin } from '../test-visitor.js';
-import { SignIn } from './sign-in.js';
 
 const niamh = 'niamh.kelly@example.com';
 const chidi = 'chidi.okafor@example.com';
@@ -135,7 +134,6 @@ describe.skipIf(noDatabase)('R0-10 emailed codes', { timeout: 40_000 }, () => {
   /** Every code sent, collected as the tests go. */
   const codes = new Set<string>();
 
-  /** Every device is new, until R0-11 remembers them. */
   const start = async (limits: CountHit) => {
     const created = await createApp(
       {
@@ -145,7 +143,6 @@ describe.skipIf(noDatabase)('R0-10 emailed codes', { timeout: 40_000 }, () => {
       },
       { logSink: (line) => void logs.push(line), countHit: limits },
     );
-    vi.spyOn(created.get(SignIn), 'isNewDevice').mockResolvedValue(true);
     await created.listen(0);
     return created;
   };

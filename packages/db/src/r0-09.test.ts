@@ -3,7 +3,13 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { companyTableNames } from '../test/policy-coverage.js';
 import { createTestDatabase, noDatabase, rows } from '../test/test-database.js';
 
-const loginTables = ['person', 'auth_session', 'auth_account', 'auth_verification'];
+const loginTables = [
+  'person',
+  'auth_session',
+  'auth_account',
+  'auth_verification',
+  'remembered_device',
+];
 const refused = { code: '42501' };
 
 describe.skipIf(noDatabase)('R0-09 sign-in tables', () => {

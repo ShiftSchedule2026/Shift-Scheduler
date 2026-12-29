@@ -44,13 +44,15 @@ The thresholds are in `apps/api/src/alerts/thresholds.ts`, except for `new-error
 ### failed-sign-ins
 
 - **Threshold:** in 5 minutes, more than 20 failed sign-ins on the whole platform, or 10 for one email address. Tries
-  refused for coming too soon count too. Each of the two alerts at most once an hour.
+  refused for coming too soon count too, and so do wrong sign-in codes. Each of the two alerts at most once an hour.
 - **Usually means:** somebody is guessing passwords, or trying a list of leaked ones. For one address it can also be a
   person who forgot theirs.
 - **Check first:** the table `security_event` in Neon, where `event` is `sign_in` and `outcome` is not `success`. Many
   rows with one `ip_address` are one attacker. The alert and the table name no email address: the same `email_hash`
   is the same address, and `person_id` is set when it has a login. If a guess was right, a `success` follows from the
   same `ip_address`: that person needs a new password.
+  Look at `event` `sign_in_code` too. A failure there came after a right password, so if it was not the person
+  themselves, somebody has their password: they need a new one now.
 
 ### audit-chain
 

@@ -81,8 +81,17 @@ export type SignInResponse = z.infer<typeof signInResponseSchema>;
 export const signedOutResponseSchema = z.object({ status: z.literal('signed_out') });
 export type SignedOutResponse = z.infer<typeof signedOutResponseSchema>;
 
-/** What `security_event` records. R0-11 adds the emailed code on a new device. */
-export const securityEvents = ['sign_up', 'sign_in', 'password_reset', 'sign_out'] as const;
+/**
+ * What `security_event` records. `sign_in` is the password, and `sign_in_code` the emailed code that
+ * follows it on a new device.
+ */
+export const securityEvents = [
+  'sign_up',
+  'sign_in',
+  'sign_in_code',
+  'password_reset',
+  'sign_out',
+] as const;
 export type SecurityEventName = (typeof securityEvents)[number];
 
 /**
