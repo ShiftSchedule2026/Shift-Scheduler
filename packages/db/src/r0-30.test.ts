@@ -204,7 +204,7 @@ describe.skipIf(noDatabase)('R0-30 seeded databases', () => {
     const { away, admin } = await create('r0_30_error');
     // Someone signed up by hand with a seed person's address. Postgres repeats it in its answer.
     await admin.query(
-      "insert into person (name, email, email_verified) values ('', 'qa+niamh.kelly@inbox.example.test', true)",
+      "insert into person (id, name, email, email_verified) values (gen_random_uuid(), '', 'qa+niamh.kelly@inbox.example.test', true)",
     );
     const { status, output } = run({ ...away, ...given });
     expect(status).not.toBe(0);

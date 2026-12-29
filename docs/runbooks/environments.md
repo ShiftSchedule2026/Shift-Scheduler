@@ -224,15 +224,15 @@ public one:
   post() { curl -s -o /dev/null -w "$1: %{http_code}\n" -b "$cookies" -c "$cookies" -H "Origin: $site" -H 'Content-Type: application/json' --data @- "$auth/$2"; }
   login() { printf '{"email":"%s","password":"%s"}' "${inbox%@*}+niamh.kelly@${inbox#*@}" "$1"; }
   login "$password" | post 'Private password' sign-in
-  read -r "code?The code from the email, then Enter (only Enter if none came): "
-  [[ -n $code ]] && printf '{"code":"%s"}' "$code" | post 'Code' sign-in/code
+  read -r "code?The code from the email, then Enter: "
+  printf '{"code":"%s"}' "$code" | post 'Code' sign-in/code
   login 'lantern by the harbour' | post 'Public password' sign-in
   rm -f "$cookies"
 )
 ```
 
-Right is `Private password: 200`, `Code: 200` and `Public password: 401`. Until R0-11 is on staging no code is sent, and
-the first and last lines are enough. If the public password answers `200`, anyone can sign in: stop and raise it.
+Right is `Private password: 200`, `Code: 200` and `Public password: 401`. The code reaches the inbox within a minute and
+works for 10 (R0-11). If the public password answers `200`, anyone can sign in: stop and raise it.
 
 **3. Record** the date and the result in the table under Live checks, without the inbox.
 
