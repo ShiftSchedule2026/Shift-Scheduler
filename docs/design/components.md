@@ -79,7 +79,7 @@ Version 0.2, 19 December 2026: the crisp look and a "When to use it" paragraph i
 | Part | Sign in with Google | Sign in with Microsoft | Against our system |
 |---|---|---|---|
 | Mark | Google's standard-colour "G", 20 by 20, from Google's official file | Microsoft's four-square logo, 19 by 19, from Microsoft's official file | Never redrawn, recoloured, greyed or swapped for an icon. A brand mark, so it isn't in the icon table |
-| Label | "Sign in with Google" in `type-provider-google-medium`, Google Sans Medium 14/20 | "Sign in with Microsoft" in `type-provider-microsoft-semibold`, Segoe UI Semibold 15, or the system font where the device has no Segoe UI | Not Manrope: each company names its font. Microsoft's own Fluent 2 uses the system font where Segoe UI is missing. Confirmed 18 December 2026 ([Fluent 2 typography](https://fluent2.microsoft.design/typography)) |
+| Label | "Sign in with Google" in `type-provider-google-medium`, Google Sans Medium 14/20 | "Sign in with Microsoft" in `type-provider-microsoft-semibold`, Segoe UI Semibold 15, or the system font where the device has no Segoe UI | Not Geist: each company names its font. Microsoft's own Fluent 2 uses the system font where Segoe UI is missing. Confirmed 18 December 2026 ([Fluent 2 typography](https://fluent2.microsoft.design/typography)) |
 | Colours at rest | White fill, Google's stroke and label colours | White fill, Microsoft's border and label colours | Google's stroke measures 4.53 on white, firmer than our hairline at 1.21. Google's rule wins. Microsoft's border measures 3.36, also firmer than ours, and Microsoft's rule wins too |
 | Height | 40 | 41 | Each as its company draws it, at every pointer, not `size-control-default`. On touch an invisible area makes the target 44 high |
 | Insets | 12 from the start edge to the G, 10 from the G to the label, at least 12 after the label | 12 inside the border to the logo, 12 from the logo to the label, at least 12 after the label | Fixed numbers from each company. They don't change with density |
@@ -2384,7 +2384,7 @@ Plain-text version of all of it
 
 - The email build reads the token files at build time and writes the hex value of each colour token it uses, with the same OKLCH to sRGB conversion the token build already uses for React Native. Nobody types hex, and the token files never hold it.
 - The colour tokens it uses: `color-surface-page`, `color-surface-raised`, `color-border-divider`, `color-text-primary`, `color-text-secondary`, `color-link-default`, `color-button-primary-background-default` and `color-button-primary-text`. Every text pair among them is already measured (design-system.md, section 1).
-- Type takes the sizes, line heights and weights of the type tokens above. The family is the reader's own system font, set in the email build as -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif. Not Manrope: Gmail and Outlook ignore web fonts, and loading one would ask our server for it each time the email is opened.
+- Type takes the sizes, line heights and weights of the type tokens above. The family is the reader's own system font, set in the email build as -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif. Not Geist: Gmail and Outlook ignore web fonts, and loading one would ask our server for it each time the email is opened.
 
 **States.**
 
