@@ -13,7 +13,7 @@ IDs such as SCH-02 are feature IDs from the feature list. PRD requirements are w
 
 ## Direction
 
-**Crisp, with thin day lines.** White cards with small, even corners sit on a near-white page, edged by a one-pixel hairline with almost no shadow. Greys carry only a trace of blue, and the main text is near-black. Published shifts are pale blue blocks with no outline, and drafts are white with a dashed slate outline. One-pixel lines mark off the days, so the page reads like a ruled rota. In style terms it is crisp, light-surface minimalism with the column rules of a printed timetable: edges come from hairlines, not from shadows. It is not glass, not neumorphism and not flat grey enterprise. The look moved from soft to crisp on 19 December 2026, after a study of how Vercel's Geist system is built (decision 47). Its principles were taken, never its layouts or wording. Cobalt is the only bright colour, and it marks what is published, what is selected, what to do next and, in the schedule header, today's date (decision 37).
+**Crisp, with thin day lines.** White cards with small, even corners sit on a near-white page, edged by a one-pixel hairline with almost no shadow. Greys carry only a trace of blue, and the main text is near-black. Published shifts are pale blue blocks with no outline, and drafts are white with a thin slate outline. One-pixel lines run between people and not between days, because the shifts already stand in columns (decision 94). In style terms it is crisp, light-surface minimalism with the ruled rows of a printed timetable: edges come from hairlines, not from shadows. It is not glass, not neumorphism and not flat grey enterprise. The look moved from soft to crisp on 19 December 2026, after a study of how Vercel's Geist system is built (decision 47). Its principles were taken, never its layouts or wording. Cobalt is the only bright colour, and it marks what is published, what is selected, what to do next and, in the schedule header, today's date (decision 37).
 
 ## How tokens work
 
@@ -76,9 +76,9 @@ The five full scales (cobalt, slate, green, amber, red) share one lightness for 
 | 150 | Slate only. The lines of the schedule grid. Decorative, never the edge of a control |
 | 200 | Hover of a 100 fill, a decorative line, or a hairline edge. Text on it needs 700 or darker |
 | 300 | Decorative lines only |
-| 400 | Not for text, icons or control borders on light backgrounds |
+| 400 | Not for text or icons on light backgrounds. The edge of a field or button under the pointer (decisions 48 and 108) |
 | 25 | Cobalt only. The signed-out day panel. A background only |
-| 450 | Slate only. Resting outline of fields, checkboxes and radios, on white and 50. Not on 100 |
+| 450 | Slate only. The lightest step at 3:1, on white and 50. Not in use since decision 108 |
 | 500 | Icons, control borders and bars. 3:1, never body text |
 | 600 | First step safe for text. Solid fills under white text |
 | 700 to 950 | Text, hover and pressed fills, rings |
@@ -101,7 +101,7 @@ Lightness is shared. Each cell is chroma, and the hue is fixed for the whole sca
 | 900 | 0.310 | 0.115 | 0.005 | 0.070 | 0.062 | 0.110 |
 | 950 | 0.235 | 0.080 | 0.004 | 0.050 | 0.045 | 0.075 |
 
-Slate 50 is lighter than the other 50s, at lightness 0.985, which is #FAFAFA (decision 93). Slate has two extra steps. 150 is the soft line of the schedule grid: lightness 0.907, chroma 0.002, 1.32 on white, so it only ever decorates (decision 72). 450: lightness 0.640, chroma 0.0044. It is the lightest slate that passes 3:1 on white (3.36) and on slate 50 (3.23), so fields, checkboxes and radios use it at rest. It fails on slate 100 (2.78), so a control on a 100 fill uses 500.
+Slate 50 is lighter than the other 50s, at lightness 0.985, which is #FAFAFA (decision 93). Slate has two extra steps. 150 is the soft line of the schedule grid: lightness 0.907, chroma 0.002, 1.32 on white, so it only ever decorates (decision 72). 450: lightness 0.640, chroma 0.0044. It is the lightest slate that passes 3:1 on white (3.36) and on slate 50 (3.23). Fields, checkboxes and radios used it at rest until decision 108. It fails on slate 100 (2.78).
 
 Slate is near-neutral since 19 December 2026: each step keeps its lightness and has a fifth of its earlier chroma, so it reads as grey with a trace of blue (decision 50). Contrast depends on lightness, so every measured pair held.
 
@@ -119,6 +119,7 @@ Slate is near-neutral since 19 December 2026: each step keeps its lightness and 
 | `color-danger-*` | `color-red-*` | Critical, blocked, destructive |
 | `color-info-*` | `color-blue-*` | Information. Kept apart from primary so it can change alone |
 | `color-category-[hue]-*` | The ten position hues | Positions only |
+| `color-person-[hue]-*` | The seven pastels, `color-pastel-[hue]-*` | People's initials only |
 | `color-neutral-alpha-*` | `color-slate-alpha-*` | Clear controls, the line inside the edge of a photo, and the scrim |
 
 ### Semantic colours
@@ -129,6 +130,7 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 |---|---|---|
 | `color-surface-page` | `color-neutral-50` | The off-white frame: the side navigation and the window's edge round the page. Takes primary, secondary and link text. |
 | `color-surface-signed-out` | `color-neutral-0` | Page behind the signed-out cards: sign in, create an account, reset a password. White, so the form is the plainest thing on the screen. Takes every text token. |
+| `color-surface-row-selected` | `color-neutral-75` | A ticked row in a table or list, always with its ticked box. Takes primary and secondary text. |
 | `color-surface-signed-out-panel` | `color-primary-25` | The day panel beside a signed-out card. The palest blue. Takes primary, secondary and selected text. |
 | `color-surface-sunken` | `color-neutral-100` | Wells, tracks and disabled fills. Takes primary and secondary text. |
 | `color-surface-raised` | `color-neutral-0` | The page itself, a white sheet on the frame, and cards, the schedule frame and tables. Edged with shadow-raised. Takes every text token. |
@@ -164,7 +166,7 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-button-secondary-background-default` | `color-neutral-0` | Secondary button fill, white. Also the fill of the Google and Microsoft sign-in buttons. On raised, overlay and page. |
 | `color-button-secondary-background-hover` | `color-secondary-50` | Secondary button under the pointer. Also the Google and Microsoft sign-in buttons. |
 | `color-button-secondary-background-pressed` | `color-secondary-100` | Secondary button being pressed. Also the Google and Microsoft sign-in buttons. |
-| `color-button-secondary-border` | `color-secondary-200` | Hairline outline of the secondary and bordered icon buttons at rest. Decorative: the label or icon is what shows it is a button (WCAG 1.4.11, Boundaries). On raised, overlay, page and the subtle status fills. |
+| `color-button-secondary-border` | `color-secondary-100` | Hairline outline of the secondary and bordered icon buttons at rest. Decorative: the label or icon is what shows it is a button (WCAG 1.4.11, Boundaries). On raised, overlay, page and the subtle status fills. |
 | `color-button-secondary-border-hover` | `color-secondary-400` | Outline of the secondary and bordered icon buttons under the pointer and while pressed, and at rest on a neutral 100 fill such as the offline strip. Firmer than the resting hairline, so hover shows even where the hover fill matches the page. Decorative like the resting one. The Google and Microsoft buttons keep their own border. |
 | `color-button-secondary-text` | `color-secondary-950` | Label and icon on the secondary button fills. |
 | `color-button-google-border` | `color-provider-google-500` | Stroke of the Sign in with Google button at rest, as Google sets it. Firmer than our hairline, because Google's rules win. On raised and page. |
@@ -186,12 +188,12 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-field-background-default` | `color-neutral-0` | Inside of a text field, select, checkbox or radio. On raised, overlay and page. |
 | `color-field-background-disabled` | `color-neutral-100` | Inside of a field that cannot be used. |
 | `color-field-background-read-only` | `color-neutral-50` | Inside of a field that can be read and copied but not changed. On raised and overlay. |
-| `color-field-border-default` | `color-neutral-450` | Outline that marks a field, checkbox or radio, editable or read-only. The lightest slate at 3:1 on raised, page and the read-only fill. A hairline for text fields waits for both founders (a proposed scope change of 19 Dec 2026); checkboxes and radios stay at 3:1 either way. |
-| `color-field-border-hover` | `color-neutral-700` | Field outline under the pointer. |
+| `color-field-border-default` | `color-neutral-200` | Outline that marks a field, checkbox or radio, editable or read-only. Soft on purpose, under the 3:1 of WCAG 1.4.11 (decision 108). |
+| `color-field-border-hover` | `color-neutral-400` | Field outline under the pointer. Soft on purpose, as at rest (decision 108). |
 | `color-field-border-active` | `color-primary-600` | Field outline while its list or picker is open. |
 | `color-field-border-error` | `color-danger-600` | Two px field outline when the value is refused. With an icon and a message. |
-| `color-field-border-warning` | `color-warning-600` | Field outline when the value is allowed with a warning. With an icon and a message. |
-| `color-field-border-disabled` | `color-neutral-300` | Outline of a disabled field, checkbox or radio, and of a disabled switch's track when off. Decorative, because it can't be used. |
+| `color-field-border-warning` | `color-warning-500` | Field outline when the value is allowed with a warning. With an icon and a message. |
+| `color-field-border-disabled` | `color-neutral-200` | Outline of a disabled field, checkbox or radio, and of a disabled switch's track when off. Decorative, because it can't be used. |
 | `color-control-checked-default` | `color-primary-600` | Fill of a ticked checkbox, chosen radio or switch that is on. On raised, overlay and page. |
 | `color-control-card-background-hover` | `color-primary-50` | A choice card under the pointer, such as a radio card. The palest solid blue. Takes primary and secondary text. |
 | `color-control-checked-hover` | `color-primary-700` | The same fill under the pointer. |
@@ -206,19 +208,24 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-overlay-scrim` | `color-neutral-alpha-40` | Layer between the page and a dialog or phone sheet. |
 | `color-skeleton-base` | `color-neutral-100` | Placeholder shapes while content loads. On raised. |
 | `color-nav-item-hover` | `color-neutral-100` | Navigation item under the pointer, on the frame. |
-| `color-nav-item-selected` | `color-neutral-100` | Current navigation item, on the frame. Always with a filled icon and darker text. |
+| `color-nav-item-selected` | `color-primary-100` | Current navigation item, on the frame. Always with a filled icon and blue text. |
 | `color-nav-text-default` | `color-neutral-700` | Label and icon of a navigation item. On page and item hover. |
-| `color-nav-text-selected` | `color-neutral-900` | Label and filled icon of the current item, on its fill. |
+| `color-nav-text-selected` | `color-primary-600` | Label and filled icon of the current item, on its fill. |
 | `color-nav-company-mark` | `color-neutral-900` | Square with the company's initials, at the top of the navigation. Takes inverse text. |
-| `color-count-background-default` | `color-neutral-200` | Pill behind a plain count, and the fill of an avatar with initials. On raised and page. |
-| `color-count-text-default` | `color-neutral-800` | Number in a plain count, and an avatar's initials. |
+| `color-bulk-bar-background` | `color-neutral-950` | The dark bar for the rows that are ticked. Floats over the page. |
+| `color-bulk-bar-item-hover` | `color-neutral-800` | An item of the bar under the pointer. |
+| `color-bulk-bar-text` | `color-neutral-0` | Words in the bar. |
+| `color-bulk-bar-icon` | `color-neutral-400` | Icon in front of an item in the bar. |
+| `color-bulk-bar-divider` | `color-neutral-700` | Line after the count. Decorative. |
+| `color-count-background-default` | `color-neutral-200` | Pill behind a plain count, and the fill of an avatar that shows an icon. On raised and page. |
+| `color-count-text-default` | `color-neutral-800` | Number in a plain count, and the icon in an avatar with no name. |
 | `color-count-background-attention` | `color-danger-600` | Pill behind a count that needs action. With a name for screen readers. |
 | `color-count-text-attention` | `color-neutral-0` | Number in a count that needs action. |
 | `color-count-unread-dot` | `color-primary-600` | Dot beside an unread item. With bolder text and the word Unread for screen readers. |
 | `color-status-neutral-background` | `color-neutral-100` | Plain state: fill of a badge, and of the offline strip. On raised, overlay and page. Takes this status text or primary text. |
 | `color-status-neutral-background-subtle` | `color-neutral-50` | Plain state: fill of a banner or field check. On raised, overlay and page. |
 | `color-status-neutral-text` | `color-neutral-700` | Plain state: text. On its own two fills, raised and page. |
-| `color-status-neutral-border` | `color-neutral-300` | Plain state: thin line round a banner. Decorative. |
+| `color-status-neutral-border` | `color-neutral-100` | Plain state: thin line round a banner. Decorative. |
 | `color-status-neutral-icon` | `color-neutral-600` | Plain state: icon. On its own two fills, raised and page. |
 | `color-status-info-background` | `color-info-100` | Information: fill of a badge. On raised, overlay and page. Takes this status text or primary text. |
 | `color-status-info-background-subtle` | `color-info-50` | Information: fill of a banner or field check. On raised, overlay and page. |
@@ -259,27 +266,28 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-coverage-not-scheduled-background` | `color-neutral-50` | Not scheduled yet: track behind the coverage bar, and the heat map cell. On raised. |
 | `color-coverage-not-scheduled-bar` | `color-neutral-500` | Not scheduled yet: dashed outline of the empty track. 3:1 or better on its track and on raised. |
 | `color-coverage-not-scheduled-text` | `color-neutral-700` | Not scheduled yet: the word or count. On raised and its own track. |
-| `color-shift-published-background-default` | `color-primary-100` | Published shift fill. No outline. On a schedule cell. |
-| `color-shift-published-background-hover` | `color-primary-200` | Published shift under the pointer or pressed. |
-| `color-shift-published-text` | `color-primary-900` | Time on a published shift, both fills. |
-| `color-shift-published-text-secondary` | `color-primary-800` | Position or worker name on a published shift, both fills. |
-| `color-shift-draft-background-default` | `color-neutral-0` | Draft, changed or removed shift fill: white, always with the dashed outline. |
+| `color-shift-published-background-default` | `color-primary-50` | Published shift fill. No outline. On a schedule cell. |
+| `color-shift-published-background-hover` | `color-primary-100` | Published shift under the pointer or pressed. |
+| `color-shift-published-text` | `color-neutral-950` | Time on a published shift, both fills. |
+| `color-shift-published-text-secondary` | `color-neutral-600` | Position or worker name on a published shift, both fills. |
+| `color-shift-draft-background-default` | `color-neutral-0` | Draft, changed or removed shift fill: white, always with its outline. |
 | `color-shift-draft-background-hover` | `color-neutral-50` | Draft shift under the pointer or pressed. |
-| `color-shift-draft-border` | `color-neutral-500` | Dashed outline of a shift that is not published. 3:1 or better on white and neutral 50. |
+| `color-shift-draft-border` | `color-neutral-300` | Solid outline of a shift that is not published. Under 3:1, so the white fill, the key under the week and the spoken state say it too (decision 94). |
 | `color-shift-draft-text` | `color-neutral-950` | Time on a draft or changed shift. |
-| `color-shift-draft-text-secondary` | `color-neutral-700` | Position or worker name on a draft or changed shift. |
+| `color-shift-draft-text-secondary` | `color-neutral-600` | Position or worker name on a draft or changed shift. |
 | `color-shift-removed-text` | `color-neutral-600` | Struck-through text on a removed shift, on the draft fills. |
-| `color-shift-locked-background` | `color-primary-50` | Published shift that has started, so it is locked. On a schedule cell. |
-| `color-shift-locked-border` | `color-primary-200` | Solid outline of a locked shift. Decorative. |
-| `color-shift-locked-text` | `color-neutral-700` | All text and the lock icon on a locked shift. |
+| `color-shift-locked-background` | `color-neutral-50` | Published shift that has started, so it is locked. Quiet, because nothing can be done to it. On a schedule cell. |
+| `color-shift-locked-border` | `color-neutral-50` | The same as its fill, so a locked shift shows no outline. |
+| `color-shift-locked-text` | `color-neutral-600` | All text and the lock icon on a locked shift. |
 | `color-shift-problem-text-blocks` | `color-danger-700` | Problem word that blocks, on every shift fill. |
 | `color-shift-problem-icon-blocks` | `color-danger-600` | Problem icon that blocks, on every shift fill. |
 | `color-shift-problem-text-warns` | `color-warning-700` | Problem word that warns, on every shift fill. |
 | `color-shift-problem-icon-warns` | `color-warning-600` | Problem icon that warns, on every shift fill. |
 | `color-shift-selected-border` | `color-primary-600` | Two px inner outline of a selected shift, on every shift fill. With a check. |
 | `color-shift-selected-icon` | `color-primary-600` | Filled check on a selected shift, on every shift fill. |
-| `color-schedule-day-line` | `color-neutral-150` | Thin line between days and between rows, on the raised frame. Decorative. |
-| `color-schedule-header-line` | `color-neutral-150` | Line under the sticky day header and beside the sticky name column. The same soft line as between the days. Decorative. |
+| `color-schedule-day-line` | `color-neutral-150` | Thin line under the band of places to fill, round its counts, and between the days of the month. On the raised frame. Decorative. |
+| `color-schedule-row-line` | `color-neutral-100` | Thin line between people, and between the two rows of totals. The week has no lines between days. Decorative. |
+| `color-schedule-header-line` | `color-neutral-150` | Line under the sticky day header. Decorative. |
 | `color-schedule-group-background` | `color-neutral-50` | Group header row, on the raised frame. Takes primary and secondary text. |
 | `color-schedule-today-marker` | `color-primary-600` | Round-ended marker behind today's date, under white text. |
 | `color-schedule-today-text` | `color-neutral-0` | Today's date, on the marker. |
@@ -301,6 +309,20 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-print-text` | `color-neutral-950` | All printed text, on white paper. |
 | `color-print-line` | `color-neutral-500` | Printed grid lines, solid outline of a published shift and dashed outline of a draft. |
 | `color-print-background` | `color-neutral-0` | Every printed fill. Paper stays white. |
+| `color-avatar-blue-background` | `color-person-blue-200` | Name tag, blue: its fill. Chosen from the person, never from what they do. On raised, page, hover and pressed. |
+| `color-avatar-blue-text` | `color-person-blue-800` | Name tag, blue: the initials. |
+| `color-avatar-orange-background` | `color-person-orange-200` | Name tag, orange: its fill. Chosen from the person, never from what they do. On raised, page, hover and pressed. |
+| `color-avatar-orange-text` | `color-person-orange-800` | Name tag, orange: the initials. |
+| `color-avatar-green-background` | `color-person-green-200` | Name tag, green: its fill. Chosen from the person, never from what they do. On raised, page, hover and pressed. |
+| `color-avatar-green-text` | `color-person-green-800` | Name tag, green: the initials. |
+| `color-avatar-yellow-background` | `color-person-yellow-200` | Name tag, yellow: its fill. Chosen from the person, never from what they do. On raised, page, hover and pressed. |
+| `color-avatar-yellow-text` | `color-person-yellow-800` | Name tag, yellow: the initials. |
+| `color-avatar-cyan-background` | `color-person-cyan-200` | Name tag, cyan: its fill. Chosen from the person, never from what they do. On raised, page, hover and pressed. |
+| `color-avatar-cyan-text` | `color-person-cyan-800` | Name tag, cyan: the initials. |
+| `color-avatar-pink-background` | `color-person-pink-200` | Name tag, pink: its fill. Chosen from the person, never from what they do. On raised, page, hover and pressed. |
+| `color-avatar-pink-text` | `color-person-pink-800` | Name tag, pink: the initials. |
+| `color-avatar-purple-background` | `color-person-purple-200` | Name tag, purple: its fill. Chosen from the person, never from what they do. On raised, page, hover and pressed. |
+| `color-avatar-purple-text` | `color-person-purple-800` | Name tag, purple: the initials. |
 
 ### Position colours
 
@@ -313,16 +335,16 @@ Ten named hues for positions (SET-06, SCH-02). An admin picks a name, never a va
 
 | Order | Hue | Dot (L C H) | Tint | Text | Dot on white | Dot on published | Dot on published, hover | Tag text on tint | Distance to cobalt |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Teal | 0.54 0.07 190 | 0.955 0.022 190 | 0.3 0.049 190 | 4.88 | 4.03 | 3.40 | 11.81 | 19.5 |
-| 2 | Violet | 0.58 0.241 290 | 0.955 0.022 290 | 0.3 0.085 290 | 4.78 | 3.95 | 3.33 | 12.23 | 13.9 |
-| 3 | Brown | 0.36 0.071 61 | 0.955 0.022 61 | 0.3 0.066 61 | 11.08 | 9.15 | 7.71 | 12.11 | 30.2 |
-| 4 | Magenta | 0.58 0.215 342 | 0.955 0.022 342 | 0.3 0.085 342 | 4.82 | 3.99 | 3.36 | 12.33 | 27.9 |
-| 5 | Petrol | 0.38 0.068 222 | 0.955 0.022 222 | 0.3 0.053 222 | 9.80 | 8.10 | 6.83 | 11.86 | 19.5 |
-| 6 | Sky | 0.56 0.113 234 | 0.955 0.022 234 | 0.3 0.06 234 | 4.55 | 3.76 | 3.17 | 11.89 | 12.8 |
-| 7 | Graphite | 0.46 0 258 | 0.955 0 258 | 0.3 0 258 | 7.13 | 5.89 | 4.96 | 11.96 | 20.4 |
-| 8 | Orchid | 0.52 0.208 316 | 0.955 0.022 316 | 0.3 0.085 316 | 6.18 | 5.10 | 4.30 | 12.30 | 18.6 |
-| 9 | Plum | 0.34 0.134 358 | 0.955 0.022 358 | 0.3 0.085 358 | 12.58 | 10.39 | 8.76 | 12.32 | 29.9 |
-| 10 | Grape | 0.34 0.18 296 | 0.955 0.022 296 | 0.3 0.085 296 | 12.88 | 10.64 | 8.97 | 12.26 | 19.6 |
+| 1 | Teal | 0.54 0.07 190 | 0.955 0.022 190 | 0.3 0.049 190 | 4.88 | 4.48 | 4.03 | 11.81 | 19.5 |
+| 2 | Violet | 0.58 0.241 290 | 0.955 0.022 290 | 0.3 0.085 290 | 4.78 | 4.38 | 3.95 | 12.23 | 13.9 |
+| 3 | Brown | 0.36 0.071 61 | 0.955 0.022 61 | 0.3 0.066 61 | 11.08 | 10.16 | 9.15 | 12.11 | 30.2 |
+| 4 | Magenta | 0.58 0.215 342 | 0.955 0.022 342 | 0.3 0.085 342 | 4.82 | 4.42 | 3.99 | 12.33 | 27.9 |
+| 5 | Petrol | 0.38 0.068 222 | 0.955 0.022 222 | 0.3 0.053 222 | 9.80 | 8.99 | 8.10 | 11.86 | 19.5 |
+| 6 | Sky | 0.56 0.113 234 | 0.955 0.022 234 | 0.3 0.06 234 | 4.55 | 4.17 | 3.76 | 11.89 | 12.8 |
+| 7 | Graphite | 0.46 0 258 | 0.955 0 258 | 0.3 0 258 | 7.13 | 6.53 | 5.89 | 11.96 | 20.4 |
+| 8 | Orchid | 0.52 0.208 316 | 0.955 0.022 316 | 0.3 0.085 316 | 6.18 | 5.66 | 5.10 | 12.30 | 18.6 |
+| 9 | Plum | 0.34 0.134 358 | 0.955 0.022 358 | 0.3 0.085 358 | 12.58 | 11.53 | 10.39 | 12.32 | 29.9 |
+| 10 | Grape | 0.34 0.18 296 | 0.955 0.022 296 | 0.3 0.085 296 | 12.88 | 11.81 | 10.64 | 12.26 | 19.6 |
 
 Distance is the gap between two colours in OKLab, times 100. Higher is easier to tell apart, and under about 2 looks the same. Colour-blind vision is simulated with the Machado 2009 method at full strength.
 
@@ -387,14 +409,14 @@ Three series at most, from cobalt and slate only, so a chart colour can never be
 
 ### Allowed pairs, with measured contrast
 
-Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for control borders, icons, dots and focus rings. Lowest text result: **4.96**. Lowest mark result: **3.08**. Measured on 431 pairs.
+Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for control borders, icons, dots and focus rings. Lowest text result: **4.96**. Lowest mark result: **3.19**. Measured on 434 pairs.
 
 **Text and links**
 
 | Use | Colour | Needs | On, and measured |
 |---|---|---|---|
-| Main text | `color-text-primary` | 4.5 | surface-raised **16.67**, surface-page **15.97**, surface-signed-out **16.67**, surface-signed-out-panel **15.83**, surface-sunken **13.77**, surface-selected **15.29**, surface-hover **15.97**, surface-pressed **13.77**, control-card-background-hover **15.29**, field-background-default **16.67**, field-background-read-only **15.97**, status-neutral-background **13.77**, status-info-background **13.77**, status-success-background **13.99**, status-warning-background **13.73**, status-danger-background **13.64** |
-| Supporting text, placeholder | `color-text-secondary` | 4.5 | surface-raised **6.00**, surface-page **5.75**, surface-signed-out **6.00**, surface-signed-out-panel **5.70**, surface-sunken **4.96**, surface-selected **5.50**, surface-hover **5.75**, surface-pressed **4.96**, control-card-background-hover **5.50**, schedule-unavailable-background **5.75** |
+| Main text | `color-text-primary` | 4.5 | surface-raised **16.67**, surface-page **15.97**, surface-signed-out **16.67**, surface-signed-out-panel **15.83**, surface-sunken **13.77**, surface-selected **15.29**, surface-row-selected **15.06**, surface-hover **15.97**, surface-pressed **13.77**, control-card-background-hover **15.29**, field-background-default **16.67**, field-background-read-only **15.97**, status-neutral-background **13.77**, status-info-background **13.77**, status-success-background **13.99**, status-warning-background **13.73**, status-danger-background **13.64** |
+| Supporting text, placeholder | `color-text-secondary` | 4.5 | surface-raised **6.00**, surface-page **5.75**, surface-signed-out **6.00**, surface-signed-out-panel **5.70**, surface-sunken **4.96**, surface-selected **5.50**, surface-row-selected **5.42**, surface-hover **5.75**, surface-pressed **4.96**, control-card-background-hover **5.50**, schedule-unavailable-background **5.75** |
 | Disabled text (exempt, held to 3:1) | `color-text-disabled` | 3 | surface-raised **3.95**, surface-page **3.78**, surface-sunken **3.26** |
 | Selected label | `color-text-selected` | 4.5 | surface-raised **8.11**, surface-page **7.76**, surface-signed-out-panel **7.70**, surface-selected **7.43** |
 | Error message | `color-text-error` | 4.5 | surface-raised **6.62**, surface-page **6.34**, surface-signed-out **6.62**, surface-signed-out-panel **6.29** |
@@ -420,12 +442,9 @@ Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for 
 | Sign in with Google stroke, at rest | `color-button-google-border` | 3 | surface-raised **4.53**, surface-page **4.34**, surface-signed-out **4.53**, surface-signed-out-panel **4.30** |
 | Sign in with Microsoft label | `color-button-microsoft-text` | 4.5 | button-secondary-background-default **6.48**, button-secondary-background-hover **6.21**, button-secondary-background-pressed **5.36** |
 | Sign in with Microsoft border, at rest | `color-button-microsoft-border` | 3 | surface-raised **3.36**, surface-page **3.22**, surface-signed-out **3.36**, surface-signed-out-panel **3.19** |
-| Field, checkbox and radio outline | `color-field-border-default` | 3 | surface-raised **3.36**, surface-page **3.22**, surface-signed-out **3.36**, surface-signed-out-panel **3.19**, field-background-read-only **3.22** |
-| Field outline, in a field check | `color-field-border-default` | 3 | status-warning-background-subtle **3.08** |
-| Field outline, hover | `color-field-border-hover` | 3 | surface-raised **7.77**, surface-page **7.44**, surface-signed-out **7.77**, surface-signed-out-panel **7.37** |
 | Field outline, open | `color-field-border-active` | 3 | surface-raised **6.27**, surface-page **6.00**, surface-signed-out **6.27**, surface-signed-out-panel **5.95** |
 | Field outline, error | `color-field-border-error` | 3 | surface-raised **6.62**, surface-page **6.34**, surface-signed-out **6.62**, surface-signed-out-panel **6.29** |
-| Field outline, warning | `color-field-border-warning` | 3 | surface-raised **6.11**, surface-page **5.85**, surface-signed-out **6.11**, surface-signed-out-panel **5.80** |
+| Field outline, warning | `color-field-border-warning` | 3 | surface-raised **4.03**, surface-page **3.86**, surface-signed-out **4.03**, surface-signed-out-panel **3.82** |
 | Checked fill | `color-control-checked-default` | 3 | surface-raised **6.27**, surface-page **6.00**, surface-signed-out **6.27**, surface-signed-out-panel **5.95** |
 | Checked fill, hover | `color-control-checked-hover` | 3 | surface-raised **8.11**, surface-page **7.76**, surface-signed-out **8.11**, surface-signed-out-panel **7.70** |
 | Tick, dash or thumb | `color-control-mark` | 3 | control-checked-default **6.27**, control-checked-hover **8.11**, control-track-off **3.95** |
@@ -434,18 +453,27 @@ Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for 
 | Selected segment label | `color-text-selected` | 4.5 | segment-thumb **8.11** |
 | Selected outline | `color-border-selected` | 3 | surface-raised **6.27**, surface-page **6.00**, surface-signed-out **6.27**, surface-signed-out-panel **5.95**, surface-selected **5.75**, segment-track **5.18** |
 | Navigation label | `color-nav-text-default` | 4.5 | surface-page **7.44**, nav-item-hover **6.42** |
-| Current navigation label | `color-nav-text-selected` | 4.5 | nav-item-selected **10.87** |
+| Current navigation label | `color-nav-text-selected` | 4.5 | nav-item-selected **5.18** |
 | Company initials | `color-text-inverse` | 4.5 | nav-company-mark **13.16** |
 | Number and heading in the navigation | `color-text-secondary` | 4.5 | surface-page **5.75**, nav-item-hover **4.96**, nav-item-selected **4.96** |
 | Count | `color-count-text-default` | 4.5 | count-background-default **7.12** |
 | Count that needs action | `color-count-text-attention` | 4.5 | count-background-attention **6.62** |
+| Initials on a blue name tag | `color-avatar-blue-text` | 4.5 | avatar-blue-background **6.11** |
+| Initials on a orange name tag | `color-avatar-orange-text` | 4.5 | avatar-orange-background **6.15** |
+| Initials on a green name tag | `color-avatar-green-text` | 4.5 | avatar-green-background **5.85** |
+| Initials on a yellow name tag | `color-avatar-yellow-text` | 4.5 | avatar-yellow-background **6.62** |
+| Initials on a cyan name tag | `color-avatar-cyan-text` | 4.5 | avatar-cyan-background **5.95** |
+| Initials on a pink name tag | `color-avatar-pink-text` | 4.5 | avatar-pink-background **6.33** |
+| Initials on a purple name tag | `color-avatar-purple-text` | 4.5 | avatar-purple-background **6.29** |
+| Words in the dark bar | `color-bulk-bar-text` | 4.5 | bulk-bar-background **16.67**, bulk-bar-item-hover **10.22** |
+| Icon in the dark bar | `color-bulk-bar-icon` | 3 | bulk-bar-background **6.48**, bulk-bar-item-hover **3.97** |
 | Unread dot | `color-count-unread-dot` | 3 | surface-raised **6.27**, surface-page **6.00**, surface-signed-out **6.27**, surface-signed-out-panel **5.95** |
 
 **Icons**
 
 | Use | Colour | Needs | On, and measured |
 |---|---|---|---|
-| Default icon | `color-icon-default` | 3 | surface-raised **6.00**, surface-page **5.75**, surface-signed-out **6.00**, surface-signed-out-panel **5.70**, surface-sunken **4.96**, surface-selected **5.50** |
+| Default icon | `color-icon-default` | 3 | surface-raised **6.00**, surface-page **5.75**, surface-signed-out **6.00**, surface-signed-out-panel **5.70**, surface-sunken **4.96**, surface-selected **5.50**, surface-row-selected **5.42** |
 | Strong icon | `color-icon-strong` | 3 | surface-raised **16.67**, surface-page **15.97**, surface-signed-out **16.67**, surface-signed-out-panel **15.83** |
 | Selected icon | `color-icon-selected` | 3 | surface-raised **6.27**, surface-page **6.00**, surface-selected **5.75** |
 | Disabled icon | `color-icon-disabled` | 3 | surface-raised **3.95**, surface-page **3.78**, surface-sunken **3.26** |
@@ -455,7 +483,7 @@ Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for 
 
 | Use | Colour | Needs | On, and measured |
 |---|---|---|---|
-| Dark line against what is around it | `color-focus-ring` | 3 | surface-raised **16.67**, surface-page **15.97**, surface-signed-out **16.67**, surface-signed-out-panel **15.83**, surface-sunken **13.77**, surface-selected **15.29**, shift-published-background-default **13.77**, shift-published-background-hover **11.61**, surface-overlay **16.67**, drag-target-background **15.29**, surface-hover **15.97**, status-neutral-background **13.77** |
+| Dark line against what is around it | `color-focus-ring` | 3 | surface-raised **16.67**, surface-page **15.97**, surface-signed-out **16.67**, surface-signed-out-panel **15.83**, surface-sunken **13.77**, surface-selected **15.29**, surface-row-selected **15.06**, shift-published-background-default **15.29**, shift-published-background-hover **13.77**, surface-overlay **16.67**, drag-target-background **15.29**, surface-hover **15.97**, status-neutral-background **13.77** |
 | White line against strong fills | `color-focus-gap` | 3 | focus-ring **16.67**, button-primary-background-default **6.27**, button-primary-background-pressed **10.54**, button-danger-background-default **6.62** |
 
 **Status**
@@ -496,19 +524,18 @@ Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for 
 
 | Use | Colour | Needs | On, and measured |
 |---|---|---|---|
-| Published, time | `color-shift-published-text` | 4.5 | shift-published-background-default **11.08**, shift-published-background-hover **9.34** |
-| Published, second line | `color-shift-published-text-secondary` | 4.5 | shift-published-background-default **8.71**, shift-published-background-hover **7.34** |
+| Published, time | `color-shift-published-text` | 4.5 | shift-published-background-default **15.29**, shift-published-background-hover **13.77** |
+| Published, second line | `color-shift-published-text-secondary` | 4.5 | shift-published-background-default **5.50**, shift-published-background-hover **4.96** |
 | Draft, time | `color-shift-draft-text` | 4.5 | shift-draft-background-default **16.67**, shift-draft-background-hover **15.97** |
-| Draft, second line | `color-shift-draft-text-secondary` | 4.5 | shift-draft-background-default **7.77**, shift-draft-background-hover **7.44** |
-| Draft outline, dashed | `color-shift-draft-border` | 3 | shift-draft-background-default **3.95**, shift-draft-background-hover **3.78** |
+| Draft, second line | `color-shift-draft-text-secondary` | 4.5 | shift-draft-background-default **6.00**, shift-draft-background-hover **5.75** |
 | Removed text | `color-shift-removed-text` | 4.5 | shift-draft-background-default **6.00**, shift-draft-background-hover **5.75** |
-| Locked text | `color-shift-locked-text` | 4.5 | shift-locked-background **7.12** |
-| Problem that blocks, word | `color-shift-problem-text-blocks` | 4.5 | shift-published-background-default **7.01**, shift-published-background-hover **5.91**, shift-draft-background-default **8.48**, shift-draft-background-hover **8.13**, shift-locked-background **7.78** |
-| Problem that blocks, icon | `color-shift-problem-icon-blocks` | 3 | shift-published-background-default **5.47**, shift-published-background-hover **4.61**, shift-draft-background-default **6.62**, shift-draft-background-hover **6.34**, shift-locked-background **6.07** |
-| Problem that warns, word | `color-shift-problem-text-warns` | 4.5 | shift-published-background-default **6.52**, shift-published-background-hover **5.49**, shift-draft-background-default **7.89**, shift-draft-background-hover **7.56**, shift-locked-background **7.23** |
-| Problem that warns, icon | `color-shift-problem-icon-warns` | 3 | shift-published-background-default **5.04**, shift-published-background-hover **4.25**, shift-draft-background-default **6.11**, shift-draft-background-hover **5.85**, shift-locked-background **5.60** |
-| Selected outline | `color-shift-selected-border` | 3 | shift-published-background-default **5.18**, shift-published-background-hover **4.36**, shift-draft-background-default **6.27**, shift-draft-background-hover **6.00** |
-| Selected check | `color-shift-selected-icon` | 3 | shift-published-background-default **5.18**, shift-published-background-hover **4.36**, shift-draft-background-default **6.27**, shift-draft-background-hover **6.00** |
+| Locked text | `color-shift-locked-text` | 4.5 | shift-locked-background **5.75** |
+| Problem that blocks, word | `color-shift-problem-text-blocks` | 4.5 | shift-published-background-default **7.78**, shift-published-background-hover **7.01**, shift-draft-background-default **8.48**, shift-draft-background-hover **8.13**, shift-locked-background **8.13** |
+| Problem that blocks, icon | `color-shift-problem-icon-blocks` | 3 | shift-published-background-default **6.07**, shift-published-background-hover **5.47**, shift-draft-background-default **6.62**, shift-draft-background-hover **6.34**, shift-locked-background **6.34** |
+| Problem that warns, word | `color-shift-problem-text-warns` | 4.5 | shift-published-background-default **7.23**, shift-published-background-hover **6.52**, shift-draft-background-default **7.89**, shift-draft-background-hover **7.56**, shift-locked-background **7.56** |
+| Problem that warns, icon | `color-shift-problem-icon-warns` | 3 | shift-published-background-default **5.60**, shift-published-background-hover **5.04**, shift-draft-background-default **6.11**, shift-draft-background-hover **5.85**, shift-locked-background **5.85** |
+| Selected outline | `color-shift-selected-border` | 3 | shift-published-background-default **5.75**, shift-published-background-hover **5.18**, shift-draft-background-default **6.27**, shift-draft-background-hover **6.00** |
+| Selected check | `color-shift-selected-icon` | 3 | shift-published-background-default **5.75**, shift-published-background-hover **5.18**, shift-draft-background-default **6.27**, shift-draft-background-hover **6.00** |
 
 **Schedule and dragging**
 
@@ -539,26 +566,35 @@ Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for 
 
 | Use | Colour | Needs | On, and measured |
 |---|---|---|---|
-| Teal dot | `color-position-teal-dot` | 3 | surface-raised **4.88**, surface-page **4.68**, surface-signed-out **4.88**, surface-signed-out-panel **4.64**, surface-sunken **4.03**, shift-published-background-default **4.03**, shift-published-background-hover **3.40**, shift-draft-background-default **4.88**, shift-draft-background-hover **4.68**, shift-locked-background **4.48**, position-teal-background **4.32** |
+| Teal dot | `color-position-teal-dot` | 3 | surface-raised **4.88**, surface-page **4.68**, surface-signed-out **4.88**, surface-signed-out-panel **4.64**, surface-sunken **4.03**, shift-published-background-default **4.48**, shift-published-background-hover **4.03**, shift-draft-background-default **4.88**, shift-draft-background-hover **4.68**, shift-locked-background **4.68**, position-teal-background **4.32** |
 | Teal tag text | `color-position-teal-text` | 4.5 | position-teal-background **11.81** |
-| Violet dot | `color-position-violet-dot` | 3 | surface-raised **4.78**, surface-page **4.57**, surface-signed-out **4.78**, surface-signed-out-panel **4.54**, surface-sunken **3.95**, shift-published-background-default **3.95**, shift-published-background-hover **3.33**, shift-draft-background-default **4.78**, shift-draft-background-hover **4.57**, shift-locked-background **4.38**, position-violet-background **4.17** |
+| Violet dot | `color-position-violet-dot` | 3 | surface-raised **4.78**, surface-page **4.57**, surface-signed-out **4.78**, surface-signed-out-panel **4.54**, surface-sunken **3.95**, shift-published-background-default **4.38**, shift-published-background-hover **3.95**, shift-draft-background-default **4.78**, shift-draft-background-hover **4.57**, shift-locked-background **4.57**, position-violet-background **4.17** |
 | Violet tag text | `color-position-violet-text` | 4.5 | position-violet-background **12.23** |
-| Brown dot | `color-position-brown-dot` | 3 | surface-raised **11.08**, surface-page **10.61**, surface-signed-out **11.08**, surface-signed-out-panel **10.52**, surface-sunken **9.15**, shift-published-background-default **9.15**, shift-published-background-hover **7.71**, shift-draft-background-default **11.08**, shift-draft-background-hover **10.61**, shift-locked-background **10.16**, position-brown-background **9.68** |
+| Brown dot | `color-position-brown-dot` | 3 | surface-raised **11.08**, surface-page **10.61**, surface-signed-out **11.08**, surface-signed-out-panel **10.52**, surface-sunken **9.15**, shift-published-background-default **10.16**, shift-published-background-hover **9.15**, shift-draft-background-default **11.08**, shift-draft-background-hover **10.61**, shift-locked-background **10.61**, position-brown-background **9.68** |
 | Brown tag text | `color-position-brown-text` | 4.5 | position-brown-background **12.11** |
-| Magenta dot | `color-position-magenta-dot` | 3 | surface-raised **4.82**, surface-page **4.62**, surface-signed-out **4.82**, surface-signed-out-panel **4.58**, surface-sunken **3.99**, shift-published-background-default **3.99**, shift-published-background-hover **3.36**, shift-draft-background-default **4.82**, shift-draft-background-hover **4.62**, shift-locked-background **4.42**, position-magenta-background **4.20** |
+| Magenta dot | `color-position-magenta-dot` | 3 | surface-raised **4.82**, surface-page **4.62**, surface-signed-out **4.82**, surface-signed-out-panel **4.58**, surface-sunken **3.99**, shift-published-background-default **4.42**, shift-published-background-hover **3.99**, shift-draft-background-default **4.82**, shift-draft-background-hover **4.62**, shift-locked-background **4.62**, position-magenta-background **4.20** |
 | Magenta tag text | `color-position-magenta-text` | 4.5 | position-magenta-background **12.33** |
-| Petrol dot | `color-position-petrol-dot` | 3 | surface-raised **9.80**, surface-page **9.39**, surface-signed-out **9.80**, surface-signed-out-panel **9.31**, surface-sunken **8.10**, shift-published-background-default **8.10**, shift-published-background-hover **6.83**, shift-draft-background-default **9.80**, shift-draft-background-hover **9.39**, shift-locked-background **8.99**, position-petrol-background **8.65** |
+| Petrol dot | `color-position-petrol-dot` | 3 | surface-raised **9.80**, surface-page **9.39**, surface-signed-out **9.80**, surface-signed-out-panel **9.31**, surface-sunken **8.10**, shift-published-background-default **8.99**, shift-published-background-hover **8.10**, shift-draft-background-default **9.80**, shift-draft-background-hover **9.39**, shift-locked-background **9.39**, position-petrol-background **8.65** |
 | Petrol tag text | `color-position-petrol-text` | 4.5 | position-petrol-background **11.86** |
-| Sky dot | `color-position-sky-dot` | 3 | surface-raised **4.55**, surface-page **4.36**, surface-signed-out **4.55**, surface-signed-out-panel **4.32**, surface-sunken **3.76**, shift-published-background-default **3.76**, shift-published-background-hover **3.17**, shift-draft-background-default **4.55**, shift-draft-background-hover **4.36**, shift-locked-background **4.17**, position-sky-background **4.01** |
+| Sky dot | `color-position-sky-dot` | 3 | surface-raised **4.55**, surface-page **4.36**, surface-signed-out **4.55**, surface-signed-out-panel **4.32**, surface-sunken **3.76**, shift-published-background-default **4.17**, shift-published-background-hover **3.76**, shift-draft-background-default **4.55**, shift-draft-background-hover **4.36**, shift-locked-background **4.36**, position-sky-background **4.01** |
 | Sky tag text | `color-position-sky-text` | 4.5 | position-sky-background **11.89** |
-| Graphite dot | `color-position-graphite-dot` | 3 | surface-raised **7.13**, surface-page **6.83**, surface-signed-out **7.13**, surface-signed-out-panel **6.77**, surface-sunken **5.89**, shift-published-background-default **5.89**, shift-published-background-hover **4.96**, shift-draft-background-default **7.13**, shift-draft-background-hover **6.83**, shift-locked-background **6.53**, position-graphite-background **6.25** |
+| Graphite dot | `color-position-graphite-dot` | 3 | surface-raised **7.13**, surface-page **6.83**, surface-signed-out **7.13**, surface-signed-out-panel **6.77**, surface-sunken **5.89**, shift-published-background-default **6.53**, shift-published-background-hover **5.89**, shift-draft-background-default **7.13**, shift-draft-background-hover **6.83**, shift-locked-background **6.83**, position-graphite-background **6.25** |
 | Graphite tag text | `color-position-graphite-text` | 4.5 | position-graphite-background **11.96** |
-| Orchid dot | `color-position-orchid-dot` | 3 | surface-raised **6.18**, surface-page **5.92**, surface-signed-out **6.18**, surface-signed-out-panel **5.87**, surface-sunken **5.10**, shift-published-background-default **5.10**, shift-published-background-hover **4.30**, shift-draft-background-default **6.18**, shift-draft-background-hover **5.92**, shift-locked-background **5.66**, position-orchid-background **5.38** |
+| Orchid dot | `color-position-orchid-dot` | 3 | surface-raised **6.18**, surface-page **5.92**, surface-signed-out **6.18**, surface-signed-out-panel **5.87**, surface-sunken **5.10**, shift-published-background-default **5.66**, shift-published-background-hover **5.10**, shift-draft-background-default **6.18**, shift-draft-background-hover **5.92**, shift-locked-background **5.92**, position-orchid-background **5.38** |
 | Orchid tag text | `color-position-orchid-text` | 4.5 | position-orchid-background **12.30** |
-| Plum dot | `color-position-plum-dot` | 3 | surface-raised **12.58**, surface-page **12.05**, surface-signed-out **12.58**, surface-signed-out-panel **11.95**, surface-sunken **10.39**, shift-published-background-default **10.39**, shift-published-background-hover **8.76**, shift-draft-background-default **12.58**, shift-draft-background-hover **12.05**, shift-locked-background **11.53**, position-plum-background **10.94** |
+| Plum dot | `color-position-plum-dot` | 3 | surface-raised **12.58**, surface-page **12.05**, surface-signed-out **12.58**, surface-signed-out-panel **11.95**, surface-sunken **10.39**, shift-published-background-default **11.53**, shift-published-background-hover **10.39**, shift-draft-background-default **12.58**, shift-draft-background-hover **12.05**, shift-locked-background **12.05**, position-plum-background **10.94** |
 | Plum tag text | `color-position-plum-text` | 4.5 | position-plum-background **12.32** |
-| Grape dot | `color-position-grape-dot` | 3 | surface-raised **12.88**, surface-page **12.33**, surface-signed-out **12.88**, surface-signed-out-panel **12.23**, surface-sunken **10.64**, shift-published-background-default **10.64**, shift-published-background-hover **8.97**, shift-draft-background-default **12.88**, shift-draft-background-hover **12.33**, shift-locked-background **11.81**, position-grape-background **11.24** |
+| Grape dot | `color-position-grape-dot` | 3 | surface-raised **12.88**, surface-page **12.33**, surface-signed-out **12.88**, surface-signed-out-panel **12.23**, surface-sunken **10.64**, shift-published-background-default **11.81**, shift-published-background-hover **10.64**, shift-draft-background-default **12.88**, shift-draft-background-hover **12.33**, shift-locked-background **12.33**, position-grape-background **11.24** |
 | Grape tag text | `color-position-grape-text` | 4.5 | position-grape-background **12.26** |
+
+**Under 3:1 on purpose**
+
+Chosen by the designer, knowing the cost (decision 108). These don't meet WCAG 1.4.11, and nothing else may join them without a decision of its own.
+
+| Use | Colour | On, and measured |
+|---|---|---|
+| Field, checkbox and radio outline | `color-field-border-default` | surface-raised **1.44**, surface-page **1.37**, surface-signed-out **1.44**, surface-signed-out-panel **1.36**, field-background-read-only **1.37**, status-warning-background-subtle **1.31** |
+| Field outline, hover | `color-field-border-hover` | surface-raised **2.57**, surface-page **2.46**, surface-signed-out **2.57**, surface-signed-out-panel **2.44** |
 
 Decorative lines (dividers, day lines, banner borders, hatching) are left out, because nothing depends on seeing them.
 
@@ -583,7 +619,8 @@ Two exceptions, each one label: `type-provider-google-medium` is Google Sans Med
 | `type-provider-microsoft-*` | 15/20 | 0 px | Same | Label of the Sign in with Microsoft button: Segoe UI Semibold 15, as Microsoft draws it, or the system font where there is no Segoe UI. Semibold only. Same for touch. |
 | `type-schedule-time` | 13/16, weight 600 | 0 px | Same | Time on a shift in 24-hour format. Tabular. Same size for touch, because the day column is fixed. |
 | `type-schedule-time-compact` | 12/16, weight 600 | 0 px | Same | Time on a shift in 12-hour format, which is longer. Tabular. |
-| `type-schedule-detail` | 12/16, weight 500 | 0 px | Same | Position, worker or problem word on a shift. |
+| `type-schedule-detail` | 12/16, weight 500 | 0 px | Same | Problem word, count and month line on a shift. |
+| `type-schedule-support` | 12/16, weight 400 | 0 px | Same | Position and next-day mark on a shift: lighter than the time, so the time is read first. |
 
 - **Weight by job.** Semibold for titles, names, times and selected labels. Medium for buttons, labels and the text in a form field. Regular for reading. Bold is for one figure or word at a time.
 - **Tabular** for every time, hour total, count, date and table column of numbers. Manrope's digits are proportional by default. Switched on, every digit is 0.62 em wide at 400 and 700, so a bold time lines up with a regular one.
@@ -627,7 +664,7 @@ Scale: 0, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64 px.
 | `space-inset-banner` | 16 | 12 | 16 | Banner edge to content. |
 | `space-inset-badge` | 8 | 8 | 8 | Left and right inside a badge or tag. |
 | `space-inset-tooltip` | 8 | 8 | 8 | Tooltip edge to text, all sides. |
-| `space-inset-shift-x` | 6 | 6 | 6 | Left and right inside a shift, its outline included. |
+| `space-inset-shift-x` | 8 | 8 | 8 | Left and right inside a shift, its outline included. |
 | `space-inset-shift-y` | 4 | 4 | 8 | Top and bottom inside a shift, its outline included. |
 | `space-inset-cell` | 4 | 4 | 4 | Schedule cell edge to its shifts. Holds the focus ring. |
 
@@ -715,7 +752,7 @@ Control heights, icons, rows and overlays. Schedule sizes are in section 14 and 
 | `size-dialog-small` | 400 | 400 | 400 | Width of a confirm dialog, and of the signed-out card for sign-in and the second step. |
 | `size-dialog-default` | 560 | 560 | 560 | Width of a dialog with a form. |
 | `size-dialog-large` | 800 | 800 | 800 | Width of a dialog with a list, such as the publish summary. |
-| `size-panel-default` | 400 | 400 | 400 | Side panel width. |
+| `size-panel-default` | 480 | 480 | 480 | Side panel width. |
 | `size-panel-wide` | 560 | 560 | 560 | Side panel with two columns of fields. |
 | `size-menu-min` | 180 | 180 | 180 | Narrowest menu or popover. |
 | `size-menu-max` | 320 | 320 | 320 | Widest menu, select list and popover, and the width of a popover with a form. |
@@ -847,7 +884,7 @@ Headers and columns that stick must never fully hide the focused shift (WCAG 2.4
 |---|---|---|
 | `border-width-hairline` | 1 | Day lines, row lines and dividers. |
 | `border-width-control` | 1 | Outline of fields and secondary buttons. |
-| `border-width-shift` | 1 | Dashed outline of a draft. |
+| `border-width-shift` | 1 | Outline of a draft. |
 | `border-width-selected` | 2 | Outline of a selected item, inside its edge. |
 | `border-width-error` | 2 | Outline of a field with an error. |
 | `border-width-focus` | 2 | Each line of the focus ring. |
@@ -855,7 +892,7 @@ Headers and columns that stick must never fully hide the focused shift (WCAG 2.4
 | `border-offset-focus` | 2 | Space between a control and the dark line. The white line fills it. |
 | `border-offset-focus-inset` | -4 | Used where a ring outside would be cut off, such as an empty schedule cell. The dark line sits inside the edge. |
 | `border-style-confirmed` | solid | Lines of anything confirmed or published. |
-| `border-style-unconfirmed` | dashed | Lines of anything not confirmed yet: drafts, not scheduled yet, estimated figures. |
+| `border-style-unconfirmed` | dashed | Lines of what is not there yet: not scheduled yet, estimated figures, and the gap a lifted shift leaves behind. Not drafts, since decision 94. |
 
 **The focus ring has two lines:** 2 px of white touching the control, then 2 px of near-black slate. In CSS: `box-shadow: 0 0 0 2px var(--color-focus-gap), 0 0 0 4px var(--color-focus-ring)`, plus `outline: 2px solid transparent` so Windows high contrast mode still draws one. Show it on `:focus-visible` only.
 
@@ -863,7 +900,7 @@ Headers and columns that stick must never fully hide the focused shift (WCAG 2.4
 |---|---|---|
 | White card | The dark line against the background | 16.67 |
 | Page, slate 50 | The dark line against the background | 15.97 |
-| Published shift, blue 100 | The dark line against the background | 13.77 |
+| Published shift, blue 50 | The dark line against the background | 15.29 |
 | Cobalt button | The white line against the button, then the dark line against the page | 6.27, then 15.97 |
 | Danger button | The same | 6.62, then 16.67 |
 
@@ -890,6 +927,7 @@ Arithmetic for `breakpoint-week`: rail 64, the frame's edge 8, page inset 16 twi
 | `size-layout-nav` | 240 | 240 | Side navigation, open. |
 | `size-layout-nav-rail` | 64 | 64 | Side navigation, icons only. |
 | `size-layout-page-header` | 56 | 56 | Bar at the top of a page. |
+| `size-layout-page-top` | 40 | 40 | Room above a page's title and the company's name, from `breakpoint-grid`. It scrolls away; the bar stays. |
 | `size-layout-toolbar` | 48 | 60 | Filters and view controls under the page header. |
 | `size-layout-tab-bar` | 56 | 56 | Phone tab bar, without the safe area below it. |
 | `size-layout-page-max` | 1280 | 1280 | Widest content on forms, lists and reports. The schedule has no limit. |
@@ -919,24 +957,26 @@ Opacity is never used for disabled parts, for text colour or over text, because 
 | Table row | 48 | 36 | 56 |
 | Menu item | 36 | 32 | 48 |
 | Body text | 14/20 | 14/20 | 16/24 |
-| Schedule row | Not used | 48 | 56 |
+| Schedule row | Not used | 60 | 64 |
 
 - The system chooses the density. There is no user setting.
 - These never shrink: text size, icons, the focus ring, banners, field checks, dialogs and tooltips.
 - Dialogs and panels opened from the schedule are comfortable, because they are for reading and deciding.
 
-**How many workers fit.** A 1440 by 900 window, calculated from these tokens and checked in a rendered test page:
+**How many workers fit.** A 1440 by 900 window, measured in the schedule prototype on 28 December 2026:
 
 | Part | Height |
 |---|---|
-| Page header | 56 |
-| Toolbar | 48 |
-| Day header | 48 |
-| Open shifts row | 48 |
-| Space under the frame | 16 |
-| Left for workers | 684 |
+| The frame's edge | 8 |
+| Page header, one row (decision 90) | 56 |
+| Day header, and the line above it | 41 |
+| Places to fill | 60 |
+| Totals | 72 |
+| Key | 32 |
+| Space under the key | 24 |
+| Left for workers | 607 |
 
-684 divided by 48 is **14 workers with one shift each**, plus the Open shifts row. The estimates for other tools were 6 to 9. With the coverage strip in Release 4 it is still 13 (656 divided by 48 is 13.7). If the browser's own bars take about 85 px, it is 12. A row with a problem is 64 high, so five of those cost about two workers. On touch, with 56 px rows and a 60 px toolbar, it is 11.
+607 divided by 60 is **10 workers with one shift each**. It was 14 before the week got more room (decision 94), and the estimates for other tools were 6 to 9. With the coverage strip in Release 4 it is 9 (579 divided by 60 is 9.7). If the browser's own bars take about 85 px, it is 8. A row with a problem is 76 high, so four of those cost about one worker.
 
 ## 14. Schedule sizes
 
@@ -944,19 +984,20 @@ Opacity is never used for disabled parts, for text colour or over text, because 
 |---|---|---|---|
 | `size-schedule-name-column` | 200 | 200 | Sticky name column. |
 | `size-schedule-day-column-min` | 120 | 120 | Narrowest day column. Below this the grid scrolls sideways. |
-| `size-schedule-row-min` | 48 | 56 | Schedule row holding one shift, lines included. |
-| `size-schedule-row-min-problem` | 64 | 72 | Schedule row holding one shift with a problem line. |
-| `size-schedule-shift` | 40 | 48 | Shift with two lines: time, then position or worker. |
-| `size-schedule-shift-problem` | 56 | 64 | Shift with a third line for a problem. |
+| `size-schedule-row-min` | 60 | 64 | Schedule row holding one shift, lines included. |
+| `size-schedule-row-min-problem` | 76 | 80 | Schedule row holding one shift with a problem line. |
+| `size-schedule-shift` | 44 | 48 | Shift with two lines: time, then position or worker. |
+| `size-schedule-shift-problem` | 60 | 64 | Shift with a third line for a problem. |
 | `size-schedule-shift-month` | 24 | 44 | One-line shift in a month cell. |
-| `size-schedule-day-header` | 48 | 48 | Sticky day header. |
+| `size-schedule-day-header` | 40 | 40 | Sticky day header. |
+| `size-schedule-foot-row` | 36 | 36 | One row of totals at the foot of the week, and a message on the key's line. |
 | `size-schedule-group-header` | 32 | 44 | Position or group row. |
 | `size-schedule-coverage-strip` | 28 | 44 | Coverage strip under a day header. Release 4. |
 | `size-schedule-coverage-bar` | 8 | 8 | Bar inside the coverage strip. |
 | `size-schedule-hatch-period` | 6 | 6 | Repeat of the diagonal hatch: a 1 px line every 6 px. Can't take the shift, and unavailable. |
 | `size-schedule-month-cell-min` | 112 | 112 | Smallest month cell height: date and three shifts. |
-| `size-schedule-sticky-group` | 48 | 48 | Where a sticky group row stops: day header height. |
-| `size-schedule-sticky-group-coverage` | 76 | 92 | The same with the coverage strip added: 48 plus 28, or 48 plus 44 on touch. Release 4. |
+| `size-schedule-sticky-group` | 40 | 40 | Where a sticky group row stops: day header height. |
+| `size-schedule-sticky-group-coverage` | 68 | 84 | The same with the coverage strip added: 40 plus 28, or 40 plus 44 on touch. Release 4. |
 
 **Why the narrowest day is 120.** Measured in a browser with Manrope:
 
@@ -967,10 +1008,10 @@ Opacity is never used for disabled parts, for text colour or over text, because 
 | "+1", 12 px medium | 14.3 |
 | Content needed | **98.3** |
 | Shift inset, 6 twice, outline included | 12 |
-| Cell inset, 4 twice, day line included | 8 |
+| Cell inset, 4 twice | 8 |
 | Total | 118.3, so 120 |
 
-That leaves 100 px inside a shift. In 12-hour time the same shift is "10:30p–6:30a", which is 80.6 px at 12 px, so it uses `type-schedule-time-compact` and also fits. At 1440 wide with the navigation open, a day is 137 px.
+That leaves 100 px inside a shift. The inset is `space-inset-shift-x`, 8, and drops to 6 only where the day is under about 124 px. In 12-hour time the same shift is "10:30p–6:30a", which is 80.6 px at 12 px, so it uses `type-schedule-time-compact` and also fits. At 1440 wide with the navigation open, a day is 137 px.
 
 Lines are drawn inside the cell with an inset shadow, so they add no height or width. Cells with several shifts grow: each extra shift adds its height plus `space-gap-tight`.
 
@@ -992,15 +1033,15 @@ Disabled controls that people need to understand use `aria-disabled="true"` and 
 
 ## 16. Draft, problem and drag states
 
-**Two textures, two meanings.** Dashes mean nobody has confirmed this yet. Hatching means it can't be scheduled, or can't be measured. Nothing else uses either.
+**Two textures, two meanings.** Dashes mean something isn't there yet: a figure not scheduled or only estimated, or the gap a lifted shift leaves. A printed draft keeps them too. Hatching means it can't be scheduled, or can't be measured. Nothing else uses either. A draft had dashes until 28 December 2026. A week being built is all drafts, so the whole page was dashed (decision 94).
 
 | State of a shift | Fill | Outline | Extra cue |
 |---|---|---|---|
 | Published | Pale blue | None | None |
-| Draft | White | Dashed slate | The word Draft in its name for screen readers |
-| Changed | White | Dashed slate | `change_circle` icon |
-| Removed | White | Dashed slate | Text struck through, `cancel` icon |
-| Locked after start | Paler blue | Thin solid line | `lock` icon |
+| Draft | White | Thin slate | The key under the week, and the word Draft in its name for screen readers |
+| Changed | White | Thin slate | `change_circle` icon |
+| Removed | White | Thin slate | Text struck through, `cancel` icon |
+| Locked after start | Off-white | None | `lock` icon |
 
 | While dragging | What it looks like |
 |---|---|
@@ -1019,7 +1060,7 @@ Every drag also has a menu route and a tap route (SCH-09). A keyboard route alon
 
 ## 17. Scrim and skeleton
 
-- **Scrim.** `color-overlay-scrim`, slate 950 at 40%, behind dialogs and phone sheets. Side panels have no scrim, because managers need to see the schedule beside them.
+- **Scrim.** `color-overlay-scrim`, slate 950 at 40%, behind dialogs, side panels and phone sheets. The page under a side panel is dimmed so the panel is the only thing to look at (decision 97).
 - **Skeleton.** Shapes in `color-skeleton-base` with the same size and corners as what will load. They pulse to `opacity-skeleton-dim` and back over `duration-skeleton-pulse`. Show one only if loading takes longer than 300 ms. Real headers and filters stay in place. Content already on screen that is refreshing stays at full colour, with the thin progress line along its top (components.md, Skeleton).
 
 ## 18. Iconography
@@ -1213,7 +1254,7 @@ Run these on every change to a token file. All pass on this version.
 3. Primitives and aliases end in a step. Semantic names don't.
 4. Every token has a type, a value and a description. No hex, no `color-mix()`.
 5. Lightness falls at every step of every scale. Every colour is inside sRGB.
-6. Every allowed pair meets its pass mark.
+6. Every allowed pair meets its pass mark. The two outlines of decision 108 are measured and listed as under it.
 7. Position hues keep their distance from each other, cobalt and status colours: no pair below the figures in section 1.
 8. No component names a primitive or an alias, and every token it names exists.
 9. Every icon named exists as an outline and a filled file.
@@ -1230,7 +1271,7 @@ In code, add a lint rule that fails on a raw colour, a raw pixel value for anyth
 
 ## 26. Decisions
 
-Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft 3:1 borders on fields and secondary buttons, Material Symbols Rounded, OKLCH, cobalt at 0.5 0.2 262, cool slate, three tiers, the soft look with day lines, the meaning of shift fill, dot and icon, a fixed position palette, and the libraries. Decided by the designer on 19 December 2026, after a study of Vercel's Geist system: the crisp look, hairline button outlines, near-neutral slate, near-black main text, keeping 40 px controls and the four type groups, and the disabled secondary button (decision 54). These are the choices made while writing this version, with the reason for each. Decisions 34 to 39 come from the design-system audit of 18 December 2026, and the designer agreed each of them that day. Decisions 40 to 46 come from the sign-in pass of 18 December 2026 for PRD D34 (in [the sign-in flow spec](flows/r0-sign-in.md)), and the designer agreed them on 18 December 2026. Decisions 47 to 55 come from the Geist study of 19 December 2026, 56 to 59 from the sign-in pages of 20 December 2026, and 60 to 67 from the same pages on 21 December 2026.
+Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft borders on fields and secondary buttons, Material Symbols Rounded, OKLCH, cobalt at 0.5 0.2 262, cool slate, three tiers, the soft look with day lines, the meaning of shift fill, dot and icon, a fixed position palette, and the libraries. Decided by the designer on 19 December 2026, after a study of Vercel's Geist system: the crisp look, hairline button outlines, near-neutral slate, near-black main text, keeping 40 px controls and the four type groups, and the disabled secondary button (decision 54). These are the choices made while writing this version, with the reason for each. Decisions 34 to 39 come from the design-system audit of 18 December 2026, and the designer agreed each of them that day. Decisions 40 to 46 come from the sign-in pass of 18 December 2026 for PRD D34 (in [the sign-in flow spec](flows/r0-sign-in.md)), and the designer agreed them on 18 December 2026. Decisions 47 to 55 come from the Geist study of 19 December 2026, 56 to 59 from the sign-in pages of 20 December 2026, and 60 to 67 from the same pages on 21 December 2026.
 
 | # | Choice | Reason |
 |---|---|---|
@@ -1249,8 +1290,8 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft 3:1 b
 | 13 | Lengths as "7 h 30 min" | Decimals get misread as minutes (7.3 h) |
 | 14 | An end at 00:00 counts as the next day | One simple rule for the builder: compare the dates |
 | 15 | Changed and removed are icons, and problems are words | PRD 18.6 NFR-A11Y-03 accepts a name or an icon. A busy draft week would grow by a third if each change added a line. The words are in the tooltip, the screen reader name and the panel |
-| 16 | A locked shift is paler, not grey | It is still published. Grey would read as disabled or removed |
-| 17 | Side panels have no scrim | The manager needs the week while editing one shift |
+| 16 | A locked shift is paler, not grey | It is still published. Grey would read as disabled or removed. Changed by decision 94: it is off-white, with its lock |
+| 17 | Side panels have no scrim | The manager needs the week while editing one shift. Changed by decision 97: the page behind is dimmed |
 | 18 | Captions are 11 px, the only text under 12 | Chosen by the designer on 14 December 2026. The shift styles, `type-schedule-detail` and `type-schedule-time-compact`, stay at 12, because the change was for captions only. Hints and messages are no longer captions: `type-body-sm-regular`, 13 and 14 on a phone, on the signed-out cards since decisions 67 and 69 and in every form since decision 71 |
 | 19 | Nine screen type sizes | More than the usual five, because the product runs from a dense grid to a phone. Display is for dashboards, and for any headline outside a card. Signed-out cards use the page-title style, because at 40 px a title wraps after about 14 characters in the card. Since decision 57 the signed-out form has no card, so from `breakpoint-grid` its title is display |
 | 20 | Status badges keep one look, with no filled version | Strong fills would compete with the single primary button |
@@ -1261,7 +1302,7 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft 3:1 b
 | 25 | A shift without the position says "Override" on a narrow day | "Outside position" is 93 px and needs 80 or less. The full words are in the tooltip, the screen reader name and the panel. "Position override" is the PRD's name for the setting |
 | 26 | Grouping by position keeps the dot and name on every shift | SCH-02 asks for both on the chip, and one chip that never changes is quicker to learn |
 | 27 | `z-dragged` sits under toasts | A refusal message must stay readable during the next drag |
-| 28 | Fields have a soft slate 450 border | Chosen by the designer on 14 December 2026: softer than slate 500, and still 3:1, at 3.36 on white and 3.23 on the page (3.08 until decision 93). Field hover stays `color-field-border-hover`. Secondary buttons had it too until 19 December 2026 (decision 48). Text fields may move to a hairline if both founders agree (decision 49) |
+| 28 | Fields have a soft slate 450 border | Chosen by the designer on 14 December 2026: softer than slate 500, and still 3:1, at 3.36 on white and 3.23 on the page (3.08 until decision 93). Field hover stays `color-field-border-hover`. Secondary buttons had it too until 19 December 2026 (decision 48). Replaced on 29 December 2026 by decision 108 |
 | 29 | Read-only fields keep the normal field border | They can be read and copied, so they must not look disabled. The pale fill and the `lock` icon say they can't be changed. Chosen by the designer on 14 December 2026 |
 | 30 | The offline strip is the only offline message on a page | Chosen by the designer on 14 December 2026. Saying "You're offline" twice adds nothing. The Banner's Offline variant stays only inside a dialog or phone sheet, where the scrim hides the strip |
 | 31 | Not found adds a company line for people in more than one company | Chosen by the designer on 14 December 2026. The line shows on every Not found page for those people, whatever the link, so it never confirms that a record exists |
@@ -1281,8 +1322,8 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft 3:1 b
 | 45 | Plain words for sign-in | "Second step" and "code". Never two-factor, 2FA, OTP, MFA, verification code or recovery code on screen. PRD D34 writes for people with little experience of technology |
 | 46 | A pasted code is found in what was pasted | The first group of 6 digits, with one space or hyphen allowed after the third, so the email's whole subject line can be pasted. Nothing is entered when there is no such group |
 | 47 | The look is crisp, not soft | The designer chose on 19 December 2026, after studying Vercel's Geist, to move the look towards its crispness: corners 6 on buttons, fields, segmented controls, banners, toasts and field checks, and 12 on cards, menus, dialogs and side panels; surfaces edged by a 1 px hairline ring with faint drops; dialogs and side panels add an even soft layer so their edge holds over the grid, where the side panel has no scrim (decision 17). Shifts keep 8, because the frame stays 12 and the inset 4 |
-| 48 | Secondary and bordered icon buttons have a hairline outline | Chosen by the designer on 19 December 2026. `color-button-secondary-border` is slate 200 (1.44 on white). The designer set slate 400 under the pointer and while pressed, so hover shows even where the hover fill matches the page. The label or icon is what shows it is a button, so WCAG 1.4.11 doesn't need the edge at 3:1 (Understanding 1.4.11, Boundaries). The Google and Microsoft buttons keep their owners' borders |
-| 49 | Text fields keep a 3:1 outline until both founders decide | The designer wants Geist's hairline on text fields too. WCAG's Understanding 1.4.11 fails a field whose faint border is what shows the box is there (figure 45), so a hairline weakens PRD 18.6 NFR-A11Y-01, which an independent audit checks. It waits for both founders as a proposed scope change of 19 December 2026. On 21 December 2026 the designer compared three outlines on the sign-in page and chose a soft one all round, about 1.3:1, so the sign-in prototype opens with it. The token stays at 3:1 until the second founder agrees. Checkboxes and radios stay at 3:1 whatever they decide, because nothing inside them shows they are there |
+| 48 | Secondary and bordered icon buttons have a hairline outline | Chosen by the designer on 19 December 2026. `color-button-secondary-border` was slate 200 (1.44 on white) until decision 109. The designer set slate 400 under the pointer and while pressed, so hover shows even where the hover fill matches the page. The label or icon is what shows it is a button, so WCAG 1.4.11 doesn't need the edge at 3:1 (Understanding 1.4.11, Boundaries). The Google and Microsoft buttons keep their owners' borders |
+| 49 | Text fields keep a 3:1 outline | Replaced on 29 December 2026 by decision 108. The designer wants Geist's hairline on text fields too. WCAG's Understanding 1.4.11 fails a field whose faint border is what shows the box is there (figure 45), so a hairline weakens PRD 18.6 NFR-A11Y-01, which an independent audit checks. It was a proposed scope change. On 21 December 2026 the designer compared three outlines on the sign-in page and chose a soft one all round, about 1.3:1, so the sign-in prototype opens with it. Until decision 108 the token stayed at 3:1 |
 | 50 | Slate is near-neutral | Chosen by the designer on 19 December 2026. Each step keeps its lightness, with a fifth of its earlier chroma. It reads as grey, like Geist's, and still sits with cobalt. Contrast follows lightness, so every pair held |
 | 51 | Main text is slate 950 | The designer chose untinted greys with near-black text on 19 December 2026 and moved `color-text-primary`, `color-icon-strong`, `color-button-secondary-text`, `color-shift-draft-text` and `color-tooltip-background` from 900 to 950, so text, strong icons and the tooltip stay one colour. Every contrast only rises |
 | 52 | Controls stay 40 high | Chosen by the designer on 19 December 2026 over Geist's 36. The look comes from corners, edges and shadows. The schedule and tables are 32 already, and the sizes tied to 40 (tabs, navigation items, the offline strip) stay as measured |
@@ -1305,7 +1346,7 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft 3:1 b
 | 69 | Hints and messages on the signed-out cards are 13 on a computer | Chosen by the designer on 21 December 2026, after an independent review put 11 px help and errors below what people meet elsewhere. With decision 67 they are now one style at every width, `type-body-sm-regular`: 13, and 14 on a phone. That covers a field's help and messages, the Caps Lock warning, the reason under a button and a status line under one. Cost: on a computer the help lines on SU-1 and the code cards, and three of the longer errors, take two lines where they took one. None takes three. Other forms followed with decision 71 |
 | 70 | "Your account is ready" ends on "Check again" | Chosen by the designer on 21 December 2026. Agreed by both founders, December 2026, for Release 0 only: there, adding a confirmed address puts the person in the company at once (R0-12 AC7). The page's only button used to be "Sign out", which is no next step for someone waiting. Now the main button is "Check again", and the text says when to press it. When nothing has changed, the line under it says "Not yet. Checked at 14:02.", so the press is answered and a later one can be told from an earlier one. When the check doesn't go through, the same line says so (decision 64). Signing out is the quiet line under it, "Wrong account? Sign out", drawn as "Send a new code" is on the code cards, and not in the corner, which is for the other way in (decision 61) |
 | 71 | Hints and messages are 13 in every form, and 14 on a phone | Chosen by the designer on 21 December 2026, so every form matches the signed-out cards (decisions 67 and 69). It covers a field's help and messages, a text area's count, the description under a checkbox, radio or switch, an error in a popover, and the reason or status under a button. All of them are `type-body-sm-regular`. The other captions stay at 11: badges, support lines in lists and menus, table headers, headings of groups and coverage words. Cost: a long line of help can take one line more in a narrow form |
-| 72 | Every line of the schedule grid is one soft grey | Chosen by the designer on 21 December 2026: the same stroke as the soft field outline they picked that day, slate 150. The lines under the days and beside the names were slate 200, and the lines between cells slate 100, so the first two are softer now and the last a touch firmer. They decorate, and nothing depends on seeing them. Nothing marks the headers off by weight any more: they stick, and the names column gains its shadow when the grid is scrolled sideways. The dashed outline of a draft is not part of this decision. It carries meaning, so it stays at slate 500 (3.95) here, and the user's softer choice for it, slate 400 at 2.57, waits for both founders with the field outlines |
+| 72 | Every line of the schedule grid is one soft grey | Chosen by the designer on 21 December 2026: the same stroke as the soft field outline they picked that day, slate 150. The lines under the days and beside the names were slate 200, and the lines between cells slate 100, so the first two are softer now and the last a touch firmer. They decorate, and nothing depends on seeing them. Nothing marks the headers off by weight any more: they stick, and the names column gains its shadow when the grid is scrolled sideways. The dashed outline of a draft is not part of this decision. It carries meaning, so it stays at slate 500 (3.95) here, and the designer's softer choice for it, slate 400 at 2.57, was overtaken by decision 94 |
 | 73 | A [shift]'s spoken name starts with the words on it | Found while drawing the schedule grid on 21 December 2026. The name used to say the position first and spell the time out, "Door supervisor, 22:00 to 06:00 next day", while the chip shows "22:00–06:00 +1 Door supervisor". WCAG 2.5.3 (Label in Name, level A) asks that a name holds the visible words, unbroken, so that people who work by voice can say what they see. Now the name is the chip's own content, and what the chip leaves out follows it. Cells with several [shifts], and month cells, take their name the same way (components.md sections 16 and 19) |
 | 74 | In the month, a day shows first what needs someone, and names only in its full list | Chosen by the designer on 21 December 2026. Places nobody holds come first, with their number, then [shifts] with a problem, then the rest by start time. A site can have ten [shifts] a day and a cell shows three, so they are the three to act on. A line of 120 px can't hold a [position] and a name, so the name shows when the day is opened |
 | 75 | An empty cell says when that person is already working | Chosen by the designer on 21 December 2026. Agreed by both founders, December 2026, as an exception to PRD 3 (PRD D40). The cell shows the times and "Another [site]", never its name, or the other [position] when the grid is filtered or grouped. The hours elsewhere follow the hours here: "24 h + 8 h elsewhere". Without it a person looks free until the save is refused |
@@ -1327,6 +1368,26 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft 3:1 b
 | 91 | Charts on the web are drawn with Recharts | Chosen by the designer on 23 December 2026: "lets use recharts for all our charts". They take the chart tokens and rules of this file, with no animation. Recharts draws in a web page only, so the phone apps (React Native, PRD D13) need their own answer when Release 5 brings charts to them |
 | 92 | The text in a form field is medium | Chosen by the designer on 28 December 2026, in place of regular. It covers what is typed, the placeholder, a chosen value, search, a text area and a prefix or unit, all `type-body-md-medium`; the time boxes were medium already, and a code's digits keep their own larger style. The placeholder still differs from an answer by its colour, `color-text-secondary`. "(optional)", help, messages, the options in a list and the words beside a checkbox or radio keep their styles |
 | 93 | The off-white is #FAFAFA | Chosen by the designer on 28 December 2026: "the fafafa is right". Slate 50 goes from lightness 0.970 to 0.985, as they had it in Figma. It is the frame round the page, a row under the pointer, a read-only field and the group rows of the [schedule]. Text and outlines on it gain contrast. The step from white is smaller, so a hover shows less than it did |
+| 94 | The week is calmer: lines across only, more room, no dashes | Chosen by the designer on 28 December 2026: "the schedule looks too clustered and cramped". Rows are 60, [shifts] 44 (60 with a problem line), the days' heading 40. Lines run between rows only. A published [shift] is filled with Cobalt 50, a draft is hollow with a solid slate 300 outline, and one that has started is slate 50. Text on all three is the page's own black and grey, so the [position]'s dot is the only colour with a meaning of its own. This replaces the dashed draft of decision 72. Slate 300 on white is under 3 to 1, and that is allowed here because the fill, the key and the spoken state say the same. The cost: ten people at 1440 by 900 where 14 showed |
+| 95 | Places nobody holds are one count for each day | Chosen by the designer on 28 December 2026: the [shifts] in the [open shifts] row "just pushed down the other shifts". A day shows "2 to fill" with a dot for each [position], and pressing it lists that day's places. The row is one line high in every week. The month still shows them as [shifts], first in their day (decision 74) |
+| 96 | Totals and the key stand at the foot, and never scroll away | Chosen by the designer on 28 December 2026, from a picture they gave: "let the schedule scroll but the footer should be fixed". People on [shift] out of how many are needed, scheduled hours, then Published, Draft and Locked. The days' heading loses its hours and its count of changes, which the Publish button already gives |
+| 97 | A panel lies over the page, which is dimmed | Chosen by the designer on 28 December 2026 for the [shift] form, then for the [sites] and [workers] panels too: "so users can focus on the drawer". 480 wide, at the right. The page behind can't be scrolled, pressed or reached by key, and pressing it closes the panel, asking first if something was typed. This replaces the panel beside the list, chosen on 23 December, and the menu that folded to make room for it |
+| 98 | On the schedule, a message sits on the key's line | Approved by the designer on 28 December 2026. The usual place, 24 from the corner, covered the last days' hours. It is 36 high, as wide as its words, 16 from the foot of the window. Everywhere else a message stays 360 wide in its usual place |
+| 99 | Everyone's initials sit on one blue, and the schedule's lines run under the names | Chosen by the designer on 29 December 2026, who recoloured one tag to show it. Blue 200 with blue 700 initials, 5.64 to 1, in the schedule, lists and the account button. Replaced the same day by decision 106; the lines stay. It is the same for everyone: a colour for each person would be mistaken for the [position] dots. An avatar with an icon, for someone who has left, stays grey. The line between two rows runs from the name to the last day |
+| 100 | A long table has pages | Asked for by the designer on 29 December 2026, for the list of [workers]. 25 rows a page. The rows scroll in the table's own frame, and its headings and its foot stay in sight. The foot says "1–25 of 27" and holds the page numbers with an arrow each way. No foot when everything fits one page. On a phone the list grows with "Show 25 more". The designer approved how it looks the same day. |
+| 101 | Choosing several is a field with a list | Asked for by the designer on 29 December 2026 for [positions], and recommended for [sites] too, so the two work the same way. It replaces a column of tick boxes, whatever the number of options. The field holds what's chosen, eight at most and then "+6". The list has a tick box in front of each option and "Select all" on top, and a search over ten. The designer approved how it looks the same day. |
+| 102 | The check of a chosen option is centred in it | The designer's own correction in Figma on 29 December 2026. It sat beside the first line when an option has two |
+| 103 | 40 px of room above a page's title | Asked for by the designer on 29 December 2026: "let's have a top padding of 40px here". `size-layout-page-top`, on every page beside the menu. It scrolls away and leaves the 56 px bar, so a long page loses nothing. The [schedule] and a long table don't scroll as a page, so they show 28 px less. The designer approved how it looks the same day. |
+| 104 | The same 40 px above the company's name | Asked for by the designer on 29 December 2026: "and here too". The name and the page's title share one line, 64 px from the top of the window. The designer approved how it looks the same day. |
+| 105 | The current item in the menu is blue | Asked for by the designer on 29 December 2026: "instead of gray let's use blue". Cobalt 100 with a cobalt 600 label and a filled icon, 5.18 to 1. This replaces the grey of decision 88. The designer approved how it looks the same day. |
+| 106 | Each person has a colour | Asked for by the designer on 29 December 2026: "i like how the colors were used for the names". Seven pastels of one weight, chosen for the person and kept everywhere: the [schedule], the list of [workers], a [site]'s people and the account button. Yellow is a little lighter than the rest, because at their lightness it turns khaki. Someone who has left is grey. It replaces the one blue of decision 99. The cost named there is still true: a colour beside a [position]'s dot could be read as its [position]. A tag is large, pale and has initials, and a dot is small and strong with its name beside it. The designer approved how it looks the same day. |
+| 107 | What can be done with the ticked rows sits in a dark bar | Asked for by the designer on 29 December 2026, from a picture they gave. It floats over the middle of the table's foot, so the headings stay readable while rows are ticked. A ticked row is a light grey, `color-surface-row-selected`. The bar holds only what Release 1 allows: inviting several people. Bulk edit of [shifts] is SCH-20, v1.1. The designer approved how it looks the same day. |
+| 108 | Fields, checkboxes and radios have a soft outline, under 3:1 | Chosen by the designer on 29 December 2026, for the code as well as Figma, knowing it goes against PRD 18.6 NFR-A11Y-01. It replaces decision 49. `color-field-border-default` is slate 200, 1.44 on white, as the Figma library has it. Under the pointer it is slate 400 (2.57), disabled it is slate 200, and a warning is amber 500. Focus, an open list and errors keep their strong outlines. The cost: WCAG 1.4.11 asks for 3:1 where the outline is what shows the box is there, so people with low vision may miss an empty field or an unticked box, and the audit before launch will very likely list it. Slate 450 stays in the scale as the lightest step that passes, so going back is one line |
+| 109 | Secondary buttons and the plain message box have a lighter outline | Chosen by the designer on 29 December 2026: they made both lighter in the Figma library, and the tokens now match. `color-button-secondary-border` is slate 100, 1.21 on white (it was slate 200), for secondary and bordered icon buttons. Under the pointer it stays slate 400. `color-status-neutral-border`, round the offline message in a dialog or sheet, is slate 100 (it was slate 300). Neither needs 3:1: a label or an icon shows it is a button, and the message has its icon, text and fill |
+
+**Decisions 100 to 107 are in the tokens, components.md, the component CSS, the prototypes and the Figma library since 29 December 2026.** The designer approved them that day.
+
+**Decisions 94 to 98 are in the tokens, components.md, the component CSS and the Figma library since 28 December 2026.** The designer approved them that day. The people's departments aren't in the design system yet: the PRD has none, so it has to change first.
 
 ## 27. Later list
 

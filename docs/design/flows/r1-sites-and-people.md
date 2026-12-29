@@ -12,8 +12,9 @@ The designer has a clickable version of every state here, as one HTML file. Word
 
 - This round covers everything the tickets wait for: sites, positions, people, access and invites, with [clients], deactivating someone, and the frame with tabs that a [manager]'s phone uses. CSV import comes after publishing.
 - Adding someone tells them nothing. The employer invites them when they choose, one from their page or several from the list.
-- Forms open in a panel beside the list, so the list stays in view and each new row shows as it's added.
+- Forms open in a panel over the page, and the page behind it is dimmed, so the form is the only thing to look at. **Changed 28 December 2026:** until then the panel sat beside the list.
 - One list holds everyone. Access sits beside the name, with a filter for it.
+- **28 December 2026:** a person can have a department, to choose people by it on the [schedule]. It isn't in the PRD, so the PRD has to change before it's built.
 
 **Left out of this round:** a [site]'s own rules (SET-08, epic 1.5), the map pin (Release 3), people needed (SET-05), CSV import (SET-11), and taking a [position] away from someone who has [shifts] in it.
 
@@ -39,7 +40,7 @@ Lines marked **E** are evidence, with the source. Lines marked **A** are assumpt
 
 ## 3. The pages
 
-**[Workers].** Search, one Filter button (status, access, [position], [site]), a count, and a table. Next to the count, "3 not invited" shows just those people. Only someone who can be invited has a tick box. With one or more ticked, the table's heading row becomes "2 selected" and "Invite 2 people". There's no sorting by column: the list is by name, and whoever was just added stays on top until the page is opened again.
+**[Workers].** Search, one Filter button (status, access, [position], [site]), a count, and a table. Next to the count, "3 not invited" shows just those people. Only someone who can be invited has a tick box. With one or more ticked, a dark bar comes up at the bottom with "2 selected", "Invite" and "Clear"; the headings stay. Each name has the person's initials on their own colour in front of it. There's no sorting by column: the list is by name, and whoever was just added stays on top until the page is opened again. The table shows 25 people a page. Its headings and its foot stay in sight while the rows scroll, and the foot has "1–25 of 27", the page numbers and an arrow each way. With 25 or fewer there is no foot. [Sites], [clients] and [positions] work the same way. Coming back from a record, the list is on the page it was left on. On a phone the list grows with "Show 25 more" instead.
 
 **One person.** Their name, with Edit and a menu that holds Deactivate. If they can't sign in yet, one line says why, with the button that fixes it. Then facts in two columns: work, and contact and access.
 
@@ -47,14 +48,15 @@ Lines marked **E** are evidence, with the source. Lines marked **A** are assumpt
 
 **Settings.** Company holds "We staff [sites] for [clients]". [Positions] is a list; pressing one opens it in the panel.
 
-**The panel.** From 1360 px it's a second sheet beside the list. From 768 to 1359 px it lies over the list's right side. Under 768 px it fills the screen, with a back arrow and its buttons along the bottom.
+**The panel.** From 768 px it's a sheet 480 px wide over the right side of the page. The page behind it is dimmed and can't be pressed, tabbed to or read out until the panel closes. Pressing the dimmed page or Escape closes the panel, and asks first if something was typed. Tab goes round inside it. The offline strip stays in reach. Under 768 px the panel fills the screen, with a back arrow and its buttons along the bottom.
 
-- *A person:* name, email, phone, access, [positions], [sites]. Hours and usual days are folded away until asked for. "Add another" keeps the panel open, and keeps the [sites], [positions] and employment type for the next one.
-- *A [site]:* name, [client] (with a new one named on the spot), address, postcode, time zone with the time there now, [managers], [positions]. Every [position] starts ticked.
-- *A [position]:* name, one of ten named colours, handover, [sites]. Every [site] starts ticked.
+- *A person:* name, email, phone, access, [positions], [sites], department. Hours and usual days are folded away until asked for. A department is one from the list, or a new one an owner or admin names on the spot. A [manager] sees the field once the [company] has a department. "Add another" keeps the panel open, and keeps the [sites], [positions], department and employment type for the next one.
+- *[Positions], [sites] and [managers]* are each one field that opens a list with a tick box in front of each name, and "Select all" on top. What's chosen sits in the field, eight names at most and then "+6", each with a cross to take it out. Over ten in a list and it has a search.
+- *A [site]:* name, [client] (with a new one named on the spot), address, postcode, time zone with the time there now, [managers], [positions]. Every [position] starts chosen.
+- *A [position]:* name, one of ten named colours, handover, [sites]. Every [site] starts chosen.
 - *A [client]:* name, contact name, email, phone.
 
-**The phone's frame, for owners, admins and [managers].** A header, the page, and four tabs: [Schedule], Inbox, [Workers], More. More lists [Sites], Licences (once its page is built, epic 1.12), Settings, the account and the [company]. Ticket R1-10 builds the frame.
+**The phone's frame, for owners, admins and [managers].** A header, the page, and four tabs: [Schedule], Inbox, [Workers], More. More lists [Sites], Licences (once its page is built, epic 1.12), Settings, the account and the [company]. Each of its pages has a back arrow to More, [Sites] and [Clients] included (R1-10.AC5). Ticket R1-10 builds the frame.
 
 ## 4. Rules
 
@@ -84,11 +86,11 @@ Lines marked **E** are evidence, with the source. Lines marked **A** are assumpt
 | Loading | Nothing for 300 ms, then grey bars in the shape of the page. The header stays |
 | New [company] | People: the owner's own row, then "Add your first [worker]". [Sites] and [positions]: one message with the button |
 | Nobody matches | What was searched for, and "Clear search and filters" |
-| 5,000 people | 50 at a time, with a button for more. Search and filter go through all of them |
+| 5,000 people | 25 a page, 200 pages. Search and filter go through all of them, and start again at page 1. "Select everyone who can be invited" takes in every page, and the count says how many |
 | Something wrong in a form | The message under its field when you save, and the first one gets the focus. It clears as soon as it's right |
 | Didn't save | One red box at the top of the panel. What was typed stays |
 | Someone else changed it first | One red box, with a button that loads their version |
-| Leaving with changes | The panel's buttons become "Discard your changes?" Nothing covers the page |
+| Leaving with changes | The panel's buttons become "Discard your changes?" No second box opens |
 | Offline | The last copy with its time. Buttons that need the server say why they can't be used. A form keeps what was typed |
 | Not found, no access | R1-03's 404 for a [site] that isn't theirs, which never says it exists; "You don't have access" for Settings |
 | Archived | Behind a button under the list. Its page says it's archived and can't be changed |
@@ -96,9 +98,10 @@ Lines marked **E** are evidence, with the source. Lines marked **A** are assumpt
 ## 6. Why it works this way
 
 - **Commitment & Consistency, Spark Effect:** adding someone needs a name and an email. The rest is marked optional or folded away.
-- **Default Bias:** every [position] is ticked on a new [site], and every [site] on a new [position], because that's true for most small [companies]. "Keep the clock times" is chosen first for the same reason.
+- **Default Bias:** every [position] is chosen on a new [site], and every [site] on a new [position], because that's true for most small [companies]. "Keep the clock times" is chosen first for the same reason.
 - **Feedforward:** the invite shows the words the person will get, before it's sent. Every dialog says what changes and what stays.
-- **Recognition over recall:** the list stays in view while adding, so nobody is added twice.
+- **Selective Attention, Cognitive Load:** the dimmed page leaves one thing to look at. The email check catches someone who's already there, now that the list can't be read beside the form.
+- **Recognition over recall:** a department is chosen from the ones already used, so two spellings of one are less likely.
 - **Hick's Law:** one Filter button holds four filters. Only what's in use shows as a chip.
 - **Good Friction:** archiving and deactivating ask first, with the safe answer already in focus. Inviting several shows their names.
 - **Ethics check:** nobody is messaged without a press on "Send". A person's hours, days and phone number are optional, and the form says what the phone number is for. An employer sees that a [worker] is deactivated and nothing about why.
@@ -122,7 +125,7 @@ Both founders have answered all fourteen.
 | 11 | Both founders | "Eircode" instead of "Postcode" for a [company] in Ireland | **Agreed, December 2026:** yes |
 | 12 | Both founders | R1-01's tabs name four. What is in More, and are Licences there in Release 1? | **Agreed, December 2026:** as drawn, but Licences shows as soon as its page is built, in Release 1 (epic 1.12, SET-09), here and in the side menu. The frame has a ticket of its own, R1-10 |
 | 13 | Both founders | An industry brings its sample [positions] (ACC-10). Is "Add your positions" on the setup checklist already done? | **Agreed, December 2026:** not yet. It's done once the owner has opened the page and seen them, as drawn |
-| 14 | Both founders | In the middle of a sentence, does a label keep its capital? design-system.md section 20 says labels are never changed, so these pages and the [schedule] say "Add Site". The label engine (R0-23) has a lower-case form, and the first page uses it: "Add site" | **Agreed, December 2026:** the lower-case form everywhere: "Add site". design-system.md section 20 has the rule. The pictures and the prototype still show "Add Site" |
+| 14 | Both founders | In the middle of a sentence, does a label keep its capital? design-system.md section 20 says labels are never changed, so these pages and the [schedule] say "Add Site". The label engine (R0-23) has a lower-case form, and the first page uses it: "Add site" | **Agreed, December 2026:** the lower-case form everywhere: "Add site". design-system.md section 20 has the rule. The prototype follows it since 28 December 2026; the two pictures beside this file were taken before |
 
 ## 8. Strings
 
@@ -158,7 +161,14 @@ Every string by key. `{L:site}` and the like are the [company]'s own labels, in 
 | `com.about` | About {field} | Name of a help button |
 | `com.optional` | (optional) | After a label |
 | `com.choose` | Choose | Nothing chosen yet |
-| `com.chosen` | {n} chosen | Three or more |
+| `com.chosen` | {n} chosen | Announced after Select all |
+| `com.selectAll` | Select all {n} | First in a list to choose several from |
+| `com.remove` | Remove {name} | The cross on a chosen name |
+| `com.page.name` | Pages | Name of the group |
+| `com.page.range` | {from}–{to} of {n} | Foot of a table |
+| `com.page.go` | Page {n} | Read out for a page number |
+| `com.page.prev` | Previous page | Arrow, and its tooltip |
+| `com.page.next` | Next page | Arrow, and its tooltip |
 | `com.another` | Add another | Tick box in the panel |
 | `com.unsaved` | Unsaved changes | In the panel |
 | `com.discard.title` | Discard your changes? | |
@@ -203,7 +213,7 @@ Every string by key. `{L:site}` and the like are the [company]'s own labels, in 
 | `ppl.col.access` | Access | Filter group |
 | `ppl.col.hours` | Hours | Column: hours a week |
 | `ppl.col.status` | Status | Column |
-| `ppl.andMore` | +{n} | After the first of several |
+| `com.andMore` | +{n} | After the first of several |
 | `ppl.noPosition` | No {L:position} yet | Under a name on a phone |
 | `ppl.otherSites` | {n, plural, one {# other {L:site}} other {# other {L:sites}}} | To a [manager], for [sites] that aren't theirs |
 | `ppl.more` | Show {n} more | |
@@ -218,7 +228,8 @@ Every string by key. `{L:site}` and the like are the [company]'s own labels, in 
 | `ppl.sel.all` | Select everyone who can be invited | Tick box |
 | `ppl.sel.name` | Selected people | Name of the group |
 | `ppl.sel.count` | {n} selected | |
-| `ppl.sel.clear` | Clear | |
+| `ppl.sel.invite` | Invite | In the dark bar, beside the count |
+| `ppl.sel.clear` | Clear | In the dark bar |
 | `ppl.status.active` | Active | |
 | `ppl.status.notInvited` | Not invited | |
 | `ppl.status.invited` | Invited | |
@@ -250,6 +261,7 @@ Every string by key. `{L:site}` and the like are the [company]'s own labels, in 
 | `ppl.f.name` | Name | |
 | `ppl.f.email` | Email | |
 | `ppl.f.emailHelp` | They sign in with it, so use one only they can open. | Tooltip |
+| `ppl.f.emailHelpIn` | This changes your record only. They still sign in with the email they joined with. | Tooltip, for someone who has joined (answer 4) |
 | `ppl.f.phone` | Mobile number | |
 | `ppl.f.phoneHelp` | For invites and {L:schedule} changes by text message. | Tooltip |
 | `ppl.f.access` | Access | |
@@ -267,6 +279,14 @@ Every string by key. `{L:site}` and the like are the [company]'s own labels, in 
 | `ppl.f.hours` | Hours a week | |
 | `ppl.f.max` | Most hours a week | |
 | `ppl.f.maxHelp` | You get a warning when a week goes over this. | Tooltip |
+| `ppl.dept.name` | Department | Label of the field, a fact on the person's page, and the spoken name of the filter when choosing people |
+| `ppl.dept.many` | departments | In “Search departments”, with more than ten |
+| `ppl.dept.none` | No department | First in the list |
+| `ppl.dept.new.do` | Add new department | At the end of the list, for owners and admins |
+| `ppl.dept.new.name` | New department’s name | |
+| `ppl.dept.new.list` | Choose from the list | |
+| `ppl.dept.err.name` | Enter a name | |
+| `ppl.dept.err.taken` | You already have a department called {name} | |
 | `ppl.type.full` | Full time | |
 | `ppl.type.part` | Part time | |
 | `ppl.type.casual` | Casual | |
