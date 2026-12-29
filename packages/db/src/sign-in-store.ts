@@ -1,9 +1,15 @@
 import type { SecurityEventName, SecurityOutcome } from '@app/contracts';
-import { and, eq, gt, lt, ne, sql } from 'drizzle-orm';
+import { and, eq, gt, inArray, lt, ne, or, sql } from 'drizzle-orm';
 import { drizzle, type NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
 import { ignoreLostConnection, type Transaction } from './company-context.js';
-import { authAccount, authSession, person, securityEvent } from './sign-in-tables.js';
+import {
+  authAccount,
+  authSession,
+  person,
+  rememberedDevice,
+  securityEvent,
+} from './sign-in-tables.js';
 
 /** Who made a call, as `security_event` keeps it. */
 export interface SignInCaller {
@@ -31,7 +37,11 @@ const passwordProvider = 'credential';
 /** Failures before this no longer make anyone wait. */
 const remembered = sql`now() - interval '15 minutes'`;
 
-const failedSignIn = and(eq(securityEvent.event, 'sign_in'), ne(securityEvent.outcome, 'success'));
+/** A wrong password, or a wrong code after a right one. */
+const failedSignIn = and(
+  inArray(securityEvent.event, ['sign_in', 'sign_in_code']),
+  ne(securityEvent.outcome, 'success'),
+);
 
 async function savePassword(tx: Transaction, userId: string, password: string): Promise<void> {
   await tx
@@ -108,12 +118,60 @@ export function signInStore(url: string) {
         return confirmed?.id;
       }),
 
-    /** Saves a password chosen after a reset code, which proved the address, and ends every session. */
+    /**
+     * Saves a password chosen after a reset code, which proved the address. Ends every session, and
+     * forgets every device.
+     */
     resetPassword: (personId: string, passwordHash: string) =>
       db.transaction(async (tx): Promise<void> => {
         await tx.update(person).set({ emailVerified: true }).where(eq(person.id, personId));
         await savePassword(tx, personId, passwordHash);
         await tx.delete(authSession).where(eq(authSession.userId, personId));
+        await tx.delete(rememberedDevice).where(eq(rememberedDevice.personId, personId));
+      }),
+
+    async isRemembered(personId: string, tokenHash: string): Promise<boolean> {
+      const found = await db
+        .select({ id: rememberedDevice.id })
+        .from(rememberedDevice)
+        .where(
+          and(
+            eq(rememberedDevice.personId, personId),
+            eq(rememberedDevice.tokenHash, tokenHash),
+            gt(rememberedDevice.expiresAt, sql`now()`),
+          ),
+        );
+      return found.length > 0;
+    },
+
+    /**
+     * Remembers a device for this person, under a new token. Whoever else it is remembered for moves
+     * to that token too. The old one stops working, so a token that somebody planted in this browser
+     * is never the one remembered.
+     */
+    rememberDevice: (device: {
+      personId: string;
+      tokenHash: string;
+      oldTokenHash: string | undefined;
+      seconds: number;
+    }) =>
+      db.transaction(async (tx): Promise<void> => {
+        const { personId, tokenHash, oldTokenHash, seconds } = device;
+        const onOldToken = eq(rememberedDevice.tokenHash, oldTokenHash ?? '');
+        await tx
+          .delete(rememberedDevice)
+          .where(
+            or(
+              lt(rememberedDevice.expiresAt, sql`now()`),
+              and(onOldToken, eq(rememberedDevice.personId, personId)),
+            ),
+          );
+        await tx.update(rememberedDevice).set({ tokenHash }).where(onOldToken);
+        await tx.insert(rememberedDevice).values({
+          personId,
+          tokenHash,
+          expiresAt: sql`now() + make_interval(secs => ${seconds})`,
+        });
       }),
 
     /**

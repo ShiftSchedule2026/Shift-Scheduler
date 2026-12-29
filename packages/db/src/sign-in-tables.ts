@@ -81,6 +81,27 @@ export const authVerification = pgTable(
 );
 
 /**
+ * Where one person's password is enough, without an emailed code (PRD D34). A device holds one token
+ * in a cookie, and has a row for each person it is remembered for.
+ */
+export const rememberedDevice = pgTable(
+  'remembered_device',
+  {
+    id: id(),
+    personId: personId(),
+    /** A keyed hash of the token. Only the device has the token itself. */
+    tokenHash: text('token_hash').notNull(),
+    expiresAt: at('expires_at').notNull(),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    unique().on(table.tokenHash, table.personId),
+    index().on(table.personId),
+    index().on(table.expiresAt),
+  ],
+);
+
+/**
  * What happened around sign-in, for alerts and for looking into a stolen account. It holds the
  * caller's IP address, which no log may, so a row is deleted after 90 days (PRD 20.4).
  */

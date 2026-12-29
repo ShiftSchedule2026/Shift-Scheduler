@@ -74,6 +74,10 @@ type Step =
 type CodeStep = Extract<Step, { for: CodeNeededResponse['codeFor'] }>;
 
 const stepCookie = '__Secure-sign_in_step';
+/** Holds a random token that stands for this device, whoever uses it. Signing out leaves it. */
+const deviceCookie = '__Secure-device';
+/** From the code that was entered on it. Signing in again does not make it longer (PRD D34). */
+const deviceSeconds = days(30);
 /** After a right reset code, the time to choose a password (PRD 21, A17). */
 const choosePasswordSeconds = minutes(30);
 
@@ -95,10 +99,17 @@ const issue = (field: string, message: string) =>
 /** The same for a wrong, used, expired or never sent code, so it tells nobody which it was. */
 const wrongCode = () => issue('code', messages.signIn.wrongCode);
 
+/** A cookie that only the calls under `/v1/auth` are sent. */
+const authCookie = (name: string, token: string, seconds: number) =>
+  `${name}=${token}; Path=/v1/auth; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Lax`;
+
 const stepHeaders = (token: string, seconds: number) =>
-  new Headers({
-    'Set-Cookie': `${stepCookie}=${token}; Path=/v1/auth; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Lax`,
-  });
+  new Headers({ 'Set-Cookie': authCookie(stepCookie, token, seconds) });
+
+const readCookie = (call: Call, name: string) =>
+  parseCookies(call.headers.get('cookie') ?? '').get(name);
+
+const newToken = () => randomBytes(32).toString('base64url');
 
 function connect({ authUrl, secret }: SignInOptions) {
   const store = signInStore(authUrl);
@@ -111,7 +122,8 @@ function connect({ authUrl, secret }: SignInOptions) {
 }
 
 /**
- * Signing up, signing in, resetting a password and signing out (R0-09), and the emailed codes (R0-10).
+ * Signing up, signing in, resetting a password and signing out (R0-09), the emailed codes (R0-10), and
+ * the devices that need none (R0-11).
  *
  * No answer shows whether an address has a login. What depends on that is done after the answer has
  * gone, in `inBackground`, so the time an answer takes does not show it either.
@@ -173,15 +185,16 @@ export class SignIn implements BeforeApplicationShutdown {
     if (!login.confirmed) {
       return this.askForCode({ for: 'sign_up', email, passwordHash: hash }, call);
     }
-    if (await this.isNewDevice()) {
+    if (await this.isNewDevice(login.id, call)) {
       return this.askForCode({ for: 'sign_in', email, passwordHash: hash }, call);
     }
     return this.startSession(null, login.id, email, call);
   }
 
-  /** Whether a right password also needs a code. R0-11 remembers devices; until then none is new. */
-  isNewDevice(): Promise<boolean> {
-    return Promise.resolve(false);
+  /** Whether a right password also needs a code: this person has not entered one here lately. */
+  async isNewDevice(personId: string, call: Call): Promise<boolean> {
+    const tokenHash = this.deviceHash(call);
+    return !tokenHash || !(await this.parts.store.isRemembered(personId, tokenHash));
   }
 
   async confirmSignIn(code: string, call: Call): Promise<Answer<SignedInResponse>> {
@@ -189,8 +202,10 @@ export class SignIn implements BeforeApplicationShutdown {
     const { email, passwordHash } = step;
     await this.closeStep(token);
     const login = await this.parts.store.findLogin(email);
-    if (!login || login.passwordHash !== passwordHash) throw new ApiProblem('not_signed_in');
-    return this.startSession(null, login.id, email, call);
+    if (!login || login.passwordHash !== passwordHash) {
+      throw await this.refuseCode('sign_in', email, call, new ApiProblem('not_signed_in'));
+    }
+    return this.startSession('sign_in_code', login.id, email, call);
   }
 
   requestReset(typed: string, call: Call): Promise<Answer<CodeNeededResponse>> {
@@ -303,7 +318,10 @@ export class SignIn implements BeforeApplicationShutdown {
     };
   }
 
-  /** `event` is null for a sign-in, which was recorded before its password was checked. */
+  /**
+   * `event` is what an emailed code just proved, and the device is then remembered. It is null when a
+   * password was enough: that sign-in was recorded before its password was checked.
+   */
   private async startSession(
     event: SecurityEventName | null,
     personId: string,
@@ -317,6 +335,7 @@ export class SignIn implements BeforeApplicationShutdown {
       returnHeaders: true,
     });
     if (event) {
+      headers.append('Set-Cookie', await this.rememberDevice(personId, call));
       const { ipAddress, userAgent } = call;
       const emailHash = this.hashOf(email);
       await store.recordEvent({
@@ -329,6 +348,23 @@ export class SignIn implements BeforeApplicationShutdown {
       });
     }
     return { body: { status: 'signed_in', personId, email }, headers };
+  }
+
+  private deviceHash(call: Call): string | undefined {
+    const token = readCookie(call, deviceCookie);
+    return token ? keyedHash(this.options().secret, 'device', token) : undefined;
+  }
+
+  /** Gives the device a new token, as a cookie. */
+  private async rememberDevice(personId: string, call: Call): Promise<string> {
+    const token = newToken();
+    await this.parts.store.rememberDevice({
+      personId,
+      tokenHash: keyedHash(this.options().secret, 'device', token),
+      oldTokenHash: this.deviceHash(call),
+      seconds: deviceSeconds,
+    });
+    return authCookie(deviceCookie, token, deviceSeconds);
   }
 
   private async hashNewPassword(password: string): Promise<string> {
@@ -441,26 +477,31 @@ export class SignIn implements BeforeApplicationShutdown {
   }
 
   private async refuseCode(
-    event: CodeStep['for'],
+    kind: CodeStep['for'],
     email: string | undefined,
     { ipAddress, userAgent }: Call,
     problem = wrongCode(),
   ): Promise<ApiProblem> {
-    // As a failed `sign_in`, a wrong code would make the next password wait. R0-11 names its event.
-    if (event === 'sign_in') return problem;
+    const { store } = this.parts;
     const emailHash = email === undefined ? null : this.hashOf(email);
-    await this.parts.store.recordEvent({
-      event,
+    const signingIn = kind === 'sign_in';
+    // Only when signing in did a right password come first, so that it is known who this is.
+    const login = signingIn && email !== undefined ? await store.findLogin(email) : undefined;
+    await store.recordEvent({
+      // As a failed `sign_in`, a wrong code would make the next password wait.
+      event: signingIn ? 'sign_in_code' : kind,
       outcome: 'failure',
+      personId: login?.id ?? null,
       emailHash,
       ipAddress,
       userAgent,
     });
+    if (signingIn && emailHash !== null) this.watchFailures(emailHash);
     return problem;
   }
 
   private async openStep(step: Step, seconds: number): Promise<Headers> {
-    const token = randomBytes(32).toString('base64url');
+    const token = newToken();
     const { internalAdapter } = await this.parts.context;
     await internalAdapter.createVerificationValue({
       identifier: `step:${token}`,
@@ -471,7 +512,7 @@ export class SignIn implements BeforeApplicationShutdown {
   }
 
   private async readStep(call: Call): Promise<{ step: Step; token: string } | undefined> {
-    const token = parseCookies(call.headers.get('cookie') ?? '').get(stepCookie);
+    const token = readCookie(call, stepCookie);
     if (!token) return undefined;
     const { internalAdapter } = await this.parts.context;
     const found = await internalAdapter.findVerificationValue(`step:${token}`);

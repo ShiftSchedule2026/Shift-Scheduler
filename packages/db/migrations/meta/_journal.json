@@ -64,6 +64,13 @@
       "when": 1798197108121,
       "tag": "0008_R0-22_notification",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798576832863,
+      "tag": "0009_R0-11_remembered_device",
+      "breakpoints": true
     }
   ]
 }

@@ -80,7 +80,7 @@ seed.as('Chidi Okafor', 'Meadowbrook Care'); // works for both, so say which
 
 `seed.as` gives the person's id, name, email and phone, their company's id and name, their
 `membershipId` and `accessRole`. It reads no database and starts no session: to call the API as someone, sign in with
-their `email` and `seed.password`.
+their `email` and `seed.password`, then enter the emailed code, because the device is new (R0-11).
 
 ## Add to it
 

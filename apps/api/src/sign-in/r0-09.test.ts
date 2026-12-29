@@ -9,8 +9,16 @@ import { thresholds } from '../alerts/thresholds.js';
 import { createApp } from '../app.js';
 import { accountEmail } from '../notifications/account-email.js';
 import { neverLimited } from '../test-setup.js';
-import { answer, sessionCookie, stepCookie, visitor, webOrigin } from '../test-visitor.js';
+import {
+  answer,
+  deviceCookie,
+  sessionCookie,
+  stepCookie,
+  visitor,
+  webOrigin,
+} from '../test-visitor.js';
 import { waitAfter } from './back-off.js';
+import { SignIn } from './sign-in.js';
 
 const niamh = 'niamh.kelly@example.com';
 const chidi = 'chidi.okafor@example.com';
@@ -85,6 +93,8 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
   const logs: string[] = [];
   /** Everything that must never be logged, collected as the tests go. */
   const secrets = new Set<string>([password, otherPassword, niamh, chidi, sean]);
+  /** The device each person registered on, where their password is enough (R0-11). */
+  const devices = new Map<string, string>();
 
   const start = async (countHit?: typeof neverLimited) => {
     const created = await createApp(
@@ -119,6 +129,7 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
     await admin.query('truncate person, auth_verification, security_event, rate_limit cascade');
     fakeMessages.emails.length = 0;
     fakeMonitoring.alerts.length = 0;
+    devices.clear();
   });
 
   afterEach(() => {
@@ -155,10 +166,19 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
     const confirmed = await browser.post('sign-up/code', { code: await codeTo(email) });
     expect(confirmed.status).toBe(200);
     fakeMessages.emails.length = 0;
+    devices.set(email, browser.cookies.get(deviceCookie) ?? '');
     return { browser, personId: String(confirmed.body['personId']) };
   }
 
-  const signIn = (email: string, chosen: string, browser = visitor(url)) =>
+  /** Signed out, on the device the person registered on, if they did. */
+  const knownDevice = (email: string) => {
+    const browser = visitor(url);
+    const device = devices.get(email);
+    if (device !== undefined) browser.cookies.set(deviceCookie, device);
+    return browser;
+  };
+
+  const signIn = (email: string, chosen: string, browser = knownDevice(email)) =>
     browser.post('sign-in', { email, password: chosen });
 
   const events = () =>
@@ -190,7 +210,7 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
       expect(confirmed.status).toBe(200);
       expect(confirmed.body).toMatchObject({ status: 'signed_in', email: niamh });
       expect((await browser.session()).body).toEqual(confirmed.body);
-      expect((await signIn(niamh, password)).body).toEqual(confirmed.body);
+      expect((await signIn(niamh, password, browser)).body).toEqual(confirmed.body);
     });
 
     it('R0-09.AC1 the code works once', async () => {
@@ -241,8 +261,8 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
         expect((await browser.post('sign-up/code', { code: first })).status).toBe(422);
       }
       expect((await browser.post('sign-up/code', { code: second })).status).toBe(200);
-      expect((await signIn(niamh, password)).status).toBe(401);
-      expect((await signIn(niamh, otherPassword)).status).toBe(200);
+      expect((await signIn(niamh, password, browser)).status).toBe(401);
+      expect((await signIn(niamh, otherPassword, browser)).body['status']).toBe('signed_in');
     });
 
     it('R0-09.AC1 a stranger signing up with the same address never sets its password', async () => {
@@ -252,8 +272,8 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
       await visitor(url).post('sign-up', { email: niamh, password: otherPassword });
       const newest = await codeTo(niamh, 2);
       expect((await owner.post('sign-up/code', { code: newest })).status).toBe(200);
-      expect((await signIn(niamh, otherPassword)).status).toBe(401);
-      expect((await signIn(niamh, password)).status).toBe(200);
+      expect((await signIn(niamh, otherPassword, owner)).status).toBe(401);
+      expect((await signIn(niamh, password, owner)).body['status']).toBe('signed_in');
     });
 
     it('R0-09.AC1 signing in before the code was entered sends a new one', async () => {
@@ -298,7 +318,7 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
       const mistyped = await visitor(url).post('sign-up/code', { code: wrong(code) });
       expect(answer(guess)).toEqual(answer(mistyped));
       expect((await signIn(niamh, otherPassword)).status).toBe(401);
-      expect((await signIn(niamh, password)).status).toBe(200);
+      expect((await signIn(niamh, password)).body['status']).toBe('signed_in');
     });
   });
 
@@ -336,7 +356,9 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
 
         await age(121);
         const right = await signIn(niamh, password);
-        expect(right.status).toBe(kind === 'a registered' ? 200 : 401);
+        expect(right.body).toMatchObject(
+          kind === 'a registered' ? { status: 'signed_in' } : { code: 'not_signed_in' },
+        );
       },
     );
 
@@ -347,9 +369,9 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
       expect(counted).toEqual([...Array<number>(5).fill(401), ...Array<number>(7).fill(429)]);
 
       await age(61);
-      expect((await signIn(niamh, password)).status).toBe(200);
+      expect((await signIn(niamh, password)).body['status']).toBe('signed_in');
       expect((await signIn(niamh, otherPassword)).status).toBe(401);
-      expect((await signIn(niamh, password)).status).toBe(200);
+      expect((await signIn(niamh, password)).body['status']).toBe('signed_in');
     });
 
     it('R0-09.AC4 one IP address gets 20 tries a minute across all addresses', async () => {
@@ -403,9 +425,9 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
       expect(saved.body).toEqual({ status: 'signed_in', personId, email: niamh });
       expect((await browser.session()).status).toBe(200);
       expect((await old.session()).status).toBe(401);
-      expect((await signIn(niamh, password)).status).toBe(401);
-      expect((await signIn(niamh, otherPassword)).status).toBe(200);
-      expect((await signIn(sean, password)).status).toBe(200);
+      expect((await signIn(niamh, password, browser)).status).toBe(401);
+      expect((await signIn(niamh, otherPassword, browser)).body['status']).toBe('signed_in');
+      expect((await signIn(sean, password)).body['status']).toBe('signed_in');
 
       browser.cookies.set(stepCookie, step);
       const again = await browser.post('password-reset/password', { password });
@@ -471,6 +493,9 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
       expect((await browser.session()).status).toBe(401);
       expect((await browser.post('sign-out')).status).toBe(401);
 
+      // Only a client without cookies is given the token, and it cannot type a code yet: see
+      // docs/tickets/R0-11.md, Proposed. So its device is made a known one.
+      vi.spyOn(app.get(SignIn), 'isNewDevice').mockResolvedValueOnce(false);
       const phone = visitor(url, null);
       const signedIn = await signIn(niamh, password, phone);
       const token = signedIn.headers.get('set-auth-token') ?? '';
@@ -492,13 +517,17 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
       expect((await thief.session({ Cookie: `${sessionCookie}=${token}` })).status).toBe(401);
     });
 
-    it('R0-09.AC7 both cookies are HttpOnly, Secure, SameSite=Lax and for the API’s host alone', async () => {
+    it('R0-09.AC7 all three cookies are HttpOnly, Secure, SameSite=Lax and for the API’s host alone', async () => {
       const browser = visitor(url);
       const asked = await browser.post('sign-up', { email: niamh, password });
       const code = await codeTo(niamh);
       const confirmed = await browser.post('sign-up/code', { code });
       const cookies = [...asked.headers.getSetCookie(), ...confirmed.headers.getSetCookie()];
-      expect(cookies.map((line) => line.split('=')[0])).toEqual([stepCookie, sessionCookie]);
+      expect(cookies.map((line) => line.split('=')[0])).toEqual([
+        stepCookie,
+        sessionCookie,
+        deviceCookie,
+      ]);
       for (const cookie of cookies) {
         expect(cookie).toMatch(/; HttpOnly/i);
         expect(cookie).toMatch(/; Secure/i);

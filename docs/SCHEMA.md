@@ -39,7 +39,7 @@ The database itself keeps companies apart: a query that forgets its company filt
 | Kind | Tables | Who can read and write |
 | --- | --- | --- |
 | Company tables | Almost all: `site`, `shift`, `membership`, `audit_event` and the rest | Only rows of the company set for the request |
-| Login identity | `person`, `auth_session`, `auth_account`, `auth_verification` (Better Auth) | Only the sign-in module, as its own role `app_auth`, granted these tables and `security_event` alone. Holds no company data: a person's name, email and phone as a company knows them live on that company's `membership`. |
+| Login identity | `person`, `auth_session`, `auth_account`, `auth_verification` (Better Auth) and `remembered_device` | Only the sign-in module, as its own role `app_auth`, granted these tables and `security_event` alone. Holds no company data: a person's name, email and phone as a company knows them live on that company's `membership`. |
 | Security events | `security_event` | `app_auth` only. `app_api` has no access. An event's outcome and person can change, nothing else in it. Holds IP addresses, which logs may not, so rows are deleted after 90 days (PRD 20.4) |
 | A person's own memberships | `membership` | Its company, as above, or, while no company is set, the person themselves (`person_id = app.person_id`), read only, so they can list their companies before choosing one |
 | Invites being accepted | `invite` | Company rows as normal; accepting a link goes through one database function that checks the token and creates the membership |
@@ -57,7 +57,8 @@ One person signs in once but has a separate `membership` and `worker_profile` in
 
 ```
 Outside the company boundary
-  Login identity (Better Auth, no company data): person, auth_session, auth_account, auth_verification
+  Login identity (Better Auth, no company data): person, auth_session, auth_account, auth_verification,
+               remembered_device
   Security events: security_event
   Platform (Release 6): plan, subscription, platform_staff, support_access_grant, company_health
 
@@ -80,13 +81,14 @@ Logins and platform tables sit outside the company boundary; everything a compan
 
 ## Every table in version 1.0
 
-Version 1.0 needs 55 tables: 33 arrive in Releases 0 and 1 and are specified to the column below; the rest are named here so Release 1 does not paint them into a corner.
+Version 1.0 needs 56 tables: 34 arrive in Releases 0 and 1 and are specified to the column below; the rest are named here so Release 1 does not paint them into a corner.
 
 | Table | Holds | Tenancy | Release |
 | --- | --- | --- | --- |
 | `person` | Login identity: email address and whether it is confirmed | Identity | 0 |
 | `auth_session`, `auth_account`, `auth_verification` | Better Auth's sessions, sign-in methods (with the password's hash) and one-time codes | Identity | 0 |
-| `security_event` | Every sign-up, sign-in, password reset and sign-out, for alerts and investigations | Identity | 0 |
+| `remembered_device` | Where a person's password is enough, without an emailed code | Identity | 0 |
+| `security_event` | Every sign-up, sign-in, sign-in code, password reset and sign-out, for alerts and investigations | Identity | 0 |
 | `company` | The subscribing (main) company: code, country, time zone, settings | Company root | 1 |
 | `company_counter` | Next sequence number per record type, for readable codes | Company | 1 |
 | `rate_limit` | How often each person or IP address called each class of endpoint | None | 0 |
@@ -145,6 +147,18 @@ Better Auth's own tables, with its user model renamed `person` and its `user_id`
 | `auth_verification` | `identifier` and `value`, `expires_at`. Codes are stored hashed |
 
 None has `created_by`: a login belongs to nobody but its person. Release 1 adds one flag to `person`, that the login was once in a company, never which (PRD D37). No company data is ever added here.
+
+### remembered\_device
+
+Where a password alone signs someone in (PRD D34). The device's cookie holds a random token. One token can have a row for each person who uses the device.
+
+| Column | Type | Rules |
+| --- | --- | --- |
+| `person_id` | `uuid` | Whose password is enough. Deleted with the login |
+| `token_hash` | `text` | Keyed hash of the token, which is stored nowhere. Unique with `person_id`. The only column that can change: every right code gives the device a new token |
+| `expires_at` | `timestamptz` | 30 days after the emailed code. Signing in does not move it |
+
+`created_at` is the only standard column it has. A password reset deletes all of the person's rows. Expired rows are deleted each time a device is remembered.
 
 ### security\_event
 

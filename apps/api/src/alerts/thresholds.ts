@@ -10,8 +10,9 @@ export const thresholds = {
   /** Every job that runs out of tries. */
   'job-failed': { atLeast: 1 },
   /**
-   * Sign-ins with a wrong password or unknown address, and those refused for too many tries: more
-   * than `over` on the whole platform, or `forOneAddress` for one email address (R0-09.AC12).
+   * Sign-ins with a wrong password, unknown address or wrong code on a new device, and those refused
+   * for too many tries: more than `over` on the whole platform, or `forOneAddress` for one email
+   * address (R0-09.AC12, R0-11.AC5).
    */
   'failed-sign-ins': { over: 20, forOneAddress: 10, minutes: 5 },
   /** One company's audit log with an entry that no longer fits its chain. */
