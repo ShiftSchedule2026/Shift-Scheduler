@@ -1112,8 +1112,6 @@ Remix Icon 4.9.1, the line and fill drawings, on a 24 px grid (decision 112). On
 | `person_add` | Assign to a worker | Menu, action sheet | `user-add-line` |
 | `call_split` | Split between workers. Release 2 | Menu, action sheet | `split-cells-horizontal` |
 | `person_remove` | Release to open shifts | Menu, action sheet | `user-minus-line` |
-| `undo` | Take back the last change | Icon button in the schedule's header | `arrow-go-back-line` |
-| `publish` | Publish | Bulk bar | `upload-2-line` |
 | `delete` | Delete | Menu, action sheet | `delete-bin-line` |
 | `refresh` | Load again, or try again | Button, banner, popover, error state | `refresh-line` |
 | `change_circle` | Has changes that aren't published | Shift chip, day header | `draft-line` |
