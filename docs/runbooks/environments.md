@@ -63,7 +63,8 @@ While it is off, the API still queues jobs. They wait up to 14 days and run when
 
 - **Set up, once**, after `railway config apply` has created it: `worker` > **Settings > Source**, disable automatic
   deploys. Its first deploy fails because `DATABASE_URL` is missing. That is expected.
-- **Turn it on:** add `DATABASE_URL`, the same value as on `api`, under `worker` > **Variables**. Then open `worker`,
+- **Turn it on:** add `DATABASE_URL`, the same value as on `api`, under `worker` > **Variables**, or
+  `${{api.DATABASE_URL}}`, which points at it without copying the secret. Then open `worker`,
   press Cmd + K and choose **Deploy Latest Commit**. Its log says `Worker started`, then the job counts every minute.
   With `POSTHOG_KEY` set too, it also reports errors and raises job alerts (`alerts.md`).
 - **Turn it off:** remove the deployment, then delete `DATABASE_URL` from `worker`. Without the address no later
@@ -76,7 +77,8 @@ While it is off, the API still queues jobs. They wait up to 14 days and run when
 **Local runs.** Open `http://127.0.0.1:3002` for every email and SMS the API sent since it started, and
 `http://127.0.0.1:3003` for the worker's. Nothing is really sent.
 
-**Resend**, by the Lane A founder, once the domain is bought (SCOPE.md, Release 0 checklist):
+**Resend**, by the Lane A founder. Steps 1 to 3 were done on 29 December 2026 for `getokwa.com`, in Resend's Ireland
+region. `EMAIL_FROM_ADDRESS` is `notifications@getokwa.com`. Step 4 has not been run yet.
 
 1. Verify the domain, and turn open and click tracking off in its settings.
 2. Create a key with sending access only. Set it and `EMAIL_FROM_ADDRESS` on `api` and `worker`.
@@ -91,8 +93,9 @@ While it is off, the API still queues jobs. They wait up to 14 days and run when
 
    It says that both are off, or which one to turn off. Then delete that key in Resend and in `.env`.
 
-**Check the whole pipeline** (R0-22.AC10, the exit check of epic 0.6). Not done yet: it needs the steps above, the
-worker's `WEB_ORIGINS` (`railway config apply`), and the worker on (The worker, above).
+**Check the whole pipeline** (R0-22.AC10, the exit check of epic 0.6). It needs steps 1 to 3 above, the worker's
+`WEB_ORIGINS` (`railway config apply`), the worker on (The worker, above), and an SSH key that Railway knows. Without
+one, create it with `ssh-keygen -t ed25519`, then run `railway ssh keys add`.
 
 1. From the repository's folder, send the internal test message to your own address:
 
@@ -226,4 +229,5 @@ node scripts/watch-staging.ts https://<staging-api>/health 60
 | AC5 one instance stops | | Waiting |
 | AC6 a bad deploy | | Waiting |
 | AC10 a forged address | | Waiting |
+| R0-22.AC10 a real email | 29 December 2026 | Passed. The test message left 2 seconds after it was queued and arrived. Resend's webhook moved its `notification` row to `delivered` |
 | R0-09 sign-in counts the real caller | 29 December 2026 | Passed. With forged addresses, 20 calls answered `401` and the rest `429`. 34 seconds after a phone's hotspot reached its limit, another network still got `401`. `security_event` holds both real addresses and no forged one |
