@@ -39,7 +39,7 @@ Each app checks its variables when it starts, and stops with the name of any tha
 | `RESEND_API_KEY`, `EMAIL_FROM_ADDRESS` | API, worker | Railway, both services, set by hand. The key is a secret. Until it is set, emails are fake: see Email and SMS |
 | `BREVO_API_KEY`, `SMS_SENDER_NAME` | Worker | Railway, `worker`, set by hand. The key is a secret. Until it is set, SMS are fake |
 | `RESEND_WEBHOOK_SECRET`, `BREVO_WEBHOOK_TOKEN` | API | Railway, `api`, set by hand. Secret. Without one, that provider's delivery reports are answered `401` |
-| `RESEND_FULL_ACCESS_KEY` | None | Never on Railway. In your own `.env` for one check, then deleted: see Email and SMS |
+| `RESEND_FULL_ACCESS_KEY` | None | Never on Railway or in a file. Typed in for one check, then deleted: see Email and SMS |
 | `OUTBOX_PORT` | API, worker | Not set. For local runs: see Email and SMS |
 | `RAILWAY_ENVIRONMENT_NAME` | All | Set by Railway itself. The API's test error (`alerts.md`) and the test message (Email and SMS) work only where it is `staging` |
 | `RAILWAY_GIT_COMMIT_SHA`, `RAILWAY_PROJECT_ID`, `RAILWAY_ENVIRONMENT_ID` | All | Set by Railway itself. The version in error reports, and the link in alerts |
@@ -77,21 +77,22 @@ While it is off, the API still queues jobs. They wait up to 14 days and run when
 **Local runs.** Open `http://127.0.0.1:3002` for every email and SMS the API sent since it started, and
 `http://127.0.0.1:3003` for the worker's. Nothing is really sent.
 
-**Resend**, by the Lane A founder. Steps 1 to 3 were done on 29 December 2026 for `getokwa.com`, in Resend's Ireland
-region. `EMAIL_FROM_ADDRESS` is `notifications@getokwa.com`. Step 4 has not been run yet.
+**Resend**, by the Lane A founder. Done on 29 December 2026 for `getokwa.com`, in Resend's Ireland region.
+`EMAIL_FROM_ADDRESS` is `notifications@getokwa.com`.
 
 1. Verify the domain, and turn open and click tracking off in its settings.
 2. Create a key with sending access only. Set it and `EMAIL_FROM_ADDRESS` on `api` and `worker`.
 3. Add a webhook to `https://<API address>/v1/webhooks/resend` with the events `email.delivered`, `email.bounced`,
    `email.failed` and `email.suppressed`. Set its signing secret on `api` as `RESEND_WEBHOOK_SECRET`.
 4. Check the tracking settings, now and after any change to the domain. Only a key with full access can read them, so
-   create one, put it in your `.env` as `RESEND_FULL_ACCESS_KEY` with `EMAIL_FROM_ADDRESS`, and run:
+   create one for this check. Run `pnpm build`, then this in zsh, the Mac's own shell. It asks for the key, so the key is
+   never saved in a file or in the shell's history:
 
    ```bash
-   pnpm build && node --env-file=.env packages/vendors/dist/check-email-domain.js
+   read -rs "KEY?Paste the key, then press Enter: " && RESEND_FULL_ACCESS_KEY="$KEY" EMAIL_FROM_ADDRESS=notifications@getokwa.com node packages/vendors/dist/check-email-domain.js; unset KEY
    ```
 
-   It says that both are off, or which one to turn off. Then delete that key in Resend and in `.env`.
+   It says that both are off, or which one to turn off. Then delete that key in Resend.
 
 **Check the whole pipeline** (R0-22.AC10, the exit check of epic 0.6). It needs steps 1 to 3 above, the worker's
 `WEB_ORIGINS` (`railway config apply`), the worker on (The worker, above), and an SSH key that Railway knows. Without
@@ -230,4 +231,5 @@ node scripts/watch-staging.ts https://<staging-api>/health 60
 | AC6 a bad deploy | | Waiting |
 | AC10 a forged address | | Waiting |
 | R0-22.AC10 a real email | 29 December 2026 | Passed. The test message left 2 seconds after it was queued and arrived. Resend's webhook moved its `notification` row to `delivered` |
+| R0-21.AC9 no tracking in emails | 29 December 2026 | Passed. Open and click tracking are off for `getokwa.com` |
 | R0-09 sign-in counts the real caller | 29 December 2026 | Passed. With forged addresses, 20 calls answered `401` and the rest `429`. 34 seconds after a phone's hotspot reached its limit, another network still got `401`. `security_event` holds both real addresses and no forged one |
