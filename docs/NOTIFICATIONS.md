@@ -174,7 +174,7 @@ These messages reach people before they use the product, or protect their accoun
 | --- | --- | --- | --- | --- |
 | MSG-01 | — | {company\_short} has invited you to {product} to see your {L:shifts}. Join: {link} (expires {date}) | {company} has invited you to {product} | Invite page: verify email or phone, confirm name |
 | MSG-02 | — | — | {L:Coverage} for {client} shared with you | Client portal sign-up |
-| MSG-03 | — | — | {code} is your {product} sign-in code | Nothing; the code is typed in |
+| MSG-03 | — | — | {code} is your {product} sign-in code | Nothing; the code is typed in. A link in the safety line opens Reset your password |
 | MSG-04 | — | {product}: the mobile number on your account was changed. If this wasn't you, contact your employer now. | Your {product} email address was changed | Account security page |
 | MSG-05 worker | {product} is set up on this phone. Your old phone is signed out. | — | {product} was set up on a new phone | Your devices |
 | MSG-05 managers | {person} set up the app on a new phone. Nothing to do unless you didn't expect it. | — | — | The person's devices |
@@ -185,11 +185,26 @@ Notes:
 
 - MSG-01 goes by the channel the admin picks when inviting. The invite is single-use, bound to that email or number, and expires after 7 days (PRD 5.7). The email ends: "If you weren't expecting this, you can ignore it."
 - MSG-02 says the viewer will see only {client}'s sites.
-- MSG-03's email first line reads: "{code} is your {product} sign-in code. It expires in 10 minutes. Never share it." The code also goes in the subject, so it shows in the inbox list without opening the email. Its footer is the designer's proposal, not yet agreed by the founders (`docs/design/flows/r0-sign-in.md`, question 8): "You got this email because someone asked to sign in to {product} with this address. You can't turn these emails off, because they keep your account safe. Replies to this address aren't read."
+- MSG-03 is worded in full below, under Sign-in code email. The code also goes in the subject, so it shows in the inbox list without opening the email.
 - MSG-61 to MSG-63 are worded in full below, under Sign-up and password reset emails.
 - The internal test message is not one of the 63. It exists for the exit check of epic 0.6 and is sent only on staging, by hand (`docs/runbooks/environments.md`, Email and SMS). By email. Subject: "Test message: {L:shift} at {site}, {date}". First line: "This is a test for {first_name}: the {L:shift} at {site}, {when}. Nothing to do." Details: {L:Site}, {L:Position}, When, Who. Button: "View {L:schedule}". Footer reason: "You can't turn this off because only the product's own team sends it."
 - MSG-04 goes to the old address or number, so a person whose account was taken over still hears about it.
 - Example, MSG-06 to an officer at Harbour Guard: "Book on is paused: this phone's face or fingerprint settings changed. Ask your supervisor to approve it again."
+
+### Sign-in code email
+
+Sent by R0-10. The words are the designer's (`docs/design/components.md`, section 45). Both founders agreed them on 29 December 2026. The parts come in this order, in HTML and in plain text.
+
+| Part | MSG-03 Sign-in code |
+| --- | --- |
+| Subject | {code} is your {product} sign-in code |
+| Preview | It expires in 10 minutes. Never share it. |
+| First line | {code} is your {product} sign-in code. It expires in 10 minutes. Never share it. |
+| The code | {code} |
+| Safety line | Didn't just enter your password? Someone else may know it. Reset your password now. "Reset your password" is a link. In plain text: Didn't just enter your password? Someone else may know it. Reset your password now: {link} |
+| Footer | You got this email because someone asked to sign in to {product} with this address. You can't turn these emails off, because they keep your account safe. Replies to this address aren't read. |
+
+The link opens the web app's Reset your password page and holds no token. The safety line never says to ignore the email, because the code is sent only after the right password: if it wasn't the person, someone else knows their password.
 
 ### Sign-up and password reset emails
 
