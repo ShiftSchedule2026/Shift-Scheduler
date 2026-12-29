@@ -4,7 +4,7 @@ One file per ticket, `<ID>.md`, in the format in CLAUDE.md. Start a chat with "W
 
 ## Release 0: Foundation
 
-29 tickets across the 9 epics in docs/SCOPE.md. Release 0 ships no product features; it builds what every feature stands on. It is done when every exit check in docs/SCOPE.md passes on staging, the Release 0 checklist is ticked, and both founders have each shipped a reviewed change to the web app.
+30 tickets across the 9 epics in docs/SCOPE.md. Release 0 ships no product features; it builds what every feature stands on. It is done when every exit check in docs/SCOPE.md passes on staging, the Release 0 checklist is ticked, and both founders have each shipped a reviewed change to the web app.
 
 | Ticket | Title | Epic | Lane | Size | Blocked by |
 | --- | --- | --- | --- | --- | --- |
@@ -37,8 +37,9 @@ One file per ticket, `<ID>.md`, in the format in CLAUDE.md. Start a chat with "W
 | [R0-27](R0-27.md) | Uptime monitor, status page and secrets runbook | 0.8 | A | S | R0-03, R0-25, monitor tool picked |
 | [R0-28](R0-28.md) | Product analytics and feature flags | 0.9 | B | S | R0-13, R0-18, PostHog project |
 | [R0-29](R0-29.md) | App shell and menu, as decision 88 draws them | 0.5 | B | M | R0-17, R0-18 |
+| [R0-30](R0-30.md) | Seed staging with a private password | 0.2 | A | S | R0-08 |
 
-Lane A has 14 tickets and Lane B 15. Epics keep the lanes docs/SCOPE.md gives them; epic 0.1 is "Both", so its tickets are split, with R0-03 in Lane B so Lane B has work while Lane A lays the database.
+Lane A has 15 tickets and Lane B 15. Epics keep the lanes docs/SCOPE.md gives them; epic 0.1 is "Both", so its tickets are split, with R0-03 in Lane B so Lane B has work while Lane A lays the database.
 
 ## Build order
 
@@ -55,7 +56,7 @@ Each step can start once every ticket in the steps before it that it depends on 
 | 7 | R0-25 | R0-19, R0-21 |
 | 8 | R0-26, R0-27 | R0-09, R0-22 |
 | 9 | R0-08 | R0-10, R0-29 |
-| 10 | review Lane B | R0-11 |
+| 10 | R0-30, review Lane B | R0-11 |
 | 11 | R0-15 | R0-12 |
 | 12 | R0-16 | (review Lane A) |
 
@@ -109,6 +110,7 @@ Each is written in its ticket under **Decisions needed**, with a proposal. Both 
 | R0-21 | Nullable company on `message_log` for emailed sign-in codes; Brevo instead of Plivo for SMS; SMS limits and sender name | In the contract's pull request |
 | R0-23 | Preset plural and clock-out labels | In the pull request |
 | R0-24 | Date-time library | In the pull request |
+| R0-30 | The inbox for the seed people's emails on staging, and where the private password is kept | Before staging is seeded |
 
 ## Release 1: Run a rota
 
