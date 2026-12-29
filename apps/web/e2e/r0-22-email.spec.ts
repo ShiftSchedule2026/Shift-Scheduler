@@ -7,7 +7,7 @@ const email = layoutEmail({
   subject: 'New shift at Docklands Main Gate',
   firstLine: 'You have a new duty at Docklands Main Gate, Tue 9 Feb, 18:00-06:00.',
   parts: {
-    fromName: 'Harbour Guard Security via Shift Scheduler',
+    fromName: 'Harbour Guard Security via Okwa',
     header: 'Harbour Guard Security',
     details: [
       { label: 'Site', value: 'Docklands Main Gate North East' },

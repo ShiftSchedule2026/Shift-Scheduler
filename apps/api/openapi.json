@@ -1,7 +1,7 @@
 {
   "openapi": "3.1.1",
   "info": {
-    "title": "Shift Scheduler API",
+    "title": "Okwa API",
     "version": "v1"
   },
   "paths": {

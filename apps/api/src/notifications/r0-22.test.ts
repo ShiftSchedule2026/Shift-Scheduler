@@ -311,7 +311,7 @@ describe.skipIf(noDatabase)('R0-22 the pipeline', { timeout: 40_000 }, () => {
     const [email] = fakeMessages.emails;
     expect(email).toMatchObject({
       to: 'sean.murphy@example.com',
-      fromName: 'Harbour Guard Security via Shift Scheduler',
+      fromName: 'Harbour Guard Security via Okwa',
       subject: 'New shift at Docklands Main Gate',
     });
     for (const content of [email?.html, email?.text]) {

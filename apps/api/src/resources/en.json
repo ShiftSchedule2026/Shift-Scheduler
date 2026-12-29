@@ -19,7 +19,7 @@
     "unknownField": "This field is not allowed",
     "cursor": "This page link no longer works. Go back to the first page"
   },
-  "product": "Shift Scheduler",
+  "product": "Okwa",
   "signIn": {
     "wrongCode": "That code is not right, or it has expired",
     "breachedPassword": "This password has appeared in a data breach. Choose another one"

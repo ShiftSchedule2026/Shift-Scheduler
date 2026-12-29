@@ -10,7 +10,7 @@ This spec sets every message the product sends: what triggers it, who gets it, o
 - PRD section 11 sets the channel rules and PRD Appendix A is the short list. Where either differs from this spec, this spec wins.
 - Tests are named with the message ID, for example `it('MSG-07 sends one combined message per publish')`.
 - Examples use the seed companies from the test plan. Harbour Guard Security uses the Security preset (Officer, Supervisor, Duty, Uncovered duty, Book on). Meadowbrook Care uses the Care preset (Staff member, Shift lead, Unit, Vacant shift, Sign in). Chidi Okafor works for both.
-- `{product}` stands for the product name, which is not chosen yet. `{domain}` stands for the sending domain, `getokwa.com`.
+- `{product}` stands for the product name, Okwa. `{domain}` stands for the sending domain, `getokwa.com`.
 
 ## Rules every message follows
 
@@ -231,7 +231,7 @@ Sent by R0-09. The words are the designer's (`docs/design/components.md`, sectio
 | Safety line | Wasn't you? You can ignore this email. Your account hasn't changed. |
 | Footer | You got this email because someone tried to create an account on {product} with this address. Replies to this address aren't read. |
 
-`{email}` is the address the email goes to. Until the product has a name, `{product}` is "Shift Scheduler", from one setting: `product` in `apps/api/src/resources/en.json`. An address with no account gets no MSG-62. The page says the same either way, so it never shows who has an account.
+`{email}` is the address the email goes to. `{product}` comes from one setting: `product` in `apps/api/src/resources/en.json`. An address with no account gets no MSG-62. The page says the same either way, so it never shows who has an account.
 
 ## Wording: schedule and shifts
 
@@ -489,7 +489,7 @@ These apply across all messages; tests are named with these IDs. Each message's 
 
 ## Open questions
 
-- [ ] Product name. It fills `{product}` in every message.
+- [x] Product name: Okwa, chosen on 29 December 2026. It fills `{product}` in every message.
 - [ ] Confirm SMS for urgent messages before Release 5. The main cost is cover offers: up to about 15 SMS per search before someone accepts, about $0.90 a search at Brevo's Irish rate of about $0.06.
 - [ ] Accepting cover by SMS reply (PRD 14 edge case) needs a two-way number in each country. Proposed: a link only at launch, replies later.
 - [ ] At 100% of the SMS allowance: stop SMS and fall back to push and email, or keep sending and charge per message.

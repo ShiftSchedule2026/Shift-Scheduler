@@ -104,7 +104,7 @@ one, create it with `ssh-keygen -t ed25519`, then run `railway ssh keys add`.
    ```
 
    It makes a company for this check on staging, with your address on one person, and keeps both for the next time.
-2. The email arrives within a minute, from "Harbour Guard Security via Shift Scheduler" at `EMAIL_FROM_ADDRESS`. Read
+2. The email arrives within a minute, from "Harbour Guard Security via Okwa" at `EMAIL_FROM_ADDRESS`. Read
    it on a phone too.
 3. In Neon, on the `staging` branch, the newest row of `notification` says `delivered`:
 

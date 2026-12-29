@@ -68,23 +68,23 @@ function visitor(url: string, origin: string | null = webOrigin) {
 describe('R0-09 the emails', () => {
   it('R0-09.AC1 the sign-up code has the wording of the notification spec', () => {
     const email = codeEmail('signUpCode', '482913');
-    expect(email.fromName).toBe('Shift Scheduler');
-    expect(email.subject).toBe('482913 is your Shift Scheduler sign-up code');
+    expect(email.fromName).toBe('Okwa');
+    expect(email.subject).toBe('482913 is your Okwa sign-up code');
     expect(email.text).toBe(
-      `482913 is your Shift Scheduler sign-up code. It expires in 10 minutes. Never share it.
+      `482913 is your Okwa sign-up code. It expires in 10 minutes. Never share it.
 
 482913
 
 Didn't create an account? You can ignore this email. Nothing happens unless the code is used.
 
-You got this email because someone created an account on Shift Scheduler with this address. Replies to this address aren't read.`,
+You got this email because someone created an account on Okwa with this address. Replies to this address aren't read.`,
     );
-    expect(email.html).toContain('<p>482913 is your Shift Scheduler sign-up code.');
+    expect(email.html).toContain('<p>482913 is your Okwa sign-up code.');
   });
 
   it('R0-09.AC5 the reset code has the wording of the notification spec', () => {
     const email = codeEmail('resetCode', '482913');
-    expect(email.subject).toBe('482913 is your Shift Scheduler password reset code');
+    expect(email.subject).toBe('482913 is your Okwa password reset code');
     expect(email.text).toContain(
       "Didn't ask for this? You can ignore this email, and your password won't change.",
     );
@@ -92,7 +92,7 @@ You got this email because someone created an account on Shift Scheduler with th
 
   it('R0-09.AC3 the one for a registered address links to sign-in and escapes the address', () => {
     const email = registeredEmail('"<b>"@example.com', `${webOrigin}/sign-in`);
-    expect(email.subject).toBe('You already have an account on Shift Scheduler');
+    expect(email.subject).toBe('You already have an account on Okwa');
     expect(email.text).toContain(
       `If it was you, sign in with this link:\n${webOrigin}/sign-in\n\nWasn't you?`,
     );
@@ -331,7 +331,7 @@ describe.skipIf(noDatabase)('R0-09 sign-in', { timeout: 40_000 }, () => {
       expect([...taken.headers.keys()]).toEqual([...free.headers.keys()]);
 
       const email = await emailTo(niamh);
-      expect(email.subject).toBe('You already have an account on Shift Scheduler');
+      expect(email.subject).toBe('You already have an account on Okwa');
       expect(email.text).toContain(`${webOrigin}/sign-in`);
       expect(email.text).not.toMatch(/\d{6}/);
 

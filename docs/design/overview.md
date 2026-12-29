@@ -1,6 +1,6 @@
 # Workforce scheduling design system
 
-Working title. The product has no name or logo yet, so none appears here.
+The product is called Okwa, chosen on 29 December 2026. It has no logo yet, so none appears here.
 
 ## Cover
 
