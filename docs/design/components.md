@@ -59,7 +59,7 @@ Version 0.2, 19 December 2026: the crisp look and a "When to use it" paragraph i
 | Variant | Use | Fill, text, outline |
 |---|---|---|
 | Primary | The main action. One per screen | `color-button-primary-background-default`, `color-button-primary-text`, none |
-| Secondary | Other actions beside it | `color-button-secondary-background-default`, `color-button-secondary-text`, `border-width-control` in `color-button-secondary-border`. The outline is a hairline: the label is what shows it is a button (decision 48) |
+| Secondary | Other actions beside it | `color-button-secondary-background-default`, `color-button-secondary-text`, `border-width-control` in `color-button-secondary-border`. The outline is a light hairline: the label is what shows it is a button (decisions 48 and 109) |
 | Quiet | Low emphasis, such as Cancel or Discard | `color-button-quiet-background-default`, `color-button-quiet-text`, none |
 | Danger | Confirms something that can't be undone. Only inside a dialog | `color-button-danger-background-default`, `color-button-danger-text`, none |
 | Inline | An action inside a sentence, such as "Send a new code" in a code card's quiet line (section 36). Never on its own line | No fill and no outline. Text as Link in a sentence: `color-link-default`, medium weight, never underlined (decisions 59 and 83) |
@@ -80,7 +80,7 @@ Version 0.2, 19 December 2026: the crisp look and a "When to use it" paragraph i
 |---|---|---|---|
 | Mark | Google's standard-colour "G", 20 by 20, from Google's official file | Microsoft's four-square logo, 19 by 19, from Microsoft's official file | Never redrawn, recoloured, greyed or swapped for an icon. A brand mark, so it isn't in the icon table |
 | Label | "Sign in with Google" in `type-provider-google-medium`, Google Sans Medium 14/20 | "Sign in with Microsoft" in `type-provider-microsoft-semibold`, Segoe UI Semibold 15, or the system font where the device has no Segoe UI | Not Manrope: each company names its font. Microsoft's own Fluent 2 uses the system font where Segoe UI is missing. Confirmed 18 December 2026 ([Fluent 2 typography](https://fluent2.microsoft.design/typography)) |
-| Colours at rest | White fill, Google's stroke and label colours | White fill, Microsoft's border and label colours | Google's stroke measures 4.53 on white, firmer than our hairline at 1.44. Google's rule wins. Microsoft's border measures 3.36, also firmer than ours, and Microsoft's rule wins too |
+| Colours at rest | White fill, Google's stroke and label colours | White fill, Microsoft's border and label colours | Google's stroke measures 4.53 on white, firmer than our hairline at 1.21. Google's rule wins. Microsoft's border measures 3.36, also firmer than ours, and Microsoft's rule wins too |
 | Height | 40 | 41 | Each as its company draws it, at every pointer, not `size-control-default`. On touch an invisible area makes the target 44 high |
 | Insets | 12 from the start edge to the G, 10 from the G to the label, at least 12 after the label | 12 inside the border to the logo, 12 from the logo to the label, at least 12 after the label | Fixed numbers from each company. They don't change with density |
 | Corners | `radius-control` | `radius-control` | Neither company fixes the corners of a custom button. Google's ready-made files come with 4 px corners or as a pill, and Microsoft's are drawn square. 6 keeps the pair in line with the fields and buttons beside them. Our reading, confirmed 18 December 2026 |
@@ -283,7 +283,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 | State | Fill | Outline | Other |
 |---|---|---|---|
-| Default | `color-field-background-default` | `border-width-control`, `color-field-border-default`, at 3:1, because nothing else shows where the box is. A hairline waits for both founders (decision 49) | Placeholder `color-text-secondary` |
+| Default | `color-field-background-default` | `border-width-control`, `color-field-border-default`, soft on purpose (decision 108) | Placeholder `color-text-secondary` |
 | Hover | Same | `color-field-border-hover` | |
 | Focus | Same | `color-field-border-active`, plus the ring | |
 | Pressed | n/a, it takes focus | | |
@@ -330,9 +330,11 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Anatomy.** Field with the value and icon `keyboard_arrow_down`. List with optional search, optional group headings, options. Each option has an optional leading part (position dot or avatar), label, optional second line, and icon `check` when chosen.
 
-**Variants.** Select (up to 10 options), combobox (more than 10, searchable), multiple (chips in the field or "3 positions"), options with a description, options with a reason.
+**Variants.** Select (up to 10 options), combobox (more than 10, searchable), multiple, options with a description, options with a reason.
 
-**Sizes.** Field as Text field. List: width of the field, between `size-menu-min` and `size-menu-max`, `radius-menu`, inset `space-inset-menu`. Option at least `size-row-menu-item` high (36, 32, 48), sides `space-inset-menu-item`, `radius-menu-item`. With a second line it grows. The list shows up to 8 options, then scrolls. A search field at the top of the list takes `radius-menu-item`, the list's corner less its inset, so the corners nest. The phone sheet is a different container, and its search field keeps `radius-control`.
+**Multiple (decision 101).** The field holds what's chosen as names on `color-surface-hover`, 28 high, `radius-control-small`, `type-body-sm-medium`, with a position dot where there is one. The field grows to hold them, up to eight, and then says "+6". Each name has a cross (icon `close`) to take it out. The cross is a short cut for a pointer: it isn't a tab stop, and on touch it isn't there, because the list does the same. In the list each option has a tick box in front instead of the check after it, and no selected fill. "Select all 14" comes first, half ticked when some are chosen. The list stays open while you choose, and doesn't move when the field grows. A form uses this for any number of options, not a column of checkboxes.
+
+**Sizes.** Field as Text field. List: width of the field, between `size-menu-min` and `size-menu-max`, `radius-menu`, inset `space-inset-menu`. Option at least `size-row-menu-item` high (36, 32, 48), sides `space-inset-menu-item`, `radius-menu-item`. With a second line it grows, and the check is centred in it (decision 102). The list shows up to 8 options, then scrolls. A search field at the top of the list takes `radius-menu-item`, the list's corner less its inset, so the corners nest. The phone sheet is a different container, and its search field keeps `radius-control`.
 
 **States.**
 
@@ -654,12 +656,12 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 | State | What changes |
 |---|---|
-| Default | Initials in `color-count-text-default` on `color-count-background-default`. Every avatar has the same fill, so it is never read as a position |
+| Default | Initials on one of seven pale colours (decision 106): blue, orange, green, yellow, cyan, pink or purple, as `color-avatar-[hue]-text` on `color-avatar-[hue]-background`. A person gets the next one in turn when they are added and keeps it everywhere, also after a change of name. The colour means nothing by itself, so it is never the only way to tell two people apart. No red |
 | Photo | A `border-width-hairline` line in `color-border-image`, inside the edge, so a pale photo keeps its edge on any surface |
 | Hover, focus | Only if it is a link: the name turns `color-link-default` |
-| Deactivated | Name `color-text-secondary`, neutral badge "Deactivated" |
+| Deactivated | Initials in `color-count-text-default` on the grey `color-count-background-default`, name `color-text-secondary`, neutral badge "Deactivated" |
 | Invited | Info badge "Invited" |
-| Unknown | icon `person` in the avatar, and "Former [worker]" |
+| Unknown | icon `person` in the avatar, on the grey `color-count-background-default`, and "Former [worker]" |
 | Loading | A circle and two lines of skeleton |
 | Photo fails | Initials, with no flash |
 | Pressed, selected, disabled, read-only, error | n/a. The row around it holds these |
@@ -749,8 +751,8 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 +--------------------------+
 ```
 
-- **Line 1.** Shift time, the "time only" variant, `type-schedule-time` (or `type-schedule-time-compact` in 12-hour), tabular. "+1" in `type-schedule-detail`.
-- **Line 2.** Position tag, plain, `type-schedule-detail`. Dot to name `space-gap-tight`. The name shortens to make room for the end slot.
+- **Line 1.** Shift time, the "time only" variant, `type-schedule-time` (or `type-schedule-time-compact` in 12-hour), tabular. "+1" in `type-schedule-support`.
+- **Line 2.** Position tag, plain, `type-schedule-support`. Dot to name `space-gap-tight`. The name shortens to make room for the end slot.
 - **End slot.** One thing only, `size-icon-small`, the first that applies: icon `check` (selected), icon `lock` (locked), icon `cancel` (removed), icon `change_circle` (changed), the number to fill on an open shift ("×3"), icon `sticky_note_2` (has notes). From 148 px of width there is room for two.
 - **Line 3.** Problem icon and word, `type-schedule-detail`.
 
@@ -760,10 +762,10 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 | | Compact | Touch |
 |---|---|---|
-| Height, two lines | `size-schedule-shift`, 40 | 48 |
-| Height with a problem | `size-schedule-shift-problem`, 56 | 64 |
+| Height, two lines | `size-schedule-shift`, 44 | 48 |
+| Height with a problem | `size-schedule-shift-problem`, 60 | 64 |
 | Month | `size-schedule-shift-month`, 24 | 44 |
-| Inset | `space-inset-shift-x` 6, `space-inset-shift-y` 4, both including the outline | 6 and 8 |
+| Inset | `space-inset-shift-x` 8, `space-inset-shift-y` 4, both including the outline. In a day under about 124 px the sides drop to 6, so "22:00–06:00 +1" still shows whole | 8 and 8 |
 | Corners | `radius-shift` | Same |
 
 Every chip has a `border-width-shift` border, clear when there is no outline, so a chip never changes size with its state.
@@ -773,10 +775,10 @@ Every chip has a `border-width-shift` border, clear when there is no outline, so
 | State | Fill | Outline | Time, second line | Extra cue |
 |---|---|---|---|---|
 | Published (default) | `color-shift-published-background-default` | None | `color-shift-published-text`, `color-shift-published-text-secondary` | None |
-| Draft | `color-shift-draft-background-default` | `border-style-unconfirmed`, `color-shift-draft-border` | `color-shift-draft-text`, `color-shift-draft-text-secondary` | None |
+| Draft | `color-shift-draft-background-default` | `border-style-confirmed`, `color-shift-draft-border` | `color-shift-draft-text`, `color-shift-draft-text-secondary` | None |
 | Changed | As draft | As draft | As draft | icon `change_circle` |
 | Removed | As draft | As draft | `color-shift-removed-text`, struck through | icon `cancel` |
-| Locked after start | `color-shift-locked-background` | `border-style-confirmed`, `color-shift-locked-border` | `color-shift-locked-text` | icon `lock` |
+| Locked after start | `color-shift-locked-background` | None: `color-shift-locked-border` is the fill's own colour | `color-shift-locked-text` | icon `lock` |
 | Hover | `color-shift-published-background-hover` or `color-shift-draft-background-hover` | Same | Same | Tooltip after `duration-tooltip-delay`. Sits at `z-grid-shift-active`. Locked keeps `color-shift-locked-background`, because a step darker is the published fill: the tooltip and the pointer cursor are its feedback |
 | Focus | Same | Same | Same | Ring outside, in the 4 px cell inset |
 | Pressed | As hover | Same | Same | `motion-scale-press` |
@@ -815,7 +817,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **Keyboard and screen reader.** One tab stop for the whole grid, then arrow keys. Enter opens, Space selects, Shift and F10 opens the menu, where "Move to…" and "Assign to…" replace dragging. The name starts with the words on the chip, in their order, then adds what they leave out: next day, how many to fill, publication state, the problem in full, notes. For example: "22:00–06:00 +1 Door supervisor, next day, draft, licence expired 10 May", and for an open shift "18:00–02:00 +1 Door supervisor ×2, next day, 2 to fill, published". People who work by voice say what they see, so the visible words have to be in the name, unbroken (WCAG 2.5.3 Label in Name, level A, decision 73). In code the name comes from the chip's content, with the additions in a visually hidden element at its end, never from an `aria-label` that repeats it in other words. State words are always spoken, even when the chip shows only an icon.
 
-**Content limits.** Works at the 120 px column with "22:00–06:00", "+1", "Senior residential care worker" and a problem. Time, "+1", quantity and problem never shorten. Only the position does. With colour removed: dashes show a draft, the name shows the position, and the icon and word show the problem.
+**Content limits.** Works at the 120 px column with "22:00–06:00", "+1", "Senior residential care worker" and a problem. Time, "+1", quantity and problem never shorten. Only the position does. With colour removed: the outline shows a draft, the name shows the position, and the icon and word show the problem. The draft's outline is under 3 to 1, so the key under the week and the spoken state say it too (decision 94).
 
 **Phone.** Not used. A phone shows a List row with the same words.
 
@@ -835,14 +837,14 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **Variants.** Worker. [Open shifts] (no avatar, "4 to fill"), `openShift` in code. Group (position dot and name, a count, icon `keyboard_arrow_down` when open or icon `chevron_right` when closed).
 
-**Sizes.** Width `size-schedule-name-column`. Height follows the row, at least `size-schedule-row-min` (48, touch 56). Group row `size-schedule-group-header` (32, touch 44). Inset 12 at the start and 8 at the end (`space-inset-field`, `space-gap-close`). Avatar `size-avatar-small`. Name `type-body-sm-semibold`, hours `type-caption-md-regular` in `color-text-secondary`, tabular. This leaves 148 px for the name, about 20 letters.
+**Sizes.** Width `size-schedule-name-column`. Height follows the row, at least `size-schedule-row-min` (60, touch 64). Group row `size-schedule-group-header` (32, touch 44). Inset 12 at the start and 8 at the end (`space-inset-field`, `space-gap-close`). Avatar `size-avatar-small`, in the person's colour (Person). Name `type-body-sm-semibold`, hours `type-caption-md-regular` in `color-text-secondary`, tabular. This leaves 148 px for the name, about 20 letters.
 
 **States.**
 
 | State | What changes |
 |---|---|
-| Default | `color-surface-raised`, a line at the end in `color-schedule-header-line` |
-| Hover | `color-surface-hover`. The name turns `color-link-default`, because it opens the profile |
+| Default | `color-surface-raised`, one line under it in `color-schedule-row-line`. The [Open shifts] row is `color-schedule-group-background`, with its line in `color-schedule-day-line` |
+| Hover | `color-surface-hover`, along the whole row, to follow a person across the week. The name turns `color-link-default`, because it opens the profile |
 | Focus | Ring drawn inside, at `border-offset-focus-inset` |
 | Pressed | `color-surface-pressed` |
 | Over their hours (contract or maximum) | Hours in `color-text-warning` with icon `warning` |
@@ -873,11 +875,11 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **When to use it.** At the top of each day of the schedule grid, at the top of a month cell, and as the date heading of a day's list on a phone. People needed against people scheduled sit under it in the Coverage strip, from Release 4.
 
-**Anatomy.** Day and date, count of unpublished changes, hours for the day. From Release 4, the coverage strip under them.
+**Anatomy.** Day and date. In the week that's all: the hours stand at the foot, and the Publish button counts the changes (decision 96). From Release 4, the coverage strip under it.
 
 **Variants.** Week column, month cell (date only, at the top), list heading on a phone (full date).
 
-**Sizes.** Height `size-schedule-day-header`, 48. Sides `space-gap-close`. Day `type-body-sm-semibold`, hours `type-caption-md-regular` in `color-text-secondary`, both tabular. Changes: icon `change_circle` at `size-icon-small` with the number in `type-caption-md-medium`, at the end of the first line.
+**Sizes.** Height `size-schedule-day-header`, 40. The date starts level with the time inside a [shift], 13 px from the day's edge. Day `type-body-sm-semibold`, tabular. On a phone, hours `type-caption-md-regular` in `color-text-secondary`.
 
 **States.**
 
@@ -886,25 +888,24 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 | Default | `color-surface-raised`, lower line `color-schedule-header-line` |
 | Today | The date sits on a `color-schedule-today-marker` pill, `radius-pill`, text `color-schedule-today-text`. The pill reaches 6 px to the left, so dates stay in line. Today's date is one of cobalt's named jobs (decision 37) |
 | Past | Day in `color-text-secondary` |
-| Unpublished changes | The icon and number. Nothing when there are none |
-| Public holiday (Release 2) | Its name takes the place of the hours |
+| Public holiday (Release 2) | Its name after the date, shortened to fit |
 | Hover, focus, pressed | Only where the day opens a day view. Then as Worker row header |
-| Loading | The date shows, the hours are a skeleton |
+| Loading | The date shows |
 | Selected, disabled, read-only, error | n/a |
 
 **Behaviour.** Sticks to the top at `z-grid-day-header`. The corner with the name column is at `z-grid-corner`. A shift belongs to the day it starts on, so all its hours count there (PRD 6).
 
-**Keyboard and screen reader.** `role="columnheader"`. Reads "Monday 14 December, today, 96 hours, 3 unpublished changes".
+**Keyboard and screen reader.** `role="columnheader"`. Reads "Monday 14 December, today".
 
-**Content limits.** Fixed words, so it fits at 120 px: "Wed 24", an icon and "99+". Long holiday names shorten, with a tooltip.
+**Content limits.** Fixed words, so it fits at 120 px. Long holiday names shorten, with a tooltip.
 
 **Phone.** "Monday 14 December" as a heading, `type-body-md-semibold`, sticky, with the hours at the end.
 
-**Example copy.** "Mon 14" with "96 h". Holiday: "Christmas Day".
+**Example copy.** "Mon 14". Holiday: "Fri 25 Christmas Day".
 
 **Builds on.** Our own.
 
-**API.** `<ScheduleGrid.DayHeader date hours changes holiday variant="week | month | phone">`. Today and past are worked out from `date`, not passed in.
+**API.** `<ScheduleGrid.DayHeader date holiday hours variant="week | month | phone">`, with `hours` on a phone only. Today and past are worked out from `date`, not passed in.
 
 ## 19. Schedule grid cell
 
@@ -914,15 +915,16 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **Anatomy.** Cell, stack of chips, add button, texture for time that can't be used.
 
-**Variants.** Week, month (date, up to three chips, "4 more"), [Open shifts] row.
+**Variants.** Week, month (date, up to three chips, "4 more"), [Open shifts] row (one count for the day, decision 95).
 
-**Sizes.** Width at least `size-schedule-day-column-min`, 120. Height at least `size-schedule-row-min`, or `size-schedule-row-min-problem` with a problem. Inset `space-inset-cell`. Between chips `space-gap-tight`. Month cell at least `size-schedule-month-cell-min`. Hatching is a `border-width-hairline` line every `size-schedule-hatch-period`, at 135 degrees.
+**Sizes.** Width at least `size-schedule-day-column-min`, 120. Height at least `size-schedule-row-min`, or `size-schedule-row-min-problem` with a problem. Inset `space-gap-close` above and below, `space-inset-cell` at the sides. Between chips `space-gap-tight`. Month cell at least `size-schedule-month-cell-min`. Hatching is a `border-width-hairline` line every `size-schedule-hatch-period`, at 135 degrees.
 
 **States.**
 
 | State | What changes |
 |---|---|
-| Default | Clear. Day and row lines `border-width-hairline` in `color-schedule-day-line`, drawn inside |
+| Default | Clear. One line under it, `border-width-hairline` in `color-schedule-row-line`, drawn inside. No line between days in the week; the month keeps both, in `color-schedule-day-line` |
+| Places to fill (decision 95) | One button for the day, in the [Open shifts] row: "2 to fill" and a dot for each [position], up to three. As tall as a [shift], `radius-shift`, `color-surface-raised`, a thin line in `color-schedule-day-line`, text `type-body-sm-semibold`. Hover `color-surface-selected`. Open: `color-surface-selected` with `border-width-selected` in `color-border-selected`. It opens that day's places in a Popover. A past day has no box, in `color-text-secondary`. A day with none to fill is empty |
 | Hover, empty | `color-surface-hover` with icon `add` in the middle, in `color-icon-default` |
 | Focus, empty | One `color-focus-ring` line inside, at `border-offset-focus-inset`, and the add icon |
 | Pressed | `color-surface-pressed` |
@@ -956,11 +958,11 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **When to use it.** The week or month of one [site], from `breakpoint-grid` up. Below it the grid isn't shown. A [worker]'s phone shows [shifts] as List rows, and managers get the week as a list there (PRD D41, App shell). Records to compare are Table row and header.
 
-**Anatomy.** Corner, day headers, [Open shifts] row (sticky, always first), group rows, worker rows, scroll area.
+**Anatomy.** Corner, day headers, [Open shifts] row (sticky, always first), group rows, worker rows, scroll area. Under it, in the week and never scrolling: two rows of totals, then the key (decision 96).
 
 **Variants.** Week, month. Rows by worker (default) or grouped by position. Full, or read-only.
 
-**Sizes.** Fills what the window leaves. Name column `size-schedule-name-column`. Days share the rest, never under `size-schedule-day-column-min`. `radius-card`, `shadow-raised`. At 1440 by 900 it shows 14 workers (design-system.md section 13).
+**Sizes.** Fills what the window leaves. Name column `size-schedule-name-column`. Days share the rest, never under `size-schedule-day-column-min`. `radius-card`, `shadow-raised`. At 1440 by 900 it shows 10 workers (design-system.md section 13). Totals: `size-schedule-foot-row`, 36, for each row, figures `type-body-sm-medium`, tabular, level with the dates. Key: `type-body-sm-regular` in `color-text-secondary`, a 20 by 14 swatch for each state, 12 under the totals.
 
 **States.**
 
@@ -976,10 +978,12 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 | Offline | Read-only. The offline strip (section 43) gives the time of the copy (decision 30) |
 | No access to the site | Not found page, so it never confirms the site exists (PRD 3) |
 | Dragging | Scrolls by itself within 48 px of an edge |
-| Scrolled sideways | The name column and corner gain `shadow-sticky-edge` on their right edge, beside their line |
+| Scrolled sideways | The name column, the corner and the totals' names gain `shadow-sticky-edge` on their right edge. The totals scroll sideways with the days |
+| Fewer people than needed | The day's total in `color-status-danger-text`, such as "2/3" |
+| Nothing on a day | Its totals in `color-text-secondary` |
 | Hover, focus, pressed, selected, disabled | n/a. Cells and chips hold these |
 
-**Behaviour.** Scrolls inside its own frame, both ways, so the headers stay. The frame is as tall as its rows, up to what the window leaves, and a row is always as tall as its content, even when the frame is shorter. The [Open shifts] row sticks under the day header, because [shifts] are dragged from it to names further down. When it is taller than a third of the grid it scrolls away with the rest, so a bad week doesn't leave a slit to read through. The progress line belongs to the frame, not to what scrolls. Only visible rows are drawn. A fast jump shows names before chips. After publishing, chips turn from white to blue over `duration-hover`, all at once.
+**Behaviour.** Scrolls inside its own frame, both ways, so the headers stay. The frame is as tall as its rows, up to what the window leaves, and a row is always as tall as its content, even when the frame is shorter. The [Open shifts] row sticks under the day header. It is one row high however many places there are, so it never pushes people down the page. A message about the [schedule] sits on the key's line, so it never covers the totals or the last days (Toast, decision 98). The progress line belongs to the frame, not to what scrolls. Only visible rows are drawn. A fast jump shows names before chips. After publishing, chips turn from white to blue over `duration-hover`, all at once.
 
 **Keyboard and screen reader.** The WAI-ARIA grid pattern: `role="grid"`, one tab stop, remembers the last cell.
 
@@ -1078,7 +1082,7 @@ Mon 14                96 h
 | Hover | `color-surface-hover` |
 | Focus | Ring drawn inside |
 | Pressed | `color-surface-pressed` |
-| Selected | `color-surface-selected`, ticked checkbox |
+| Selected | `color-surface-row-selected`, ticked checkbox |
 | Unread | 8 px dot in `color-count-unread-dot`, title in semibold, "Unread" for screen readers |
 | Not published | Badge "Draft", "Changed" or "Removed". Removed also strikes through the time |
 | Problem | Third line with the icon and the full problem words |
@@ -1121,7 +1125,7 @@ Mon 14                96 h
 | Hover | `color-surface-hover` |
 | Focus | Ring round the link, button or checkbox in focus |
 | Pressed | `color-surface-pressed`, only where the row opens |
-| Selected | `color-surface-selected` and a ticked checkbox |
+| Selected | `color-surface-row-selected` and a ticked checkbox |
 | Sorted | icon `arrow_upward` or icon `arrow_downward` after the label, label in `color-text-primary` |
 | Can be sorted | The arrow shows on hover and focus of the header |
 | Cell with an error | `color-status-danger-background-subtle`, icon `error`, reason in a tooltip and in the row's detail |
@@ -1131,7 +1135,11 @@ Mon 14                96 h
 | No match, empty, failed | Header stays, Empty state below |
 | Disabled, read-only | n/a. A row with no actions has no menu |
 
-**Behaviour.** The header sticks. Clicking the first column opens the record, and it is a link. Selecting rows swaps the header for the bulk bar, which comes in the next batch. Numbers align right, with their header.
+**Pages (decision 100).** Over 25 rows, a table has a foot, `size-row-table` high and a line above it. "1–25 of 27" on the left, `type-body-sm-regular` in `color-text-secondary`. On the right, icon `chevron_left`, the page numbers and icon `chevron_right`, each 32 high, tabular. The current page sits on `color-surface-pressed` with `aria-current="page"`. Up to seven places: with more pages, the first and last always show, with "…" between, so the arrows hardly move. An arrow with nowhere to go has `aria-disabled`. The rows scroll in the table's frame, and the header and the foot stay in sight. Changing page isn't animated: the rows start from the top, the focus stays on the button pressed, and the new range is announced. Search and filters start again at page 1. Going back from a record returns to the page it was opened from. Selecting everyone takes in every page, and the bulk bar says how many. A Toast sits above the foot. On a phone there are no pages: "Show 25 more" under the list.
+
+**Bulk bar (decision 107).** Comes when the first row is ticked and goes with the last one. It floats at the bottom in the middle of the page, in the empty middle of the table's foot, or just above the foot where the page numbers need that room; the last row can always be scrolled clear of it. `color-bulk-bar-background`, 10 px corners, 4 px inside, `shadow-overlay`, `type-body-md-medium` in `color-bulk-bar-text`. First the count, "3 selected", then a line in `color-bulk-bar-divider`, then the actions, 36 high: icon in `color-bulk-bar-icon` and a word. Under the pointer `color-bulk-bar-item-hover`. "Clear" with icon `close` is always last. An action that can't be used now has `aria-disabled` and its reason in a tooltip. It is a group named "Selected people", after the table in the tab order, and the count is read out at each tick. For a pointer it fades in and rises 8 px in 180 ms, and fades out in 120. From the keyboard it is just there, and with reduced motion it only fades. On a phone it is as wide as the page, `space-gap-close` over the tab bar, its actions 44 high. The header stays as it is while rows are ticked. In Release 1 its only action is inviting several people (SET-10).
+
+**Behaviour.** The header sticks. Clicking the first column opens the record, and it is a link. Numbers align right, with their header.
 
 **Keyboard and screen reader.** A real `<table>` with a caption. Sort buttons sit inside `<th>` with `aria-sort`. Tab moves between controls. This is not a grid.
 
@@ -1203,7 +1211,7 @@ Mon 14                96 h
 
 **Variants.** Done (icon `check_circle`), with Undo, working (icon `progress_activity`), failed (icon `error`).
 
-**Sizes.** `size-toast-width`, 360. Inset 12 and 16. `radius-banner`. Text `type-body-md-medium`. Bottom right, 16 from the edges. On a phone, the width less `space-inset-page`, above the tab bar.
+**Sizes.** `size-toast-width`, 360. Inset 12 and 16. `radius-banner`. Text `type-body-md-medium`. Bottom right, 16 from the edges. On the [schedule] it sits on the key's line instead: `size-schedule-foot-row` high, as wide as its words, so it never covers the last days (decision 98). On a phone, the width less `space-inset-page`, above the tab bar.
 
 **States.**
 
@@ -1405,21 +1413,21 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 ## 30. Side panel
 
-**Purpose and release.** Reads or edits one record while the page stays visible. Release 1, PRD 6 (SCH-03).
+**Purpose and release.** Reads or edits one record over the page, which is dimmed. Release 1, PRD 6 (SCH-03).
 
-**When to use it.** To read or edit one record while the page stays in view, such as a [shift] beside the week. A short decision that must come first is a Dialog. Below `breakpoint-grid` it becomes a full-height sheet (Phone).
+**When to use it.** To read or edit one record without leaving the page, such as a [shift] on the week. A short decision that must come first is a Dialog. Below `breakpoint-grid` it becomes a full-height sheet (Phone).
 
 **Anatomy.** Header (title, close, optional menu), scrolling content, footer with actions.
 
 **Variants.** Read, edit, wide.
 
-**Sizes.** `size-panel-default` (400) or `size-panel-wide` (560), full height below the offline strip when it shows (section 43). Inset `space-inset-panel`. `radius-panel` on the two inner corners. Title `type-heading-md-semibold`. Lines `color-border-divider` under the header and above the footer once content scrolls.
+**Sizes.** `size-panel-default` (480) or `size-panel-wide` (560), full height below the offline strip when it shows (section 43). Inset `space-inset-panel`. `radius-panel` on the two inner corners. Title `type-heading-md-semibold`. Lines `color-border-divider` under the header and above the footer once content scrolls.
 
 **States.**
 
 | State | What changes |
 |---|---|
-| Open | `color-surface-overlay`, `shadow-dialog`, `z-panel`. No scrim. The shift it shows is selected in the grid |
+| Open | `color-surface-overlay`, `shadow-dialog`, `z-panel`. The page behind is dimmed with `color-overlay-scrim` (decision 97). The offline strip stays clear of it. The shift it shows is selected in the grid |
 | Loading | Title at once, skeleton below |
 | Unsaved changes | Footer shows "Unsaved changes" in `color-text-secondary` beside the buttons |
 | Busy, failed, changed by someone else | As Dialog |
@@ -1428,19 +1436,19 @@ Without colour the two main levels still differ by icon shape and by the first w
 | Not found | Not found, inside a panel (section 42) |
 | Hover, focus, pressed, disabled, selected | On its controls |
 
-**Behaviour.** Slides in from the right over `duration-panel-open` with `ease-slide`, and out over `duration-panel-close`. Opening another shift swaps the content with no slide. At `breakpoint-wide` and above the schedule narrows to make room, down to 120 px days, then scrolls. Below that the panel covers it.
+**Behaviour.** Slides in from the right over `duration-panel-open` with `ease-slide`, and out over `duration-panel-close`. The dimming fades in with it. The page behind keeps its size and its place, and can't be scrolled, pressed or reached by key. Pressing it closes the panel, after asking if something was typed. With reduced motion the panel fades in without sliding.
 
-**Keyboard and screen reader.** Focus moves to the title. Not a trap: Tab can leave. F6 moves between page and panel. Escape closes, after asking if something is unsaved, and focus returns to the shift. A region named by its title.
+**Keyboard and screen reader.** Focus moves to the title and stays in the panel: Tab goes round inside it. Escape closes, after asking if something is unsaved, and focus returns to the shift. A region named by its title.
 
-**Content limits.** Title wraps to two lines. One column of fields at 400.
+**Content limits.** Title wraps to two lines. One column of fields at 480.
 
 **Phone.** A full-height sheet from the bottom with `radius-dialog` top corners, a scrim, icon `arrow_back`, and the main button in a bar at the bottom. There it does hold focus.
 
 **Example copy.** Titles "Add [shift]", "Edit [shift]". Footer "Save as draft", "Cancel".
 
-**Builds on.** Base UI Drawer, from the right, not modal. We add the sticky footer, unsaved and locked states.
+**Builds on.** Base UI Drawer, from the right, modal. We add the sticky footer, unsaved and locked states.
 
-**API.** Base UI Drawer: `<SidePanel.Root open defaultOpen onOpenChange(open) modal={false} swipeDirection="right">`, with `Popup size="default | wide"`, Title, Close, and our `<SidePanel.Body>` and `<SidePanel.Footer status>`. Below `breakpoint-grid`, the same root becomes a modal sheet with `swipeDirection="down"`. Check `swipeDirection`, `data-swiping` and the swipe movement variable against the installed Base UI Drawer.
+**API.** Base UI Drawer: `<SidePanel.Root open defaultOpen onOpenChange(open) swipeDirection="right">`, with `Popup size="default | wide"`, Title, Close, and our `<SidePanel.Body>` and `<SidePanel.Footer status>`. Below `breakpoint-grid`, the same root becomes a modal sheet with `swipeDirection="down"`. Check `swipeDirection`, `data-swiping` and the swipe movement variable against the installed Base UI Drawer.
 
 ## 31. Menu
 
@@ -1627,7 +1635,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 | Hover | `color-nav-item-hover` |
 | Focus | Ring |
 | Pressed | `color-nav-item-hover` with `motion-scale-press` |
-| Current | `color-nav-item-selected`, with `color-nav-text-selected` for the label and a filled icon. The weight stays the same, so nothing shifts (decision 88). No bar at its side (decision 81). The tab bar has no fill: filled icon in `color-icon-selected`, label `color-text-selected` in semibold |
+| Current | `color-nav-item-selected`, a pale blue, with `color-nav-text-selected`, blue, for the label and a filled icon (decision 105). The weight stays the same, so nothing shifts (decision 88). No bar at its side (decision 81). The tab bar has no fill: filled icon in `color-icon-selected`, label `color-text-selected` in semibold |
 | Needs attention | Count in `color-count-background-attention` and `color-count-text-attention`. Only when someone isn't where they should be right now (decision 88) |
 | Plain count | The number alone in `color-text-secondary`. In the rail, on the icon's corner: `color-count-background-default` and `color-count-text-default` |
 | Tab bar pressed, focus | Pressed: `color-nav-item-hover`. Focus: the ring drawn inside, at `border-offset-focus-inset` |
@@ -1691,12 +1699,12 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 
 | Part | Sizes |
 |---|---|
-| Navigation | `size-layout-nav` open, `size-layout-nav-rail` as a rail, full height, on `color-surface-page`, `space-gap-close` down from the top. Sides 10 px in both, which is the rail less its 44 px item, halved, so icons don't move when it opens or closes. Items as Navigation item. The groups scroll by themselves; the company row above and Settings and the account below stay in view |
+| Navigation | `size-layout-nav` open, `size-layout-nav-rail` as a rail, full height, on `color-surface-page`, `size-layout-page-top` (40) of room above the company row (decision 104). Sides 10 px in both, which is the rail less its 44 px item, halved, so icons don't move when it opens or closes. Items as Navigation item. The groups scroll by themselves; the company row above and Settings and the account below stay in view |
 | The page | From `breakpoint-grid`: a white sheet on the frame, `color-surface-raised`, `radius-card`, `space-gap-close` in from the top, end and bottom, none beside the navigation. `shadow-raised` is its only edge (decision 88). Below, the page fills the screen |
-| Company row | `size-layout-page-header` high, so the name is level with the page title. The company's initials, the first letters of its first two words ("HG" for Harbour Guard Security), in a 24 square, `radius-control-small`, `type-caption-md-semibold`, `color-nav-company-mark` and `color-text-inverse`, then the name in `type-body-md-semibold`. From Release 1, for someone in more than one company, the row is a button with icon `unfold_more` that opens the company switcher. In the rail only the initials show |
+| Company row | 48 high, so the name is level with the page title. The company's initials, the first letters of its first two words ("HG" for Harbour Guard Security), in a 24 square, `radius-control-small`, `type-caption-md-semibold`, `color-nav-company-mark` and `color-text-inverse`, then the name in `type-body-md-semibold`. From Release 1, for someone in more than one company, the row is a button with icon `unfold_more` that opens the company switcher. In the rail only the initials show |
 | Navigation toggle | A quiet icon button of `size-control-small`, first in the page header, 10 px from the sheet's side |
 | Account button | `size-control-default` high, `radius-control-small`, avatar `size-avatar-small`, name `type-body-md-medium`, gap `space-gap-close`. In the rail, the avatar alone, in an item the size of a rail item (Navigation item). The name shortens on one line, and the account menu's header shows it in full |
-| Page header | At least `size-layout-page-header` high, sides `space-inset-page`, on `color-surface-raised`. Title `type-heading-lg-semibold`, or `type-heading-md-semibold` on the schedule page. Buttons `size-control-default`, `space-gap-close` apart |
+| Page header | From `breakpoint-grid`, `size-layout-page-top` (40) of room above the title and 12 under it (decision 103). When the page scrolls, that room goes and a bar `size-layout-page-header` (56) high stays. Below `breakpoint-grid`, at least `size-layout-page-header` high with no room above. Sides `space-inset-page`, on `color-surface-raised`. Title `type-heading-lg-semibold`, or `type-heading-md-semibold` on the schedule page. Buttons `size-control-default`, `space-gap-close` apart |
 | Toolbar | `size-layout-toolbar`. The page decides what it holds |
 | Content | `space-inset-page` at the sides and the bottom, nothing above. Forms, lists and reports stop at `size-layout-page-max`, from the same left edge as the page header. The schedule takes the full width |
 | Phone, worker | Page header as above, with `space-inset-page` sides. The tab bar's place is `size-layout-tab-bar` plus the safe area, and the content keeps that much space free at its foot |
