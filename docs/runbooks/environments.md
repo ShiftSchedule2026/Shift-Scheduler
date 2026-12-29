@@ -46,6 +46,8 @@ Each app checks its variables when it starts, and stops with the name of any tha
 | `DATABASE_URL` | API, worker | Railway, `api` service, Variables. Secret. On `worker` only while testing jobs: see The worker |
 | `DATABASE_AUTH_URL` | API | Railway, `api` service, Variables. Secret. Must sign in as `app_auth` |
 | `BETTER_AUTH_SECRET` | API | Railway, `api` service, Variables, set by hand. Secret, at least 32 characters: `openssl rand -base64 32`. Another one for each environment. A new one signs everyone out and ends every code sent before it |
+| `PRODUCTION_DATABASE_HOST` | None | Not on Railway. The host name of production's database, in `.env` on each laptop once production exists: `pnpm db:seed` refuses it (R0-08) |
+| `NODE_ENV` | All | Not set on Railway: the Docker images set `production`, on staging too. `pnpm db:seed` refuses to run with it |
 | `DATABASE_MIGRATE_URL` | CI only | GitHub, environment `staging`. Secret. Never on Railway: the API refuses to start with it |
 
 Set these by hand: the generated domain on `api` and `web`, and automatic deploys off on `worker`.

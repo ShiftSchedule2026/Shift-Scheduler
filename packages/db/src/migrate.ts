@@ -3,7 +3,7 @@ import { drizzle } from 'drizzle-orm/node-postgres';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import { Client, escapeIdentifier, escapeLiteral } from 'pg';
 
-type Env = Readonly<Record<string, string | undefined>>;
+export type Env = Readonly<Record<string, string | undefined>>;
 
 /** The database roles (SCHEMA.md, Tenancy and access) and the address each one signs in with. */
 export const roleAddresses = {
@@ -75,7 +75,7 @@ async function withClient(url: string, work: (client: Client) => Promise<void>):
   }
 }
 
-function required(env: Env, name: string): string {
+export function required(env: Env, name: string): string {
   const value = env[name];
   if (!value) throw new Error(`${name} is not set. See packages/db/README.md.`);
   return value;

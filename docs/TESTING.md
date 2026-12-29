@@ -80,7 +80,7 @@ One seed script builds two fictional companies, one per launch segment, with rea
 | Client viewer | Helen Doyle, Docklands Retail Park | None |
 | Workers | 14 officers, including Sean Murphy (licence expired), Priya Sharma (renewal waiting for a check), Liam O'Connor (works at both clients) | 10 staff, including Joseph Mensah (nurse) and Fatima Begum (care assistant who also covers nights) |
 
-Chidi Okafor works for both companies: two profiles, one login. Tests use him to prove each company sees only its own profile.
+Chidi Okafor works for both companies: two profiles, one login. He is one of the 14 officers and one of the 10 staff. Tests use him to prove each company sees only its own profile.
 
 The seed also builds four weeks of shifts around a fixed date, including night shifts across the 2027 clock changes, published and draft. Extra people and sites for load tests come from a separate generator scaled to PRD NFR-PERF-08 (5,000 workers, 500 sites).
 

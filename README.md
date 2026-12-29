@@ -61,12 +61,15 @@ pnpm --filter @app/web start
 
 ## Database
 
-A local Postgres in Docker, then every migration:
+A local Postgres in Docker, then every migration, then the two test companies:
 
 ```bash
 docker compose up -d --wait
 pnpm db:migrate
+pnpm db:seed
 ```
+
+Who to sign in as is in `packages/db/seed/README.md`.
 
 Roles, addresses and how to add a migration are in `packages/db/README.md`.
 

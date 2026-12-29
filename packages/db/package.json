@@ -9,6 +9,10 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./seed": {
+      "types": "./dist/seed.d.ts",
+      "default": "./dist/seed.js"
+    },
     "./test/*": "./test/*.ts"
   },
   "scripts": {
@@ -17,6 +21,7 @@
     "lint": "eslint .",
     "test": "vitest run --passWithNoTests",
     "migrate": "node --env-file-if-exists=../../.env --env-file-if-exists=../../.env.migrate dist/migrate.js",
+    "seed": "node --env-file-if-exists=../../.env dist/seed.js",
     "generate": "node dist/generate.js"
   },
   "dependencies": {
@@ -27,6 +32,7 @@
   },
   "devDependencies": {
     "@types/pg": "^8.23.1",
+    "better-auth": "1.7.32",
     "drizzle-kit": "^0.31.11"
   }
 }
