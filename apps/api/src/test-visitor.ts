@@ -1,7 +1,8 @@
-// For the tests of signing in (R0-09, R0-10).
+// For the tests of signing in (R0-09, R0-10, R0-11).
 
 export const webOrigin = 'https://app.example.test';
 export const stepCookie = '__Secure-sign_in_step';
+export const deviceCookie = '__Secure-device';
 export const sessionCookie = '__Secure-better-auth.session_token';
 
 export type Body = Record<string, unknown> & { issues?: { field: string; message: string }[] };

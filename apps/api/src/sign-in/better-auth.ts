@@ -24,7 +24,7 @@ export const codeSeconds = minutes(10);
 export const codeTries = 5;
 
 /** A keyed hash, for what a database must hold but never show. */
-export const keyedHash = (secret: string, purpose: 'code' | 'email', value: string) =>
+export const keyedHash = (secret: string, purpose: 'code' | 'email' | 'device', value: string) =>
   createHmac('sha256', secret).update(`${purpose}:${value}`).digest('base64url');
 
 /**

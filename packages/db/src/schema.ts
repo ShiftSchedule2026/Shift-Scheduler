@@ -11,5 +11,6 @@ export {
   authSession,
   authVerification,
   person,
+  rememberedDevice,
   securityEvent,
 } from './sign-in-tables.js';
