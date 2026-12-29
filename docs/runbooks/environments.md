@@ -47,6 +47,7 @@ Each app checks its variables when it starts, and stops with the name of any tha
 | `DATABASE_AUTH_URL` | API | Railway, `api` service, Variables. Secret. Must sign in as `app_auth` |
 | `BETTER_AUTH_SECRET` | API | Railway, `api` service, Variables, set by hand. Secret, at least 32 characters: `openssl rand -base64 32`. Another one for each environment. A new one signs everyone out and ends every code sent before it |
 | `PRODUCTION_DATABASE_HOST` | None | Not on Railway. The host name of production's database, in `.env` on each laptop once production exists: `pnpm db:seed` refuses it (R0-08) |
+| `SEED_PASSWORD`, `SEED_INBOX` | None | Never on Railway or in a file. Typed in for one run of `pnpm db:seed`: see Seed staging |
 | `NODE_ENV` | All | Not set on Railway: the Docker images set `production`, on staging too. `pnpm db:seed` refuses to run with it |
 | `DATABASE_MIGRATE_URL` | CI only | GitHub, environment `staging`. Secret. Never on Railway: the API refuses to start with it |
 
@@ -184,6 +185,57 @@ It creates the services `api`, `worker` and `web`. The first deploys fail, becau
 
 Staging needs Railway's Hobby plan ($5 a month plus use) once the trial's 30 days or $5 run out.
 
+## Seed staging, once
+
+It adds the two test companies, with a private password for everyone (R0-30). A founder does it, from a laptop, in
+zsh, the Mac's own shell. Both founders first agree which inbox gets the seed people's emails and where the private
+password is kept. Write neither here: this repository is treated as public.
+
+The password: 20 or more letters and digits, new, and nothing else, so that it can be pasted into the check below.
+The inbox must accept `+` addresses: a message to `<name>+test@<domain>` arrives at `<name>@<domain>`.
+
+**1. Seed.** Copy `DATABASE_URL` and `DATABASE_AUTH_URL` from Railway, `api` > **Variables**. In the repository's folder,
+on an up-to-date `main` and after `pnpm install`, paste all of this at once. It asks for four things and shows none of
+them, so nothing is saved in a file or in the shell's history:
+
+```bash
+(
+  read -rs "api?DATABASE_URL, then Enter: "; echo
+  read -rs "auth?DATABASE_AUTH_URL, then Enter: "; echo
+  read -rs "password?The private password, then Enter: "; echo
+  read -rs "inbox?The inbox's address, then Enter: "; echo
+  DATABASE_URL="$api" DATABASE_AUTH_URL="$auth" SEED_PASSWORD="$password" SEED_INBOX="$inbox" pnpm db:seed
+)
+```
+
+It ends with `The two seed companies are ready`. If it stops, the message says why. Correct that and run it again with
+the same password and inbox: it adds what is missing and never changes a login that is already there.
+
+**2. Check.** Paste this at once. It signs in as Niamh Kelly through the API, with the private password and then the
+public one:
+
+```bash
+(
+  site=https://web-staging-55772e26.up.railway.app
+  auth=https://api-staging-ca0ee18b.up.railway.app/v1/auth
+  cookies=$(mktemp)
+  read -rs "inbox?The inbox's address, then Enter: "; echo
+  read -rs "password?The private password, then Enter: "; echo
+  post() { curl -s -o /dev/null -w "$1: %{http_code}\n" -b "$cookies" -c "$cookies" -H "Origin: $site" -H 'Content-Type: application/json' --data @- "$auth/$2"; }
+  login() { printf '{"email":"%s","password":"%s"}' "${inbox%@*}+niamh.kelly@${inbox#*@}" "$1"; }
+  login "$password" | post 'Private password' sign-in
+  read -r "code?The code from the email, then Enter: "
+  printf '{"code":"%s"}' "$code" | post 'Code' sign-in/code
+  login 'lantern by the harbour' | post 'Public password' sign-in
+  rm -f "$cookies"
+)
+```
+
+Right is `Private password: 200`, `Code: 200` and `Public password: 401`. The code reaches the inbox within a minute and
+works for 10 (R0-11). If the public password answers `200`, anyone can sign in: stop and raise it.
+
+**3. Record** the date and the result in the table under Live checks, without the inbox.
+
 ## Live checks
 
 Watch the API while something changes. It prints every change and counts the misses:
@@ -235,3 +287,4 @@ node scripts/watch-staging.ts https://<staging-api>/health 60
 | R0-22.AC10 a real email | 29 December 2026 | Passed. The test message left 2 seconds after it was queued and arrived. Resend's webhook moved its `notification` row to `delivered` |
 | R0-21.AC9 no tracking in emails | 29 December 2026 | Passed. Open and click tracking are off for `getokwa.com` |
 | R0-09 sign-in counts the real caller | 29 December 2026 | Passed. With forged addresses, 20 calls answered `401` and the rest `429`. 34 seconds after a phone's hotspot reached its limit, another network still got `401`. `security_event` holds both real addresses and no forged one |
+| R0-30.AC7 staging is seeded, and only the private password signs in | | Waiting for the founders to choose the inbox and where the password is kept |
