@@ -54,7 +54,7 @@ export function Toaster({ label, closeLabel }: ToasterProps) {
           content: cx('min-w-0 flex-1'),
           actionButton: cx(
             'min-h-(--size-control-small) shrink-0 rounded-control-small px-(--space-gap-close)',
-            'type-body-md-semibold text-link-default hover:bg-surface-hover active:bg-surface-pressed focus-ring',
+            'type-body-md-medium text-link-default hover:bg-surface-hover active:bg-surface-pressed focus-ring',
           ),
           closeButton: cx(closeButtonClass, 'order-last'),
         },

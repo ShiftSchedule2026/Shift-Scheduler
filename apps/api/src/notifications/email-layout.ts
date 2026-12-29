@@ -83,7 +83,7 @@ function htmlOf(
   const open = action
     ? `<table ${table} class="button" style="margin:24px 0 0"><tr>
 <td align="center" bgcolor="${colour['color-button-primary-background-default']}" style="border-radius:6px">
-<a href="${link}" style="display:block;padding:10px 16px;${large};font-weight:600;color:${colour['color-button-primary-text']};text-decoration:none;${wrap}">${escaped(action.button)}</a>
+<a href="${link}" style="display:block;padding:10px 16px;${large};font-weight:500;color:${colour['color-button-primary-text']};text-decoration:none;${wrap}">${escaped(action.button)}</a>
 </td></tr></table>
 <p style="margin:16px 0 0;${small};${wrap}">${escaped(en.email.linkLine)}<br>
 <a href="${link}" style="${linkStyle}">${link}</a></p>`
@@ -96,11 +96,11 @@ function htmlOf(
       : '');
   const card = [
     title &&
-      `<h1 style="margin:0 0 12px;font-size:24px;line-height:32px;letter-spacing:-0.36px;font-weight:600;${wrap}">${escaped(title)}</h1>`,
+      `<h1 style="margin:0 0 12px;font-size:24px;line-height:32px;letter-spacing:-0.36px;font-weight:500;${wrap}">${escaped(title)}</h1>`,
     `<p style="margin:0;${large};${wrap}">${prose(firstLine)}</p>`,
     secondLine && `<p style="margin:16px 0 0;${large};${wrap}">${prose(secondLine)}</p>`,
     code &&
-      `<p style="margin:16px 0 0;font-size:32px;line-height:40px;letter-spacing:-0.64px;font-weight:600">${escaped(code)}</p>`,
+      `<p style="margin:16px 0 0;font-size:32px;line-height:40px;letter-spacing:-0.64px;font-weight:500">${escaped(code)}</p>`,
     ...details,
     open,
     safety && `<p style="margin:24px 0 0;${small};${wrap}">${safetyLine}</p>`,
@@ -118,7 +118,7 @@ function htmlOf(
 ${preview ? `<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">${escaped(preview)}</div>` : ''}
 <table ${table} width="100%" bgcolor="${colour['color-surface-page']}"><tr><td align="center" style="padding:24px 16px">
 <table ${table} width="100%" style="max-width:600px;text-align:left">
-<tr><td style="padding:0 20px 16px;${large};font-weight:600;${wrap}">${escaped(parts.header)}</td></tr>
+<tr><td style="padding:0 20px 16px;${large};font-weight:500;${wrap}">${escaped(parts.header)}</td></tr>
 <tr><td bgcolor="${colour['color-surface-raised']}" style="padding:20px;border:1px solid ${colour['color-border-divider']};border-radius:12px">
 ${card.filter(Boolean).join('\n')}
 </td></tr>

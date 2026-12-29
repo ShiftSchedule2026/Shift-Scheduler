@@ -54,7 +54,7 @@ function Title({
     <Heading
       {...props}
       className={cx(
-        size === 'large' ? 'type-heading-lg-semibold' : 'type-heading-sm-semibold',
+        size === 'large' ? 'type-heading-lg-medium' : 'type-heading-sm-medium',
         // A page's title takes focus when the page opens, but it is not a control.
         'outline-none',
         className,

@@ -133,7 +133,7 @@ export function AppShell({
           'fixed start-(--space-gap-close) top-(--space-gap-close) z-(--z-skip-link) not-focus:sr-only',
           'inline-flex min-h-(--size-control-small) items-center rounded-control-small px-(--space-inset-control)',
           'border-(length:--border-width-control) border-button-secondary-border',
-          'bg-button-secondary-background-default type-body-md-semibold text-button-secondary-text focus-ring',
+          'bg-button-secondary-background-default type-body-md-medium text-button-secondary-text focus-ring',
         )}
       >
         {skipLabel}
@@ -167,12 +167,12 @@ export function AppShell({
                   data-initials={initials(company)}
                   className={cx(
                     'size-(--size-avatar-small) shrink-0 items-center justify-center rounded-control-small',
-                    'bg-nav-company-mark type-caption-md-semibold text-text-inverse',
+                    'bg-nav-company-mark type-caption-md-medium text-text-inverse',
                     'before:content-[attr(data-initials)] max-grid:hidden grid:flex',
                   )}
                 />
                 <span
-                  className={cx('min-w-0 type-body-md-semibold wrap-anywhere', wordsClass[layout])}
+                  className={cx('min-w-0 type-body-md-medium wrap-anywhere', wordsClass[layout])}
                 >
                   {company}
                 </span>

@@ -89,7 +89,7 @@ export type NavItemProps = NavItemBaseProps &
 const drawnCount = cx('before:content-[attr(data-count)]');
 const attention = cx('bg-count-background-attention text-count-text-attention');
 const pill = cx(
-  'min-w-(--size-icon-small) items-center justify-center rounded-pill px-(--space-gap-tight) type-caption-md-semibold tabular',
+  'min-w-(--size-icon-small) items-center justify-center rounded-pill px-(--space-gap-tight) type-caption-md-medium tabular',
 );
 
 /** One place to go. The router's link comes in through `render`. */
