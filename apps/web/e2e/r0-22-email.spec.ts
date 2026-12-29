@@ -47,3 +47,29 @@ for (const width of [320, 600, 1280]) {
     expect(await seriousIssues(page)).toEqual([]);
   });
 }
+
+const code = layoutEmail({
+  subject: '482913 is your Okwa sign-in code',
+  preview: 'It expires in 10 minutes. Never share it.',
+  title: 'You already have an account',
+  firstLine: `Someone tried to create an account with ${'a-very-long-name.'.repeat(4)}@${'harbour-guard-security-'.repeat(3)}example.com.`,
+  secondLine: 'If it was you, sign in with the button below.',
+  code: '482913',
+  safety: "Didn't just enter your password? Reset your password now.",
+  safetyLink: 'Reset your password',
+  parts: { fromName: 'Okwa', header: 'Okwa', details: [], button: null, footer: ['Why it came.'] },
+  url: 'https://app.example.test/password/forgot',
+});
+
+for (const width of [320, 1280]) {
+  test(`R0-10.AC1 an account email fits a screen ${width} pixels wide`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 640 });
+    await page.setContent(code.html);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    await expect(page.getByText('482913', { exact: true })).toBeVisible();
+    await expect(page.getByText('It expires in 10 minutes. Never share it.')).toBeHidden();
+    await expect(page.getByRole('link', { name: 'Reset your password' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    expect(await seriousIssues(page)).toEqual([]);
+  });
+}

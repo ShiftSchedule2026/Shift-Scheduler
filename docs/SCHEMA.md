@@ -187,7 +187,7 @@ Primary key `(company_id, prefix)`.
 | Column | Type | Rules |
 | --- | --- | --- |
 | `class` | `text` | A class in `apps/api/src/rate-limit/limits.ts`. No check constraint, so a new class needs no migration |
-| `subject` | `text` | `person:<uuid>` or `ip:<address>`; an IPv6 address is stored as its /64 network |
+| `subject` | `text` | `person:<uuid>`, `ip:<address>` or, for emailed codes, `email:<keyed hash>`, never the email address itself; an IPv6 address is stored as its /64 network |
 | `hits` | `integer` | Calls in the current window |
 | `resets_at` | `timestamptz` | End of the window, on the database's clock. Indexed for the clean-up |
 
