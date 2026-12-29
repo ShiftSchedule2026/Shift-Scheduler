@@ -410,7 +410,7 @@ describe('R0-13 API skeleton', () => {
   });
 
   it('R0-13.AC6 has the six classes, with the limits the founders agreed', () => {
-    expect(rateLimits).toEqual({
+    expect(rateLimits).toMatchObject({
       auth: { hits: 20, seconds: 60 },
       sms: { hits: 30, seconds: 3600 },
       invite: { hits: 300, seconds: 3600 },

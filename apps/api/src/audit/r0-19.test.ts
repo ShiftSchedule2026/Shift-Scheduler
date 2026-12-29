@@ -174,11 +174,13 @@ const exempt = new Set([
   'POST /v1/webhooks/brevo',
   // Staging only. It throws on purpose and changes nothing (R0-25.AC1).
   'POST /v1/test-error',
-  // Signing up, in and out, and resetting a password (R0-09). A login belongs to no company, and an
+  // Signing up, in and out, resetting a password (R0-09) and emailed codes (R0-10). A login belongs to no company, and an
   // audit entry must. `security_event` records them instead (PRD D46).
   'POST /v1/auth/sign-up',
   'POST /v1/auth/sign-up/code',
   'POST /v1/auth/sign-in',
+  'POST /v1/auth/sign-in/code',
+  'POST /v1/auth/code',
   'POST /v1/auth/password-reset',
   'POST /v1/auth/password-reset/code',
   'POST /v1/auth/password-reset/password',

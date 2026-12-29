@@ -12,6 +12,8 @@ import {
 import { gsm7Length, smsLimit } from '@app/vendors/messages';
 import { messages } from '../resources/messages.js';
 import {
+  type AccountWords,
+  accountWords,
   type DataToken,
   dataTokens,
   type Detail,
@@ -35,7 +37,9 @@ export interface RenderContext {
   data: MessageData;
   /** Only for a message that belongs to a person: `notify` never carries a code. */
   code?: string | undefined;
-  /** The whole address behind `data.link`, for an SMS. */
+  /** The address of the login, for a message that belongs to a person. */
+  email?: string | undefined;
+  /** The whole address behind `data.link`, for an SMS. In an account email, what its link opens. */
   url?: string | undefined;
 }
 
@@ -43,7 +47,7 @@ export interface RenderContext {
 export interface RenderedMessage {
   push?: { title: string; body: string };
   sms?: string;
-  email?: { subject: string; firstLine: string; parts: EmailParts };
+  email?: AccountWords & { subject: string; firstLine: string; code?: string; parts: EmailParts };
 }
 
 type Values = Partial<Record<DataToken, string>>;
@@ -67,7 +71,7 @@ const names: readonly DataToken[] = ['person', 'person2', 'actor'];
 
 /** Fills a message's words. The same input always gives the same words. */
 export function render(message: MessageDefinition, context: RenderContext): RenderedMessage {
-  const { company, data } = context;
+  const { company, data, code, url } = context;
   const values = valuesOf(context);
   const fill = (words: string, given = values) => fillTokens(message.id, words, given, context);
   const fit = (words: string, limit: number) =>
@@ -99,9 +103,18 @@ export function render(message: MessageDefinition, context: RenderContext): Rend
   }
   if (email) {
     const { from, partOf, contact, noReply, details } = messages.email;
-    if (email.button && !data.link) throw new Error(`Message ${message.id} needs {link}.`);
+    if ((email.button || email.safetyLink) && !(data.link ?? url)) {
+      throw new Error(`Message ${message.id} needs {link}.`);
+    }
     const shown = (email.details ?? []).filter((detail: Detail) => values[detail] !== undefined);
+    const account: AccountWords = {};
+    for (const name of accountWords) {
+      const words = email[name];
+      if (words !== undefined) account[name] = fill(words);
+    }
     rendered.email = {
+      ...account,
+      ...(code === undefined ? {} : { code }),
       subject: fit(email.subject, limits.subject),
       // An email has room, so nothing in it is cut.
       firstLine: fill(email.firstLine ?? push?.body ?? ''),
@@ -122,7 +135,7 @@ export function render(message: MessageDefinition, context: RenderContext): Rend
   return rendered;
 }
 
-function valuesOf({ company, firstName, data, code, url }: RenderContext): Values {
+function valuesOf({ company, firstName, data, code, email, url }: RenderContext): Values {
   const zone = data.timeZone ?? company?.timeZone ?? 'UTC';
   const given: Partial<Record<DataToken, string | undefined>> = {
     company: company?.name,
@@ -146,6 +159,7 @@ function valuesOf({ company, firstName, data, code, url }: RenderContext): Value
     range: data.range && days(data.range, true),
     period: data.period && days(data.period, false),
     code,
+    email,
     link: url,
   };
   return Object.fromEntries(Object.entries(given).filter(([, value]) => value !== undefined));

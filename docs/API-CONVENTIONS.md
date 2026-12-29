@@ -105,7 +105,7 @@ Phones drop signal, people double-tap, and two managers edit the same rota. Thes
 3. **Offline clock-ins.** The app creates each clock event's `id` itself (UUID version 7) and records `occurredAt` from the device. `POST /v1/clock-events` treats a repeated `id` as the same event, and the server adds `receivedAt`. What a late or out-of-order event means for the shift is decided by the PRD's attendance rules (section 9); the API only guarantees each event lands exactly once.
 4. **No half-done work.** One request is one database transaction. Emails, SMS, push, calendar updates and cover waves are written as jobs in the same transaction and sent after it commits, so a failed save never sends a message and a sent message always matches saved data.
 
-Rate limits follow PRD section 18. Every endpoint has a class, counted per person when signed in and per IP address otherwise, across all API instances. Over the limit, the answer is `429 rate_limited` with `Retry-After` in seconds.
+Rate limits follow PRD section 18. Every endpoint has a class, counted per person when signed in and per IP address otherwise, across all API instances. Over the limit, the answer is `429 rate_limited` with `Retry-After` in seconds. Emailed codes have limits of their own as well: 3 in 15 minutes and 10 a day for one email address, whether or not it has a login, and 20 an hour for one IP address (R0-10).
 
 | Class | Calls allowed | For |
 | --- | --- | --- |
