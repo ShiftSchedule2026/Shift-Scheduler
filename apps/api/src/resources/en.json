@@ -9,6 +9,7 @@
     "invite_expired": "This invite has expired",
     "payload_too_large": "The request is too large",
     "validation_failed": "Some fields need attention",
+    "code_stopped": "That code stopped working after 5 wrong tries",
     "not_eligible": "This person cannot work this shift",
     "rule_breach": "This change breaks a rule",
     "app_upgrade_required": "Please update the app",

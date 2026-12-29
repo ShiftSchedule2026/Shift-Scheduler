@@ -27,7 +27,10 @@ export type SignUpRequest = z.infer<typeof signUpRequestSchema>;
 export const signInRequestSchema = z.object({ email: emailSchema, password: passwordSchema });
 export type SignInRequest = z.infer<typeof signInRequestSchema>;
 
-/** Body of every call that takes an emailed code. */
+/**
+ * Body of every call that takes an emailed code. After 5 wrong tries they all answer
+ * `422 code_stopped`: only a new code, from `POST /v1/auth/code`, goes on from there.
+ */
 export const emailCodeRequestSchema = z.object({
   code: z.string(text.code).regex(/^\d{6}$/, text.code),
 });
@@ -47,8 +50,8 @@ export type NewPasswordRequest = z.infer<typeof newPasswordRequestSchema>;
  */
 export const codeNeededResponseSchema = z.object({
   status: z.literal('code_needed'),
-  /** R0-11 adds `sign_in`, for a new device. */
-  codeFor: z.enum(['sign_up', 'password_reset']),
+  /** `sign_in` is a right password on a new device. A code for one is refused for the others. */
+  codeFor: z.enum(['sign_in', 'sign_up', 'password_reset']),
 });
 export type CodeNeededResponse = z.infer<typeof codeNeededResponseSchema>;
 
@@ -67,7 +70,7 @@ export const signedInResponseSchema = z.object({
 });
 export type SignedInResponse = z.infer<typeof signedInResponseSchema>;
 
-/** The answer to a right password: signed in, or the sign-up was never finished. */
+/** The answer to a right password: signed in, or an emailed code comes first. */
 export const signInResponseSchema = z.discriminatedUnion('status', [
   signedInResponseSchema,
   codeNeededResponseSchema,

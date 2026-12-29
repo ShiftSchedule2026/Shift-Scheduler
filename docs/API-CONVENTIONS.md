@@ -80,6 +80,7 @@ Every error has the same shape, Problem Details (RFC 9457) as `application/probl
 | 410 | `invite_expired` | The invite was used, revoked or is past 7 days |
 | 413 | `payload_too_large` | The request body is over 1 MB; files go through signed upload links, never the API body |
 | 422 | `validation_failed` | Fields fail their rules; `issues` lists each field |
+| 422 | `code_stopped` | An emailed code had 5 wrong tries, so even the right one is refused now. A new code has to be sent |
 | 422 | `not_eligible` | The worker lacks the position, site or a required qualification |
 | 422 | `rule_breach` | A working-time or company rule blocks the change |
 | 426 | `app_upgrade_required` | The mobile app version is no longer supported |
