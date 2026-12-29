@@ -29,7 +29,7 @@ The web app's design language, version 0.2: written 14 December 2026, updated 18
 - **Employer onboarding.** Seven open questions in [its spec](flows/r1-onboarding.md), section 7.
 - **The dashboard, Release 4.** Nine open questions in [its spec](flows/r4-dashboard.md). None of them holds up Release 1.
 - **A proposed scope change, of 14 December 2026.** Its first part is agreed: below 768 px managers, admins and owners get the week as a list (PRD D41). The frame around it is drawn in [the sites and people spec](flows/r1-sites-and-people.md); the list is still to be designed. Changing an email address and the approximate place on a session row wait for both founders.
-- **Email wording.** Every account email beyond MSG-03's subject and first line is a proposal until NOTIFICATIONS.md words it.
+- **Email wording.** MSG-03 and MSG-61 to MSG-63 are agreed. Every other account email is a proposal until NOTIFICATIONS.md words it.
 
 ## Changing it
 

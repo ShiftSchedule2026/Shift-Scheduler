@@ -2338,7 +2338,7 @@ Plain-text version of all of it
 
 | Variant | Use | Parts | Release |
 |---|---|---|---|
-| Code | A code to type in on the page the person already has open. Nothing to press | First line, the code, safety line. No title, button or link line, because a code email opens nothing (NOTIFICATIONS.md, MSG-03) | Release 0: MSG-03, the sign-up code and the reset code |
+| Code | A code to type in on the page the person already has open. Nothing to press | First line, the code, safety line. No title, button or link line, because the code is typed in, not pressed. MSG-03's safety line holds a link (NOTIFICATIONS.md, MSG-03) | Release 0: MSG-03, the sign-up code and the reset code |
 | Action | One thing to do, through one link | Title, text, button, link line, safety line | Release 0: you already have an account, a proposal. Release 1: invites (epic 1.4) |
 | Notice | Something that happened, with nothing to do unless it wasn't the person | Title, text, details, safety line. No button | None in Release 0: every candidate waits for an answer, under "Which emails" |
 | Company | About a company's [schedule], [sites] or [workers] | The company's name in the header, details, and a list of changes | Release 1, epics 1.8 and 1.12. Not designed here. The layout keeps room for the name, the details and a list |
@@ -2347,7 +2347,7 @@ Plain-text version of all of it
 
 | Email | Variant | Source | Release | Status |
 |---|---|---|---|---|
-| Sign-in code, after a right password on a new device (MSG-03) | Code | NOTIFICATIONS.md MSG-03, R0-10 AC1, R0-11 AC1. Works 10 minutes, once | 0, epic 0.3 | Subject and first line word for word from NOTIFICATIONS.md. The rest is a proposal, below |
+| Sign-in code, after a right password on a new device (MSG-03) | Code | NOTIFICATIONS.md MSG-03, R0-10 AC1, R0-11 AC1. Works 10 minutes, once | 0, epic 0.3 | Agreed, 29 December 2026. Below |
 | Sign-up code | Code | R0-09 AC1, ACC-01, as a code under decision 62. Works 10 minutes, once | 0, epic 0.3 | Agreed, 25 December 2026. Below |
 | Password reset code | Code | PRD 21 A17, R0-09 AC5, as a code under decision 62. Works 10 minutes, once. PRD 18.1 NFR-SEC-05: rate limited | 0, epic 0.3 | Agreed, 25 December 2026. Below |
 | You already have an account | Action | R0-09 AC3, PRD 5.1: "An email already registered is offered sign-in" | 0, epic 0.3 | Agreed, 25 December 2026. Below |
@@ -2405,7 +2405,7 @@ Plain-text version of all of it
 - An address with no account gets no email. The page that asked says the same thing either way, so it never shows which addresses have accounts. From Release 1, an account that signs in only with Google or Microsoft gets the reset email as usual, and choosing one adds a password, so the person has a second way in. The email adds one line after its text: "You can also keep signing in with Google.", with "Microsoft" where that applies.
 - Time: sign-in emails give a length of time, "expires in 10 minutes", never a clock time, because a login belongs to no site and so has no site time zone. Release 1 emails that name a [shift] give the site's time with its zone, as PRD 11 says.
 - Links are full https addresses on the product's own domain. No link shorteners and no click-tracking redirects, so the address in the link line is where it really goes.
-- Sender and header: the product's name, as text, read from one setting and never written into the templates. NOTIFICATIONS.md Email layout rule 1 sends account messages from "{product}". Its rule 3 puts the company's name in the header, but an account message belongs to no company, so the header here is the product's name: a proposal. The product has no name yet, so until the founders choose one, emails go only to the team. The From address is on the product's own domain. Replies go nowhere for now, and the footer says "Replies to this address aren't read." until there is a support inbox, when replies go there instead. Company emails in Release 1 put the company's name in the header, and their From line is decided with that batch.
+- Sender and header: the product's name, as text, read from one setting and never written into the templates. NOTIFICATIONS.md Email layout rule 1 sends account messages from "{product}". Its rule 3 puts the company's name in the header, but an account message belongs to no company, so the header here is the product's name. The product has no name yet, so until the founders choose one, emails go only to the team. The From address is on the product's own domain. Replies go nowhere for now, and the footer says "Replies to this address aren't read." until there is a support inbox, when replies go there instead. Company emails in Release 1 put the company's name in the header, and their From line is decided with that batch.
 - The subject says what the email is for. Subjects never name absence reasons, time-off types or pay (PRD 21 A21).
 - The preview text is set for each email, so the client doesn't fill the inbox line with the footer.
 - Build: layout tables with styles written inline, and one small style block only for narrow screens. The button is a table cell with a solid fill holding a padded link, so it shows in Outlook for Windows, which draws its corners square. `lang="en-GB"`, or the recipient's language once there are others, a document title that matches the subject, and a colour-scheme meta tag set to light. Strings live in resource files (PRD 18.7), and Release 1 emails use the company's labels (PRD 4).
@@ -2417,7 +2417,7 @@ Plain-text version of all of it
 
 **Phone.** One column at every width, so nothing moves except the button, which fills the card's width below 600 px where the client allows it. 16 px text and a 44 px button.
 
-**Example copy.** The sender name comes from the setting above, so it appears once the founders name the product. Each string has a key for the resource files (PRD 18.7). MSG-03's subject and first line are word for word from NOTIFICATIONS.md; the sign-up code, the reset code and "You already have an account" were agreed on 25 December 2026 and are MSG-61 to MSG-63 there. MSG-03's other strings are a proposal for the founders (the sign-in flow spec, question 8). Nothing here uses a renameable term.
+**Example copy.** The sender name comes from the setting above, so it appears once the founders name the product. Each string has a key for the resource files (PRD 18.7). All four emails are in NOTIFICATIONS.md: the sign-up code, the reset code and "You already have an account" were agreed on 25 December 2026 and are MSG-61 to MSG-63 there, and MSG-03 was agreed on 29 December 2026. Nothing here uses a renameable term.
 
 Shared by every account email:
 
@@ -2434,7 +2434,7 @@ MSG-03, the sign-in code (Code):
 | Preview text | `email.msg03.preview` | It expires in 10 minutes. Never share it. The first line's own words, so the inbox line doesn't repeat the code |
 | First line | `email.msg03.firstLine` | {code} is your {product} sign-in code. It expires in 10 minutes. Never share it. From NOTIFICATIONS.md |
 | The code | | 482913 |
-| Safety line | `email.msg03.safety` | Didn't just enter your password? Someone else may know it. Reset your password now. "Reset your password" (`email.msg03.safetyLink`) links to the page that asks for a reset code, with no token in it. That changes MSG-03's Opens, so it waits for the founders (question 8) |
+| Safety line | `email.msg03.safety` | Didn't just enter your password? Someone else may know it. Reset your password now. "Reset your password" (`email.msg03.safetyLink`) links to the page that asks for a reset code, with no token in it |
 | Footer | `email.msg03.footer` | You got this email because someone asked to sign in to {product} with this address. You can't turn these emails off, because they keep your account safe. Then `email.common.noReply` |
 
 Plain-text version:

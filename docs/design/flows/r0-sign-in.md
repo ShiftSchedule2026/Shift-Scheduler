@@ -68,7 +68,7 @@ Lines marked **E** are evidence, with the source. Lines marked **A** are assumpt
 8. **No renameable terms.** Before sign-in there is no company, so no labels. The strings avoid all 15 renameable terms (PRD 4), including "company": the no-company card says "employer".
 9. **Secrets stay out of addresses and analytics.**
    - An email address, code or password never goes in a URL. Cards pass the address in the page's own state.
-   - The step between two pages (which one, whose address, when) lives on the server, behind a short-lived HttpOnly cookie. No email carries a link that does anything but open SI-1.
+   - The step between two pages (which one, whose address, when) lives on the server, behind a short-lived HttpOnly cookie. No email carries a link that does anything but open SI-1, or PW-1 from MSG-03.
    - Pages before sign-in send no referrer (`Referrer-Policy: no-referrer`).
    - No analytics loads on sign-in pages (R0-28 AC6). Codes, passwords and links are never logged (SEC-12, R0-09 AC9, R0-10 AC8).
    - A "next page" address after sign-in is a path on our own site only.
@@ -524,14 +524,14 @@ Specified in [components.md](../components.md) section 45, on the Email message 
 
 | Email | Status |
 |---|---|
-| MSG-03, the sign-in code | Subject and first line word for word from NOTIFICATIONS.md. The code shown large, the safety line and the footer are proposals |
+| MSG-03, the sign-in code | NOTIFICATIONS.md MSG-03 |
 | The sign-up code (R0-09 AC1) | NOTIFICATIONS.md MSG-61 |
 | The password reset code (R0-09 AC5) | NOTIFICATIONS.md MSG-62 |
 | You already have an account (R0-09 AC3) | NOTIFICATIONS.md MSG-63 |
 
 Each code email starts its subject with the code and says what it is for: "482913 is your {product} sign-up code".
 
-NOTIFICATIONS.md wins where the two differ. MSG-03's proposals still wait for the founders to add them there (question 8).
+NOTIFICATIONS.md wins where the two differ.
 
 ## 8. Settled: an owner or admin who asks for a sign-in code
 
@@ -547,7 +547,7 @@ Each one is drawn to the recommended answer where a screen needs it, and marked 
 | 2 | Should owners and admins always be asked for the code, even on a device they used in the last 30 days? PRD D34 asked them every time | Both founders | **Agreed, December 2026:** the same for everyone | SI-1 always opens SI-2 for them. No other screen changes |
 | 5 | Does sign-up ask for a name? SCHEMA says `person` holds "a name for the sign-in screens"; R0-09 AC1 names only an email and a password | Both founders | **Agreed, December 2026:** no name in Release 0; an owner gives theirs on CO-1. The screens show the email address, never a name. Names arrive with invites in Release 1 | SU-1 gains a "Your name" field (`autocomplete="name"`) first |
 | 6 | NC-1 says "employer", to avoid the renameable "company" when there is no company to take a label from | The designer, then both founders | **Answered 18 Dec 2026: kept.** The founders confirm it with the other questions | The label service's default for company, as `{L:company}`, in two strings |
-| 8 | MSG-03's parts that NOTIFICATIONS.md doesn't word: the header name for an account message, the code shown large, the safety line (which links to PW-1 and so changes MSG-03's "Opens: Nothing"), and the footer | Both founders | As proposed in components.md section 45 | MSG-03 is the subject and first line only, with no "this wasn't me" path in the email |
+| 8 | MSG-03's parts that NOTIFICATIONS.md doesn't word: the header name for an account message, the code shown large, the safety line (which links to PW-1 and so changes MSG-03's "Opens: Nothing"), and the footer | Both founders | **Agreed, 29 December 2026:** as proposed in components.md section 45 | MSG-03 is the subject and first line only, with no "this wasn't me" path in the email |
 | 9 | "Copied" for 2 s had two users, the error state and the authenticator setup. The fixed-numbers rule (design-system.md section 6) makes a value used twice a token | The designer | **Answered 18 Dec 2026: no token.** With the app gone, the error state is its only user again, so it stays a fixed number | None |
 | 12 | Five wrong codes on SI-2. R0-10 AC2 says the code stops working and a new one can be asked for. Better Auth's two-factor plugin locks the step for a time instead (429 `ACCOUNT_TEMPORARILY_LOCKED`) | Engineering, then both founders if the build can't follow the ticket | Follow R0-10 AC2, however engineering builds the step | SI-2's fifth wrong code shows the danger Banner `auth.common.tooManyTries` with the wait, and "Send a new code" waits too |
 | 13 | The system changes this pass makes at levels 4 and 5: the emailed kind and `autoCheck` on the one-time code field, the Code variant of Email message, the signed-out card's phone exception, and the QR code as a page part. | The designer | **Answered 18 Dec 2026:** the emailed kind, `autoCheck`, the Code variant and the phone exception were accepted, and the QR code declined. Then the app went: the field has one kind left, so its `kind` prop is dropped, and the backup rename and the QR code no longer apply | Done |
@@ -771,7 +771,7 @@ None. The authenticator app's strings went with it (section 6).
 
 ### Emails
 
-The email strings are in components.md section 45, with keys `email.common.*`, `email.msg03.*`, `email.signUpCode.*`, `email.resetCode.*` and `email.registered.*`. MSG-03's subject and first line come from NOTIFICATIONS.md; everything else there is a proposal for the founders.
+The email strings are in components.md section 45, with keys `email.common.*`, `email.msg03.*`, `email.signUpCode.*`, `email.resetCode.*` and `email.registered.*`. Their words are agreed and are in NOTIFICATIONS.md, as MSG-03 and MSG-61 to MSG-63.
 
 ## 13. Testing with five people, before the build
 
