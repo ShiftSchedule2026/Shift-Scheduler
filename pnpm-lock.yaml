@@ -358,21 +358,18 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
     devDependencies:
-      '@fontsource-variable/manrope':
-        specifier: ^5.3.2
-        version: 5.3.2
-      '@material-symbols/svg-400':
-        specifier: ^0.51.0
-        version: 0.51.0
-      '@material-symbols/svg-500':
-        specifier: ^0.51.0
-        version: 0.51.0
+      '@fontsource-variable/geist':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@types/node':
         specifier: ^26.6.12
         version: 26.6.12
       '@types/react':
         specifier: ^19.3.4
         version: 19.3.4
+      remixicon:
+        specifier: ^4.9.1
+        version: 4.9.1
 
   packages/vendors:
     dependencies:
@@ -1034,8 +1031,8 @@ packages:
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
-  '@fontsource-variable/manrope@5.3.2':
-    resolution: {integrity: sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==}
+  '@fontsource-variable/geist@6.0.1':
+    resolution: {integrity: sha512-4/ativG71vj54y7bqfHT6PvSzTmKAIQSg8h9ESi0PeSIdCzwrlrcGW/H9P3yE9UkJ3V1ef6U5XSqrZyKzYzgYw==}
 
   '@graphql-typed-document-node/core@3.3.0':
     resolution: {integrity: sha512-crK4T0JUWj6LdSnXeSRgjXk3oJ36YfeTkJSDDjCv/K7n6gW9Nb+hzfzMaaJLuR3rQNduQQY8LywKILaK0UmWVQ==}
@@ -1255,12 +1252,6 @@ packages:
   '@lukeed/csprng@1.1.0':
     resolution: {integrity: sha512-Z7C/xXCiGWsg0KuKsHTKJxbWhpI3Vs5GwLfOean7MGyVFGqdRgBbAjOCh6u4bbjPc/8MJ2pZmK/0DLdCbivLDA==}
     engines: {node: '>=8'}
-
-  '@material-symbols/svg-400@0.51.0':
-    resolution: {integrity: sha512-PYDkdBO+hmIkI+2+AKXdQChuF7r+s6YvjfOJG9HaNE8K6e2t6lYb5xjTt+iu8LwJQsc0oOBwKj0n97wgge/Uxg==}
-
-  '@material-symbols/svg-500@0.51.0':
-    resolution: {integrity: sha512-a+WGgH1MEDu4g734c2yYy0rv7gZV9cyyfvSuLD3a0pCDe5GwuMM0jR1uqyu8ICw+6JypEVWekkZJtUwLm8KMDA==}
 
   '@nestjs/common@12.7.4':
     resolution: {integrity: sha512-OFNqo1vixwomOt4TfQU2RPmBWsnduAQvokbe8iRc+FVQkY+GTdaM35aN10VqhkvdlM8TodLJdCCyCZ0Apa21/A==}
@@ -2772,6 +2763,9 @@ packages:
     resolution: {integrity: sha512-iETxpjK6YoRWJG5o6hXLwvjYAoW+FEZn9os0PD/b6AP6xQwsa/Y7lCVgIixBbUPMfhu+i2LtdeAqVTgGlQarfA==}
     hasBin: true
 
+  remixicon@4.9.1:
+    resolution: {integrity: sha512-36gLSoujkabnCFZFDyP17VNh9piuBA/rsXUb4auSJWLGsHVXtmxLj/EM5FjaEAGnk8oIAj1Azob/DZ2N+90lAQ==}
+
   reselect@5.3.0:
     resolution: {integrity: sha512-XGoLeRAVzUTcJ1qkxPQhDJyIZ5d6zzZD9nT7AEZOaaU9UbWclhycElmhO+VD5bFeLuzhPBaOV2oXC8uG35ZSpg==}
 
@@ -3543,7 +3537,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
-  '@fontsource-variable/manrope@5.3.2': {}
+  '@fontsource-variable/geist@6.0.1': {}
 
   '@graphql-typed-document-node/core@3.3.0(graphql@16.15.0)':
     dependencies:
@@ -3702,10 +3696,6 @@ snapshots:
   '@keyv/serialize@1.1.1': {}
 
   '@lukeed/csprng@1.1.0': {}
-
-  '@material-symbols/svg-400@0.51.0': {}
-
-  '@material-symbols/svg-500@0.51.0': {}
 
   '@nestjs/common@12.7.4(reflect-metadata@0.2.2)(rxjs@7.8.2)':
     dependencies:
@@ -5016,6 +5006,8 @@ snapshots:
   reflect-metadata@0.2.2: {}
 
   regexp-tree@0.1.27: {}
+
+  remixicon@4.9.1: {}
 
   reselect@5.3.0: {}
 

@@ -26,11 +26,10 @@ const sizes = {
 /** Always beside the words it stands for, so it is hidden from screen readers. */
 export function Icon({ name, size = 'default', filled = false, className, ...props }: IconProps) {
   const icon = icons[name];
-  const drawing =
-    filled && 'filled' in icon ? icon.filled : icon[size === 'small' ? 'small' : 'regular'];
+  const drawing = filled && 'filled' in icon ? icon.filled : icon.regular;
   return (
     <svg
-      viewBox="0 -960 960 960"
+      viewBox="0 0 24 24"
       aria-hidden="true"
       {...props}
       className={cx('shrink-0 fill-current', sizes[size], className)}

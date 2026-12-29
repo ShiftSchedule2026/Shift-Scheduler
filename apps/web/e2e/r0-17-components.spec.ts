@@ -82,7 +82,7 @@ test('R0-17.AC2 every component shows in the catalogue and fits the width of the
   });
 });
 
-test('R0-17.AC2 the styles are the designer’s: Manrope, and the token for a primary button', async ({
+test('R0-17.AC2 the styles are the designer’s: Geist, and the token for a primary button', async ({
   page,
 }) => {
   const publish = page.getByRole('button', { name: 'Publish', exact: true });
@@ -94,7 +94,7 @@ test('R0-17.AC2 the styles are the designer’s: Manrope, and the token for a pr
   });
   expect(background).toBe(token);
   expect(background).not.toBe('rgba(0, 0, 0, 0)');
-  expect(await page.evaluate(() => document.fonts.check('600 14px Manrope', 'Kowalska ł'))).toBe(
+  expect(await page.evaluate(() => document.fonts.check('500 14px Geist', 'Kowalska ł'))).toBe(
     true,
   );
 });

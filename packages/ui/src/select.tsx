@@ -106,7 +106,7 @@ function Item({
         disabled
           ? 'text-text-secondary'
           : 'cursor-pointer data-highlighted:bg-surface-hover active:bg-surface-pressed',
-        'focus-ring-inside data-selected:bg-surface-selected data-selected:type-body-md-semibold',
+        'focus-ring-inside data-selected:bg-surface-selected data-selected:type-body-md-medium',
         'data-selected:text-text-selected',
         className,
       )}
@@ -142,7 +142,7 @@ function GroupLabel({ className, ...props }: Styled<BaseSelect.GroupLabel.Props>
     <BaseSelect.GroupLabel
       {...props}
       className={cx(
-        'px-(--space-inset-menu-item) py-(--space-gap-tight) type-caption-md-semibold text-text-secondary',
+        'px-(--space-inset-menu-item) py-(--space-gap-tight) type-caption-md-medium text-text-secondary',
         className,
       )}
     />

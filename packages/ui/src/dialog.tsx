@@ -77,7 +77,7 @@ function Popup({ size = 'default', closeLabel, className, children, ...props }: 
               aria-label={closeLabel}
               className={cx(
                 closeButtonClass,
-                'absolute end-(--space-inset-dialog) type-heading-md-semibold',
+                'absolute end-(--space-inset-dialog) type-heading-md-medium',
                 // Level with the title.
                 'top-[calc(var(--space-inset-dialog)+(1lh-var(--size-control-small))/2)]',
               )}
@@ -96,7 +96,7 @@ function Title({ className, ...props }: Styled<BaseDialog.Title.Props>) {
     <BaseDialog.Title
       {...props}
       className={cx(
-        'px-(--space-inset-dialog) pt-(--space-inset-dialog) type-heading-md-semibold',
+        'px-(--space-inset-dialog) pt-(--space-inset-dialog) type-heading-md-medium',
         'in-data-closable:pe-[calc(var(--space-inset-dialog)+var(--size-control-small)+var(--space-gap-close))]',
         className,
       )}

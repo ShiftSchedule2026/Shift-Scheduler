@@ -92,7 +92,7 @@ export function Button({
         else onClick?.(event);
       }}
       className={cx(
-        'inline-flex items-center justify-center gap-(--space-gap-icon) text-center type-body-md-semibold',
+        'inline-flex items-center justify-center gap-(--space-gap-icon) text-center type-body-md-medium',
         'min-w-(--size-button-min) border-(length:--border-width-control) focus-ring',
         'transition-[background-color,border-color,scale] duration-(--duration-hover) ease-feedback',
         size === 'small'

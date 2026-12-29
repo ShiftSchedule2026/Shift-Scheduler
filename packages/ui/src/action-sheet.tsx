@@ -70,7 +70,7 @@ function Popup({
             <Drawer.Title
               ref={heading}
               tabIndex={-1}
-              className={cx('type-body-md-semibold outline-none')}
+              className={cx('type-body-md-medium outline-none')}
             >
               {title}
             </Drawer.Title>
@@ -87,7 +87,7 @@ function Popup({
             className={cx(
               row,
               'mt-(--space-gap-close) justify-center border-t-(length:--border-width-hairline)',
-              'border-border-divider type-body-md-semibold hover:bg-surface-hover active:bg-surface-pressed',
+              'border-border-divider type-body-md-medium hover:bg-surface-hover active:bg-surface-pressed',
             )}
           >
             {cancelLabel}
@@ -140,7 +140,7 @@ function Item({
   );
   const look = cx(
     row,
-    selected ? 'type-body-md-semibold' : 'type-body-md-regular',
+    selected ? 'type-body-md-medium' : 'type-body-md-regular',
     disabledReason
       ? 'cursor-not-allowed text-text-secondary'
       : 'hover:bg-surface-hover active:bg-surface-pressed',

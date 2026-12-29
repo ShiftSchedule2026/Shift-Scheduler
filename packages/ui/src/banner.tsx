@@ -88,7 +88,7 @@ function Text({ className, ...props }: ComponentProps<'div'>) {
 }
 
 function Title({ className, ...props }: ComponentProps<'p'>) {
-  return <p {...props} className={cx('type-body-md-semibold', titles[use(Variant)], className)} />;
+  return <p {...props} className={cx('type-body-md-medium', titles[use(Variant)], className)} />;
 }
 
 function Description({ className, ...props }: ComponentProps<'p'>) {

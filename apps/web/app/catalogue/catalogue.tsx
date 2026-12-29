@@ -47,7 +47,7 @@ function Section({ name, children }: { name: string; children: ReactNode }) {
       data-section={name}
       className="flex flex-col gap-(--space-gap-group) rounded-card bg-surface-raised p-(--space-inset-card) shadow-raised"
     >
-      <h2 id={`section-${name}`} className="type-heading-sm-semibold">
+      <h2 id={`section-${name}`} className="type-heading-sm-medium">
         {name}
       </h2>
       {children}
