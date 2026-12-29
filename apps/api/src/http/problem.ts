@@ -12,6 +12,7 @@ export const problemStatus: Readonly<Record<ProblemCode, number>> = {
   invite_expired: 410,
   payload_too_large: 413,
   validation_failed: 422,
+  code_stopped: 422,
   not_eligible: 422,
   rule_breach: 422,
   app_upgrade_required: 426,

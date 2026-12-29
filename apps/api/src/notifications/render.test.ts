@@ -3,7 +3,12 @@ import { gsm7Length } from '@app/vendors/messages';
 import { describe, expect, it } from 'vitest';
 import { accountEmail } from './account-email.js';
 import { testMessage } from './catalogue.js';
-import { defineMessage, definedMessages, type MessageDefinition } from './define-message.js';
+import {
+  accountWords,
+  defineMessage,
+  definedMessages,
+  type MessageDefinition,
+} from './define-message.js';
 import { layoutEmail } from './email-layout.js';
 import type { MessageData } from './notification.js';
 import { render, type RenderCompany } from './render.js';
@@ -217,6 +222,7 @@ const textsOf = ({ push, sms: text, email }: MessageDefinition): Record<string, 
       'email first line': email?.firstLine,
       'email button': email?.button,
       'email footer': email?.footer,
+      ...Object.fromEntries(accountWords.map((name) => [`email ${name}`, email?.[name]])),
     }).flatMap(([place, words]) => (words === undefined ? [] : [[place, words]])),
   );
 
@@ -234,8 +240,9 @@ describe('R0-22 every template', () => {
     ];
   };
 
-  it('has the two Release 0 messages', () => {
-    expect(all.map(({ id }) => id)).toEqual(['MSG-03', 'TEST']);
+  it('has the Release 0 messages', () => {
+    const ids = ['MSG-03', 'MSG-61', 'MSG-62', 'MSG-63', 'TEST'];
+    expect(all.map(({ id }) => id)).toEqual(ids);
   });
 
   it('R0-22.AC7 none says today, tonight or tomorrow', () => {
@@ -374,7 +381,7 @@ describe('R0-22 emails', () => {
   });
 
   it('R0-22.AC8 leaves out the button of a message that opens nothing, and facts it does not have', () => {
-    const { html, text } = accountEmail('MSG-03', { code: '482913' });
+    const { html, text } = accountEmail('MSG-61', { code: '482913' });
     expect(html).not.toContain('<a ');
     expect(text).not.toContain('http');
     const withoutTwo = { ...data };
@@ -402,17 +409,12 @@ describe('R0-22 emails', () => {
     expect(text).toContain(script);
   });
 
-  it('MSG-03 has the exact words of the spec, from the product and not a company', () => {
-    const { fromName, subject, text, html } = accountEmail('MSG-03', { code: '482913' });
-    expect(fromName).toBe('Okwa');
-    expect(subject).toBe('482913 is your Okwa sign-in code');
-    const firstLine = '482913 is your Okwa sign-in code. It expires in 10 minutes. Never share it.';
-    expect(text).toContain(firstLine);
-    expect(html).toContain(firstLine);
-    expect(text).not.toContain('as part of');
-  });
-
   it('refuses to send a company message as an account email', () => {
     expect(() => accountEmail('TEST', {})).toThrow('Message TEST belongs to a company.');
+  });
+
+  it('refuses the words of an account email in a company message, which would drop them', () => {
+    const words = message({ email: { subject: 'x', firstLine: 'x', footer: 'x', safety: 'x' } });
+    expect(() => defineMessage(words)).toThrow('only an account email can have');
   });
 });

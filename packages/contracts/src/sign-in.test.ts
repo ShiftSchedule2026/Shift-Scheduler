@@ -37,6 +37,7 @@ describe('R0-09 sign-in contracts', () => {
     for (const answer of [
       { status: 'signed_in', personId, email },
       { status: 'code_needed', codeFor: 'sign_up' },
+      { status: 'code_needed', codeFor: 'sign_in' },
     ]) {
       expect(signInResponseSchema.parse(answer)).toEqual(answer);
     }

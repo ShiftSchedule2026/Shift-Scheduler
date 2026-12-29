@@ -18,8 +18,10 @@ export const minutes = (count: number) => count * 60;
 export const hours = (count: number) => minutes(count * 60);
 export const days = (count: number) => hours(count * 24);
 
-/** How long an emailed code works, in seconds (PRD D34). R0-10 adds the limits on every code. */
+/** How long an emailed code works, in seconds (PRD D34). */
 export const codeSeconds = minutes(10);
+/** Wrong tries after which a code stops working (R0-10.AC2). */
+export const codeTries = 5;
 
 /** A keyed hash, for what a database must hold but never show. */
 export const keyedHash = (secret: string, purpose: 'code' | 'email', value: string) =>
@@ -91,7 +93,7 @@ export function createBetterAuth(store: SignInStore, secret: string) {
       emailOTP({
         otpLength: 6,
         expiresIn: codeSeconds,
-        allowedAttempts: 5,
+        allowedAttempts: codeTries,
         storeOTP: { hash: (code) => Promise.resolve(keyedHash(secret, 'code', code)) },
         // Never called: we send the emails ourselves.
         sendVerificationOTP: () => Promise.reject(new Error('Not used.')),

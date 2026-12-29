@@ -19,16 +19,25 @@ import {
   withPerson,
 } from '@app/db';
 import { isBreachedPassword } from '@app/vendors';
-import { type EmailMessage, sendEmail } from '@app/vendors/messages';
+import { sendEmail } from '@app/vendors/messages';
 import type { BeforeApplicationShutdown } from '@nestjs/common';
 import { isAPIError } from 'better-auth/api';
 import { parseCookies } from 'better-auth/cookies';
 import { ApiProblem } from '../http/problem.js';
 import type { JsonLogger } from '../logging/logger.js';
+import { accountEmail } from '../notifications/account-email.js';
+import { rateLimiter } from '../rate-limit/rate-limit.js';
 import { messages } from '../resources/messages.js';
 import { waitAfter, watchFailedSignIns } from './back-off.js';
-import { codeSeconds, createBetterAuth, days, hours, keyedHash, minutes } from './better-auth.js';
-import { codeEmail, registeredEmail } from './emails.js';
+import {
+  codeSeconds,
+  codeTries,
+  createBetterAuth,
+  days,
+  hours,
+  keyedHash,
+  minutes,
+} from './better-auth.js';
 
 /** One call to the API: its headers, and who made it. */
 export interface Call extends SignInCaller {
@@ -53,21 +62,27 @@ export interface SignInOptions {
 /**
  * What a person has done so far, kept on the server between two pages. A cookie holds the random
  * token that finds it. A sign-up keeps its own password: were it read from the login, somebody
- * signing up with another person's address could have that person confirm a password not theirs.
+ * signing up with another person's address could have that person confirm a password not theirs. A
+ * sign-in keeps the hash its password matched, so a reset in between ends it.
  */
 type Step =
+  | { for: 'sign_in'; email: string; passwordHash: string }
   | { for: 'sign_up'; email: string; passwordHash: string }
   | { for: 'password_reset'; email: string }
   | { for: 'choose_password'; email: string; personId: string };
 
-type CodeStep = Extract<Step, { for: 'sign_up' | 'password_reset' }>;
+type CodeStep = Extract<Step, { for: CodeNeededResponse['codeFor'] }>;
 
 const stepCookie = '__Secure-sign_in_step';
 /** After a right reset code, the time to choose a password (PRD 21, A17). */
 const choosePasswordSeconds = minutes(30);
 
-/** The names Better Auth's plugin has for our two codes. A code for one is refused for the other. */
-const codeTypes = { sign_up: 'email-verification', password_reset: 'forget-password' } as const;
+/** The names Better Auth's plugin has for our codes. A code for one is refused for the others. */
+const codeTypes = {
+  sign_in: 'sign-in',
+  sign_up: 'email-verification',
+  password_reset: 'forget-password',
+} as const;
 
 /** Since last use (PRD 18.1, NFR-SEC-04). */
 const sessionSeconds = { worker: days(30), others: hours(12) };
@@ -80,6 +95,11 @@ const issue = (field: string, message: string) =>
 /** The same for a wrong, used, expired or never sent code, so it tells nobody which it was. */
 const wrongCode = () => issue('code', messages.signIn.wrongCode);
 
+const stepHeaders = (token: string, seconds: number) =>
+  new Headers({
+    'Set-Cookie': `${stepCookie}=${token}; Path=/v1/auth; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Lax`,
+  });
+
 function connect({ authUrl, secret }: SignInOptions) {
   const store = signInStore(authUrl);
   const auth = createBetterAuth(store, secret);
@@ -91,7 +111,7 @@ function connect({ authUrl, secret }: SignInOptions) {
 }
 
 /**
- * Signing up, signing in, resetting a password and signing out (R0-09).
+ * Signing up, signing in, resetting a password and signing out (R0-09), and the emailed codes (R0-10).
  *
  * No answer shows whether an address has a login. What depends on that is done after the answer has
  * gone, in `inBackground`, so the time an answer takes does not show it either.
@@ -103,19 +123,13 @@ export class SignIn implements BeforeApplicationShutdown {
   /** Connects on first use, so the API's other tests need none of the settings. */
   constructor(private readonly options: () => SignInOptions) {}
 
-  async signUp({ email: typed, password }: SignUpRequest): Promise<Answer<CodeNeededResponse>> {
+  async signUp(
+    { email: typed, password }: SignUpRequest,
+    call: Call,
+  ): Promise<Answer<CodeNeededResponse>> {
     const email = typed.toLowerCase();
     const passwordHash = await this.hashNewPassword(password);
-    return this.askForCode({ for: 'sign_up', email, passwordHash }, async (code) => {
-      const { id, confirmed } = await this.parts.store.savePendingSignUp(email, passwordHash);
-      const { webOrigin } = this.options();
-      return {
-        personId: id,
-        content: confirmed
-          ? registeredEmail(email, `${webOrigin}/sign-in`)
-          : codeEmail('signUpCode', code),
-      };
-    });
+    return this.askForCode({ for: 'sign_up', email, passwordHash }, call);
   }
 
   async confirmSignUp(code: string, call: Call): Promise<Answer<SignedInResponse>> {
@@ -155,20 +169,51 @@ export class SignIn implements BeforeApplicationShutdown {
       this.watchFailures(emailHash);
       throw new ApiProblem('not_signed_in');
     }
-    if (login.confirmed) return this.startSession(null, login.id, email, call);
-
-    // The sign-up was never finished.
-    return this.askForCode({ for: 'sign_up', email, passwordHash: hash }, (code) =>
-      Promise.resolve({ personId: login.id, content: codeEmail('signUpCode', code) }),
-    );
+    // A sign-up that was never finished goes on from there.
+    if (!login.confirmed) {
+      return this.askForCode({ for: 'sign_up', email, passwordHash: hash }, call);
+    }
+    if (await this.isNewDevice()) {
+      return this.askForCode({ for: 'sign_in', email, passwordHash: hash }, call);
+    }
+    return this.startSession(null, login.id, email, call);
   }
 
-  requestReset(typed: string): Promise<Answer<CodeNeededResponse>> {
-    const email = typed.toLowerCase();
-    return this.askForCode({ for: 'password_reset', email }, async (code) => {
-      const login = await this.parts.store.findLogin(email);
-      return login && { personId: login.id, content: codeEmail('resetCode', code) };
+  /** Whether a right password also needs a code. R0-11 remembers devices; until then none is new. */
+  isNewDevice(): Promise<boolean> {
+    return Promise.resolve(false);
+  }
+
+  async confirmSignIn(code: string, call: Call): Promise<Answer<SignedInResponse>> {
+    const { step, token } = await this.useCode('sign_in', code, call);
+    const { email, passwordHash } = step;
+    await this.closeStep(token);
+    const login = await this.parts.store.findLogin(email);
+    if (!login || login.passwordHash !== passwordHash) throw new ApiProblem('not_signed_in');
+    return this.startSession(null, login.id, email, call);
+  }
+
+  requestReset(typed: string, call: Call): Promise<Answer<CodeNeededResponse>> {
+    return this.askForCode({ for: 'password_reset', email: typed.toLowerCase() }, call);
+  }
+
+  /** A new code for the step that is open, which then lasts as long as the code. */
+  async sendNewCode(call: Call): Promise<Answer<CodeNeededResponse>> {
+    const open = await this.readStep(call);
+    if (!open || open.step.for === 'choose_password') throw new ApiProblem('not_signed_in');
+    const { step, token } = open;
+    await this.limitCodes(step.email, call);
+    const { internalAdapter } = await this.parts.context;
+    const kept = await internalAdapter.updateVerificationByIdentifier(`step:${token}`, {
+      expiresAt: new Date(Date.now() + codeSeconds * 1000),
     });
+    // Its code was used a moment ago.
+    if (!kept) throw new ApiProblem('not_signed_in');
+    this.sendCode(step);
+    return {
+      body: { status: 'code_needed', codeFor: step.for },
+      headers: stepHeaders(token, codeSeconds),
+    };
   }
 
   async useResetCode(code: string, call: Call): Promise<Answer<ChoosePasswordResponse>> {
@@ -296,30 +341,65 @@ export class SignIn implements BeforeApplicationShutdown {
     return (await this.parts.context).password.hash(password);
   }
 
-  /**
-   * Opens a step that waits for a code. The code is made for every address, whether or not `emailFor`
-   * finds somebody to send it to, so that trying one behaves the same too.
-   */
-  private async askForCode(
-    step: CodeStep,
-    emailFor: (
-      code: string,
-    ) => Promise<{ personId: string; content: Omit<EmailMessage, 'to' | 'key'> } | undefined>,
-  ): Promise<Answer<CodeNeededResponse>> {
-    const { email } = step;
+  /** Opens a step that waits for a code, and sends the code. */
+  private async askForCode(step: CodeStep, call: Call): Promise<Answer<CodeNeededResponse>> {
+    await this.limitCodes(step.email, call);
     const headers = await this.openStep(step, codeSeconds);
+    this.sendCode(step);
+    return { body: { status: 'code_needed', codeFor: step.for }, headers };
+  }
+
+  /**
+   * Counts a code before it is sent, or throws `429` (R0-10.AC4). An address with no login counts
+   * too, so the limit does not show who has one. The IP address comes first: once it is over its
+   * limit, it cannot use up anybody else's.
+   */
+  private async limitCodes(email: string, { ipAddress }: Call): Promise<void> {
+    const limitRate = rateLimiter(this.options().countHit);
+    const address = { emailHash: this.hashOf(email) };
+    await limitRate('codes-ip', { ip: ipAddress });
+    await limitRate('codes', address);
+    await limitRate('codes-day', address);
+  }
+
+  /**
+   * Makes a code in place of the last one, and emails it. It is made for every address, whether or
+   * not there is somebody to send it to, so that trying one behaves the same too.
+   */
+  private sendCode(step: CodeStep): void {
     this.inBackground('sending a code failed', async () => {
+      const { email } = step;
       const code = await this.parts.auth.api.createVerificationOTP({
         body: { email, type: codeTypes[step.for] },
       });
-      const found = await emailFor(code);
+      const found = await this.codeEmail(step, code);
       if (!found) return;
       const { personId, content } = found;
       await withPerson({ personId }, (tx) =>
         sendEmail(tx, { ...content, to: email, key: newId() }),
       );
     });
-    return { body: { status: 'code_needed', codeFor: step.for }, headers };
+  }
+
+  /** The email for a step, and whose it is. Undefined when the address has no login. */
+  private async codeEmail(step: CodeStep, code: string) {
+    const { store } = this.parts;
+    const { webOrigin } = this.options();
+    const { email } = step;
+    if (step.for === 'sign_up') {
+      const { id, confirmed } = await store.savePendingSignUp(email, step.passwordHash);
+      const content = confirmed
+        ? accountEmail('MSG-63', { email, url: `${webOrigin}/sign-in` })
+        : accountEmail('MSG-61', { code });
+      return { personId: id, content };
+    }
+    const login = await store.findLogin(email);
+    if (!login) return undefined;
+    const content =
+      step.for === 'sign_in'
+        ? accountEmail('MSG-03', { code, url: `${webOrigin}/password/forgot` })
+        : accountEmail('MSG-62', { code });
+    return { personId: login.id, content };
   }
 
   /** Uses up the code of an open step, or throws. */
@@ -327,10 +407,23 @@ export class SignIn implements BeforeApplicationShutdown {
     const { auth, context } = this.parts;
     const open = await this.readStep(call);
     const step = open?.step;
-    if (!open || step?.for !== kind) throw await this.refuseCode(kind, undefined, call);
+    if (!open || step?.for !== kind) {
+      // This step only opens after a right password, so there is nothing to hide.
+      if (kind === 'sign_in') throw new ApiProblem('not_signed_in');
+      throw await this.refuseCode(kind, undefined, call);
+    }
 
     const type = codeTypes[kind];
     const { email } = step;
+    const identifier = `${type}-otp-${email}`;
+    const { internalAdapter } = await context;
+    // Better Auth deletes a code that had too many tries, and then it looks like one never sent.
+    const stored = await internalAdapter.findVerificationValue(identifier);
+    const tries =
+      stored && stored.expiresAt > new Date() ? Number(stored.value.split(':').at(-1)) : 0;
+    if (tries >= codeTries) {
+      throw await this.refuseCode(kind, email, call, new ApiProblem('code_stopped'));
+    }
     const right = await auth.api.checkVerificationOTP({ body: { email, type, otp: code } }).then(
       () => true,
       (error: unknown) => {
@@ -339,9 +432,10 @@ export class SignIn implements BeforeApplicationShutdown {
       },
     );
     // The check leaves a right code in place. Taking it out can only succeed once.
-    const { internalAdapter } = await context;
-    if (!right || !(await internalAdapter.consumeVerificationValue(`${type}-otp-${email}`))) {
-      throw await this.refuseCode(kind, email, call);
+    if (!right || !(await internalAdapter.consumeVerificationValue(identifier))) {
+      const last = !right && tries + 1 >= codeTries;
+      const problem = last ? new ApiProblem('code_stopped') : wrongCode();
+      throw await this.refuseCode(kind, email, call, problem);
     }
     return { step: step as Extract<Step, { for: Kind }>, token: open.token };
   }
@@ -350,7 +444,10 @@ export class SignIn implements BeforeApplicationShutdown {
     event: CodeStep['for'],
     email: string | undefined,
     { ipAddress, userAgent }: Call,
+    problem = wrongCode(),
   ): Promise<ApiProblem> {
+    // As a failed `sign_in`, a wrong code would make the next password wait. R0-11 names its event.
+    if (event === 'sign_in') return problem;
     const emailHash = email === undefined ? null : this.hashOf(email);
     await this.parts.store.recordEvent({
       event,
@@ -359,7 +456,7 @@ export class SignIn implements BeforeApplicationShutdown {
       ipAddress,
       userAgent,
     });
-    return wrongCode();
+    return problem;
   }
 
   private async openStep(step: Step, seconds: number): Promise<Headers> {
@@ -370,9 +467,7 @@ export class SignIn implements BeforeApplicationShutdown {
       value: JSON.stringify(step),
       expiresAt: new Date(Date.now() + seconds * 1000),
     });
-    return new Headers({
-      'Set-Cookie': `${stepCookie}=${token}; Path=/v1/auth; Max-Age=${seconds}; HttpOnly; Secure; SameSite=Lax`,
-    });
+    return stepHeaders(token, seconds);
   }
 
   private async readStep(call: Call): Promise<{ step: Step; token: string } | undefined> {

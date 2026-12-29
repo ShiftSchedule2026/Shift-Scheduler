@@ -29,7 +29,7 @@ import { type Answer, type Call, SignIn } from './sign-in.js';
 
 export const CLIENT_IP = Symbol('CLIENT_IP');
 
-/** Signing up, signing in, resetting a password and signing out (R0-09). */
+/** Signing up, signing in, resetting a password and signing out (R0-09), and emailed codes (R0-10). */
 @Controller('auth')
 @UseGuards(OriginGuard)
 @RateLimit('auth')
@@ -47,7 +47,7 @@ export class SignInController {
     @Req() req: IncomingMessage,
     @Res({ passthrough: true }) res: ServerResponse,
   ): Promise<CodeNeededResponse> {
-    return send(req, res, await this.signIns.signUp(body));
+    return send(req, res, await this.signIns.signUp(body, this.call(req)));
   }
 
   @Post('sign-up/code')
@@ -72,6 +72,28 @@ export class SignInController {
     return send(req, res, await this.signIns.signIn(body, this.call(req)));
   }
 
+  @Post('sign-in/code')
+  @HttpCode(200)
+  @Endpoint({ body: emailCodeRequestSchema, response: signedInResponseSchema })
+  async confirmSignIn(
+    @Body() { code }: EmailCodeRequest,
+    @Req() req: IncomingMessage,
+    @Res({ passthrough: true }) res: ServerResponse,
+  ): Promise<SignedInResponse> {
+    return send(req, res, await this.signIns.confirmSignIn(code, this.call(req)));
+  }
+
+  /** "Send a new code", on every page that waits for one. */
+  @Post('code')
+  @HttpCode(200)
+  @Endpoint({ response: codeNeededResponseSchema })
+  async sendNewCode(
+    @Req() req: IncomingMessage,
+    @Res({ passthrough: true }) res: ServerResponse,
+  ): Promise<CodeNeededResponse> {
+    return send(req, res, await this.signIns.sendNewCode(this.call(req)));
+  }
+
   @Post('password-reset')
   @HttpCode(200)
   @Endpoint({ body: passwordResetRequestSchema, response: codeNeededResponseSchema })
@@ -80,7 +102,7 @@ export class SignInController {
     @Req() req: IncomingMessage,
     @Res({ passthrough: true }) res: ServerResponse,
   ): Promise<CodeNeededResponse> {
-    return send(req, res, await this.signIns.requestReset(email));
+    return send(req, res, await this.signIns.requestReset(email, this.call(req)));
   }
 
   @Post('password-reset/code')
