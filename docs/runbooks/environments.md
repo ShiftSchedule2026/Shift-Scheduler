@@ -187,6 +187,8 @@ Staging needs Railway's Hobby plan ($5 a month plus use) once the trial's 30 day
 
 ## Seed staging, once
 
+Done on 29 December 2026.
+
 It adds the two test companies, with a private password for everyone (R0-30). A founder does it, from a laptop, in
 zsh, the Mac's own shell. Both founders first agree which inbox gets the seed people's emails and where the private
 password is kept. Write neither here: this repository is treated as public.
@@ -287,4 +289,4 @@ node scripts/watch-staging.ts https://<staging-api>/health 60
 | R0-22.AC10 a real email | 29 December 2026 | Passed. The test message left 2 seconds after it was queued and arrived. Resend's webhook moved its `notification` row to `delivered` |
 | R0-21.AC9 no tracking in emails | 29 December 2026 | Passed. Open and click tracking are off for `getokwa.com` |
 | R0-09 sign-in counts the real caller | 29 December 2026 | Passed. With forged addresses, 20 calls answered `401` and the rest `429`. 34 seconds after a phone's hotspot reached its limit, another network still got `401`. `security_event` holds both real addresses and no forged one |
-| R0-30.AC7 staging is seeded, and only the private password signs in | | Waiting for the founders to choose the inbox and where the password is kept |
+| R0-30.AC7 staging is seeded, and only the private password signs in | 29 December 2026 | Passed. Niamh Kelly signed in with the private password (`200`) and the emailed code (`200`). The public password was refused (`401`) |
