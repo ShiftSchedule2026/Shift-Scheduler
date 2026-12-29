@@ -102,7 +102,7 @@ Each is written in its ticket under **Decisions needed**, with a proposal. Both 
 | R0-09 | Breached-password check as an outside call through a wrapper | Built through the wrapper in R0-09's pull request |
 | R0-09 | Wording of the sign-up, reset and "already registered" emails, added to NOTIFICATIONS.md | Decided 25 December 2026 (MSG-61 to MSG-63) |
 | R0-09 | Where security events are kept, and for how long | Decided 25 December 2026 (PRD D46) |
-| R0-11 | The company setting "require the second step for everyone" is left out | Waiting for both founders |
+| R0-11 | The company setting "require the second step for everyone" is left out | Decided 29 December 2026 |
 | R0-29 | Who builds the account button and its menu | Decided 25 December 2026: R0-12 (Lane A founder) |
 | R0-14 | OpenAPI generator | In the pull request |
 | R0-16 | New `idempotency_key` table, with a nullable company for sign-up | In the pull request |
@@ -129,6 +129,7 @@ Its tickets are written as the release comes closer. So far:
 | [R1-08](R1-08.md) | Import people from a CSV file | 1.4 | A | M | R1-06, designer's screens |
 | [R1-09](R1-09.md) | Deactivate a person | 1.4 | A | S | R1-02, R1-06, R1-07 |
 | [R1-10](R1-10.md) | The managers' phone frame and the tab bar | 1.10 | B | M | R0-12, R0-23, R0-29 |
+| [R1-13](R1-13.md) | A company can ask for a code at every sign-in | 1.1 | B | S | R0-11, R0-12, R0-15, R0-19, the settings endpoint (epic 1.2, no ticket yet) |
 
 Lane A's order is R1-03, R1-06, then R1-02 with R1-07 and R1-08 alongside it. R1-01, R1-04, R1-05 and R1-09 follow. Lane B builds R1-10 first, because the screens of R1-03 and R1-06 need it.
 
