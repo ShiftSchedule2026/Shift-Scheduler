@@ -66,8 +66,8 @@ On Neon:
 
 ## Seed
 
-`pnpm db:seed` adds the two test companies of `docs/TESTING.md`. Who is in them, the password and how
-tests use them: `seed/README.md`.
+`pnpm db:seed` adds the two test companies of `docs/TESTING.md`. Who is in them, the password, what it
+needs away from a laptop and how tests use them: `seed/README.md`.
 
 ## Add a migration
 

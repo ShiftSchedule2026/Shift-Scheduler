@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { type AccessRole, labelPresets } from '@app/contracts';
+import { type AccessRole, labelPresets, signUpRequestSchema } from '@app/contracts';
 import { hashPassword } from 'better-auth/crypto';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Client, Pool } from 'pg';
@@ -138,26 +138,72 @@ export const seed = {
   companies,
   people,
   pending,
-  /** Everyone's. It is public, in `seed/README.md`: fit for a laptop and for CI only. */
+  /** Everyone's on a laptop and in CI. It is public, in `seed/README.md`, so refused elsewhere. */
   password: 'lantern by the harbour',
   as,
 };
 
 /**
  * Adds whatever is missing of the two companies to a migrated database, and changes nothing that
- * is already there. Refuses production (PRD OPS-04).
+ * is already there. Refuses production (PRD OPS-04). A database that is not on this machine needs
+ * `SEED_PASSWORD` and `SEED_INBOX` (R0-30).
  */
 export async function seedDatabase(env: Env): Promise<void> {
   refuseProduction(env);
+  const away = databaseVariables.some((variable) => !thisMachine.has(hostOf(env, variable)));
+  const logins = away ? privateLogins(env) : publicLogins;
   const api = new Pool({ connectionString: required(env, 'DATABASE_URL') });
   const auth = new Pool({ connectionString: required(env, 'DATABASE_AUTH_URL') });
   try {
-    await addLogins(auth);
+    await addLogins(auth, logins);
     const { withCompany } = companyContext(api);
-    for (const one of companies) await addCompany(withCompany, one);
+    for (const one of companies) await addCompany(withCompany, one, logins);
+  } catch (error) {
+    throw away ? withoutValues(error) : error;
   } finally {
     await Promise.all([api.end(), auth.end()]);
   }
+}
+
+const databaseVariables = ['DATABASE_URL', 'DATABASE_AUTH_URL'] as const;
+const thisMachine: ReadonlySet<string> = new Set(['localhost', '127.0.0.1', '::1']);
+
+/** The host pg itself would connect to. This opens no connection. */
+function hostOf(env: Env, variable: (typeof databaseVariables)[number]): string {
+  return new Client({ connectionString: required(env, variable) }).host.toLowerCase();
+}
+
+/** What the seed people sign in with. */
+interface Logins {
+  password: string;
+  emailOf: (one: SeedMember) => string;
+}
+
+const publicLogins: Logins = { password: seed.password, emailOf: ({ email }) => email };
+
+/** The password and the inbox of whoever runs the seed. No error here repeats either of them. */
+function privateLogins(env: Env): Logins {
+  const password = required(env, 'SEED_PASSWORD');
+  const inbox = required(env, 'SEED_INBOX').toLowerCase();
+  if (password === seed.password) {
+    throw new Error('SEED_PASSWORD is the public one of seed/README.md: choose another.');
+  }
+  // The API's own rules: with anything else, nobody could sign in.
+  const [issue] = signUpRequestSchema.safeParse({ email: inbox, password }).error?.issues ?? [];
+  if (issue) {
+    const variable = issue.path[0] === 'email' ? 'SEED_INBOX' : 'SEED_PASSWORD';
+    throw new Error(`${variable}: ${issue.message}`);
+  }
+  const [mailbox, domain] = inbox.split('@');
+  return { password, emailOf: ({ email }) => `${mailbox}+${email.split('@')[0]}@${domain}` };
+}
+
+/** Drizzle's error and Postgres's details repeat the values of the row. The first cause does not. */
+function withoutValues(error: unknown): Error {
+  let first = error;
+  while (first instanceof Error && first.cause !== undefined) first = first.cause;
+  const { message, code } = first as { message?: string; code?: string };
+  return new Error(`The seed stopped: ${message || code || 'unknown error'}`);
 }
 
 function refuseProduction(env: Env): void {
@@ -171,32 +217,35 @@ function refuseProduction(env: Env): void {
   }
   // One Neon database has two hosts: the direct one, and the pooled one with this in its name.
   const plain = (host: string) => host.toLowerCase().replace('-pooler.', '.');
-  for (const variable of ['DATABASE_URL', 'DATABASE_AUTH_URL']) {
-    // The host pg itself would connect to. This opens no connection.
-    const { host } = new Client({ connectionString: required(env, variable) });
-    if (plain(host) === plain(production)) {
+  for (const variable of databaseVariables) {
+    if (plain(hostOf(env, variable)) === plain(production)) {
       throw new Error(`${variable} points at production: test data never goes there.`);
     }
   }
 }
 
-/** One confirmed login with the known password for each person, whichever companies they are in. */
-async function addLogins(auth: Pool): Promise<void> {
-  const logins = [...new Map(people.map((one) => [one.personId, one])).values()];
-  const password = await hashPassword(seed.password);
+/** One confirmed login with the same password for each person, whichever companies they are in. */
+async function addLogins(auth: Pool, { password: plain, emailOf }: Logins): Promise<void> {
+  const everyone = [...new Map(people.map((one) => [one.personId, one])).values()];
+  const password = await hashPassword(plain);
   await drizzle(auth).transaction(async (tx) => {
     // Only the same id is skipped. A login made by hand with a seed person's email is an error:
     // the memberships would belong to nobody.
     await tx
       .insert(person)
       .values(
-        logins.map(({ personId: id, email }) => ({ id, name: '', email, emailVerified: true })),
+        everyone.map((one) => ({
+          id: one.personId,
+          name: '',
+          email: emailOf(one),
+          emailVerified: true,
+        })),
       )
       .onConflictDoNothing({ target: person.id });
     await tx
       .insert(authAccount)
       .values(
-        logins.map(({ personId }) => ({
+        everyone.map(({ personId }) => ({
           userId: personId,
           accountId: personId,
           providerId: 'credential',
@@ -210,6 +259,7 @@ async function addLogins(auth: Pool): Promise<void> {
 async function addCompany(
   withCompany: WithCompany,
   { code, ...values }: (typeof companies)[number],
+  { emailOf }: Logins,
 ): Promise<void> {
   const companyId = values.id;
   await withCompany({ companyId, personId: null }, async (tx) => {
@@ -220,7 +270,7 @@ async function addCompany(
     const present = new Set(members.map(({ id }) => id));
     for (const one of people) {
       if (one.companyId !== companyId || present.has(one.membershipId)) continue;
-      const { personId, accessRole, givenName, familyName, email, phone } = one;
+      const { personId, accessRole, givenName, familyName, phone } = one;
       await tx.insert(membership).values({
         id: one.membershipId,
         companyId,
@@ -230,7 +280,7 @@ async function addCompany(
         accessRole,
         givenName,
         familyName,
-        email,
+        email: emailOf(one),
         phone,
         language: 'en',
       });

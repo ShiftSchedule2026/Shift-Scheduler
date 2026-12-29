@@ -12,9 +12,18 @@ Everyone has the same password, and a confirmed email.
 
 Password: `lantern by the harbour`
 
-**The password is public, so never seed a database that others can reach through the internet.** That
-includes staging. The seed itself refuses to run when `NODE_ENV` is `production`, or when an address
-points at the host in `PRODUCTION_DATABASE_HOST`.
+**The password is public, so it is for a laptop and CI only.** When either database address is not on
+`localhost`, `127.0.0.1` or `::1`, the seed refuses to run without two variables:
+
+- `SEED_PASSWORD`: a private password for everyone, of at least 12 characters.
+- `SEED_INBOX`: a real inbox. Each person gets an address of their own in it: with `qa@…`, Niamh Kelly's
+  is `qa+niamh.kelly@…`.
+
+On a laptop it ignores both. Never write either one down in this repository. How to seed staging:
+`docs/runbooks/environments.md`, Seed staging.
+
+The seed always refuses to run when `NODE_ENV` is `production`, or when an address points at the host in
+`PRODUCTION_DATABASE_HOST`.
 
 ### Harbour Guard Security
 
