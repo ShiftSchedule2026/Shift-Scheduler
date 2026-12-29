@@ -19,7 +19,7 @@ The product is called Okwa, chosen on 29 December 2026. It has no logo yet, so n
 | Draft blocks | `color-shift-draft-background-default` with a solid line in `color-shift-draft-border`. Row 1: day 6. Row 3: day 3 |
 | Position dots | One 12 px dot at the start of four blocks: `color-position-teal-dot`, `color-position-violet-dot`, `color-position-brown-dot`, `color-position-magenta-dot`. Not on the strong block |
 | Text in the band | None. The picture is decorative, with an empty alt text |
-| Under the band | "Workforce scheduling design system" in `type-display-lg-semibold` (`type-display-md-semibold` on a phone), then the idea sentence in `type-body-lg-regular`, `color-text-secondary`, up to `size-layout-text-max` wide |
+| Under the band | "Workforce scheduling design system" in `type-display-lg-medium` (`type-display-md-medium` on a phone), then the idea sentence in `type-body-lg-regular`, `color-text-secondary`, up to `size-layout-text-max` wide |
 | Motion | None |
 
 ## What this is for

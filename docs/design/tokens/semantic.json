@@ -402,7 +402,7 @@
       "thumb": {
         "$type": "color",
         "$value": "{color.neutral.0}",
-        "$description": "Selected segment, on the track. With a border, semibold text and a filled icon."
+        "$description": "Selected segment, on the track. With a border and a filled icon."
       },
       "text-default": {
         "$type": "color",
@@ -514,7 +514,7 @@
       "unread-dot": {
         "$type": "color",
         "$value": "{color.primary.600}",
-        "$description": "Dot beside an unread item. With bolder text and the word Unread for screen readers."
+        "$description": "Dot beside an unread item. With the word Unread for screen readers."
       }
     },
     "status": {
@@ -1255,7 +1255,7 @@
             "letterSpacing": "{letter-spacing.minus-80}",
             "lineHeight": "{line-height.120}"
           },
-          "$description": "A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-semibold`. Bold."
+          "$description": "A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-medium`. Bold."
         },
         "semibold": {
           "$type": "typography",
@@ -1266,7 +1266,7 @@
             "letterSpacing": "{letter-spacing.minus-80}",
             "lineHeight": "{line-height.120}"
           },
-          "$description": "A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-semibold`. Semibold."
+          "$description": "A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-medium`. Semibold."
         },
         "medium": {
           "$type": "typography",
@@ -1277,7 +1277,7 @@
             "letterSpacing": "{letter-spacing.minus-80}",
             "lineHeight": "{line-height.120}"
           },
-          "$description": "A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-semibold`. Medium."
+          "$description": "A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-medium`. Medium."
         },
         "regular": {
           "$type": "typography",
@@ -1288,7 +1288,7 @@
             "letterSpacing": "{letter-spacing.minus-80}",
             "lineHeight": "{line-height.120}"
           },
-          "$description": "A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-semibold`. Regular."
+          "$description": "A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-medium`. Regular."
         }
       },
       "md": {
@@ -1788,7 +1788,7 @@
         "$value": {
           "fontFamily": "{font-family.geist}",
           "fontSize": "{font-size.13}",
-          "fontWeight": "{font-weight.600}",
+          "fontWeight": "{font-weight.500}",
           "letterSpacing": "{letter-spacing.0}",
           "lineHeight": "{line-height.123}"
         },
@@ -1799,7 +1799,7 @@
         "$value": {
           "fontFamily": "{font-family.geist}",
           "fontSize": "{font-size.12}",
-          "fontWeight": "{font-weight.600}",
+          "fontWeight": "{font-weight.500}",
           "letterSpacing": "{letter-spacing.0}",
           "lineHeight": "{line-height.133}"
         },

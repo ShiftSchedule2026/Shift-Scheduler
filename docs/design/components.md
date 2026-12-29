@@ -87,7 +87,7 @@ Version 0.2, 19 December 2026: the crisp look and a "When to use it" paragraph i
 | Width | Full width of the form column | The same | Google asks that its button is no less prominent than any other company's, so both get the same width and weight |
 | Label place | Centred in the button, as Google's own wide button places it, and never closer to the G than 10 | Centred, and never closer to the logo than 12 | When centring would break that gap, as with 200% text, the label follows the mark at the gap and wraps |
 
-**Sizes.** Height `size-control-default` (40, 32, 44) or `size-control-small` (32, 28, 44). Sides `space-inset-control`, and `space-inset-control-icon-side` where there is an icon. Corners `radius-control` or `radius-control-small`. Icon `size-icon-default`, gap `space-gap-icon`. Text `type-body-md-semibold`. Smallest width 64 px. Full width on phones when it is the only action. Google and Microsoft take their sizes from the table above.
+**Sizes.** Height `size-control-default` (40, 32, 44) or `size-control-small` (32, 28, 44). Sides `space-inset-control`, and `space-inset-control-icon-side` where there is an icon. Corners `radius-control` or `radius-control-small`. Icon `size-icon-default`, gap `space-gap-icon`. Text `type-body-md-medium`. Smallest width 64 px. Full width on phones when it is the only action. Google and Microsoft take their sizes from the table above.
 
 **States.**
 
@@ -345,7 +345,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 | Option hover | `color-surface-hover` |
 | Option highlighted from the keyboard | `color-surface-hover` and the ring inside, at `border-offset-focus-inset`, as Menu. In the combobox, focus stays in the search field, so the ring follows the highlighted option as the arrow keys move it. While the pointer is over the highlighted option, the fill alone marks it |
 | Option pressed | `color-surface-pressed` |
-| Option selected | `color-surface-selected`, `color-text-selected`, semibold and a check |
+| Option selected | `color-surface-selected`, `color-text-selected` and a check |
 | Option can't be chosen | Label `color-text-secondary`, no hover fill. Second line gives the reason with icon `error` in `color-status-danger-icon` |
 | Option allowed with a warning | Second line with icon `warning` in `color-status-warning-icon`. Can be chosen |
 | Loading | Three skeleton options, or a spinner with "Looking for more" at the end |
@@ -549,7 +549,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 | Hover | Label `color-text-primary` |
 | Focus | Ring round the segment |
 | Pressed | Label `color-text-primary`, thumb doesn't move yet |
-| Selected | The thumb sits behind it: `color-segment-thumb`, `shadow-thumb`, a `border-width-control` line in `color-border-selected`. Label `color-text-selected` in `type-body-md-semibold`, icon filled |
+| Selected | The thumb sits behind it: `color-segment-thumb`, `shadow-thumb`, a `border-width-control` line in `color-border-selected`. Label `color-text-selected` in `type-body-md-medium`, icon filled |
 | Disabled | Label `color-text-disabled`. Tooltip says why |
 | Loading | The thumb moves at once and the content shows its own skeleton |
 | Read-only, error | n/a, it only changes the view |
@@ -586,7 +586,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 | Warning | `color-status-warning-background`, `color-status-warning-text`, `color-status-warning-icon` | icon `warning` | Expires in 6 days, Needs review |
 | Danger | `color-status-danger-background`, `color-status-danger-text`, `color-status-danger-icon` | icon `error` | Expired, Failed |
 
-**Sizes.** 24 high, 20 inside an area marked `data-density="compact"`, such as a compact table. Sides `space-inset-badge`, `radius-badge`, icon `size-icon-small`, gap `space-gap-tight`, text `type-caption-md-semibold`.
+**Sizes.** 24 high, 20 inside an area marked `data-density="compact"`, such as a compact table. Sides `space-inset-badge`, `radius-badge`, icon `size-icon-small`, gap `space-gap-tight`, text `type-caption-md-medium`.
 
 **States.** One look only: it isn't interactive. If a badge must be clicked, use a button. Loading shows a skeleton of the same size.
 
@@ -614,7 +614,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Variants.** Plain (dot and name, used in the schedule, tables and lists), tinted (with a pill fill, for a set of positions on a profile), archived (hollow dot and the word "Archived").
 
-**Sizes.** Dot `size-dot-position`, gap `space-gap-tight` in the schedule and `space-gap-close` elsewhere. Plain takes the text style around it. Tinted is 24 high, `radius-pill`, sides `space-inset-badge`, `type-caption-md-semibold`.
+**Sizes.** Dot `size-dot-position`, gap `space-gap-tight` in the schedule and `space-gap-close` elsewhere. Plain takes the text style around it. Tinted is 24 high, `radius-pill`, sides `space-inset-badge`, `type-caption-md-medium`.
 
 **States.**
 
@@ -650,7 +650,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 
 **Variants.** Name only, with second line, stack of several ("Ana, Ben and 3 more"), unknown.
 
-**Sizes.** Avatar `size-avatar-small` (24), `size-avatar-default` (32, 28, 40) or `size-avatar-large` (56), `radius-pill`. Gap `space-gap-close`. Name `type-body-md-medium`, or `type-body-sm-semibold` in compact. Second line `type-caption-md-regular`, `color-text-secondary`. Initials take a type style by avatar size: `type-caption-md-semibold` on `size-avatar-small`, `type-body-sm-semibold` on `size-avatar-default`, `type-heading-md-semibold` on `size-avatar-large`, each with a line height of 1. In a stack, avatars overlap by `space-gap-tight`, so each one's initials stay whole.
+**Sizes.** Avatar `size-avatar-small` (24), `size-avatar-default` (32, 28, 40) or `size-avatar-large` (56), `radius-pill`. Gap `space-gap-close`. Name `type-body-md-medium`, or `type-body-sm-medium` in compact. Second line `type-caption-md-regular`, `color-text-secondary`. Initials take a type style by avatar size: `type-caption-md-medium` on `size-avatar-small`, `type-body-sm-medium` on `size-avatar-default`, `type-heading-md-medium` on `size-avatar-large`, each with a line height of 1. In a stack, avatars overlap by `space-gap-tight`, so each one's initials stay whole.
 
 **States.**
 
@@ -698,7 +698,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 | Stacked | Time on the first line, length on the second | Same | List row on a phone |
 | Relative | Starts in 45 min. Ends in 6 h | Same | Beside the time, within 12 hours of it, never alone |
 
-**Sizes.** Takes the text style around it, always tabular. Stacked: time `type-body-md-semibold`, length `type-caption-md-regular` in `color-text-secondary`. On a chip: `type-schedule-time` for 24-hour and `type-schedule-time-compact` for 12-hour, with the mark in `type-schedule-detail`.
+**Sizes.** Takes the text style around it, always tabular. Stacked: time `type-body-md-medium`, length `type-caption-md-regular` in `color-text-secondary`. On a chip: `type-schedule-time` for 24-hour and `type-schedule-time-compact` for 12-hour, with the mark in `type-schedule-detail`.
 
 **States.**
 
@@ -837,7 +837,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **Variants.** Worker. [Open shifts] (no avatar, "4 to fill"), `openShift` in code. Group (position dot and name, a count, icon `keyboard_arrow_down` when open or icon `chevron_right` when closed).
 
-**Sizes.** Width `size-schedule-name-column`. Height follows the row, at least `size-schedule-row-min` (60, touch 64). Group row `size-schedule-group-header` (32, touch 44). Inset 12 at the start and 8 at the end (`space-inset-field`, `space-gap-close`). Avatar `size-avatar-small`, in the person's colour (Person). Name `type-body-sm-semibold`, hours `type-caption-md-regular` in `color-text-secondary`, tabular. This leaves 148 px for the name, about 20 letters.
+**Sizes.** Width `size-schedule-name-column`. Height follows the row, at least `size-schedule-row-min` (60, touch 64). Group row `size-schedule-group-header` (32, touch 44). Inset 12 at the start and 8 at the end (`space-inset-field`, `space-gap-close`). Avatar `size-avatar-small`, in the person's colour (Person). Name `type-body-sm-medium`, hours `type-caption-md-regular` in `color-text-secondary`, tabular. This leaves 148 px for the name, about 20 letters.
 
 **States.**
 
@@ -852,7 +852,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 | No shifts | "No [shifts]" in place of the hours |
 | Deactivated | "Deactivated" in place of the hours, name in `color-text-secondary` |
 | Loading | Person skeleton |
-| Group | `color-schedule-group-background`, name `type-caption-md-semibold` |
+| Group | `color-schedule-group-background`, name `type-caption-md-medium` |
 | Selected, disabled, read-only, error | n/a. Shifts are selected, not rows |
 
 **Behaviour.** Sticks to the left at `z-grid-name-column`. Group rows stick under whatever sticks above them: the day header, the coverage strip when there is one, and the [Open shifts] row while that sticks (Schedule grid frame). `size-schedule-sticky-group` and `size-schedule-sticky-group-coverage` are the offsets without that row; add its measured height. Every sticky row across the grid sits above the name column, or names show through it. A group's name stays at the left edge when the grid scrolls sideways. In a row taller than one [shift], the name stays level with the first [shift]. A group opens and closes at once, because the grid draws only visible rows and height never animates. Rows that appear fade in over `duration-reveal` with `ease-enter`. From the keyboard nothing fades. A person with two positions appears in both groups, with only that position's shifts in each. Someone who works a [position] they don't hold, by an override (SET-08), goes in that group too (PRD 6). Put them there for the weeks they work it, and keep them when the grid is filtered by it. Otherwise their [shift] counts in the day's hours and shows nowhere.
@@ -879,7 +879,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **Variants.** Week column, month cell (date only, at the top), list heading on a phone (full date).
 
-**Sizes.** Height `size-schedule-day-header`, 40. The date starts level with the time inside a [shift], 13 px from the day's edge. Day `type-body-sm-semibold`, tabular. On a phone, hours `type-caption-md-regular` in `color-text-secondary`.
+**Sizes.** Height `size-schedule-day-header`, 40. The date starts level with the time inside a [shift], 13 px from the day's edge. Day `type-body-sm-medium`, tabular. On a phone, hours `type-caption-md-regular` in `color-text-secondary`.
 
 **States.**
 
@@ -899,7 +899,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 
 **Content limits.** Fixed words, so it fits at 120 px. Long holiday names shorten, with a tooltip.
 
-**Phone.** "Monday 14 December" as a heading, `type-body-md-semibold`, sticky, with the hours at the end.
+**Phone.** "Monday 14 December" as a heading, `type-body-md-medium`, sticky, with the hours at the end.
 
 **Example copy.** "Mon 14". Holiday: "Fri 25 Christmas Day".
 
@@ -924,7 +924,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 | State | What changes |
 |---|---|
 | Default | Clear. One line under it, `border-width-hairline` in `color-schedule-row-line`, drawn inside. No line between days in the week; the month keeps both, in `color-schedule-day-line` |
-| Places to fill (decision 95) | One button for the day, in the [Open shifts] row: "2 to fill" and a dot for each [position], up to three. As tall as a [shift], `radius-shift`, `color-surface-raised`, a thin line in `color-schedule-day-line`, text `type-body-sm-semibold`. Hover `color-surface-selected`. Open: `color-surface-selected` with `border-width-selected` in `color-border-selected`. It opens that day's places in a Popover. A past day has no box, in `color-text-secondary`. A day with none to fill is empty |
+| Places to fill (decision 95) | One button for the day, in the [Open shifts] row: "2 to fill" and a dot for each [position], up to three. As tall as a [shift], `radius-shift`, `color-surface-raised`, a thin line in `color-schedule-day-line`, text `type-body-sm-medium`. Hover `color-surface-selected`. Open: `color-surface-selected` with `border-width-selected` in `color-border-selected`. It opens that day's places in a Popover. A past day has no box, in `color-text-secondary`. A day with none to fill is empty |
 | Hover, empty | `color-surface-hover` with icon `add` in the middle, in `color-icon-default` |
 | Focus, empty | One `color-focus-ring` line inside, at `border-offset-focus-inset`, and the add icon |
 | Pressed | `color-surface-pressed` |
@@ -932,7 +932,7 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 | Will take the shift | Adds `border-width-selected` in `color-drag-target-border`, solid, inside |
 | Can't take the shift | `color-drag-invalid-background`, hatched in `color-drag-invalid-hatch`. Under the pointer: icon `error` in `color-status-danger-icon` and the reason in `color-status-danger-text`, on a white label |
 | Unavailable (Release 2) | `color-schedule-unavailable-background`, hatched in `color-schedule-unavailable-hatch`, with the word "Unavailable" |
-| "4 more", month view | A button the full width of the cell, at least `size-control-target-min` high, `radius-shift`, text `type-caption-md-semibold` in `color-link-default`. Hover `color-surface-hover`, pressed `color-surface-pressed`, focus ring inside at `border-offset-focus-inset`. Opens the day's full list in a Popover (decision 34) |
+| "4 more", month view | A button the full width of the cell, at least `size-control-target-min` high, `radius-shift`, text `type-caption-md-medium` in `color-link-default`. Hover `color-surface-hover`, pressed `color-surface-pressed`, focus ring inside at `border-offset-focus-inset`. Opens the day's full list in a Popover (decision 34) |
 | Working elsewhere (decision 75) | No add button. The times, `type-caption-md-medium`, over "Another [site]" or the other [position], `type-caption-md-regular`, both in `color-text-secondary`. No fill and no outline, so it never looks like a chip. A tooltip gives the whole sentence: "Ana Kowalska works at another [site], 08:00–16:00" |
 | Read-only, offline or past | No add button. Chips still open |
 | Loading | One skeleton chip in about half the cells |
@@ -1026,7 +1026,7 @@ Mon 14                96 h
 
 **Variants.** Day strip (in the grid header), expanded list (one line per position and window), phone Day view (Release 5, same parts, full width).
 
-**Sizes.** `size-schedule-coverage-strip`, 28, touch 44. Bar `size-schedule-coverage-bar`, 8, `radius-coverage-bar`, with `space-gap-tiny` between windows. Word `type-caption-md-semibold`, icon `size-icon-small`. Window widths are in proportion to their length, and never under 6 px. The strip sits `space-inset-cell` in from its column's sides, as a chip sits in its cell, with `space-inset-cell` inside it on each side, so the words keep 104 px at the narrowest column and the focus ring has room.
+**Sizes.** `size-schedule-coverage-strip`, 28, touch 44. Bar `size-schedule-coverage-bar`, 8, `radius-coverage-bar`, with `space-gap-tiny` between windows. Word `type-caption-md-medium`, icon `size-icon-small`. Window widths are in proportion to their length, and never under 6 px. The strip sits `space-inset-cell` in from its column's sides, as a chip sits in its cell, with `space-inset-cell` inside it on each side, so the words keep 104 px at the narrowest column and the focus ring has room.
 
 **States.**
 
@@ -1072,7 +1072,7 @@ Mon 14                96 h
 
 **Variants.** Shift, person, site, message, selectable (checkbox first).
 
-**Sizes.** Height at least `size-row-list` (56, 44, 64). Sides `space-inset-list-row`, 10 px above and below. Title `type-body-md-medium`, lines below `type-caption-md-regular` in `color-text-secondary`. On touch the second line is `type-body-sm-regular` and the problem line `type-body-sm-semibold`, both 14. Lines between rows: `border-width-hairline` in `color-border-divider`, starting at the title.
+**Sizes.** Height at least `size-row-list` (56, 44, 64). Sides `space-inset-list-row`, 10 px above and below. Title `type-body-md-medium`, lines below `type-caption-md-regular` in `color-text-secondary`. On touch the second line is `type-body-sm-regular` and the problem line `type-body-sm-medium`, both 14. Lines between rows: `border-width-hairline` in `color-border-divider`, starting at the title.
 
 **States.**
 
@@ -1083,7 +1083,7 @@ Mon 14                96 h
 | Focus | Ring drawn inside |
 | Pressed | `color-surface-pressed` |
 | Selected | `color-surface-row-selected`, ticked checkbox |
-| Unread | 8 px dot in `color-count-unread-dot`, title in semibold, "Unread" for screen readers |
+| Unread | 8 px dot in `color-count-unread-dot`, title in `color-text-primary` like the rest, "Unread" for screen readers. The dot is the mark (decision 113) |
 | Not published | Badge "Draft", "Changed" or "Removed". Removed also strikes through the time |
 | Problem | Third line with the icon and the full problem words |
 | Can't be chosen | Title `color-text-secondary`, reason on the second line, no arrow |
@@ -1115,7 +1115,7 @@ Mon 14                96 h
 
 **Variants.** Plain, selectable, grouped, with totals, with a fixed first column. Cell types: text, number, person, position, badge, date and time, action.
 
-**Sizes.** Row and header `size-row-table` (48, 36, 56). Sides `space-inset-table-cell`. Text `type-body-sm-regular`, the first column `type-body-sm-medium`. Header `type-caption-md-semibold` in `color-text-secondary`. Numbers, dates and times tabular. Table on `color-surface-raised`, `radius-card`, `shadow-raised`. Sort buttons are at least `size-control-target-min` high. The record link in the first column is at least `size-control-target-min` high.
+**Sizes.** Row and header `size-row-table` (48, 36, 56). Sides `space-inset-table-cell`. Text `type-body-sm-regular`, the first column `type-body-sm-medium`. Header `type-caption-md-medium` in `color-text-secondary`. Numbers, dates and times tabular. Table on `color-surface-raised`, `radius-card`, `shadow-raised`. Sort buttons are at least `size-control-target-min` high. The record link in the first column is at least `size-control-target-min` high.
 
 **States.**
 
@@ -1137,7 +1137,7 @@ Mon 14                96 h
 
 **Pages (decision 100).** Over 25 rows, a table has a foot, `size-row-table` high and a line above it. "1–25 of 27" on the left, `type-body-sm-regular` in `color-text-secondary`. On the right, icon `chevron_left`, the page numbers and icon `chevron_right`, each 32 high, tabular. The current page sits on `color-surface-pressed` with `aria-current="page"`. Up to seven places: with more pages, the first and last always show, with "…" between, so the arrows hardly move. An arrow with nowhere to go has `aria-disabled`. The rows scroll in the table's frame, and the header and the foot stay in sight. Changing page isn't animated: the rows start from the top, the focus stays on the button pressed, and the new range is announced. Search and filters start again at page 1. Going back from a record returns to the page it was opened from. Selecting everyone takes in every page, and the bulk bar says how many. A Toast sits above the foot. On a phone there are no pages: "Show 25 more" under the list.
 
-**Bulk bar (decision 107).** Comes when the first row is ticked and goes with the last one. It floats at the bottom in the middle of the page, in the empty middle of the table's foot, or just above the foot where the page numbers need that room; the last row can always be scrolled clear of it. `color-bulk-bar-background`, 10 px corners, 4 px inside, `shadow-overlay`, `type-body-md-medium` in `color-bulk-bar-text`. First the count, "3 selected", then a line in `color-bulk-bar-divider`, then the actions, 36 high: icon in `color-bulk-bar-icon` and a word. Under the pointer `color-bulk-bar-item-hover`. "Clear" with icon `close` is always last. An action that can't be used now has `aria-disabled` and its reason in a tooltip. It is a group named "Selected people", after the table in the tab order, and the count is read out at each tick. For a pointer it fades in and rises 8 px in 180 ms, and fades out in 120. From the keyboard it is just there, and with reduced motion it only fades. On a phone it is as wide as the page, `space-gap-close` over the tab bar, its actions 44 high. The header stays as it is while rows are ticked. In Release 1 its only action is inviting several people (SET-10).
+**Bulk bar (decision 107).** Comes when the first row is ticked and goes with the last one. It changes in place while it's there, and fades where it stands when it leaves. On the [schedule] it takes the key's line, 38 high, and the key comes back once it has gone. It floats at the bottom in the middle of the page, in the empty middle of the table's foot, or just above the foot where the page numbers need that room; the last row can always be scrolled clear of it. `color-bulk-bar-background`, 10 px corners, 4 px inside, `shadow-overlay`, `type-body-md-medium` in `color-bulk-bar-text`. First the count, "3 selected", then a line in `color-bulk-bar-divider`, then the actions, 36 high: icon in `color-bulk-bar-icon` and a word. Under the pointer `color-bulk-bar-item-hover`. "Clear" with icon `close` is always last. An action that can't be used now has `aria-disabled` and its reason in a tooltip. It is a group named "Selected people", after the table in the tab order, and the count is read out at each tick. For a pointer it fades in and rises 8 px in 180 ms, and fades out in 120. From the keyboard it is just there, and with reduced motion it only fades. On a phone it is as wide as the page, `space-gap-close` over the tab bar, its actions 44 high. The header stays as it is while rows are ticked. In Release 1 its only action is inviting several people (SET-10).
 
 **Behaviour.** The header sticks. Clicking the first column opens the record, and it is a link. Numbers align right, with their header.
 
@@ -1171,7 +1171,7 @@ Mon 14                96 h
 | Danger | `color-status-danger-background-subtle`, `color-status-danger-border` | icon `error` in `color-status-danger-icon`, `color-status-danger-text` | Failed or blocked |
 | Offline | `color-status-neutral-background-subtle`, `color-status-neutral-border` | icon `wifi_off` in `color-status-neutral-icon`, `color-status-neutral-text` | No connection, only inside a dialog or phone sheet, where a scrim hides the offline strip (decision 30) |
 
-**Sizes.** Full width of the page or panel. Inset `space-inset-banner` at the sides, 12 above and below. `radius-banner`, line `border-width-hairline`. Icon `size-icon-default`, or `size-icon-large` with a title and text. Title `type-body-md-semibold`, text `type-body-md-regular` in `color-text-primary`. On a signed-out card the text takes the title's type and colour, with no gap between them, so an alert with a wait looks the same as one without (decision 87). Text stops at `size-layout-text-max`. Action: a small secondary button, or a link. "Try again" has icon `refresh`.
+**Sizes.** Full width of the page or panel. Inset `space-inset-banner` at the sides, 12 above and below. `radius-banner`, line `border-width-hairline`. Icon `size-icon-default`, or `size-icon-large` with a title and text. Title `type-body-md-medium`, text `type-body-md-regular` in `color-text-primary`. On a signed-out card the text takes the title's type and colour, with no gap between them, so an alert with a wait looks the same as one without (decision 87). Text stops at `size-layout-text-max`. Action: a small secondary button, or a link. "Try again" has icon `refresh`.
 
 **States.**
 
@@ -1257,7 +1257,7 @@ Mon 14                96 h
 
 Without colour the two main levels still differ by icon shape and by the first word. No level has a bar at its start: the designer chose this on 14 December 2026.
 
-**Sizes.** Full width of the field, `space-gap-field` under it. Inset 12, `radius-banner`. First word `type-body-md-semibold`, text `type-body-md-regular`.
+**Sizes.** Full width of the field, `space-gap-field` under it. Inset 12, `radius-banner`. First word `type-body-md-medium`, text `type-body-md-regular`.
 
 **States.**
 
@@ -1302,7 +1302,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Variants.** First use, no match (names the filter), all done, can't add (no permission), failed.
 
-**Sizes.** Centred in the space it fills, up to 400 px wide. Icon `size-icon-display` in `color-icon-default`. Title `type-heading-sm-semibold`, text `type-body-md-regular` in `color-text-secondary`. `space-gap-related` from icon to title, `space-gap-close` from title to text, `space-gap-section` before the action. Inside a small panel: no icon, aligned left.
+**Sizes.** Centred in the space it fills, up to 400 px wide. Icon `size-icon-display` in `color-icon-default`. Title `type-heading-sm-medium`, text `type-body-md-regular` in `color-text-secondary`. `space-gap-related` from icon to title, `space-gap-close` from title to text, `space-gap-section` before the action. Inside a small panel: no icon, aligned left.
 
 **States.** Each variant is a state. The action follows Button. Failed uses icon `error` in `color-status-danger-icon`, turns busy while trying again, and follows the copy rules of Error state (section 40). Hover, focus, pressed, selected, disabled and read-only are n/a for the rest, because it isn't interactive.
 
@@ -1377,7 +1377,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Variants.** Plain, confirm, danger (can't be undone), with a required reason, changed by someone else (SCH-15).
 
-**Sizes.** `size-dialog-small` (400), `size-dialog-default` (560), `size-dialog-large` (800). Inset `space-inset-dialog`. `radius-dialog`. Title `type-heading-md-semibold`, text `type-body-md-regular`. Highest 85% of the window, then the middle scrolls while the title and actions stay. Actions at the end, the main one last.
+**Sizes.** `size-dialog-small` (400), `size-dialog-default` (560), `size-dialog-large` (800). Inset `space-inset-dialog`. `radius-dialog`. Title `type-heading-md-medium`, text `type-body-md-regular`. Highest 85% of the window, then the middle scrolls while the title and actions stay. Actions at the end, the main one last.
 
 **States.**
 
@@ -1421,7 +1421,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Variants.** Read, edit, wide.
 
-**Sizes.** `size-panel-default` (480) or `size-panel-wide` (560), full height below the offline strip when it shows (section 43). Inset `space-inset-panel`. `radius-panel` on the two inner corners. Title `type-heading-md-semibold`. Lines `color-border-divider` under the header and above the footer once content scrolls.
+**Sizes.** `size-panel-default` (480) or `size-panel-wide` (560), full height below the offline strip when it shows (section 43). Inset `space-inset-panel`. `radius-panel` on the two inner corners. Title `type-heading-md-medium`. Lines `color-border-divider` under the header and above the footer once content scrolls.
 
 **States.**
 
@@ -1469,7 +1469,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 | Open | `color-surface-overlay`, `shadow-overlay`, `z-menu` |
 | Item hover or highlight | `color-surface-hover` |
 | Item pressed | `color-surface-pressed` |
-| Item selected | icon `check` at the end, semibold |
+| Item selected | icon `check` at the end |
 | Item can't be chosen | Label `color-text-disabled`, reason on the second line in `color-text-secondary`. Can be highlighted, not chosen |
 | Danger item | Label and icon in `color-status-danger-text`, last, after a divider |
 | Busy | The item shows a spinner and the menu stays open |
@@ -1512,7 +1512,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 
 **Variants.** Actions, choice (with a check), with a short form.
 
-**Sizes.** Full width, up to 85% of the window. `radius-dialog` on the top corners. Inset `space-inset-panel`. Handle 36 by 4, `radius-pill`, `color-border-divider`. Item `size-row-menu-item`, 48. Title `type-body-md-semibold`, second line `type-caption-md-regular`. Adds the phone's safe area at the bottom.
+**Sizes.** Full width, up to 85% of the window. `radius-dialog` on the top corners. Inset `space-inset-panel`. Handle 36 by 4, `radius-pill`, `color-border-divider`. Item `size-row-menu-item`, 48. Title `type-body-md-medium`, second line `type-caption-md-regular`. Adds the phone's safe area at the bottom.
 
 **States.**
 
@@ -1520,7 +1520,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 |---|---|
 | Open | `color-surface-overlay`, `shadow-dialog`, over `color-overlay-scrim`, at `z-dialog` |
 | Item pressed | `color-surface-pressed` |
-| Item selected | icon `check`, semibold |
+| Item selected | icon `check` |
 | Item can't be chosen | As Menu, with the reason |
 | Danger item | `color-status-danger-text`, last, with `space-gap-related` above |
 | Busy | Item shows a spinner |
@@ -1561,13 +1561,13 @@ Without colour the two main levels still differ by icon shape and by the first w
 | Hover | Label `color-text-primary` |
 | Focus | Ring drawn inside |
 | Pressed | `color-surface-pressed` behind the label |
-| Selected | Label `color-text-selected` in semibold, and the bar |
+| Selected | Label `color-text-selected`, and the bar |
 | Disabled | Not used. Leave the tab out, or show its empty state |
 | Loading | The tab changes at once and its panel shows a skeleton |
 | Error | A count in the attention colours: "Licences, 1 problem" |
 | Read-only | n/a |
 
-**Behaviour.** The bar moves to the new tab at once, and the labels change colour over `duration-hover`. From the keyboard nothing animates. The current tab is in the web address. Semibold is wider than medium, so reserve the semibold width and the row doesn't shift.
+**Behaviour.** The bar moves to the new tab at once, and the labels change colour over `duration-hover`. From the keyboard nothing animates. The current tab is in the web address. Every tab label is medium, selected or not, so the row doesn't shift (decision 113).
 
 **Keyboard and screen reader.** One tab stop. Left and Right move between tabs, Enter or Space opens one, so a slow panel doesn't load for every key press.
 
@@ -1635,7 +1635,7 @@ Without colour the two main levels still differ by icon shape and by the first w
 | Hover | `color-nav-item-hover` |
 | Focus | Ring |
 | Pressed | `color-nav-item-hover` with `motion-scale-press` |
-| Current | `color-nav-item-selected`, a pale blue, with `color-nav-text-selected`, blue, for the label and a filled icon (decision 105). The weight stays the same, so nothing shifts (decision 88). No bar at its side (decision 81). The tab bar has no fill: filled icon in `color-icon-selected`, label `color-text-selected` in semibold |
+| Current | `color-nav-item-selected`, a pale blue, with `color-nav-text-selected`, blue, for the label and a filled icon (decision 105). The weight stays the same, so nothing shifts (decision 88). No bar at its side (decision 81). The tab bar has no fill: filled icon in `color-icon-selected`, label `color-text-selected` |
 | Needs attention | Count in `color-count-background-attention` and `color-count-text-attention`. Only when someone isn't where they should be right now (decision 88) |
 | Plain count | The number alone in `color-text-secondary`. In the rail, on the icon's corner: `color-count-background-default` and `color-count-text-default` |
 | Tab bar pressed, focus | Pressed: `color-nav-item-hover`. Focus: the ring drawn inside, at `border-offset-focus-inset` |
@@ -1701,17 +1701,17 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 |---|---|
 | Navigation | `size-layout-nav` open, `size-layout-nav-rail` as a rail, full height, on `color-surface-page`, `size-layout-page-top` (40) of room above the company row (decision 104). Sides 10 px in both, which is the rail less its 44 px item, halved, so icons don't move when it opens or closes. Items as Navigation item. The groups scroll by themselves; the company row above and Settings and the account below stay in view |
 | The page | From `breakpoint-grid`: a white sheet on the frame, `color-surface-raised`, `radius-card`, `space-gap-close` in from the top, end and bottom, none beside the navigation. `shadow-raised` is its only edge (decision 88). Below, the page fills the screen |
-| Company row | 48 high, so the name is level with the page title. The company's initials, the first letters of its first two words ("HG" for Harbour Guard Security), in a 24 square, `radius-control-small`, `type-caption-md-semibold`, `color-nav-company-mark` and `color-text-inverse`, then the name in `type-body-md-semibold`. From Release 1, for someone in more than one company, the row is a button with icon `unfold_more` that opens the company switcher. In the rail only the initials show |
+| Company row | 48 high, so the name is level with the page title. The company's initials, the first letters of its first two words ("HG" for Harbour Guard Security), in a 24 square, `radius-control-small`, `type-caption-md-medium`, `color-nav-company-mark` and `color-text-inverse`, then the name in `type-body-md-medium`. From Release 1, for someone in more than one company, the row is a button with icon `unfold_more` that opens the company switcher. In the rail only the initials show |
 | Navigation toggle | A quiet icon button of `size-control-small`, first in the page header, 10 px from the sheet's side |
 | Account button | `size-control-default` high, `radius-control-small`, avatar `size-avatar-small`, name `type-body-md-medium`, gap `space-gap-close`. In the rail, the avatar alone, in an item the size of a rail item (Navigation item). The name shortens on one line, and the account menu's header shows it in full |
-| Page header | From `breakpoint-grid`, `size-layout-page-top` (40) of room above the title and 12 under it (decision 103). When the page scrolls, that room goes and a bar `size-layout-page-header` (56) high stays. Below `breakpoint-grid`, at least `size-layout-page-header` high with no room above. Sides `space-inset-page`, on `color-surface-raised`. Title `type-heading-lg-semibold`, or `type-heading-md-semibold` on the schedule page. Buttons `size-control-default`, `space-gap-close` apart |
+| Page header | From `breakpoint-grid`, `size-layout-page-top` (40) of room above the title and 12 under it (decision 103). When the page scrolls, that room goes and a bar `size-layout-page-header` (56) high stays. Below `breakpoint-grid`, at least `size-layout-page-header` high with no room above. Sides `space-inset-page`, on `color-surface-raised`. Title `type-heading-lg-medium`, or `type-heading-md-medium` on the schedule page. Buttons `size-control-default`, `space-gap-close` apart |
 | Toolbar | `size-layout-toolbar`. The page decides what it holds |
 | Content | `space-inset-page` at the sides and the bottom, nothing above. Forms, lists and reports stop at `size-layout-page-max`, from the same left edge as the page header. The schedule takes the full width |
 | Phone, worker | Page header as above, with `space-inset-page` sides. The tab bar's place is `size-layout-tab-bar` plus the safe area, and the content keeps that much space free at its foot |
-| Signed out, from `breakpoint-grid` | `color-surface-signed-out`. Two columns, 2 parts to 3. The panel, on the start side: `color-surface-signed-out-panel`, inset `space-inset-dialog`, a `border-width-hairline` line in `color-border-signed-out-panel` on its end side, its parts `space-gap-section` apart: the top row, the day, the promise. The form sits bare on the page, in the middle of its column across and down, with at least `space-gap-region` round it: no surface, radius or shadow, `size-dialog-small` less `space-gap-section` twice (352) wide. Its place is worked out when the card opens and when the height that can be seen changes, then held, so a message that arrives later pushes down and nothing a person is reading moves up (decision 61). It opens with its title, the page's level 1 heading, in `type-display-lg-semibold`, which decision 19 allows now the form is not in a card. An optional line sits under it, `space-gap-close` below, in `type-body-md-regular` and `color-text-secondary`. Only the title runs past the column, to `size-dialog-small` (400), from the same start edge. An email address in the line stays in one piece, moving to the next line when it doesn't fit. One over 40 characters would cost a phone a line and push the code boxes under the keyboard, so it breaks after its "@" or after a hyphen: it is written with a `<wbr>` after the "@", and `overflow-wrap: anywhere` breaks inside a part only when that part is still too wide. Lines and messages wrap so none ends on one stray word (`text-wrap`). Then `space-gap-section` to the first banner, field or button. A banner has `space-gap-section` after it too. Fields sit `space-gap-form` apart, measured from one field's box, or its message when there is one, to the next label, and the last field has `space-gap-section` before the main button. A link about a field, such as "Forgot your password?", sits `space-gap-field` under it, standalone, with the same `space-gap-section` before the button, measured from its words. Under the main button there is one action at most (decision 85): a standalone link `space-gap-group` below, centred on the button, or a quiet line at the same distance, from the start edge: a lead-in in `type-body-md-regular` and `color-text-secondary` with one inline link, or one inline button (section 1, Inline) when it does something, such as "Didn't get it? Check your spam folder. Send a new code". The link or button wraps as one piece, so its label is never split across lines. A status line for that button sits `space-gap-field` under the quiet line, looking as Button's reason line. Hints, messages, reasons and status lines are `type-body-sm-regular` (decision 69). A second quiet line sits `space-gap-close` below the first, so the two read as one group. An email address in a line is set in `type-body-md-medium` and `color-text-primary`, so the person can check it at a glance. [The sign-in flow spec](flows/r0-sign-in.md) draws it (section 4.1) |
-| Signed out, below `breakpoint-grid` | No panel and nothing on top. The form alone, in the middle of what can be seen, full width less `space-inset-page` on each side, up to `size-dialog-small`. When a keyboard takes part of the height, the form moves to the middle of what is left over `duration-card-change`, or to the top when it doesn't fit, so every field stays above the keyboard (decision 44). Its title is `type-heading-lg-semibold`. The rest is as from `breakpoint-grid`, at full width |
+| Signed out, from `breakpoint-grid` | `color-surface-signed-out`. Two columns, 2 parts to 3. The panel, on the start side: `color-surface-signed-out-panel`, inset `space-inset-dialog`, a `border-width-hairline` line in `color-border-signed-out-panel` on its end side, its parts `space-gap-section` apart: the top row, the day, the promise. The form sits bare on the page, in the middle of its column across and down, with at least `space-gap-region` round it: no surface, radius or shadow, `size-dialog-small` less `space-gap-section` twice (352) wide. Its place is worked out when the card opens and when the height that can be seen changes, then held, so a message that arrives later pushes down and nothing a person is reading moves up (decision 61). It opens with its title, the page's level 1 heading, in `type-display-lg-medium`, which decision 19 allows now the form is not in a card. An optional line sits under it, `space-gap-close` below, in `type-body-md-regular` and `color-text-secondary`. Only the title runs past the column, to `size-dialog-small` (400), from the same start edge. An email address in the line stays in one piece, moving to the next line when it doesn't fit. One over 40 characters would cost a phone a line and push the code boxes under the keyboard, so it breaks after its "@" or after a hyphen: it is written with a `<wbr>` after the "@", and `overflow-wrap: anywhere` breaks inside a part only when that part is still too wide. Lines and messages wrap so none ends on one stray word (`text-wrap`). Then `space-gap-section` to the first banner, field or button. A banner has `space-gap-section` after it too. Fields sit `space-gap-form` apart, measured from one field's box, or its message when there is one, to the next label, and the last field has `space-gap-section` before the main button. A link about a field, such as "Forgot your password?", sits `space-gap-field` under it, standalone, with the same `space-gap-section` before the button, measured from its words. Under the main button there is one action at most (decision 85): a standalone link `space-gap-group` below, centred on the button, or a quiet line at the same distance, from the start edge: a lead-in in `type-body-md-regular` and `color-text-secondary` with one inline link, or one inline button (section 1, Inline) when it does something, such as "Didn't get it? Check your spam folder. Send a new code". The link or button wraps as one piece, so its label is never split across lines. A status line for that button sits `space-gap-field` under the quiet line, looking as Button's reason line. Hints, messages, reasons and status lines are `type-body-sm-regular` (decision 69). A second quiet line sits `space-gap-close` below the first, so the two read as one group. An email address in a line is set in `type-body-md-medium` and `color-text-primary`, so the person can check it at a glance. [The sign-in flow spec](flows/r0-sign-in.md) draws it (section 4.1) |
+| Signed out, below `breakpoint-grid` | No panel and nothing on top. The form alone, in the middle of what can be seen, full width less `space-inset-page` on each side, up to `size-dialog-small`. When a keyboard takes part of the height, the form moves to the middle of what is left over `duration-card-change`, or to the top when it doesn't fit, so every field stays above the keyboard (decision 44). Its title is `type-heading-lg-medium`. The rest is as from `breakpoint-grid`, at full width |
 | Signed out, the corner | One line at most, in the top end corner: a lead-in in `type-body-md-regular` and `color-text-secondary` with one link, to signing up or signing in, or one inline button when it does something, such as "Wrong account? Sign out". The link is `type-body-md-medium` and takes `color-link-hover` under the pointer (decision 83): the weight is its second cue beside the colour (WCAG 1.4.1). From `breakpoint-grid` it is level with the panel's top row, `space-inset-dialog` from the edges; below, `space-inset-page` from the side, in a row `size-control-target-min` high, `space-gap-close` from the top. The link's target is `size-control-target-min` high at both. It wraps, balanced, when it doesn't fit (two lines at 320), and the form never starts closer than `space-gap-tight` under its row. In the page it comes before the form. When the next card has the same line it stays put; a different one fades in once the old one has gone (decision 61) |
-| Signed out, the day | The top row: the product's mark in `type-body-md-medium` at the start, the device's date at the end in `type-body-sm-regular`, `color-text-secondary` and tabular figures, as "Sun 20 Dec" in en-GB. The time isn't repeated here: it is on the now line. The day fills the space left: 24 hours, starting on the last 3-hour label at least 8 hours ago (03:00 at 13:40, 15:00 at 23:30), so there is always more ahead than behind (decision 68). A label every 3 hours down the start side in `type-caption-md-regular`, as "15:00", with the date at midnight instead, as "Tue 22", each with a `border-width-hairline` line in `color-border-divider`; three lanes of sample shifts, each on its position's background colour with a hairline ring of its dot colour at 16%, `radius-shift`, and its times in `type-caption-md-medium` in its text colour; and a now line, `border-width-hairline` in `color-border-selected`, with a dot at its start and the time near its end in `type-caption-md-semibold` and `color-text-selected`, `space-gap-close` twice in from the end, changing on the minute. The hours before now sit under a wash of the panel's own colour at 62%, with the shifts' times above it at full strength (decision 36). A shift's times step down when the now line would run through them. A shift that runs past either end of the day shown is cut square there and keeps its times. One that starts before the end and carries on from the start shows at both. A piece shorter than 2 hours isn't drawn. When someone is signed in with no employer yet (NC-1, CO-1) or their account has been deactivated (NC-2), the day is empty: the hours and the now line stay, and the shifts fade out over `duration-reveal` (decision 65). The shifts are fixed decoration, the same for everyone, in five position colours (teal, petrol, violet, magenta, brown), with no names and none of the renameable terms. Under the day, the promise in `type-heading-lg-semibold`, at most 18 characters a line |
+| Signed out, the day | The top row: the product's mark in `type-body-md-medium` at the start, the device's date at the end in `type-body-sm-regular`, `color-text-secondary` and tabular figures, as "Sun 20 Dec" in en-GB. The time isn't repeated here: it is on the now line. The day fills the space left: 24 hours, starting on the last 3-hour label at least 8 hours ago (03:00 at 13:40, 15:00 at 23:30), so there is always more ahead than behind (decision 68). A label every 3 hours down the start side in `type-caption-md-regular`, as "15:00", with the date at midnight instead, as "Tue 22", each with a `border-width-hairline` line in `color-border-divider`; three lanes of sample shifts, each on its position's background colour with a hairline ring of its dot colour at 16%, `radius-shift`, and its times in `type-caption-md-medium` in its text colour; and a now line, `border-width-hairline` in `color-border-selected`, with a dot at its start and the time near its end in `type-caption-md-medium` and `color-text-selected`, `space-gap-close` twice in from the end, changing on the minute. The hours before now sit under a wash of the panel's own colour at 62%, with the shifts' times above it at full strength (decision 36). A shift's times step down when the now line would run through them. A shift that runs past either end of the day shown is cut square there and keeps its times. One that starts before the end and carries on from the start shows at both. A piece shorter than 2 hours isn't drawn. When someone is signed in with no employer yet (NC-1, CO-1) or their account has been deactivated (NC-2), the day is empty: the hours and the now line stay, and the shifts fade out over `duration-reveal` (decision 65). The shifts are fixed decoration, the same for everyone, in five position colours (teal, petrol, violet, magenta, brown), with no names and none of the renameable terms. Under the day, the promise in `type-heading-lg-medium`, at most 18 characters a line |
 | Signed out, the error before sign-in | `plain`: no panel. The form column alone, in the middle |
 | Skip link | Hidden until it has focus. Then a small secondary button, `space-gap-close` from the top and start edges, at `z-skip-link` |
 | Layers | Navigation `z-nav`, page header `z-page-header`. Panels, dialogs, menus and toasts keep their own |
@@ -1845,7 +1845,7 @@ The signed-out frame splits at `breakpoint-grid` of its own width, not the windo
 
 One look, so there are no variants in code. With form is a content choice. The sheet is how any popover opens below `breakpoint-form` (Phone), not a choice either.
 
-**Sizes.** Width fits the content, from `size-menu-min` to `size-menu-max`. With a form it is `size-menu-max`. Inset `space-inset-card`. Corners `radius-menu`. Title `type-body-md-semibold`, text `type-body-md-regular`, `space-gap-related` between parts. Actions at the end, small buttons of `size-control-small`, `space-gap-close` apart, the main one last. Close button: quiet icon button of `size-control-small` with icon `close`, in the top end corner. Sits `space-gap-tight` from its trigger. Never taller than the space beside the trigger: the content scrolls and the title and actions stay.
+**Sizes.** Width fits the content, from `size-menu-min` to `size-menu-max`. With a form it is `size-menu-max`. Inset `space-inset-card`. Corners `radius-menu`. Title `type-body-md-medium`, text `type-body-md-regular`, `space-gap-related` between parts. Actions at the end, small buttons of `size-control-small`, `space-gap-close` apart, the main one last. Close button: quiet icon button of `size-control-small` with icon `close`, in the top end corner. Sits `space-gap-tight` from its trigger. Never taller than the space beside the trigger: the content scrolls and the title and actions stay.
 
 **States.**
 
@@ -1999,7 +1999,7 @@ One look, so there are no variants in code. With form is a content choice. The s
 
 Not this component: an action that failed, such as a save or a publish, which is Toast, Banner danger, Dialog failed or Field check "Check failed". A record that is missing or not the person's to see, which is Not found. A place the role can't open, which is No permission.
 
-**Sizes.** Whole page: centred in the content area at the Empty state width, `space-gap-region` below the page header. Icon `size-icon-display`. Title `type-heading-lg-semibold`, as a level 2 heading under the page header's title, which stays. It is the level 1 heading only when the page title would have come from the data that didn't load, such as a record's name, so the header has none. Text `type-body-md-regular` in `color-text-secondary`. `space-gap-related` from icon to title, `space-gap-close` from title to text, `space-gap-section` before the action. Action: "Try again" with icon `refresh`, a primary button when the page header has none and a secondary button when it already has one, so the view keeps one primary (App shell). Reference line `type-caption-md-regular` in `color-text-secondary`, tabular, with a small secondary button "Copy reference" with icon `content_copy` `space-gap-close` after it. In place: as Empty state.
+**Sizes.** Whole page: centred in the content area at the Empty state width, `space-gap-region` below the page header. Icon `size-icon-display`. Title `type-heading-lg-medium`, as a level 2 heading under the page header's title, which stays. It is the level 1 heading only when the page title would have come from the data that didn't load, such as a record's name, so the header has none. Text `type-body-md-regular` in `color-text-secondary`. `space-gap-related` from icon to title, `space-gap-close` from title to text, `space-gap-section` before the action. Action: "Try again" with icon `refresh`, a primary button when the page header has none and a secondary button when it already has one, so the view keeps one primary (App shell). Reference line `type-caption-md-regular` in `color-text-secondary`, tabular, with a small secondary button "Copy reference" with icon `content_copy` `space-gap-close` after it. In place: as Empty state.
 
 **States.**
 
@@ -2068,7 +2068,7 @@ Only the page is a component (see API). Left out, Locked setting and Own record 
 
 **The rule that keeps companies and sites secret.** An address that holds a record or a [site] the person can't see always shows Not found (section 42), never this page, whether the record exists or not. This page only names parts of the product that every company has, so it says nothing about any company's data.
 
-**Sizes.** Page: the Error state page layout, with icon `lock_person` at `size-icon-display` in `color-icon-default`. Title `type-heading-lg-semibold`. Text `type-body-md-regular` in `color-text-secondary`. Signed-in line `type-caption-md-regular` in `color-text-secondary`, `space-gap-related` above it. A primary button and a quiet button, `space-gap-close` apart, `space-gap-group` above them. Locked setting: the reason sits under the field, where Form field's messages go, `type-caption-md-regular` in `color-text-secondary`, after icon `lock` at `size-icon-small` in `color-icon-default` and `space-gap-tight`.
+**Sizes.** Page: the Error state page layout, with icon `lock_person` at `size-icon-display` in `color-icon-default`. Title `type-heading-lg-medium`. Text `type-body-md-regular` in `color-text-secondary`. Signed-in line `type-caption-md-regular` in `color-text-secondary`, `space-gap-related` above it. A primary button and a quiet button, `space-gap-close` apart, `space-gap-group` above them. Locked setting: the reason sits under the field, where Form field's messages go, `type-caption-md-regular` in `color-text-secondary`, after icon `lock` at `size-icon-small` in `color-icon-default` and `space-gap-tight`.
 
 **States.**
 
@@ -2132,7 +2132,7 @@ An address opened before sign-in goes to sign-in first, then here if it still is
 
 **The same every time.** Missing and forbidden look the same in every detail: title, text, icon, action, page header, document title, and the server's answer, which is the same not-found answer for both. Nothing on the page repeats the address, a code, a record's name or a person's name. The server logs the attempt (PRD 3).
 
-**Sizes.** Page: the Error state page layout, with icon `link_off` at `size-icon-display` in `color-icon-default`. Title `type-heading-lg-semibold`. Text `type-body-md-regular` in `color-text-secondary`. Company line `type-caption-md-regular` in `color-text-secondary`, `space-gap-related` above it. One primary button, `space-gap-group` above it. Inside a panel: as Empty state in a small panel, title `type-heading-sm-semibold`.
+**Sizes.** Page: the Error state page layout, with icon `link_off` at `size-icon-display` in `color-icon-default`. Title `type-heading-lg-medium`. Text `type-body-md-regular` in `color-text-secondary`. Company line `type-caption-md-regular` in `color-text-secondary`, `space-gap-related` above it. One primary button, `space-gap-group` above it. Inside a panel: as Empty state in a small panel, title `type-heading-sm-medium`.
 
 **States.**
 
@@ -2258,7 +2258,7 @@ An address opened before sign-in goes to sign-in first, then here if it still is
 
 Not designed here: phone app sessions, which arrive with the apps in Release 5 and fit this row with icon `mobile`. The designer's research also found products where admins see another person's devices. Neither the PRD nor the feature list asks for that, because SEC-03 ends a person's sessions when their access is removed, so it is on the Later line.
 
-**Sizes.** As List row: at least `size-row-list` (56, 44, 64) high and 10 px above and below. The list sits inside the card's inset, so the icons line up with the card's title and the rows add no side inset of their own. Device icon `size-icon-default` in `color-icon-default`, centred on the title's line, `space-gap-close` before the text. Title `type-body-md-medium`, badge `space-gap-close` after it. Second line `type-caption-md-regular` in `color-text-secondary`, or `type-body-sm-regular` on touch, as List row. Button `size-control-small`, centred on the row's height, at least `space-gap-group` after the text. Lines between rows `border-width-hairline` in `color-border-divider`, starting at the title. The card: `color-surface-raised`, `radius-card`, `shadow-raised`, inset `space-inset-card`, up to `size-layout-form-max` wide. Its title in `type-heading-sm-semibold`, then its help in `type-body-md-regular` and `color-text-secondary`, then `space-gap-related` to the list.
+**Sizes.** As List row: at least `size-row-list` (56, 44, 64) high and 10 px above and below. The list sits inside the card's inset, so the icons line up with the card's title and the rows add no side inset of their own. Device icon `size-icon-default` in `color-icon-default`, centred on the title's line, `space-gap-close` before the text. Title `type-body-md-medium`, badge `space-gap-close` after it. Second line `type-caption-md-regular` in `color-text-secondary`, or `type-body-sm-regular` on touch, as List row. Button `size-control-small`, centred on the row's height, at least `space-gap-group` after the text. Lines between rows `border-width-hairline` in `color-border-divider`, starting at the title. The card: `color-surface-raised`, `radius-card`, `shadow-raised`, inset `space-inset-card`, up to `size-layout-form-max` wide. Its title in `type-heading-sm-medium`, then its help in `type-body-md-regular` and `color-text-secondary`, then `space-gap-related` to the list.
 
 **States.**
 
@@ -2369,13 +2369,13 @@ Plain-text version of all of it
 | Part | Sizes |
 |---|---|
 | Column | Up to 600 px wide, centred. On a narrower screen, the full width less `space-inset-page` (16) at each side. `space-gap-section` above and below |
-| Sender name | `type-body-lg-semibold` in `color-text-primary`, starting at the card's text edge, `space-gap-group` above the card |
+| Sender name | `type-body-lg-medium` in `color-text-primary`, starting at the card's text edge, `space-gap-group` above the card |
 | Card | `color-surface-raised`, `radius-card`, a `border-width-hairline` outline in `color-border-divider`, inset `space-inset-dialog` (20). No shadow: most clients drop it, and the outline keeps the card's edge when a client recolours the email |
-| Title | `type-heading-lg-semibold` in `color-text-primary`, `space-gap-related` above the text |
+| Title | `type-heading-lg-medium` in `color-text-primary`, `space-gap-related` above the text |
 | Text | `type-body-lg-regular` in `color-text-primary`. Paragraphs `space-gap-group` apart |
-| Code | Code variant only. `type-display-md-semibold` in `color-text-primary`, alone on its line, `space-gap-group` above and below. One unbroken group of 6 digits, as in the subject, so a double tap selects all of it |
+| Code | Code variant only. `type-display-md-medium` in `color-text-primary`, alone on its line, `space-gap-group` above and below. One unbroken group of 6 digits, as in the subject, so a double tap selects all of it |
 | Details | Each label in `type-body-sm-regular` and `color-text-secondary`, with its value under it in `type-body-lg-medium`, `space-gap-related` between pairs. One column at every width |
-| Button | `space-gap-section` above. Fill `color-button-primary-background-default`. Label `type-body-md-semibold` at its touch size, 16/24, in `color-button-primary-text`. `size-control-default` (44) high, sides `space-inset-control` (16), corners `radius-control`. As wide as its label, and the card's full width below 600 px where the client allows it |
+| Button | `space-gap-section` above. Fill `color-button-primary-background-default`. Label `type-body-md-medium` at its touch size, 16/24, in `color-button-primary-text`. `size-control-default` (44) high, sides `space-inset-control` (16), corners `radius-control`. As wide as its label, and the card's full width below 600 px where the client allows it |
 | Link line | `space-gap-group` below the button, in `type-body-sm-regular` (14/20) and `color-text-secondary`. The link itself in `color-link-default`, underlined, and allowed to break anywhere, so it never widens the column |
 | Safety line | `space-gap-section` above, `type-body-sm-regular` in `color-text-secondary` |
 | Footer | Outside the card, `space-gap-group` below it, `type-body-sm-regular` in `color-text-secondary`, starting at the card's text edge |

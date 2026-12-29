@@ -201,7 +201,7 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-control-mark` | `color-neutral-0` | Tick, dash, radio dot or switch thumb, on the checked fill or the switch track. |
 | `color-control-track-off` | `color-neutral-500` | Switch track when off. 3:1 or better on raised and page. |
 | `color-segment-track` | `color-neutral-100` | Track behind a segmented control. On raised and page. |
-| `color-segment-thumb` | `color-neutral-0` | Selected segment, on the track. With a border, semibold text and a filled icon. |
+| `color-segment-thumb` | `color-neutral-0` | Selected segment, on the track. With a border and a filled icon. |
 | `color-segment-text-default` | `color-neutral-700` | Label of a segment that isn't selected, on the track. |
 | `color-tooltip-background` | `color-neutral-950` | Tooltip fill. On any surface. |
 | `color-tooltip-text` | `color-neutral-0` | Tooltip text, on the tooltip fill. |
@@ -221,7 +221,7 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-count-text-default` | `color-neutral-800` | Number in a plain count, and the icon in an avatar with no name. |
 | `color-count-background-attention` | `color-danger-600` | Pill behind a count that needs action. With a name for screen readers. |
 | `color-count-text-attention` | `color-neutral-0` | Number in a count that needs action. |
-| `color-count-unread-dot` | `color-primary-600` | Dot beside an unread item. With bolder text and the word Unread for screen readers. |
+| `color-count-unread-dot` | `color-primary-600` | Dot beside an unread item. With the word Unread for screen readers. |
 | `color-status-neutral-background` | `color-neutral-100` | Plain state: fill of a badge, and of the offline strip. On raised, overlay and page. Takes this status text or primary text. |
 | `color-status-neutral-background-subtle` | `color-neutral-50` | Plain state: fill of a banner or field check. On raised, overlay and page. |
 | `color-status-neutral-text` | `color-neutral-700` | Plain state: text. On its own two fills, raised and page. |
@@ -606,7 +606,7 @@ Two exceptions, each one label: `type-provider-google-medium` is Google Sans Med
 
 | Token, plus a weight | Size / line height | Letter spacing | Touch | Use |
 |---|---|---|---|---|
-| `type-display-lg-*` | 40/48 | -0.8 px | Same | A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-semibold`. |
+| `type-display-lg-*` | 40/48 | -0.8 px | Same | A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-medium`. |
 | `type-display-md-*` | 32/40 | -0.64 px | Same | One large figure, such as a dashboard total. |
 | `type-heading-lg-*` | 24/32 | -0.36 px | Same | Page title outside the schedule. |
 | `type-heading-md-*` | 20/28 | -0.2 px | Same | Dialog and panel title, section title, page title on the schedule. |
@@ -617,12 +617,12 @@ Two exceptions, each one label: `type-provider-google-medium` is Google Sans Med
 | `type-caption-md-*` | 11/16 | 0 px | Same | Help text and field messages, badges, support lines, table headers, group and list headings, coverage words, the reason under a disabled button, initials in a small avatar, and phone tab bar labels. The smallest size on screen. |
 | `type-provider-google-*` | 14/20 | 0 px | Same | Label of the Sign in with Google button: Google Sans Medium 14/20, as Google requires. Medium only. Same for touch. |
 | `type-provider-microsoft-*` | 15/20 | 0 px | Same | Label of the Sign in with Microsoft button: Segoe UI Semibold 15, as Microsoft draws it, or the system font where there is no Segoe UI. Semibold only. Same for touch. |
-| `type-schedule-time` | 13/16, weight 600 | 0 px | Same | Time on a shift in 24-hour format. Tabular. Same size for touch, because the day column is fixed. |
-| `type-schedule-time-compact` | 12/16, weight 600 | 0 px | Same | Time on a shift in 12-hour format, which is longer. Tabular. |
+| `type-schedule-time` | 13/16, weight 500 | 0 px | Same | Time on a shift in 24-hour format. Tabular. Same size for touch, because the day column is fixed. |
+| `type-schedule-time-compact` | 12/16, weight 500 | 0 px | Same | Time on a shift in 12-hour format, which is longer. Tabular. |
 | `type-schedule-detail` | 12/16, weight 500 | 0 px | Same | Problem word, count and month line on a shift. |
 | `type-schedule-support` | 12/16, weight 400 | 0 px | Same | Position and next-day mark on a shift: lighter than the time, so the time is read first. |
 
-- **Weight by job.** Semibold for titles, names, times and selected labels. Medium for buttons, labels and the text in a form field. Regular for reading. Bold is for one figure or word at a time.
+- **Weight by job.** Medium for titles, names, times, buttons, labels, the text in a form field and anything selected. Regular for reading. Size and colour rank the text, not weight, so a title is larger and support text is `color-text-secondary`. Semibold and bold stay in the scale, but no screen uses semibold (decision 113).
 - **Tabular** for every time, hour total, count, date and table column of numbers. Geist's digits are proportional by default. Switched on, digits of one weight are all the same width, but a heavier weight is a little wider: 0.6 em at 400, 0.612 at 500, 0.624 at 600 and 0.636 at 700. So keep one weight down a column, or align its numbers to the end.
 - **11 px is the smallest text on screen**, and only captions use it: badges, support lines, table headers, group and list headings, coverage words, "4 more" in a month cell, initials in a small avatar, and phone tab bar labels. Everything else is 12 px or larger. What a form says to someone is never a caption: help, messages, the description under a checkbox, radio or switch, and the reason or status under a button are `type-body-sm-regular`, 13 and 14 on a phone (decision 71). Print goes down to 10.
 - **Wrap.** Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`.
@@ -1003,15 +1003,15 @@ Opacity is never used for disabled parts, for text colour or over text, because 
 
 | Part | px |
 |---|---|
-| "22:00–06:00", 13 px semibold, tabular | 80.6 |
+| "22:00–06:00", 13 px medium, tabular | 79.2 |
 | Gap | 4 |
 | "+1", 12 px medium | 14.1 |
-| Content needed | **98.7** |
+| Content needed | **97.3** |
 | Shift inset, 6 twice, outline included | 12 |
 | Cell inset, 4 twice | 8 |
-| Total | 118.7, so 120 |
+| Total | 117.3, so 120 |
 
-That leaves 100 px inside a shift. The inset is `space-inset-shift-x`, 8, and drops to 6 only where the day is under about 124 px. In 12-hour time the same shift is "10:30p–6:30a", which is 81.3 px at 12 px, so it uses `type-schedule-time-compact` and also fits. At 1440 wide with the navigation open, a day is 137 px.
+That leaves 100 px inside a shift. The inset is `space-inset-shift-x`, 8, and drops to 6 only where the day is under about 124 px. In 12-hour time the same shift is "10:30p–6:30a", which is 79.8 px at 12 px, so it uses `type-schedule-time-compact` and also fits. At 1440 wide with the navigation open, a day is 137 px.
 
 Lines are drawn inside the cell with an inset shadow, so they add no height or width. Cells with several shifts grow: each extra shift adds its height plus `space-gap-tight`.
 
@@ -1207,7 +1207,7 @@ For the PDF calendar (SCH-17, Release 1) and the monthly PDF (COV-08, Release 4)
 
 | Token | Value | Use |
 |---|---|---|
-| `type-print-heading` | 16/24 semibold | Site, week and time zone |
+| `type-print-heading` | 16/24 bold | Site, week and time zone |
 | `type-print-body` | 10/14 medium, tabular | Shifts and tables |
 | `color-print-text`, `color-print-line`, `color-print-background` | Slate 950, slate 500, white | Everything |
 
@@ -1388,6 +1388,7 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft borde
 | 109 | Secondary buttons and the plain message box have a lighter outline | Chosen by the designer on 29 December 2026: they made both lighter in the Figma library, and the tokens now match. `color-button-secondary-border` is slate 100, 1.21 on white (it was slate 200), for secondary and bordered icon buttons. Under the pointer it stays slate 400. `color-status-neutral-border`, round the offline message in a dialog or sheet, is slate 100 (it was slate 300). Neither needs 3:1: a label or an icon shows it is a button, and the message has its icon, text and fill |
 | 111 | The typeface is Geist | Chosen by the designer on 29 December 2026, in place of Manrope. Vercel's open typeface (SIL Open Font License 1.1), self-hosted from @fontsource-variable/geist 6.0.1. Sizes, weights and line heights stay the same. Measured before the change: times and headings are within about 1 per cent of Manrope's width, and the tightest shift needs 98.7 of its 100 px. Polish letters are there. The cost: tabular digits get a little wider with weight, where Manrope's didn't (section 2) |
 | 112 | Icons are Remix Icon | Chosen by the designer on 29 December 2026, who pasted the set into the Figma library. It replaces Material Symbols Rounded. Decision 89 holds: outlined, and filled only when selected. Our icon names stay, so nothing that uses one had to change. Remix has one line weight, so the heavier drawing at 16 px is gone. Its licence (Remix Icon License 1.0) allows use in a product and in a design system, but not as a logo, and not as an icon pack of its own. Some matches aren't one to one: Move is a four-way arrow in place of a folder, Not measured is a dash in a circle, Has changes is a page with a pencil, Completed is a ticked sheet, and Your role can't open this is a shield |
+| 113 | Screens use medium where they used semibold | Asked for by the designer on 29 December 2026, because semibold looked too heavy. Titles, names, times, buttons, badges, table headers and selected labels are medium 500. The schedule's two time styles went from 600 to 500. Size and colour rank the text now, not weight. Selected items keep their other marks: the bar under a tab, the filled icon in the tab bar, the thumb of a segmented control, the check in a list, the dot on an unread row. Semibold and bold stay in the scale, but no screen uses semibold. Two things stay as they were: the Sign in with Microsoft label, which Microsoft sets, and print. The tightest shift now needs 97.3 of its 100 px |
 
 **Decisions 100 to 107 are in the tokens, components.md, the component CSS, the prototypes and the Figma library since 29 December 2026.** The designer approved them that day.
 

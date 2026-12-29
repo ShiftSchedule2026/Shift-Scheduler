@@ -173,14 +173,14 @@ The signed-out frame of the app shell (components.md section 36, design-system d
 |  space-inset-dialog (24)               |                                                   |
 |  Okwa                      Sun 20 Dec  |          The corner, optional: a lead-in and link |
 |  space-gap-section (24)                |  the form, in the middle, held once it's open     |
-|  09:00 ---------------------------     |  Title, up to 400      type-display-lg-semibold   |
+|  09:00 ---------------------------     |  Title, up to 400      type-display-lg-medium     |
 |  12:00 ---- [07-15]  [14-22]  [   ]    |  space-gap-close (8)                              |
 |   ...  ---- sample shifts, position    |  Line, optional, 352   type-body-md-regular       |
 |           colours, now line 19:04      |  space-gap-section (24)                           |
 |  09:00 ---------------------------     |  [ Banner, only when there is one ]               |
 |  space-gap-section (24)                |  Label                 type-body-md-medium        |
 |  See where you're                      |  [ Field, 40 high, 352 wide ]                     |
-|  needed next. type-heading-lg-semibold |  Help or message line  type-body-sm-regular (13)  |
+|  needed next. type-heading-lg-medium   |  Help or message line  type-body-sm-regular (13)  |
 |                                        |  Link about the field, space-gap-field (6) under  |
 |                                        |  space-gap-section (24), after the last field     |
 |                                        |  [ Main button, primary, 352 wide, 40 ]           |
@@ -211,7 +211,7 @@ The form's title runs up to 400 px at 40 px, and everything under it stops at 35
 |                                                             |
 |   the middle of what can be seen                            |
 | 16 |------------ form, 328 -------------| 16 |
-      Title type-heading-lg-semibold, the line under it
+      Title type-heading-lg-medium, the line under it
       Fields, buttons: 44 high (size-control-default, touch)
       Field text 16 px, so iOS doesn't zoom
       Hints and messages type-body-sm-regular (14)
