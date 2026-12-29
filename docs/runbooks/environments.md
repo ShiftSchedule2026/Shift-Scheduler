@@ -226,4 +226,4 @@ node scripts/watch-staging.ts https://<staging-api>/health 60
 | AC5 one instance stops | | Waiting |
 | AC6 a bad deploy | | Waiting |
 | AC10 a forged address | | Waiting |
-| R0-09 sign-in counts the real caller | | Waiting |
+| R0-09 sign-in counts the real caller | 29 December 2026 | Passed. With forged addresses, 20 calls answered `401` and the rest `429`. 34 seconds after a phone's hotspot reached its limit, another network still got `401`. `security_event` holds both real addresses and no forged one |
