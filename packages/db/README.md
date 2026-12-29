@@ -64,6 +64,11 @@ On Neon:
   the Neon console: roles made there join `neon_superuser`, which can read past the policies.
 - Use the direct address, not the pooled one, for both migration addresses.
 
+## Seed
+
+`pnpm db:seed` adds the two test companies of `docs/TESTING.md`. Who is in them, the password and how
+tests use them: `seed/README.md`.
+
 ## Add a migration
 
 1. Define the table with `companyTable()` and export it from `src/schema.ts`. It brings the
