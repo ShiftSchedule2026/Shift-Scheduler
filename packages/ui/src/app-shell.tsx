@@ -220,16 +220,13 @@ export function AppShell({
   );
 }
 
-/** Under the page header. Forms, lists and reports stop at a width that is easy to read. */
+/**
+ * Under the page header, and as wide as it, so a list never leaves an empty strip at the right.
+ * A page of forms or settings adds `max-w-(--size-layout-page-max)`.
+ */
 export function AppShellContent({ className, ...props }: ComponentProps<'div'>) {
   return (
-    <div
-      {...props}
-      className={cx(
-        'max-w-(--size-layout-page-max) px-(--space-inset-page) pb-(--space-inset-page)',
-        className,
-      )}
-    />
+    <div {...props} className={cx('px-(--space-inset-page) pb-(--space-inset-page)', className)} />
   );
 }
 
