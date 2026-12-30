@@ -157,7 +157,7 @@ function css(token: Token, value: unknown): string {
 function typeRules(value: unknown): string {
   const type = value as Typography;
   return [
-    `font-family: ${type.fontFamily.map((name) => (name === 'Manrope' ? 'Manrope, "Manrope Fallback"' : name.includes(' ') ? `"${name}"` : name)).join(', ')};`,
+    `font-family: ${type.fontFamily.map((name) => (name === 'Geist' ? 'Geist, "Geist Fallback"' : name.includes(' ') ? `"${name}"` : name)).join(', ')};`,
     `font-size: ${rem(type.fontSize)};`,
     `font-weight: ${type.fontWeight};`,
     `letter-spacing: ${rem(type.letterSpacing)};`,

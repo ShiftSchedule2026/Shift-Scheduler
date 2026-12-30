@@ -19,7 +19,7 @@ The web app's design language, version 0.2: written 14 December 2026, updated 18
 - Components use semantic tokens only. The three tiers and the naming rules are in design-system.md, "How tokens work".
 - Compact density, touch and reduced motion are modes inside each token (`$extensions.mode`), not separate files.
 - The build writes CSS custom properties with `oklch()` for the web and hex for React Native. Type and control sizes are in rem. See "What the build does" in design-system.md.
-- The components build on Base UI (`@base-ui/react`), Sonner, input-otp, React Virtuoso, dnd kit and React Aria's TimeField. The type is Manrope, self-hosted, and the icons are Material Symbols Rounded. Each library still needs both founders' approval as a dependency (R0-17, Decisions needed).
+- The components build on Base UI (`@base-ui/react`), Sonner, input-otp, React Virtuoso, dnd kit and React Aria's TimeField. The type is Geist, self-hosted, and the icons are Remix Icon. Each library still needs both founders' approval as a dependency (R0-17, Decisions needed).
 - The design system has light values only. R0-17 also asks for dark mode, which is open for the founders.
 
 ## Not settled yet

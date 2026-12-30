@@ -68,7 +68,7 @@ export function PageHeader({ title, back, actions, className, ...props }: PageHe
         <div className={cx('min-w-0')}>
           {back}
           {title ? (
-            <h1 className={cx('type-heading-lg-semibold wrap-break-word outline-none')}>{title}</h1>
+            <h1 className={cx('type-heading-lg-medium wrap-break-word outline-none')}>{title}</h1>
           ) : null}
         </div>
       </div>

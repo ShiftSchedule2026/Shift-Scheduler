@@ -61,7 +61,7 @@ A mode that is missing means the value doesn't change. Print has its own tokens,
 
 - Writes CSS custom properties with `oklch()` for the web, and hex for React Native. Nobody writes hex by hand.
 - Writes type sizes, letter spacing, control heights and schedule sizes in rem (px divided by 16), so they grow with the reader's text size. Lines, corners, shadows and breakpoints stay in px.
-- Serves Manrope as self-hosted woff2 with `font-display: swap`, and a fallback face whose metrics are adjusted to Manrope's, so text shows at once and nothing jumps when Manrope arrives. The page build sets `font-display: swap` too.
+- Serves Geist as self-hosted woff2 with `font-display: swap`, and a fallback face whose metrics are adjusted to Geist's, so text shows at once and nothing jumps when Geist arrives. The page build sets `font-display: swap` too.
 - Adds tabular numbers as a modifier, because the token format has no field for them. Where a component says **tabular**, use `font-variant-numeric: tabular-nums` on the web and `fontVariant: ['tabular-nums']` in React Native.
 
 ## 1. Colour
@@ -201,7 +201,7 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-control-mark` | `color-neutral-0` | Tick, dash, radio dot or switch thumb, on the checked fill or the switch track. |
 | `color-control-track-off` | `color-neutral-500` | Switch track when off. 3:1 or better on raised and page. |
 | `color-segment-track` | `color-neutral-100` | Track behind a segmented control. On raised and page. |
-| `color-segment-thumb` | `color-neutral-0` | Selected segment, on the track. With a border, semibold text and a filled icon. |
+| `color-segment-thumb` | `color-neutral-0` | Selected segment, on the track. With a border and a filled icon. |
 | `color-segment-text-default` | `color-neutral-700` | Label of a segment that isn't selected, on the track. |
 | `color-tooltip-background` | `color-neutral-950` | Tooltip fill. On any surface. |
 | `color-tooltip-text` | `color-neutral-0` | Tooltip text, on the tooltip fill. |
@@ -221,7 +221,7 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-count-text-default` | `color-neutral-800` | Number in a plain count, and the icon in an avatar with no name. |
 | `color-count-background-attention` | `color-danger-600` | Pill behind a count that needs action. With a name for screen readers. |
 | `color-count-text-attention` | `color-neutral-0` | Number in a count that needs action. |
-| `color-count-unread-dot` | `color-primary-600` | Dot beside an unread item. With bolder text and the word Unread for screen readers. |
+| `color-count-unread-dot` | `color-primary-600` | Dot beside an unread item. With the word Unread for screen readers. |
 | `color-status-neutral-background` | `color-neutral-100` | Plain state: fill of a badge, and of the offline strip. On raised, overlay and page. Takes this status text or primary text. |
 | `color-status-neutral-background-subtle` | `color-neutral-50` | Plain state: fill of a banner or field check. On raised, overlay and page. |
 | `color-status-neutral-text` | `color-neutral-700` | Plain state: text. On its own two fills, raised and page. |
@@ -600,13 +600,13 @@ Decorative lines (dividers, day lines, banner borders, hatching) are left out, b
 
 ## 2. Typography
 
-Manrope for everything. Four groups, each in bold 700, semibold 600, medium 500 and regular 400. A token is the group, size and weight: `type-body-md-medium`.
+Geist for everything (decision 111). Four groups, each in bold 700, semibold 600, medium 500 and regular 400. A token is the group, size and weight: `type-body-md-medium`.
 
 Two exceptions, each one label: `type-provider-google-medium` is Google Sans Medium 14/20, which Google requires on its sign-in button, and `type-provider-microsoft-semibold` is Segoe UI Semibold 15, as Microsoft draws its button, falling back to the system font where there is no Segoe UI, as Microsoft's own Fluent 2 does. Google Sans is self-hosted and loads only on the sign-in and sign-up pages, from Release 1, when the pair arrives (PRD D34). Segoe UI is never served. Emails use the reader's system font (components.md, section 45).
 
 | Token, plus a weight | Size / line height | Letter spacing | Touch | Use |
 |---|---|---|---|---|
-| `type-display-lg-*` | 40/48 | -0.8 px | Same | A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-semibold`. |
+| `type-display-lg-*` | 40/48 | -0.8 px | Same | A large headline outside a card. Rare. Signed-out cards use `type-heading-lg-medium`. |
 | `type-display-md-*` | 32/40 | -0.64 px | Same | One large figure, such as a dashboard total. |
 | `type-heading-lg-*` | 24/32 | -0.36 px | Same | Page title outside the schedule. |
 | `type-heading-md-*` | 20/28 | -0.2 px | Same | Dialog and panel title, section title, page title on the schedule. |
@@ -617,19 +617,19 @@ Two exceptions, each one label: `type-provider-google-medium` is Google Sans Med
 | `type-caption-md-*` | 11/16 | 0 px | Same | Help text and field messages, badges, support lines, table headers, group and list headings, coverage words, the reason under a disabled button, initials in a small avatar, and phone tab bar labels. The smallest size on screen. |
 | `type-provider-google-*` | 14/20 | 0 px | Same | Label of the Sign in with Google button: Google Sans Medium 14/20, as Google requires. Medium only. Same for touch. |
 | `type-provider-microsoft-*` | 15/20 | 0 px | Same | Label of the Sign in with Microsoft button: Segoe UI Semibold 15, as Microsoft draws it, or the system font where there is no Segoe UI. Semibold only. Same for touch. |
-| `type-schedule-time` | 13/16, weight 600 | 0 px | Same | Time on a shift in 24-hour format. Tabular. Same size for touch, because the day column is fixed. |
-| `type-schedule-time-compact` | 12/16, weight 600 | 0 px | Same | Time on a shift in 12-hour format, which is longer. Tabular. |
+| `type-schedule-time` | 13/16, weight 500 | 0 px | Same | Time on a shift in 24-hour format. Tabular. Same size for touch, because the day column is fixed. |
+| `type-schedule-time-compact` | 12/16, weight 500 | 0 px | Same | Time on a shift in 12-hour format, which is longer. Tabular. |
 | `type-schedule-detail` | 12/16, weight 500 | 0 px | Same | Problem word, count and month line on a shift. |
 | `type-schedule-support` | 12/16, weight 400 | 0 px | Same | Position and next-day mark on a shift: lighter than the time, so the time is read first. |
 
-- **Weight by job.** Semibold for titles, names, times and selected labels. Medium for buttons, labels and the text in a form field. Regular for reading. Bold is for one figure or word at a time.
-- **Tabular** for every time, hour total, count, date and table column of numbers. Manrope's digits are proportional by default. Switched on, every digit is 0.62 em wide at 400 and 700, so a bold time lines up with a regular one.
+- **Weight by job.** Medium for titles, names, times, buttons, labels, the text in a form field and anything selected. Regular for reading. Size and colour rank the text, not weight, so a title is larger and support text is `color-text-secondary`. Semibold and bold stay in the scale, but no screen uses semibold (decision 113).
+- **Tabular** for every time, hour total, count, date and table column of numbers. Geist's digits are proportional by default. Switched on, digits of one weight are all the same width, but a heavier weight is a little wider: 0.6 em at 400, 0.612 at 500, 0.624 at 600 and 0.636 at 700. So keep one weight down a column, or align its numbers to the end.
 - **11 px is the smallest text on screen**, and only captions use it: badges, support lines, table headers, group and list headings, coverage words, "4 more" in a month cell, initials in a small avatar, and phone tab bar labels. Everything else is 12 px or larger. What a form says to someone is never a caption: help, messages, the description under a checkbox, radio or switch, and the reason or status under a button are `type-body-sm-regular`, 13 and 14 on a phone (decision 71). Print goes down to 10.
 - **Wrap.** Headings use `text-wrap: balance` and paragraphs `text-wrap: pretty`.
 - **Glyphs.** Curly quotes and apostrophes, an en dash in number ranges, one ellipsis character.
 - Text is antialiased: `-webkit-font-smoothing: antialiased`.
 - Labels inside buttons and badges are centred in their line box. `text-box` trimming waits until the badge and button paddings are worked out for it.
-- Manrope has no italic. Use weight for emphasis. The root sets `font-synthesis: none`, so an `<em>` or pasted italic shows upright instead of a slant the browser fakes.
+- Use weight for emphasis, never italic. Geist has an italic, but we don't load it. The root sets `font-synthesis: none`, so an `<em>` or pasted italic shows upright instead of a slant the browser fakes.
 
 ## 3. Spacing
 
@@ -999,19 +999,19 @@ Opacity is never used for disabled parts, for text colour or over text, because 
 | `size-schedule-sticky-group` | 40 | 40 | Where a sticky group row stops: day header height. |
 | `size-schedule-sticky-group-coverage` | 68 | 84 | The same with the coverage strip added: 40 plus 28, or 40 plus 44 on touch. Release 4. |
 
-**Why the narrowest day is 120.** Measured in a browser with Manrope:
+**Why the narrowest day is 120.** Measured in a browser with Geist, 29 December 2026:
 
 | Part | px |
 |---|---|
-| "22:00–06:00", 13 px semibold, tabular | 80.0 |
+| "22:00–06:00", 13 px medium, tabular | 79.2 |
 | Gap | 4 |
-| "+1", 12 px medium | 14.3 |
-| Content needed | **98.3** |
+| "+1", 12 px medium | 14.1 |
+| Content needed | **97.3** |
 | Shift inset, 6 twice, outline included | 12 |
 | Cell inset, 4 twice | 8 |
-| Total | 118.3, so 120 |
+| Total | 117.3, so 120 |
 
-That leaves 100 px inside a shift. The inset is `space-inset-shift-x`, 8, and drops to 6 only where the day is under about 124 px. In 12-hour time the same shift is "10:30p–6:30a", which is 80.6 px at 12 px, so it uses `type-schedule-time-compact` and also fits. At 1440 wide with the navigation open, a day is 137 px.
+That leaves 100 px inside a shift. The inset is `space-inset-shift-x`, 8, and drops to 6 only where the day is under about 124 px. In 12-hour time the same shift is "10:30p–6:30a", which is 79.8 px at 12 px, so it uses `type-schedule-time-compact` and also fits. At 1440 wide with the navigation open, a day is 137 px.
 
 Lines are drawn inside the cell with an inset shadow, so they add no height or width. Cells with several shifts grow: each extra shift adds its height plus `space-gap-tight`.
 
@@ -1065,19 +1065,21 @@ Every drag also has a menu route and a tap route (SCH-09). A keyboard route alon
 
 ## 18. Iconography
 
-Material Symbols Rounded, Google's Material icons, weight 400, grade 0. One set, never mixed with Outlined or Sharp. **Outline by default, filled when selected** or switched on (decision 89).
+Remix Icon 4.9.1, the line and fill drawings, on a 24 px grid (decision 112). One set, never mixed with another. **Outline by default, filled when selected** or switched on (decision 89).
 
-| Where | Size | Settings |
-|---|---|---|
-| Buttons, fields, menus, navigation | 20, touch 24 | Weight 400, optical size 20 or 24 |
-| Banner title, phone tab bar | 24 | Weight 400, optical size 24 |
-| Empty state | 40 | Weight 400, optical size 40 |
-| Badge, shift, caption line | 16 | Weight 500, optical size 20 |
+| Where | Size |
+|---|---|
+| Buttons, fields, menus, navigation | 20, touch 24 |
+| Banner title, phone tab bar | 24 |
+| Empty state | 40 |
+| Badge, shift, caption line | 16 |
 
-**The rule for small icons.** The set is drawn for 20 px and up. At 16 the lines get thin, so use weight 500 and only these icons: `check`, `check_circle`, `warning`, `error`, `info`, `remove`, `change_circle`, `cancel`, `lock`, `sticky_note_2`, `person_search`, `timelapse`, `task_alt`, `verified`, `keyboard_arrow_down`, `chevron_right`, `arrow_upward`, `arrow_downward`, `open_in_new`. Their shapes stay clear at 16, checked by eye at double resolution with weight 400. Check them again on a standard screen with the weight 500 files. Anything else needs 20. Nothing goes below 16.
+**The rule for small icons.** Remix Icon has one line weight: 2 px on its 24 px grid, so 1.7 px at 20 and 1.3 px at 16. At 16 use only these icons: `check`, `check_circle`, `warning`, `error`, `info`, `remove`, `change_circle`, `cancel`, `lock`, `sticky_note_2`, `person_search`, `timelapse`, `task_alt`, `verified`, `keyboard_arrow_down`, `chevron_right`, `arrow_upward`, `arrow_downward`, `open_in_new`. Their shapes stay clear there, checked by eye on standard and double resolution. Anything else needs 20. Nothing goes below 16.
 
 - An icon has one meaning. Don't reuse one because it looks close.
-- An icon that can be selected needs two different drawings. Some come with one: `apartment`, `bar_chart` and `pending_actions` are solid in both files, so they look selected all the time. Compare the two files before choosing one.
+- Our names say what an icon is for, and stay the same when the drawing changes. The table gives the Remix name too, for finding it at remixicon.com.
+- Never use a Remix icon as a logo, an app icon or a brand mark: its licence doesn't allow it.
+- An icon that can be selected needs two different drawings. Every icon in the navigation has two. Some others have one shape for both, such as `add`, `check`, `close` and `filter_list`, so they can't show that they're selected. Compare the two files before choosing one.
 - An icon that carries meaning alone needs a name for screen readers. One beside its word is hidden from them with `aria-hidden`.
 - The icon takes the colour of its label unless a token says otherwise.
 - In a button, centre icon and label together. The icon side has less space (`space-inset-control-icon-side`).
@@ -1085,75 +1087,75 @@ Material Symbols Rounded, Google's Material icons, weight 400, grade 0. One set,
 **Every icon the core components use.** Each name was checked against the files on disk, outline and filled.
 
 <!-- icons -->
-| File name | Meaning in our product | Where it appears |
-|---|---|---|
-| `add` | Add a new record | Button, schedule cell |
-| `search` | Search this list | Text field, combobox |
-| `close` | Close this, or clear this value | Dialog, side panel, popover, banner, toast, text field |
-| `check` | Selected | Checkbox, select option, segment, shift chip |
-| `check_indeterminate_small` | Some are selected | Checkbox |
-| `check_circle` | All good: covered, or done | Status badge, coverage strip, banner, toast, offline strip |
-| `warning` | Needs a look: allowed with a warning, or short | Field check, status badge, shift chip, coverage strip, banner |
-| `error` | Stopped: blocked, failed, or critical | Field check, form field, one-time code field, status badge, shift chip, coverage strip, banner, toast, popover, error state, session row |
-| `info` | Information, nothing to fix | Banner, status badge, field check |
-| `remove` | Not measured | Coverage strip |
-| `keyboard_arrow_down` | Opens a list, or an open group | Select, button, schedule group |
-| `chevron_left` | Earlier period | Icon button |
-| `chevron_right` | Forward: later period, opens a record, or a closed group | Icon button, list row, schedule group |
-| `arrow_back` | Back one screen on a phone | Icon button, side panel, back link |
-| `arrow_upward` | Sorted lowest first | Table header |
-| `arrow_downward` | Sorted highest first | Table header |
-| `more_vert` | More actions for this item | Icon button, page header |
-| `edit` | Edit | Menu, action sheet |
-| `drive_file_move` | Move to another day or worker | Menu, action sheet |
-| `content_copy` | Copy | Menu, action sheet, error state |
-| `person_add` | Assign to a worker | Menu, action sheet |
-| `call_split` | Split between workers. Release 2 | Menu, action sheet |
-| `person_remove` | Release to open shifts | Menu, action sheet |
-| `delete` | Delete | Menu, action sheet |
-| `refresh` | Load again, or try again | Button, banner, popover, error state |
-| `change_circle` | Has changes that aren't published | Shift chip, day header |
-| `cancel` | Will be removed at the next publish | Shift chip |
-| `lock` | Locked, can't be changed | Shift chip, text field, locked setting |
-| `sticky_note_2` | Has notes | Shift chip |
-| `person_search` | Cover requested. Release 2 | Shift chip |
-| `timelapse` | In progress. Release 3 | Shift chip |
-| `task_alt` | Completed. Release 3 | Shift chip |
-| `verified` | Approved. Release 3 | Shift chip |
-| `visibility` | Show the password. Filled while it shows, with the same name in both states | Text field |
-| `open_in_new` | Opens in a new tab | Link |
-| `progress_activity` | Working on it. Turns | Button, toast, combobox |
-| `wifi_off` | Offline | Banner, offline strip, error state |
-| `person` | A person with no name to show | Person |
-| `dashboard` | The dashboard. Release 4 | Navigation item |
-| `calendar_month` | The schedule | Navigation item, empty state |
-| `group` | Workers | Navigation item, empty state |
-| `location_on` | Sites | Navigation item |
-| `badge` | Licences | Navigation item |
-| `inbox` | Inbox | Navigation item |
-| `insert_chart` | Reports. Release 2 | Navigation item |
-| `event_available` | My shifts: the ones the signed-in person works | Navigation item |
-| `tune` | Options: how a page is shown | Icon button in the page header |
-| `assignment` | Requests. Release 2 | Navigation item |
-| `punch_clock` | Attendance. Release 3 | Navigation item |
-| `unfold_more` | Change company. Release 1 | App shell |
-| `settings` | Settings | Navigation item |
-| `left_panel_close` | Close the navigation to a rail | App shell, page header |
-| `left_panel_open` | Open the navigation from a rail | App shell, page header |
-| `account_circle` | Your own account and profile | App shell |
-| `logout` | Sign out | App shell |
-| `lock_person` | Your role can't open this | No permission |
-| `link_off` | This page isn't available | Not found |
-| `computer` | A computer: a desktop or laptop browser | Session row |
-| `mobile` | A phone or tablet: its browser, and later the app | Session row |
-| `devices` | A device that can't be told apart | Session row |
-| `grid_view` | More: the pages that don't fit in the phone's tab bar | Tab bar |
-| `mail` | Email | Invite |
-| `sms` | Text message (SMS) | Invite |
-| `send` | Send an invite | Button, bulk bar |
-| `filter_list` | Narrow a list | Button above a list |
-| `archive` | Archive | Menu |
-| `person_off` | Deactivate a person | Menu |
+| File name | Meaning in our product | Where it appears | Remix name |
+|---|---|---|---|
+| `add` | Add a new record | Button, schedule cell | `add-line` |
+| `search` | Search this list | Text field, combobox | `search-line` |
+| `close` | Close this, or clear this value | Dialog, side panel, popover, banner, toast, text field | `close-line` |
+| `check` | Selected | Checkbox, select option, segment, shift chip | `check-line` |
+| `check_indeterminate_small` | Some are selected | Checkbox | `subtract-line` |
+| `check_circle` | All good: covered, or done | Status badge, coverage strip, banner, toast, offline strip | `checkbox-circle-line` |
+| `warning` | Needs a look: allowed with a warning, or short | Field check, status badge, shift chip, coverage strip, banner | `alert-line` |
+| `error` | Stopped: blocked, failed, or critical | Field check, form field, one-time code field, status badge, shift chip, coverage strip, banner, toast, popover, error state, session row | `error-warning-line` |
+| `info` | Information, nothing to fix | Banner, status badge, field check | `information-line` |
+| `remove` | Not measured | Coverage strip | `indeterminate-circle-line` |
+| `keyboard_arrow_down` | Opens a list, or an open group | Select, button, schedule group | `arrow-down-s-line` |
+| `chevron_left` | Earlier period | Icon button | `arrow-left-s-line` |
+| `chevron_right` | Forward: later period, opens a record, or a closed group | Icon button, list row, schedule group | `arrow-right-s-line` |
+| `arrow_back` | Back one screen on a phone | Icon button, side panel, back link | `arrow-left-line` |
+| `arrow_upward` | Sorted lowest first | Table header | `arrow-up-line` |
+| `arrow_downward` | Sorted highest first | Table header | `arrow-down-line` |
+| `more_vert` | More actions for this item | Icon button, page header | `more-2-fill` |
+| `edit` | Edit | Menu, action sheet | `pencil-line` |
+| `drive_file_move` | Move to another day or worker | Menu, action sheet | `drag-move-2-line` |
+| `content_copy` | Copy | Menu, action sheet, error state | `file-copy-line` |
+| `person_add` | Assign to a worker | Menu, action sheet | `user-add-line` |
+| `call_split` | Split between workers. Release 2 | Menu, action sheet | `split-cells-horizontal` |
+| `person_remove` | Release to open shifts | Menu, action sheet | `user-minus-line` |
+| `delete` | Delete | Menu, action sheet | `delete-bin-line` |
+| `refresh` | Load again, or try again | Button, banner, popover, error state | `refresh-line` |
+| `change_circle` | Has changes that aren't published | Shift chip, day header | `draft-line` |
+| `cancel` | Will be removed at the next publish | Shift chip | `close-circle-line` |
+| `lock` | Locked, can't be changed | Shift chip, text field, locked setting | `lock-line` |
+| `sticky_note_2` | Has notes | Shift chip | `sticky-note-line` |
+| `person_search` | Cover requested. Release 2 | Shift chip | `user-search-line` |
+| `timelapse` | In progress. Release 3 | Shift chip | `progress-4-line` |
+| `task_alt` | Completed. Release 3 | Shift chip | `task-line` |
+| `verified` | Approved. Release 3 | Shift chip | `verified-badge-line` |
+| `visibility` | Show the password. Filled while it shows, with the same name in both states | Text field | `eye-line` |
+| `open_in_new` | Opens in a new tab | Link | `external-link-line` |
+| `progress_activity` | Working on it. Turns | Button, toast, combobox | `loader-4-line` |
+| `wifi_off` | Offline | Banner, offline strip, error state | `wifi-off-line` |
+| `person` | A person with no name to show | Person | `user-line` |
+| `dashboard` | The dashboard. Release 4 | Navigation item | `dashboard-line` |
+| `calendar_month` | The schedule | Navigation item, empty state | `calendar-line` |
+| `group` | Workers | Navigation item, empty state | `group-line` |
+| `location_on` | Sites | Navigation item | `map-pin-2-line` |
+| `badge` | Licences | Navigation item | `id-card-line` |
+| `inbox` | Inbox | Navigation item | `inbox-line` |
+| `insert_chart` | Reports. Release 2 | Navigation item | `bar-chart-box-line` |
+| `event_available` | My shifts: the ones the signed-in person works | Navigation item | `calendar-check-line` |
+| `tune` | Options: how a page is shown | Icon button in the page header | `equalizer-line` |
+| `assignment` | Requests. Release 2 | Navigation item | `clipboard-line` |
+| `punch_clock` | Attendance. Release 3 | Navigation item | `time-line` |
+| `unfold_more` | Change company. Release 1 | App shell | `expand-up-down-line` |
+| `settings` | Settings | Navigation item | `settings-3-line` |
+| `left_panel_close` | Close the navigation to a rail | App shell, page header | `sidebar-fold-line` |
+| `left_panel_open` | Open the navigation from a rail | App shell, page header | `sidebar-unfold-line` |
+| `account_circle` | Your own account and profile | App shell | `account-circle-line` |
+| `logout` | Sign out | App shell | `logout-box-r-line` |
+| `lock_person` | Your role can't open this | No permission | `shield-keyhole-line` |
+| `link_off` | This page isn't available | Not found | `link-unlink-m` |
+| `computer` | A computer: a desktop or laptop browser | Session row | `computer-line` |
+| `mobile` | A phone or tablet: its browser, and later the app | Session row | `smartphone-line` |
+| `devices` | A device that can't be told apart | Session row | `device-line` |
+| `grid_view` | More: the pages that don't fit in the phone's tab bar | Tab bar | `function-line` |
+| `mail` | Email | Invite | `mail-line` |
+| `sms` | Text message (SMS) | Invite | `message-2-line` |
+| `send` | Send an invite | Button, bulk bar | `send-plane-line` |
+| `filter_list` | Narrow a list | Button above a list | `filter-3-line` |
+| `archive` | Archive | Menu | `archive-line` |
+| `person_off` | Deactivate a person | Menu | `user-forbid-line` |
 <!-- /icons -->
 
 ## 19. Numbers and time
@@ -1191,7 +1193,7 @@ Fifteen terms can be renamed, up to 30 characters each, with a singular, a plura
 | Write a label as part of the sentence | "Add site", not "Add Site". Inside a sentence a label takes its lower-case form, and at the start of one, or standing alone, its sentence form, which raises only the first letter (R0-23). Words all in capitals, such as WBS, are never lowered. Agreed by both founders, December 2026; the pictures and prototypes drawn before then keep the capital |
 | No "a" or "an" before a label | "Add [shift]", not "Add a [shift]" |
 | Plural for any number but 1 | "1 Officer", "3 Officers", "0 Officers" |
-| Test every component with | A 3-letter name, **Spa**, and a 30-letter one, **Senior residential care worker** (167 px wide at 12 px medium) |
+| Test every component with | A 3-letter name, **Spa**, and a 30-letter one, **Senior residential care worker** (168 px wide at 12 px medium) |
 | Wrap first | Buttons, titles, badges outside the schedule, menu items, list rows |
 | Shorten with an ellipsis | Only in the schedule, table cells, the navigation rail and the account button, on one line, at the end |
 | When shortened | The full text shows in a tooltip on hover and focus, is in the screen reader name, and is in the panel that opens |
@@ -1205,7 +1207,7 @@ For the PDF calendar (SCH-17, Release 1) and the monthly PDF (COV-08, Release 4)
 
 | Token | Value | Use |
 |---|---|---|
-| `type-print-heading` | 16/24 semibold | Site, week and time zone |
+| `type-print-heading` | 16/24 bold | Site, week and time zone |
 | `type-print-body` | 10/14 medium, tabular | Shifts and tables |
 | `color-print-text`, `color-print-line`, `color-print-background` | Slate 950, slate 500, white | Everything |
 
@@ -1271,7 +1273,7 @@ In code, add a lint rule that fails on a raw colour, a raw pixel value for anyth
 
 ## 26. Decisions
 
-Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft borders on fields and secondary buttons, Material Symbols Rounded, OKLCH, cobalt at 0.5 0.2 262, cool slate, three tiers, the soft look with day lines, the meaning of shift fill, dot and icon, a fixed position palette, and the libraries. Decided by the designer on 19 December 2026, after a study of Vercel's Geist system: the crisp look, hairline button outlines, near-neutral slate, near-black main text, keeping 40 px controls and the four type groups, and the disabled secondary button (decision 54). These are the choices made while writing this version, with the reason for each. Decisions 34 to 39 come from the design-system audit of 18 December 2026, and the designer agreed each of them that day. Decisions 40 to 46 come from the sign-in pass of 18 December 2026 for PRD D34 (in [the sign-in flow spec](flows/r0-sign-in.md)), and the designer agreed them on 18 December 2026. Decisions 47 to 55 come from the Geist study of 19 December 2026, 56 to 59 from the sign-in pages of 20 December 2026, and 60 to 67 from the same pages on 21 December 2026.
+Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft borders on fields and secondary buttons, Material Symbols Rounded, OKLCH, cobalt at 0.5 0.2 262, cool slate, three tiers, the soft look with day lines, the meaning of shift fill, dot and icon, a fixed position palette, and the libraries. Geist and Remix Icon replaced Manrope and Material Symbols Rounded on 29 December 2026 (decisions 111 and 112). Decided by the designer on 19 December 2026, after a study of Vercel's Geist system: the crisp look, hairline button outlines, near-neutral slate, near-black main text, keeping 40 px controls and the four type groups, and the disabled secondary button (decision 54). These are the choices made while writing this version, with the reason for each. Decisions 34 to 39 come from the design-system audit of 18 December 2026, and the designer agreed each of them that day. Decisions 40 to 46 come from the sign-in pass of 18 December 2026 for PRD D34 (in [the sign-in flow spec](flows/r0-sign-in.md)), and the designer agreed them on 18 December 2026. Decisions 47 to 55 come from the Geist study of 19 December 2026, 56 to 59 from the sign-in pages of 20 December 2026, and 60 to 67 from the same pages on 21 December 2026.
 
 | # | Choice | Reason |
 |---|---|---|
@@ -1384,6 +1386,9 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft borde
 | 107 | What can be done with the ticked rows sits in a dark bar | Asked for by the designer on 29 December 2026, from a picture they gave. It floats over the middle of the table's foot, so the headings stay readable while rows are ticked. A ticked row is a light grey, `color-surface-row-selected`. The bar holds only what Release 1 allows: inviting several people. Bulk edit of [shifts] is SCH-20, v1.1. The designer approved how it looks the same day. |
 | 108 | Fields, checkboxes and radios have a soft outline, under 3:1 | Chosen by the designer on 29 December 2026, for the code as well as Figma, knowing it goes against PRD 18.6 NFR-A11Y-01. It replaces decision 49. `color-field-border-default` is slate 200, 1.44 on white, as the Figma library has it. Under the pointer it is slate 400 (2.57), disabled it is slate 200, and a warning is amber 500. Focus, an open list and errors keep their strong outlines. The cost: WCAG 1.4.11 asks for 3:1 where the outline is what shows the box is there, so people with low vision may miss an empty field or an unticked box, and the audit before launch will very likely list it. Slate 450 stays in the scale as the lightest step that passes, so going back is one line |
 | 109 | Secondary buttons and the plain message box have a lighter outline | Chosen by the designer on 29 December 2026: they made both lighter in the Figma library, and the tokens now match. `color-button-secondary-border` is slate 100, 1.21 on white (it was slate 200), for secondary and bordered icon buttons. Under the pointer it stays slate 400. `color-status-neutral-border`, round the offline message in a dialog or sheet, is slate 100 (it was slate 300). Neither needs 3:1: a label or an icon shows it is a button, and the message has its icon, text and fill |
+| 111 | The typeface is Geist | Chosen by the designer on 29 December 2026, in place of Manrope. Vercel's open typeface (SIL Open Font License 1.1), self-hosted from @fontsource-variable/geist 6.0.1. Sizes, weights and line heights stay the same. Measured before the change: times and headings are within about 1 per cent of Manrope's width, and the tightest shift needs 98.7 of its 100 px. Polish letters are there. The cost: tabular digits get a little wider with weight, where Manrope's didn't (section 2) |
+| 112 | Icons are Remix Icon | Chosen by the designer on 29 December 2026, who pasted the set into the Figma library. It replaces Material Symbols Rounded. Decision 89 holds: outlined, and filled only when selected. Our icon names stay, so nothing that uses one had to change. Remix has one line weight, so the heavier drawing at 16 px is gone. Its licence (Remix Icon License 1.0) allows use in a product and in a design system, but not as a logo, and not as an icon pack of its own. Some matches aren't one to one: Move is a four-way arrow in place of a folder, Not measured is a dash in a circle, Has changes is a page with a pencil, Completed is a ticked sheet, and Your role can't open this is a shield |
+| 113 | Screens use medium where they used semibold | Asked for by the designer on 29 December 2026, because semibold looked too heavy. Titles, names, times, buttons, badges, table headers and selected labels are medium 500. The schedule's two time styles went from 600 to 500. Size and colour rank the text now, not weight. Selected items keep their other marks: the bar under a tab, the filled icon in the tab bar, the thumb of a segmented control, the check in a list, the dot on an unread row. Semibold and bold stay in the scale, but no screen uses semibold. Two things stay as they were: the Sign in with Microsoft label, which Microsoft sets, and print. The tightest shift now needs 97.3 of its 100 px |
 
 **Decisions 100 to 107 are in the tokens, components.md, the component CSS, the prototypes and the Figma library since 29 December 2026.** The designer approved them that day.
 

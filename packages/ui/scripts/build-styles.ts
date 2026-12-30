@@ -13,7 +13,7 @@ writeFileSync(join(dist, 'tokens.css'), tokensCss());
 copyFileSync(join(root, 'src/styles.css'), join(dist, 'styles.css'));
 for (const subset of ['latin', 'latin-ext']) {
   copyFileSync(
-    require.resolve(`@fontsource-variable/manrope/files/manrope-${subset}-wght-normal.woff2`),
-    join(dist, `fonts/manrope-${subset}.woff2`),
+    require.resolve(`@fontsource-variable/geist/files/geist-${subset}-wght-normal.woff2`),
+    join(dist, `fonts/geist-${subset}.woff2`),
   );
 }

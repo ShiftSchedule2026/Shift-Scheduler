@@ -980,14 +980,14 @@
     }
   },
   "font-family": {
-    "manrope": {
+    "geist": {
       "$type": "fontFamily",
       "$value": [
-        "Manrope",
+        "Geist",
         "system-ui",
         "sans-serif"
       ],
-      "$description": "The only typeface. The fallbacks show only while Manrope loads."
+      "$description": "The only typeface. The fallbacks show only while Geist loads."
     },
     "google-sans": {
       "$type": "fontFamily",
@@ -1012,22 +1012,22 @@
     "400": {
       "$type": "fontWeight",
       "$value": 400,
-      "$description": "Manrope regular."
+      "$description": "Geist regular."
     },
     "500": {
       "$type": "fontWeight",
       "$value": 500,
-      "$description": "Medium, 500. Manrope, and the provider sign-in labels at 500 and 600."
+      "$description": "Medium, 500. Geist, and the provider sign-in labels at 500 and 600."
     },
     "600": {
       "$type": "fontWeight",
       "$value": 600,
-      "$description": "Semibold, 600. Manrope, and the provider sign-in labels at 500 and 600."
+      "$description": "Semibold, 600. Geist, and the provider sign-in labels at 500 and 600."
     },
     "700": {
       "$type": "fontWeight",
       "$value": 700,
-      "$description": "Manrope bold."
+      "$description": "Geist bold."
     }
   },
   "font-size": {

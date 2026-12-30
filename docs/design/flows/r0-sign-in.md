@@ -173,14 +173,14 @@ The signed-out frame of the app shell (components.md section 36, design-system d
 |  space-inset-dialog (24)               |                                                   |
 |  Okwa                      Sun 20 Dec  |          The corner, optional: a lead-in and link |
 |  space-gap-section (24)                |  the form, in the middle, held once it's open     |
-|  09:00 ---------------------------     |  Title, up to 400      type-display-lg-semibold   |
+|  09:00 ---------------------------     |  Title, up to 400      type-display-lg-medium     |
 |  12:00 ---- [07-15]  [14-22]  [   ]    |  space-gap-close (8)                              |
 |   ...  ---- sample shifts, position    |  Line, optional, 352   type-body-md-regular       |
 |           colours, now line 19:04      |  space-gap-section (24)                           |
 |  09:00 ---------------------------     |  [ Banner, only when there is one ]               |
 |  space-gap-section (24)                |  Label                 type-body-md-medium        |
 |  See where you're                      |  [ Field, 40 high, 352 wide ]                     |
-|  needed next. type-heading-lg-semibold |  Help or message line  type-body-sm-regular (13)  |
+|  needed next. type-heading-lg-medium   |  Help or message line  type-body-sm-regular (13)  |
 |                                        |  Link about the field, space-gap-field (6) under  |
 |                                        |  space-gap-section (24), after the last field     |
 |                                        |  [ Main button, primary, 352 wide, 40 ]           |
@@ -211,7 +211,7 @@ The form's title runs up to 400 px at 40 px, and everything under it stops at 35
 |                                                             |
 |   the middle of what can be seen                            |
 | 16 |------------ form, 328 -------------| 16 |
-      Title type-heading-lg-semibold, the line under it
+      Title type-heading-lg-medium, the line under it
       Fields, buttons: 44 high (size-control-default, touch)
       Field text 16 px, so iOS doesn't zoom
       Hints and messages type-body-sm-regular (14)
@@ -245,7 +245,7 @@ The form's title runs up to 400 px at 40 px, and everything under it stops at 35
 - Each password field has the show-password toggle at its end, named "Show password", with `aria-pressed` (components.md section 5).
 - **Help is a tooltip, never a line under the field** (the designer, 23 December). An info icon sits by the label, named "About {field}" (`auth.common.about`). It opens under the pointer, on keyboard focus or on a tap, closes on leaving, Escape or a tap elsewhere, and moves nothing. The field names it as its description, so a screen reader still reads it. Errors stay under the field.
 - **Links are never underlined** (the designer, 23 December), at rest, under the pointer or in focus: under the pointer the blue darkens (`color-link-hover`). Focus has its ring. A link inside a grey line is also medium weight, so colour isn't its only mark. The design system's Link follows it (decision 83).
-- While a password field has focus and Caps Lock is on, its message line shows the warning "Caps Lock is on" (section 5). SI-1's password has no help line, so there the warning sits at the end of the row with "Forgot your password?" and moves nothing.
+- While a password field has focus and Caps Lock is on, its message line shows the warning "Caps Lock is on" (section 5). SI-1's password has no help line, so there the warning sits at the end of the row with "Forgot your password?" and moves nothing. Under 360 px it drops its icon, so the two fit on one row.
 - On a new password, the info icon by the label becomes a ring that fills with each character and becomes a tick at 12 (decision 65, components.md section 5). It shows the length only. The server still refuses a password found in a breach.
 - Fields are checked when the person leaves them, and again on submit. A press on the card's button, on a link or on "Show password" counts as leaving once it's let go, not as it starts, so a message never moves the button during a press. Once a field has an error, it is checked on every change, but only to take the error away: a different one waits until the person leaves the field or submits (components.md section 4).
 - No phone number field anywhere (R0-10 AC9).

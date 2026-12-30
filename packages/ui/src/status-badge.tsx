@@ -47,7 +47,7 @@ export function StatusBadge({
       {...props}
       className={cx(
         'inline-flex min-h-(--size-badge) items-center gap-(--space-gap-tight) rounded-badge',
-        'px-(--space-inset-badge) type-caption-md-semibold',
+        'px-(--space-inset-badge) type-caption-md-medium',
         looks[variant],
         className,
       )}

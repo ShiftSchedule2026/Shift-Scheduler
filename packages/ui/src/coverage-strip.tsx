@@ -102,7 +102,7 @@ export function CoverageStrip({
         ))}
       </div>
       <span
-        className={cx('flex items-center gap-(--space-gap-tight) type-caption-md-semibold', text)}
+        className={cx('flex items-center gap-(--space-gap-tight) type-caption-md-medium', text)}
       >
         {icon ? <Icon name={icon.name} size="small" className={icon.colour} /> : null}
         {children}

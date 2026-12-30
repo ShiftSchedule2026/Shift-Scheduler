@@ -5,7 +5,7 @@ import { icons } from './icons.js';
 
 const require = createRequire(import.meta.url);
 const drawing = (file: string) =>
-  readFileSync(require.resolve(`@material-symbols/svg-400/rounded/${file}.svg`), 'utf8');
+  readFileSync(require.resolve(`remixicon/icons/${file}.svg`), 'utf8');
 
 describe('R0-29 icons of the menu', () => {
   it('R0-29.AC4 an icon that can be current looks different outlined and filled', () => {
@@ -21,7 +21,7 @@ describe('R0-29 icons of the menu', () => {
       'settings',
     ]);
     expect(selectable.filter(({ regular, filled }) => regular === filled)).toEqual([]);
-    // The check would have caught the icon decision 89 replaced: its two files are the same.
-    expect(drawing('apartment')).toBe(drawing('apartment-fill'));
+    // The check matters: some icons have the same drawing in both of their files.
+    expect(drawing('System/add-line')).toBe(drawing('System/add-fill'));
   });
 });
