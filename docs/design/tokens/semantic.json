@@ -967,8 +967,8 @@
       },
       "grid": {
         "$type": "color",
-        "$value": "{color.neutral.200}",
-        "$description": "Grid lines. Decorative, on raised."
+        "$value": "{color.neutral.300}",
+        "$description": "The dots behind a chart (decision 118). Decorative, on raised."
       },
       "axis": {
         "$type": "color",

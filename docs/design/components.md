@@ -549,7 +549,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 | Hover | Label `color-text-primary` |
 | Focus | Ring round the segment |
 | Pressed | Label `color-text-primary`, thumb doesn't move yet |
-| Selected | The thumb sits behind it: `color-segment-thumb`, `shadow-thumb`, a `border-width-control` line in `color-border-selected`. Label `color-text-selected` in `type-body-md-medium`, icon filled |
+| Selected | The thumb sits behind it: `color-segment-thumb`, `shadow-thumb`, with no outline. Label `color-text-primary` in `type-body-md-medium`, icon filled (decision 115) |
 | Disabled | Label `color-text-disabled`. Tooltip says why |
 | Loading | The thumb moves at once and the content shows its own skeleton |
 | Read-only, error | n/a, it only changes the view |
@@ -666,7 +666,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 | Photo fails | Initials, with no flash |
 | Pressed, selected, disabled, read-only, error | n/a. The row around it holds these |
 
-**Behaviour.** Initials are the first letters of the first and last name. One name gives one letter. Non-Latin names use their first character.
+**Behaviour.** Initials are the first letters of the first and last name, always capitals. Jr, Sr, II, III, IV, PhD, MD and an emoji are skipped (decision 135). One name gives one letter. Non-Latin names use their first character.
 
 **Keyboard and screen reader.** The avatar is hidden, because the name is beside it. Its initials are drawn by CSS from a `data-initials` attribute, not written as text, so they act like the photo they stand in for: they never become part of a control's visible label, which keeps a name such as the account button's "Niamh Kelly, account" matching what's on screen (WCAG 2.5.3), and they aren't selected or copied with the name.
 
@@ -705,7 +705,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 | State | What changes |
 |---|---|
 | Default | As above |
-| Ends on a later date | "+1" on a chip, "next day" elsewhere. Tooltip on a chip: "Ends Tue 15 Dec" |
+| Ends on a later date | "+1" on a chip, "next day" elsewhere. In the lists on a person's, [site]'s and [client]'s page it shows only when the end is no earlier than the start, such as 18:00–18:00. Tooltip on a chip: "Ends Tue 15 Dec" |
 | Viewer in another zone | Second line: "Your time: 23:00–07:00" |
 | Clock-change night | Note after the length: "Clocks go back, so this is 9 h" |
 | Changed | Old time struck through, then the new one, with "was" for screen readers |
