@@ -19,7 +19,7 @@ The third picture is from 30 December 2026. Where the first two show one site or
 - Forms open in a panel over the page, and the page behind it is dimmed, so the form is the only thing to look at. **Changed 28 December 2026:** until then the panel sat beside the list.
 - One list holds everyone. Access sits beside the name, with a filter for it.
 - **28 December 2026:** a person can have a department, to choose people by it on the [schedule]. It isn't in the PRD, so the PRD has to change before it's built.
-- **30 December 2026:** the pages of one person, one [site] and one [client] are cards, with what someone opens the page to find out first and the facts after it (decisions 122 to 125). They now show [shifts], which tickets R1-03, R1-04 and R1-06 don't ask for, so those tickets need the change before these pages are built.
+- **30 December 2026:** the pages of one person, one [site] and one [client] are cards, with what someone opens the page to find out first and the facts after it (decisions 122 to 135). They now show [shifts], which tickets R1-03, R1-04 and R1-06 don't ask for, so those tickets need the change before these pages are built.
 
 **Left out of this round:** a [site]'s own rules (SET-08, epic 1.5), the map pin (Release 3), people needed (SET-05), CSV import (SET-11), and taking a [position] away from someone who has [shifts] in it.
 
@@ -49,7 +49,7 @@ Lines marked **E** are evidence, with the source. Lines marked **A** are assumpt
 
 **One person.** Their name, with Edit and a menu that holds Deactivate. If they can't sign in yet, one line says why, with the button that fixes it. Then cards.
 
-- *Three figures.* Their next [shift] (or "Now, until 16:30"), this week and next week. A week shows its hours, how many [shifts], and seven marks: filled for a day they work, outlined for a draft, a dot for a free day. Hours stand alone, never against a target, until Release 4 (PRD D38).
+- *Three figures.* Their next [shift] (or "Now, until 16:30"), this week and next week. A week shows its hours, how many [shifts], and a square for each day: filled for a day they work, outlined for a draft, a dot for a free day. Today's letter is marked. Pointing at a square says the day in words, and pointing at a [shift] below, or reaching it with the keyboard, rings its square. Hours stand alone, never against a target, until Release 4 (PRD D38).
 - *[Shifts] ahead.* Every one this week and next: day, time, [position], [site], and "Now", "Changed" or "Draft". To a [manager], one at a [site] they don't run says "Another [site]", with its time and nothing else.
 - *Contact and Work* beside it, and *Account* across the page.
 - *What isn't set* is one line at the end of its card, "Usual days not set. Add", in place of a row of its own. "Add" opens the panel.
@@ -58,9 +58,11 @@ Someone with nothing this week or next gets one line in place of the figures and
 
 **[Sites].** A table with the [client], [managers], [positions] and how many people work there. With [clients] on, a switch at the top goes between [Sites] and [Clients].
 
-**One [site].** Three figures: who is scheduled now, this week and next week. A week shows its hours, how many [shifts] and drafts, how many places are still to fill, and which days those are on. Then the next eight [shifts], with a place nobody has among them as "1 to fill", beside the first six people ("See all 18" opens the list of people, filtered to the [site]). Details run across the page: [client], address, time zone, [managers], [positions], code. It says "Scheduled now", not "on duty", because there's no clock-in before Release 3.
+**One [site].** Three figures: who is scheduled now, this week and next week. With one or two people there, each has a line that says when they finish, the first to leave on top. With more, there's a row of name tags and the first names. Places empty at this moment come under them, "3 to fill now". A week shows its hours, how many [shifts] and drafts, how many places are still to fill, and the same seven squares: a number for the places to fill that day ("99+" from a hundred), filled when everyone is in place, outlined when it's all drafts. A week with nothing in it says so once. Then a list of eight rows. It holds only [shifts] that haven't started, because "Scheduled now" already names who is there. The exception is a place that's empty now: it comes first, with "Now". A place nobody has says "1 to fill", and a [shift] taken off is neither listed nor counted. Up to three later places to fill come under "To fill later". A day's name shows once, with a full line above it and shorter lines between its [shifts]. "And 3 more today." says what the list leaves out of its last day. It sits beside the first six people ("See all 18" opens the list of people, filtered to the [site]). Details run across the page: [client], address, time zone, [managers], [positions], code. It says "Scheduled now", not "on duty", because there's no clock-in before Release 3. Its days are the [site]'s own: when it's already Wednesday in Sydney, Wednesday is marked and "Today" is Wednesday.
 
-**One [client].** The same three figures over all its [sites], and the next eight [shifts], each with its [site]. Contact and [Sites] sit beside them, five [sites] and then "See all". It counts [shifts] and never shows hours: a [client]'s hours leave handover out (PRD 5.6) and come with contracts in Release 4. Owners and admins only.
+**One [client].** The same three figures over all its [sites], and the same list, each [shift] with its [site]. Contact and [Sites] sit beside them, five [sites] and then "See all 12", which opens the list of [sites] filtered to that [client]. The five are those with places to fill, then those with [shifts] this week, then by name. Days follow the [company]'s time zone. With one [site], the list shows the [position] instead, and the [Sites] card adds the address, the [managers] and how many people work there. It counts [shifts] and never shows hours: a [client]'s hours leave handover out (PRD 5.6) and come with contracts in Release 4. Owners and admins only.
+
+**Long and matching names.** On these pages a name or a [position] takes a second line before it's cut, and what's cut is in a tooltip for the pointer and the keyboard. The page's title is never cut. Two people with the same name show their code after it. A [shift] that ends no earlier than it starts says "next day".
 
 **Settings.** Company holds "We staff [sites] for [clients]". [Positions] is a list; pressing one opens it in the panel.
 
@@ -126,6 +128,8 @@ Someone with nothing this week or next gets one line in place of the figures and
 - **Ethics check:** nobody is messaged without a press on "Send". A person's hours, days and phone number are optional, and the form says what the phone number is for. An employer sees that a [worker] is deactivated and nothing about why.
 
 - **Visual Hierarchy, Chunking:** on the pages of one person, [site] and [client] each card answers one question, and the one asked most is first and largest.
+- **Recognition Over Recall:** the places to fill that a week's numbers count are named in the list under it, so nobody opens the [schedule] to find out which they are.
+- **Law of Proximity:** short lines inside a day and a full line between days keep each day together.
 - **Von Restorff Effect:** a place to fill is a hollow circle in a column of name tags, so it's seen without a colour or a warning.
 
 ## 7. Questions, all answered
@@ -223,6 +227,7 @@ Every string by key. `{L:site}` and the like are the [company]'s own labels, in 
 | `com.today` | Today | In place of the date |
 | `com.tomorrow` | Tomorrow | In place of the date |
 | `com.nextDay` | ends the next day | Read out after a time |
+| `com.nextDayShort` | next day | Shown after a time that ends no earlier than it starts, such as 18:00–18:00 |
 | `com.week.this` | This week | Heading |
 | `com.week.next` | Next week | Heading |
 | `com.duties` | {n, plural, one {# {L:shift}} other {# {L:shifts}}} | |
@@ -239,6 +244,7 @@ Every string by key. `{L:site}` and the like are the [company]'s own labels, in 
 | `com.changed` | Changed | State of a [shift]: changed, and the change isn’t published |
 | `com.removed` | Removed | State of a [shift]: taken off, and that isn’t published |
 | `com.now` | Now | State of a [shift] |
+| `com.dayTip` | {day}: {what} | Pointing at a day in a week, such as “Sat 19 Dec: 1 [shift], 1 to fill” |
 | `more.title` | More | Tab and page |
 | `more.account` | Your account | |
 | `more.company` | Change company | |
@@ -405,9 +411,12 @@ Every string by key. `{L:site}` and the like are the [company]'s own labels, in 
 | `site.now` | Scheduled now | Heading. From the [schedule], since nobody clocks in before Release 3 |
 | `site.now.n` | {n, plural, one {# {L:worker}} other {# {L:workers}}} | |
 | `site.now.none` | Nobody | |
+| `site.now.until` | until {time} | After a name |
 | `site.now.more` | {names} and {n} more | More than two |
+| `site.now.fill` | {n} to fill now | Places nobody has in a [shift] that has started |
 | `site.now.next` | Next: {when}, {time} | When nobody is there now |
 | `site.next` | Next {L:shifts} | Heading, on a [client]’s page too. The first eight |
+| `site.later` | To fill later | Heading under the next [shifts]: up to three places nobody has |
 | `site.next.more` | And {n} more {day}. | When the last day shown has more |
 | `site.openSchedule` | Open {L:schedule} | |
 | `site.seeAll` | See all {n} | |
@@ -527,7 +536,7 @@ Every string by key. `{L:site}` and the like are the [company]'s own labels, in 
 
 ## 9. Checks
 
-In the browser (749 checks on the prototype, in Chromium, and all pass). Each rule in section 4 is checked on the screen, in both [companies]' words. Also every state in section 5; adding, changing, inviting and archiving by mouse and by keyboard; spoken names; widths from 320 to 1920; axe on every state. The figures on the pages of one person, [site] and [client] are checked against the [schedule]'s own data.
+In the browser (910 checks on the prototype, in Chromium, and all pass). Each rule in section 4 is checked on the screen, in both [companies]' words. Also every state in section 5; adding, changing, inviting and archiving by mouse and by keyboard; spoken names; widths from 320 to 1920; axe on every state. The figures on the pages of one person, [site] and [client] are checked against the [schedule]'s own data.
 
 ## 10. What it was drawn from
 

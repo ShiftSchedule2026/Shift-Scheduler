@@ -154,7 +154,7 @@ Every string by key. `{L:shift}` is the [company]'s own label in its sentence fo
 | `dash.board.title` | Cover | Heading |
 | `dash.board.name` | Show cover | Name of the switch |
 | `dash.board.byDay` | By day | Switch |
-| `dash.board.bySite` | By {l:site} | Switch |
+| `dash.board.bySite` | By site | Switch. Fixed words: never a [company]'s own word (decision 136) |
 | `dash.days.short` | {n, plural, one {1 of the next 14 days isn’t} other {# of the next 14 days aren’t}} fully covered. | Under the heading. The figure above says how many places |
 | `dash.days.shortAll` | None of the next 14 days is fully covered. | Under the heading |
 | `dash.days.good` | Nobody is missing on any day you’ve published. | Under the heading |
@@ -231,7 +231,7 @@ Every string by key. `{L:shift}` is the [company]'s own label in its sentence fo
 
 ## 9. Checks
 
-In the browser (1,291 checks on the prototype, in Chromium, and all pass): the figures, the chart, the list and each day's details agree, read from the screen; every state in section 5; keyboard and spoken names; eleven widths from 320 to 2560; axe on every state.
+In the browser (1,293 checks on the prototype, in Chromium, and all pass): the figures, the chart, the list and each day's details agree, read from the screen; every state in section 5; keyboard and spoken names; eleven widths from 320 to 2560; axe on every state.
 
 The top bar has the worst real data beside the demo data, and it stays as a test: 30-letter labels, two-letter and very long names, an Arabic [site], an event that needs 240 people, 1,286 requests, one [site] with one request, and 500 [sites] (PRD NFR-PERF-08).
 
