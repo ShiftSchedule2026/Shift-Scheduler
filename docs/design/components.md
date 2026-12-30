@@ -549,7 +549,7 @@ Several buttons disabled for one reason, such as being offline, say it once: one
 | Hover | Label `color-text-primary` |
 | Focus | Ring round the segment |
 | Pressed | Label `color-text-primary`, thumb doesn't move yet |
-| Selected | The thumb sits behind it: `color-segment-thumb`, `shadow-thumb`, a `border-width-control` line in `color-border-selected`. Label `color-text-selected` in `type-body-md-medium`, icon filled |
+| Selected | The thumb sits behind it: `color-segment-thumb`, `shadow-thumb`, with no outline. Label `color-text-primary` in `type-body-md-medium`, icon filled (decision 115) |
 | Disabled | Label `color-text-disabled`. Tooltip says why |
 | Loading | The thumb moves at once and the content shows its own skeleton |
 | Read-only, error | n/a, it only changes the view |
