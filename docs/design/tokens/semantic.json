@@ -2434,7 +2434,7 @@
       "page-max": {
         "$type": "dimension",
         "$value": "{size.1280}",
-        "$description": "Widest content on forms, lists and reports. The schedule has no limit."
+        "$description": "Widest content on pages of forms and settings. Lists, reports and the schedule fill the page."
       },
       "form-max": {
         "$type": "dimension",

@@ -113,6 +113,24 @@ test('R0-29.AC1 the offline strip pushes the menu and the sheet down, and nothin
   expect(await windowScrolls(page)).toBe(false);
 });
 
+test('R0-29.AC1 on a wide screen the page fills its sheet, edge to edge with its header', async ({
+  page,
+}) => {
+  await open(page, longLabels, 2560);
+  const line = await box(page.locator('#line-1'));
+  const top = await box(header(page));
+  const inset = await page.evaluate(() => {
+    const probe = document.createElement('div');
+    probe.style.width = 'var(--space-inset-page)';
+    document.body.append(probe);
+    const { width } = probe.getBoundingClientRect();
+    probe.remove();
+    return width;
+  });
+  expect(line.width).toBeGreaterThan(1280);
+  expect(line.x + line.width).toBeCloseTo(top.x + top.width - inset, 0);
+});
+
 test('R0-29.AC2 the toggle comes first in the page header, and says if the menu is open', async ({
   page,
 }) => {
