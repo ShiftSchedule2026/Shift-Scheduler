@@ -86,6 +86,7 @@ Every error has the same shape, Problem Details (RFC 9457) as `application/probl
 | 426 | `app_upgrade_required` | The mobile app version is no longer supported |
 | 429 | `rate_limited` | Too many requests; `Retry-After` says when to try again |
 | 500 | `internal` | Something failed on our side. No detail beyond the `requestId` |
+| 503 | `service_unavailable` | The API runs, but something it needs, such as the database, does not answer. Only `GET /health/ready` says this (R0-27) |
 
 ### Warnings and overrides
 

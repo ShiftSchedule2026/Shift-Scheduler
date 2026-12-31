@@ -18,6 +18,7 @@ export const problemStatus: Readonly<Record<ProblemCode, number>> = {
   app_upgrade_required: 426,
   rate_limited: 429,
   internal: 500,
+  service_unavailable: 503,
 };
 
 /** The code for an HTTP status that was raised without one (e.g. by Nest or Express). */

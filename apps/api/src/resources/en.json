@@ -14,7 +14,8 @@
     "rule_breach": "This change breaks a rule",
     "app_upgrade_required": "Please update the app",
     "rate_limited": "Too many requests, please try again later",
-    "internal": "Something went wrong on our side"
+    "internal": "Something went wrong on our side",
+    "service_unavailable": "The service is not available right now"
   },
   "validation": {
     "unknownField": "This field is not allowed",

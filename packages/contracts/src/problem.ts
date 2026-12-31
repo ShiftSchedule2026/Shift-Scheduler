@@ -20,6 +20,7 @@ export const problemCodes = [
   'app_upgrade_required',
   'rate_limited',
   'internal',
+  'service_unavailable',
 ] as const;
 
 export const problemCodeSchema = z.enum(problemCodes);
