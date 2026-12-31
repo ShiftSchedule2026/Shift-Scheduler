@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { compile } from 'tailwindcss';
+import { __unstable__loadDesignSystem as loadDesignSystem } from 'tailwindcss';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 import { iconsModule } from '../scripts/build-icons.ts';
@@ -49,7 +49,7 @@ function componentClasses(): { file: string; name: string }[] {
 const classes = componentClasses();
 
 async function tailwind() {
-  return compile(styles, {
+  return loadDesignSystem(styles, {
     base: src,
     loadStylesheet: (id, base) => {
       const content =
@@ -64,18 +64,16 @@ async function tailwind() {
 describe('R0-17 design tokens', () => {
   it('R0-17.AC1 every class in a component is made from the tokens', async () => {
     expect(classes.length).toBeGreaterThan(300);
-    const compiler = await tailwind();
-    let before = compiler.build([]);
-    const unknown = [];
-    for (const name of new Set(classes.map((entry) => entry.name))) {
-      if (name === 'group') continue; // Only marks the parent that group-… classes look at.
-      const after = compiler.build([name]);
-      // A class Tailwind can't make from our theme, such as p-4 or bg-red-500, adds nothing.
-      if (after === before) unknown.push(classes.find((entry) => entry.name === name));
-      before = after;
-    }
+    const design = await tailwind();
+    // Asked about every class in one go: a build for each class writes the whole stylesheet again,
+    // which took over 5 seconds on a busy computer.
+    const css = design.candidatesToCss(classes.map(({ name }) => name));
+    // A class Tailwind can't make from our theme, such as p-4 or bg-red-500, has no CSS.
+    // 'group' has none either: it only marks the parent that group-… classes look at.
+    const unknown = classes.filter(({ name }, index) => name !== 'group' && css[index] === null);
     expect(unknown).toEqual([]);
-    expect(compiler.build(['p-4', 'bg-red-500', 'text-sm', 'font-sans'])).toBe(before);
+    const notOurs = ['p-4', 'bg-red-500', 'text-sm', 'font-sans'];
+    expect(design.candidatesToCss(notOurs)).toEqual(notOurs.map(() => null));
   });
 
   it('R0-17.AC1 every variable a component or the stylesheet names exists', () => {
