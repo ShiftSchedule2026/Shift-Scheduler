@@ -64,11 +64,20 @@ The thresholds are in `apps/api/src/alerts/thresholds.ts`, except for `new-error
   removed. Compare them with a Neon restore from before the last quiet night. Treat it as a security incident until it
   is explained: ask who used the `app_owner` address, and do not correct the entry.
 
+### site-down
+
+This one comes from the uptime monitor, not from PostHog.
+
+- **Threshold:** the API or the web app fails two checks in a row, a minute apart.
+- **Usually means:** Railway is down, or the last deploy is broken.
+- **Check first:** `provider-outage.md`, First, whatever is down. It says how to tell which one it is, and when to post
+  on the status page.
+
 ## What sends no alert
 
-- **A worker that is off.** Its checks run inside it. On staging it is off on purpose (`environments.md`, The
-  worker). R0-27's monitor watches the API and the web app from outside.
-- **An API or worker that crashes or does not start.** Railway shows it as crashed.
+- **A worker that is off or crashed.** Its checks run inside it, and the monitor cannot see it. On staging it is off on
+  purpose (`environments.md`, The worker). Railway shows it as crashed.
+- **One API instance that crashes.** The other one answers the monitor. Railway shows it, and restarts it.
 - **A closed company's audit log.** Its jobs no longer run.
 
 ## Set up PostHog, once
@@ -150,3 +159,62 @@ for i in $(seq 20); do curl -s -o /dev/null -X POST https://<staging-api>/v1/tes
 | AC1 both founders alerted, by phone and by email | 23 December 2026 | Partly. It reached the Slack channel, and the Lane A founder by email. Waiting: both phones, the Lane B founder's email, and the Lane B founder joining Slack |
 | AC6 `error-rate` reaches both founders, labelled `[staging]` | 23 December 2026 | Partly. Each of the two instances sent one to the Slack channel, with the label, the threshold and both links. The Lane A founder had the email. Waiting: as above |
 | AC7 the lines show in Railway's log view | 23 December 2026 | Passed for the API. The worker is off |
+
+## Uptime monitor and status page
+
+A service outside Railway checks the API and the web app every minute, alerts both founders, and shows customers a
+public status page (R0-27).
+
+The tool is [HetrixTools](https://hetrixtools.com/uptime-monitor/), on its free plan, picked by the Lane A founder on
+31 December 2026. **Not set up yet.** Once it is, write the address of the status page here.
+
+**Log in to HetrixTools at least once every 90 days.** The free plan asks for it. Put a reminder every 2 months in both
+founders' calendars: a monitor that has stopped raises no alert.
+
+| Checks | Staging | Production, once it exists |
+| --- | --- | --- |
+| API | `https://<API address>/health`, must answer `200` | `https://<API address>/health/ready`, must answer `200` |
+| Web app | `https://<web address>/`, must answer `200` | The same |
+
+**Never point a staging check at `/health/ready`.** It asks the database, so a check every minute would keep Neon awake.
+The free plan's 100 hours would last about 17 days, and then Neon turns the database off. So on staging the monitor does
+not notice a database that is down, but the `error-rate` alert does, as soon as people use the API.
+
+Railway's own health check stays on `/health` too, in every environment. Railway goes on asking after a deploy and
+restarts what fails, so `/health/ready` there would restart a working API whenever the database is down.
+
+In production the monitor must also notice a worker that has stopped. The ticket that creates production decides how.
+
+**Set it up, once**, by the Lane A founder. The steps come from HetrixTools' guides and have not been tried yet, so
+correct them here if a name differs.
+
+1. Create a free account.
+2. Make one contact list with both founders' email addresses, and connect the Slack channel `alerts` to it.
+3. [Add a website monitor](https://docs.hetrixtools.com/add-a-website-uptime-monitor/) for each staging check in the
+   table, called "API" and "Web app", with that contact list. Check every **1 minute**, time out after 10 seconds, try 3
+   times, and alert only after **1 minute**. That is the two failed checks in a row, and it leaves time to spare in the
+   3 minutes of AC2.
+4. [Create a public status page](https://docs.hetrixtools.com/create-bulk-report/) named Okwa with both monitors. It must
+   show their names and not their addresses.
+5. Add `status.getokwa.com` as its own domain: HetrixTools shows the DNS record to create in Cloudflare. The free plan
+   includes it, and keeps HetrixTools' name in the page's title and footer.
+6. Write the page's address above, and do the live checks.
+
+**Post an update:** in HetrixTools, open the status page's **Actions** menu and
+[add an announcement](https://docs.hetrixtools.com/add-an-announcement-to-your-bulk-reports/). Pick what is affected.
+What to write, and when: `provider-outage.md`, Post on our status page.
+
+**Live checks.**
+
+1. **The page is live (AC1).** Open the status page in a private window, signed in to nothing. It shows both as up.
+2. **A stopped API (AC2).** Note the time. In Railway, `api` > **Deployments**, remove the active deployment. Both
+   founders have the alert within 3 minutes, and the status page shows the API as down. Then redeploy it. The alert is
+   cleared for both, and the page shows it as up.
+3. **A committed key (AC4).** On a new branch that is never merged, commit a made-up key and open a pull request. The
+   check `secret-scan` fails, and its log does not show the key. Close the pull request and delete the branch.
+
+| Check | Date | Result |
+| --- | --- | --- |
+| R0-27.AC1 the status page is live | | Waiting for the account |
+| R0-27.AC2 a stopped API alerts both founders within 3 minutes | | Waiting for the account |
+| R0-27.AC4 a committed key fails CI | 31 December 2026 | Passed. `secret-scan` found the made-up key and failed, and its log does not show it: [the pull request](https://github.com/ShiftSchedule2026/Shift-Scheduler/pull/81), closed and never merged |

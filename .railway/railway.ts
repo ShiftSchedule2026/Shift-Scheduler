@@ -14,6 +14,8 @@ export default defineRailway(({ environment }) => {
   const api = service('api', {
     source,
     build: { builder: 'DOCKERFILE', dockerfilePath: 'apps/api/Dockerfile' },
+    // Not /health/ready: Railway goes on asking after the deploy, and restarts what fails. That would
+    // keep Neon awake, and restart a working API whenever the database is down (R0-27).
     healthcheck: '/health',
     healthcheckTimeout: 120,
     replicas: { [amsterdam]: 2 },

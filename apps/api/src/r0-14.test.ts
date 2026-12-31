@@ -260,6 +260,7 @@ describe('R0-14 OpenAPI document', () => {
     // The product's own paths are in the committed document, below.
     expect(Object.keys(document.paths).filter((path) => /health|things/.test(path))).toEqual([
       '/health',
+      '/health/ready',
       '/v1/things',
       '/v1/things/{id}',
       '/v1/things/unbound',

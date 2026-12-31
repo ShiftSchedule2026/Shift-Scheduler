@@ -6,7 +6,7 @@ import { type EndpointSchemas, schemasOf } from './endpoint.js';
 
 /** Every endpoint lives under this prefix, except the ones in `UNPREFIXED`. */
 export const API_PREFIX = 'v1';
-export const UNPREFIXED: readonly string[] = ['health'];
+export const UNPREFIXED: readonly string[] = ['health', 'health/ready'];
 
 export interface Route {
   method: string;

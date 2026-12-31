@@ -117,7 +117,7 @@ Rate limits follow PRD section 18. Every endpoint has a class, counted per perso
 | `claim` | 20 a minute | Claiming shifts |
 | `default` | 300 a minute | Every endpoint that names no class |
 
-An endpoint names its class with `@RateLimit('export')`; the limits are in `apps/api/src/rate-limit/limits.ts`. Only `/health` has none. The IP address is read from the header `CLIENT_IP_HEADER` names, which must be one the hosting platform overwrites on every request.
+An endpoint names its class with `@RateLimit('export')`; the limits are in `apps/api/src/rate-limit/limits.ts`. Only `/health` and `/health/ready` have none. The IP address is read from the header `CLIENT_IP_HEADER` names, which must be one the hosting platform overwrites on every request.
 
 ## Mobile app versions
 

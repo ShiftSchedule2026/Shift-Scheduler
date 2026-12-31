@@ -34,6 +34,7 @@ The rules below are repeated in CLAUDE.md at the root of the repository, which b
 | Payments | Stripe Billing and Stripe Tax | Per-seat subscriptions and VAT, from Release 6 |
 | Analytics, feature flags, error tracking | PostHog, EU cloud | One free vendor for all three |
 | Alerts to the founders | Slack (free plan) and email, both sent by PostHog | PostHog posts to Slack itself, so there is nothing to build. Only for our own alerts, never for customers (R0-25) |
+| Uptime monitor and status page | HetrixTools, free plan | Checks every minute from outside our hosting, posts updates to customers, and allows our own domain. Nothing to build. Someone has to log in every 90 days (R0-27) |
 | Hosting | Railway, EU region, API and web app in Docker. Scheduled jobs run in pg-boss, never the host's cron, and every setting lives in environment variables, so a move to Render or AWS stays about a day's work | Cheap and simple; Docker keeps a later move to AWS short |
 | Code and CI | GitHub and GitHub Actions | Pull requests, reviews and checks |
 | Web styling and components | Tailwind CSS with only the designer's tokens in its theme; Base UI and Sonner under our own components in `packages/ui` (R0-17) | One look from one set of values; keyboard and screen-reader behaviour comes tested |
@@ -154,13 +155,14 @@ Building (Releases 0 to 2) costs about $5 to $10 a month, mostly hosting, while 
 | Expo | 30 builds a month | If we need faster or more builds |
 | Resend | 3,000 emails a month, 100 a day | First pilot: about $20 a month |
 | Brevo | None for SMS | Per message, from credits bought in advance: about $0.04 in the UK, about $0.06 in Ireland. Its terms say credits last 12 months |
+| HetrixTools | 15 monitors, checked every minute | Not expected. Paid plans start at $9.95 a month |
 | Stripe | No monthly fee | A share of each payment, from Release 6 |
 
 SMS is the cost that grows with every worker. The PRD's notification rules keep it down: no SMS sign-in codes (D34), push and email first, and an SMS allowance in each plan.
 
 SOC 2 tooling and audits are not bought until a customer asks for them. Until then we write the policies, run access reviews and keep evidence ourselves.
 
-Prices checked on 13 December 2026: [Neon](https://neon.com/faqs/free-plan-limits-and-quotas), [PostHog](https://posthog.com/pricing), [Expo](https://expo.dev/pricing), [Resend](https://resend.com/pricing), [Railway](https://blog.railway.com/p/best-cloud-hosting-platforms-2026). SMS prices checked on 23 December 2026: [Brevo](https://www.brevo.com/features/sms-marketing/), [Brevo's terms](https://www.brevo.com/legal/termsofuse/), [Twilio UK](https://www.twilio.com/en-us/sms/pricing/gb), [Twilio Ireland](https://www.twilio.com/en-us/sms/pricing/ie), [Plivo's minimum](https://www.plivo.com/docs/messaging/sms-availability).
+Prices checked on 13 December 2026: [Neon](https://neon.com/faqs/free-plan-limits-and-quotas), [PostHog](https://posthog.com/pricing), [Expo](https://expo.dev/pricing), [Resend](https://resend.com/pricing), [Railway](https://blog.railway.com/p/best-cloud-hosting-platforms-2026). SMS prices checked on 23 December 2026: [Brevo](https://www.brevo.com/features/sms-marketing/), [Brevo's terms](https://www.brevo.com/legal/termsofuse/), [Twilio UK](https://www.twilio.com/en-us/sms/pricing/gb), [Twilio Ireland](https://www.twilio.com/en-us/sms/pricing/ie), [Plivo's minimum](https://www.plivo.com/docs/messaging/sms-availability). HetrixTools checked on 31 December 2026: [its plans](https://hetrixtools.com/pricing/uptime-monitor/).
 
 ## When to revisit a choice
 
