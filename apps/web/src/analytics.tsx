@@ -2,7 +2,7 @@ import { connection } from 'next/server';
 import { StartAnalytics } from './start-analytics';
 
 /**
- * Product analytics for a signed-in page. R0-15 puts it in the signed-in layout, once that knows
+ * Product analytics for a signed-in page. R0-12 puts it in the signed-in layout, once that knows
  * the person and company. Never on a page before sign-in (R0-28.AC6).
  */
 export async function Analytics(who: { companyId: string; personId: string }) {

@@ -6,7 +6,7 @@ import { AnalyticsExample } from './example';
 
 export const metadata: Metadata = { title: 'A page with analytics' };
 
-/** A signed-in page with analytics on, until R0-15 gives the real ones a person and company. */
+/** A signed-in page with analytics on, until R0-12 gives the real ones a person and company. */
 export default async function AnalyticsPage() {
   await onlyWhenEnabled();
   return (

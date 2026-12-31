@@ -104,6 +104,9 @@ Each is written in its ticket under **Decisions needed**, with a proposal. Both 
 | R0-09 | Where security events are kept, and for how long | Decided 25 December 2026 (PRD D46) |
 | R0-11 | The company setting "require the second step for everyone" is left out | Decided 29 December 2026 |
 | R0-29 | Who builds the account button and its menu | Decided 25 December 2026: R0-12 (Lane A founder) |
+| R0-15 | Who puts analytics and feature flags in the signed-in web pages | Decided 31 December 2026: R0-12 (Lane A founder) |
+| R0-12 | How the web app and the API share a sign-in | Decided 31 December 2026: the web app passes the calls on to the API (Lane A founder) |
+| R0-12 | Which company opens for someone in two | Decided 31 December 2026: the first in their list, until the switcher (Lane A founder) |
 | R0-14 | OpenAPI generator | In the pull request |
 | R0-16 | New `idempotency_key` table, with a nullable company for sign-up | In the pull request |
 | R0-19 | `prev_hash` and `hash` columns on `audit_event`, and `sensitive_fields` for AC8. Both agreed | In the contract's pull request |
