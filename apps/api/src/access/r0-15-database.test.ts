@@ -89,7 +89,8 @@ describe.skipIf(noDatabase)('R0-15 the guard on the seed companies', { timeout: 
 
   it('R0-15.AC1 a sign-in that still waits for its code gets 401 on a company call', async () => {
     const browser = visitor(api.url);
-    const { email } = seed.as('Aoife Byrne');
+    // Nobody else's test: his code may still be on its way when this one ends.
+    const { email } = seed.as('Tomasz Nowak');
     const asked = await browser.post('sign-in', { email, password: seed.password });
     expect(asked.body).toMatchObject({ status: 'code_needed' });
     const refused = await browser.call('GET', 'profiles', undefined, at(harbour));
