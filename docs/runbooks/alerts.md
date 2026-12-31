@@ -207,4 +207,4 @@ In production the monitor must also notice a worker that has stopped. The ticket
 | --- | --- | --- |
 | R0-27.AC1 the status page is live | | Waiting for the tool |
 | R0-27.AC2 a stopped API alerts both founders within 3 minutes | | Waiting for the tool |
-| R0-27.AC4 a committed key fails CI | | Waiting |
+| R0-27.AC4 a committed key fails CI | 31 December 2026 | Passed. `secret-scan` found the made-up key and failed, and its log does not show it: [the pull request](https://github.com/ShiftSchedule2026/Shift-Scheduler/pull/81), closed and never merged |
