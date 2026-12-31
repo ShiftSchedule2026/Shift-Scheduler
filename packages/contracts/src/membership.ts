@@ -15,6 +15,9 @@ export const myMembershipsResponseSchema = listResponseSchema(
     /** For display only, such as `K7QX3M`. */
     companyCode: z.string(),
     accessRole: accessRoleSchema,
+    /** The person's own name, as this company knows them. */
+    givenName: z.string(),
+    familyName: z.string(),
   }),
 );
 export type MyMembershipsResponse = z.infer<typeof myMembershipsResponseSchema>;
