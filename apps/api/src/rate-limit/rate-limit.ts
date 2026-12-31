@@ -33,8 +33,8 @@ export function rateLimiter(countHit: CountHit): LimitRate {
 
 /**
  * The rate-limit class of an endpoint, or of a whole controller; `default` without one. `none`
- * is only for `/health`: the hosting platform calls it all the time, and it must answer without
- * the database.
+ * is only for `/health` and `/health/ready`: monitors call them all the time, and both must answer
+ * without the database, where the limits are counted.
  */
 export const RateLimit = Reflector.createDecorator<RateLimitClass | 'none'>();
 

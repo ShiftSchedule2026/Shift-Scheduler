@@ -44,6 +44,8 @@ const people = await withCompany({ companyId, personId }, (tx) => tx.select().fr
   has no company.
 - So are the four that pg-boss needs: `addJob`, `workerQueue`, `countJobs` and `openCompanyIds`. Only
   `apps/api/src/jobs` calls them. A feature calls `enqueue`.
+- And `checkDatabase`, which `/health/ready` calls: it asks only whether the database and the job
+  queue answer.
 - And `recordDelivery` and `clearOldAddresses`: delivery reports and the clean-up of `message_log`
   reach every company's rows, through database functions that give no row back.
 
