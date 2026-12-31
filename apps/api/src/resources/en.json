@@ -19,6 +19,7 @@
   },
   "validation": {
     "unknownField": "This field is not allowed",
+    "company": "Say which company this is for, by its id",
     "cursor": "This page link no longer works. Go back to the first page"
   },
   "product": "Okwa",

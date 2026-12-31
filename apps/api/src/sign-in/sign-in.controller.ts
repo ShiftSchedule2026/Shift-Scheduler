@@ -21,17 +21,19 @@ import {
   signInResponseSchema,
   signUpRequestSchema,
 } from '@app/contracts';
-import { Body, Controller, Get, HttpCode, Inject, Post, Req, Res, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Inject, Post, Req, Res } from '@nestjs/common';
+import { Public, SignedIn } from '../access/access.js';
+import { CurrentPerson, type SignedInPerson } from '../access/caller.js';
 import { Endpoint } from '../http/endpoint.js';
 import { RateLimit } from '../rate-limit/rate-limit.js';
-import { OriginGuard } from './origin.guard.js';
+import { callFrom, passCookies } from './http-call.js';
 import { type Answer, type Call, SignIn } from './sign-in.js';
 
 export const CLIENT_IP = Symbol('CLIENT_IP');
 
 /** Signing up, signing in, resetting a password and signing out (R0-09), and emailed codes (R0-10). */
 @Controller('auth')
-@UseGuards(OriginGuard)
+@Public()
 @RateLimit('auth')
 export class SignInController {
   constructor(
@@ -129,6 +131,7 @@ export class SignInController {
 
   @Post('sign-out')
   @HttpCode(200)
+  @SignedIn()
   @RateLimit('default')
   @Endpoint({ response: signedOutResponseSchema })
   async signOut(
@@ -140,21 +143,15 @@ export class SignInController {
 
   /** Asked on every visit, so it is limited as any other call: an office can share one address. */
   @Get('session')
+  @SignedIn()
   @RateLimit('default')
   @Endpoint({ response: signedInResponseSchema })
-  async session(
-    @Req() req: IncomingMessage,
-    @Res({ passthrough: true }) res: ServerResponse,
-  ): Promise<SignedInResponse> {
-    return send(req, res, await this.signIns.session(this.call(req)));
+  session(@CurrentPerson() person: SignedInPerson): SignedInResponse {
+    return { status: 'signed_in', ...person };
   }
 
   private call(req: IncomingMessage): Call {
-    const { cookie, authorization, 'user-agent': userAgent } = req.headers;
-    const headers = new Headers();
-    if (cookie !== undefined) headers.set('cookie', cookie);
-    if (authorization !== undefined) headers.set('authorization', authorization);
-    return { headers, ipAddress: this.clientIp(req), userAgent: userAgent?.slice(0, 500) ?? null };
+    return callFrom(req, this.clientIp);
   }
 }
 
@@ -164,8 +161,7 @@ function send<Body>(
   res: ServerResponse,
   { body, headers }: Answer<Body>,
 ): Body {
-  const cookies = headers.getSetCookie();
-  if (cookies.length > 0) res.setHeader('Set-Cookie', cookies);
+  passCookies(res, headers);
   const token = headers.get('set-auth-token');
   if (token !== null && req.method === 'POST' && req.headers.origin === undefined) {
     res.setHeader('set-auth-token', token);

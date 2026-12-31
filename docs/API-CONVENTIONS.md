@@ -21,9 +21,9 @@ One JSON API over HTTPS serves the web app, the mobile apps and, later, customer
 
 Every request answers three questions before any business code runs: who is this person, which company are they acting in, and are they allowed to do this here.
 
-1. **Sign-in.** The web app uses Better Auth's session cookie (HttpOnly, Secure, SameSite=Lax). A call that changes something is refused with `403` when its `Origin` is not the web app's, or when it has cookies and no `Origin` (`OriginGuard`; R0-15 extends it beyond `/v1/auth`). The mobile apps send the session token as `Authorization: Bearer`, kept in the phone's secure storage.
+1. **Sign-in.** The web app uses Better Auth's session cookie (HttpOnly, Secure, SameSite=Lax). A call that changes something is refused with `403` when its `Origin` is not the web app's, or when it has cookies and no `Origin` (`OriginGuard`, on every route). The mobile apps send the session token as `Authorization: Bearer`, kept in the phone's secure storage.
 2. **Company.** Every company request carries `X-Company-Id`. The API checks the person has an active membership there, then sets the database's company setting for the request. A company the person does not belong to answers `404`, not `403`, so the API never confirms another company exists. Sign-in and the company list (`GET /v1/me/memberships`) need no company header.
-3. **Permission.** Each endpoint declares one permission in a single place, as a NestJS guard decorator such as `@Requires('schedule.publish')`. The guard checks the access role against the PRD permission matrix, then the scope: a manager's sites, a client viewer's client. A record outside the caller's scope also answers `404`.
+3. **Permission.** Each endpoint declares one permission in a single place, as a NestJS guard decorator such as `@Requires('schedule.publish')`. The guard checks the access role against the PRD permission matrix, then the scope: a manager's sites, a client viewer's client. A record outside the caller's scope also answers `404`, and the attempt is written to `security_event`. A route that needs no company says `@SignedIn()`, and one that needs no session `@Public()`. The API does not start while a route says none of the three.
 
 Rules that apply everywhere:
 
@@ -150,8 +150,10 @@ These show the conventions applied to Release 1; each ticket defines its own end
 | `POST /v1/companies` | Signed in | Sign-up: creates the company, its code and the owner membership |
 | `GET /v1/me/memberships` | Signed in | The person's companies; no company header |
 | `PATCH /v1/company/settings` | `company.settings` | Labels, client layer, qualifications module and other settings |
-| `GET`, `POST /v1/sites`; `PATCH`, `DELETE /v1/sites/{id}` | `setup.sites` | `DELETE` archives |
-| `GET`, `POST /v1/clients`; `PATCH`, `DELETE /v1/clients/{id}` | `setup.clients` | Refused with `validation_failed` while the client layer is off |
+| `GET /v1/sites` | `schedule.view` | A manager gets only their own sites |
+| `POST /v1/sites`; `PATCH`, `DELETE /v1/sites/{id}` | `setup.sites` | `DELETE` archives |
+| `GET /v1/clients` | `schedule.view` | A manager gets only the names of their own sites' clients, without contact details |
+| `POST /v1/clients`; `PATCH`, `DELETE /v1/clients/{id}` | `setup.clients` | Refused with `validation_failed` while the client layer is off |
 | `GET`, `POST /v1/positions` | `setup.positions` |  |
 | `GET`, `POST /v1/people`; `PATCH /v1/people/{membershipId}` | `people.edit` | Membership and worker profile together |
 | `POST /v1/people/{membershipId}/invites` | `people.edit` | Sends by email or SMS; `Idempotency-Key` required |

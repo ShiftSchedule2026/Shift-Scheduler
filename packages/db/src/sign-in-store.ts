@@ -22,6 +22,8 @@ export interface NewSecurityEvent extends SignInCaller {
   outcome: SecurityOutcome;
   personId?: string | null;
   emailHash?: string | null;
+  route?: string;
+  targetId?: string | null;
 }
 
 /** One login, by its email address. */

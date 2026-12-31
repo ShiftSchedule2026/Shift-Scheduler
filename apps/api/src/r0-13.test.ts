@@ -21,6 +21,7 @@ import {
 } from '@nestjs/common';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
+import { Public } from './access/access.js';
 import { type CreateAppOptions, createApp } from './app.js';
 import { Endpoint } from './http/endpoint.js';
 import { ApiProblem } from './http/problem.js';
@@ -41,6 +42,7 @@ let savedThings = 0;
 
 /** Endpoints that exist only in this test, to exercise the conventions. */
 @Controller('things')
+@Public()
 class ThingsController {
   @Post()
   create(@Body(new ZodValidationPipe(createThingSchema)) body: z.infer<typeof createThingSchema>) {
@@ -70,6 +72,7 @@ class ThingsController {
 class ThingsModule {}
 
 @Controller('limited')
+@Public()
 @RateLimit('claim')
 class LimitedController {
   @Post('claim')
@@ -128,6 +131,7 @@ const toMember = (row: typeof membership.$inferSelect | undefined) => {
 
 /** Saves and reads a real record, as an endpoint will. */
 @Controller('members')
+@Public()
 class MembersController {
   @Post()
   @Endpoint({ body: createMemberSchema, response: memberSchema })
@@ -389,6 +393,7 @@ describe('R0-13 API skeleton', () => {
     const response = await postJson(`${url}/v1/things/echo-error`, JSON.stringify(secrets), {
       authorization: `Bearer ${secrets.token}`,
       cookie: `session=${secrets.token}`,
+      origin: WEB_ORIGIN,
       'x-contact-email': secrets.email,
       'x-contact-phone': secrets.phone,
     });
@@ -589,12 +594,14 @@ describe.skipIf(noDatabase)('R0-13 API and database', () => {
     vi.resetModules();
     const own = {
       ...(await import('./app.js')),
+      ...(await import('./access/access.js')),
       ...(await import('./http/endpoint.js')),
       ...(await import('./rate-limit/rate-limit.js')),
       ...(await import('@app/db')),
     };
 
     @Controller('exports')
+    @own.Public()
     class ExportsController {
       @Get()
       @own.RateLimit('export')

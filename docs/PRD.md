@@ -65,7 +65,7 @@ This PRD defines v1 of an independent, multi-tenant workforce scheduling product
 | D43 | Position colours | One of the ten colours in the design system, not any colour. Why: each is checked for contrast and colour blindness. Cost: colours repeat after ten positions, so the name always shows beside them. Decided 23 December 2026. |
 | D44 | Employment type names | Full-time, part-time, casual and contractor have fixed names in Release 1. Renaming them can come later without changing stored data. Decided 23 December 2026. |
 | D45 | Approval before merging | None needed: either founder may merge any pull request once every CI check passes. Why: two founders waiting on each other slows the build. Cost: a mistake the checks miss reaches staging without a second person seeing it, and SOC 2 needs approvals back before an audit period starts (20.1). One exception stays: the migration check asks for both founders before a migration that drops or renames something, or makes a column required (R0-05). Decided 24 December 2026. |
-| D46 | Security events | Every sign-up, sign-in, failed sign-in, password reset and sign-out is kept in a table of its own for 90 days, with the caller's IP address. Only the sign-in part of the API reads or writes it. Why: alerts and looking into a stolen account need the address, and logs may not hold one. Cost: one more place that holds personal data. The period is a proposal for the lawyer, like the others in 20.4. Decided 25 December 2026. |
+| D46 | Security events | Every sign-up, sign-in, failed sign-in, password reset and sign-out, and every refused attempt to open another company's or site's records (section 3), is kept in a table of its own for 90 days, with the caller's IP address. Only the sign-in part of the API reads or writes it. Why: alerts and looking into a stolen account need the address, and logs may not hold one. Cost: one more place that holds personal data. The period is a proposal for the lawyer, like the others in 20.4. Decided 25 December 2026. |
 | D47 | How long a session lasts | A session is kept on the server and checked on every call. It ends 30 days after its last use for someone who is only a worker, and 12 hours after for everyone else: owners, admins, managers, client viewers and people in no company yet. Why: ending a session takes effect at once, which short tokens only come close to, and people who manage others' data are signed out sooner. Cost: every call reads the session from the database. Decided 25 December 2026. |
 
 ### Product vocabulary used in this document
@@ -1311,7 +1311,7 @@ Proposed defaults, to be confirmed by a lawyer. Each company can change them wit
 | Qualification documents | 90 days after expiry or the worker leaving | Deleted |
 | Notification content | 90 days | Deleted; delivery record stays |
 | Audit log and support session records | 2 years | Deleted |
-| Security events: sign-ups, sign-ins, password resets and sign-outs, with their IP address (D46) | 90 days | Deleted |
+| Security events: sign-ups, sign-ins, password resets, sign-outs and refused attempts to open another company's or site's records, with their IP address (D46) | 90 days | Deleted |
 | Deactivated worker profile | 12 months | Anonymised |
 | Closed company | 90 days after closure | Deleted; gone from backups within a further 35 days |
 
