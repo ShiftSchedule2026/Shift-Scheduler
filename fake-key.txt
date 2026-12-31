@@ -1,0 +1,2 @@
+# Not a real key. It checks that CI refuses one (R0-27.AC4).
+RESEND_API_KEY=re_FakeOnly_ThisIsNotARealKeyR027
