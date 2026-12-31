@@ -4,6 +4,7 @@ import { type WebhookResponse, webhookResponseSchema } from '@app/contracts';
 import { recordDelivery } from '@app/db';
 import { type DeliveryReport, readBrevoWebhook, readResendWebhook } from '@app/vendors/messages';
 import { Controller, HttpCode, Post, type RawBodyRequest, Req } from '@nestjs/common';
+import { Public } from '../access/access.js';
 import { Endpoint } from '../http/endpoint.js';
 import { ApiProblem } from '../http/problem.js';
 
@@ -14,6 +15,7 @@ type Call = RawBodyRequest<IncomingMessage>;
  * wrapper reads it, after checking who sent it.
  */
 @Controller('webhooks')
+@Public()
 export class WebhooksController {
   @Post('resend')
   @HttpCode(200)

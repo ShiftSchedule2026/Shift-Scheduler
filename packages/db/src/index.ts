@@ -23,6 +23,7 @@ export {
   queueOptions,
   workerQueue,
 } from './job-queue.js';
+export { findMember, listMyMemberships } from './membership-queries.js';
 export {
   type Delivery,
   type LoggedMessage,

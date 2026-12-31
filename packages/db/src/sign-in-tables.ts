@@ -119,6 +119,10 @@ export const securityEvent = pgTable(
     emailHash: text('email_hash'),
     ipAddress: text('ip_address').notNull(),
     userAgent: text('user_agent'),
+    /** For `access`: the route's pattern, such as `GET /v1/shifts/:id`, never the address called. */
+    route: text('route'),
+    /** For `access`: the id asked for. No foreign key: it may be another company's, or nobody's. */
+    targetId: uuid('target_id'),
   },
   (table) => [
     oneOf('security_event_outcome_check', table.outcome, securityOutcomes),

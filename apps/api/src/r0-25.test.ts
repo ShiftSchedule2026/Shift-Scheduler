@@ -3,6 +3,7 @@ import type { JobCounts } from '@app/db';
 import { fakeMonitoring } from '@app/vendors';
 import { Body, Controller, Module, Post } from '@nestjs/common';
 import { beforeEach, describe, expect, it } from 'vitest';
+import { Public } from './access/access.js';
 import { errorRateWatch } from './alerts/error-rate.js';
 import { jobWatch } from './alerts/job-watch.js';
 import { thresholds } from './alerts/thresholds.js';
@@ -14,6 +15,7 @@ import { neverLimited } from './test-setup.js';
 type Line = Record<string, unknown>;
 
 @Controller('notes')
+@Public()
 class NotesController {
   @Post()
   save(@Body() body: unknown): never {

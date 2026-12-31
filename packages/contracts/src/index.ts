@@ -43,6 +43,7 @@ export {
 } from './events.js';
 export { type HealthResponse, healthResponseSchema } from './health.js';
 export { type LabelForm, label, labelPresets, saveLabelsSchema } from './labels.js';
+export { type MyMembershipsResponse, myMembershipsResponseSchema } from './membership.js';
 export {
   type WebhookResponse,
   messageLogChannels,
@@ -56,6 +57,7 @@ export {
   notificationChannels,
   notificationStates,
 } from './notification.js';
+export { type Permission, type PermissionScope, permissions, scopeOf } from './permissions.js';
 export {
   type Problem,
   type ProblemCode,

@@ -290,6 +290,20 @@ export class SignIn implements BeforeApplicationShutdown {
     return { body, headers };
   }
 
+  /** A try for a company or record out of the person's reach (PRD 3). */
+  async recordRefusedAccess(
+    attempt: { personId: string; route: string; targetId: string | null },
+    { ipAddress, userAgent }: SignInCaller,
+  ): Promise<void> {
+    await this.parts.store.recordEvent({
+      ...attempt,
+      event: 'access',
+      outcome: 'refused',
+      ipAddress,
+      userAgent,
+    });
+  }
+
   /** Emails still being sent are finished before the API stops. */
   async beforeApplicationShutdown(): Promise<void> {
     await Promise.all(this.running);

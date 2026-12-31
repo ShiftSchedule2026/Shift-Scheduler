@@ -29,6 +29,14 @@
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/docs/design/**"]
     },
+    "@app/contracts#test": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/docs/PRD.md",
+        "$TURBO_ROOT$/docs/API-CONVENTIONS.md"
+      ]
+    },
     "@app/api#test": {
       "dependsOn": ["build"],
       "cache": false,

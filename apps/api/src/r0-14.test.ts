@@ -20,6 +20,7 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { afterEach, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import committed from '../openapi.json' with { type: 'json' };
+import { Public } from './access/access.js';
 import { createApp } from './app.js';
 import { decodeCursor, encodeCursor } from './http/cursor.js';
 import { Endpoint } from './http/endpoint.js';
@@ -38,6 +39,7 @@ const goodThing = { id: thingId, name: 'Radio', notes: null };
 
 /** Endpoints that exist only in this test. */
 @Controller('things')
+@Public()
 class ThingsController {
   @Get()
   @Endpoint({ query: listQuerySchema, response: listResponseSchema(thingSchema) })
@@ -69,6 +71,7 @@ class ThingsController {
 class ThingsModule {}
 
 @Controller('forgotten')
+@Public()
 class ForgottenController {
   @Get()
   read() {

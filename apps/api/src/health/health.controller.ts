@@ -1,11 +1,13 @@
 import { type HealthResponse, healthResponseSchema } from '@app/contracts';
 import { checkDatabase } from '@app/db';
 import { Controller, Get, Logger } from '@nestjs/common';
+import { Public } from '../access/access.js';
 import { Endpoint } from '../http/endpoint.js';
 import { ApiProblem } from '../http/problem.js';
 import { RateLimit } from '../rate-limit/rate-limit.js';
 
 @Controller('health')
+@Public()
 @RateLimit('none')
 export class HealthController {
   private readonly logger = new Logger(HealthController.name);
