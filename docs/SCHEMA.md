@@ -88,7 +88,7 @@ Version 1.0 needs 56 tables: 34 arrive in Releases 0 and 1 and are specified to 
 | `person` | Login identity: email address and whether it is confirmed | Identity | 0 |
 | `auth_session`, `auth_account`, `auth_verification` | Better Auth's sessions, sign-in methods (with the password's hash) and one-time codes | Identity | 0 |
 | `remembered_device` | Where a person's password is enough, without an emailed code | Identity | 0 |
-| `security_event` | Every sign-up, sign-in, sign-in code, password reset and sign-out, for alerts and investigations | Identity | 0 |
+| `security_event` | Every sign-up, sign-in, sign-in code, password reset and sign-out, and every refused try for a company or record out of the person's reach, with its `route` and `target_id`, for alerts and investigations | Identity | 0 |
 | `company` | The subscribing (main) company: code, country, time zone, settings | Company root | 1 |
 | `company_counter` | Next sequence number per record type, for readable codes | Company | 1 |
 | `rate_limit` | How often each person or IP address called each class of endpoint | None | 0 |

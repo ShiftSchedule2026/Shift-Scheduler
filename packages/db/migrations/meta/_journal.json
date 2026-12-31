@@ -71,6 +71,13 @@
       "when": 1798576832863,
       "tag": "0009_R0-11_remembered_device",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798741107901,
+      "tag": "0010_R0-15_security_event_target",
+      "breakpoints": true
     }
   ]
 }

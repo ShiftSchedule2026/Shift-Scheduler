@@ -3,7 +3,6 @@ import { type DynamicModule, Module } from '@nestjs/common';
 import { envSchema, readEnv } from '../env.js';
 import { clientIpReader } from '../http/client-ip.js';
 import type { JsonLogger } from '../logging/logger.js';
-import { WEB_ORIGINS } from './origin.guard.js';
 import { CLIENT_IP } from './sign-in.controller.js';
 import { SignIn } from './sign-in.js';
 
@@ -28,7 +27,6 @@ export class SignInModule {
     });
     const providers = [
       { provide: SignIn, useValue: signIn },
-      { provide: WEB_ORIGINS, useValue: origins },
       { provide: CLIENT_IP, useValue: clientIpReader(env) },
     ];
     return { module: SignInModule, global: true, providers, exports: providers };
