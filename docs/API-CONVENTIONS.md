@@ -149,8 +149,10 @@ These show the conventions applied to Release 1; each ticket defines its own end
 | `POST /v1/companies` | Signed in | Sign-up: creates the company, its code and the owner membership |
 | `GET /v1/me/memberships` | Signed in | The person's companies; no company header |
 | `PATCH /v1/company/settings` | `company.settings` | Labels, client layer, qualifications module and other settings |
-| `GET`, `POST /v1/sites`; `PATCH`, `DELETE /v1/sites/{id}` | `setup.sites` | `DELETE` archives |
-| `GET`, `POST /v1/clients`; `PATCH`, `DELETE /v1/clients/{id}` | `setup.clients` | Refused with `validation_failed` while the client layer is off |
+| `GET /v1/sites` | `schedule.view` | A manager gets only their own sites |
+| `POST /v1/sites`; `PATCH`, `DELETE /v1/sites/{id}` | `setup.sites` | `DELETE` archives |
+| `GET /v1/clients` | `schedule.view` | A manager gets only the names of their own sites' clients, without contact details |
+| `POST /v1/clients`; `PATCH`, `DELETE /v1/clients/{id}` | `setup.clients` | Refused with `validation_failed` while the client layer is off |
 | `GET`, `POST /v1/positions` | `setup.positions` |  |
 | `GET`, `POST /v1/people`; `PATCH /v1/people/{membershipId}` | `people.edit` | Membership and worker profile together |
 | `POST /v1/people/{membershipId}/invites` | `people.edit` | Sends by email or SMS; `Idempotency-Key` required |
