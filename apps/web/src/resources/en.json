@@ -62,5 +62,6 @@
   "problem.app_upgrade_required": "This version is out of date. Load the page again to get the new one.",
   "problem.rate_limited": "You’ve asked for a lot in a short time. Wait a little, then try again.",
   "problem.internal": "Something went wrong on our side. Try again in a few minutes.",
+  "problem.service_unavailable": "Part of our service isn’t answering. Try again in a few minutes.",
   "problem.network": "The connection dropped. Check your connection, then try again."
 }

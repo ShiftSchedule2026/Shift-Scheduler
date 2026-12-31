@@ -62,7 +62,8 @@
                         "rule_breach",
                         "app_upgrade_required",
                         "rate_limited",
-                        "internal"
+                        "internal",
+                        "service_unavailable"
                       ]
                     },
                     "detail": {
@@ -170,7 +171,8 @@
                         "rule_breach",
                         "app_upgrade_required",
                         "rate_limited",
-                        "internal"
+                        "internal",
+                        "service_unavailable"
                       ]
                     },
                     "detail": {
@@ -300,7 +302,8 @@
                         "rule_breach",
                         "app_upgrade_required",
                         "rate_limited",
-                        "internal"
+                        "internal",
+                        "service_unavailable"
                       ]
                     },
                     "detail": {
@@ -419,7 +422,8 @@
                         "rule_breach",
                         "app_upgrade_required",
                         "rate_limited",
-                        "internal"
+                        "internal",
+                        "service_unavailable"
                       ]
                     },
                     "detail": {
@@ -551,7 +555,8 @@
                         "rule_breach",
                         "app_upgrade_required",
                         "rate_limited",
-                        "internal"
+                        "internal",
+                        "service_unavailable"
                       ]
                     },
                     "detail": {
@@ -662,7 +667,8 @@
                         "rule_breach",
                         "app_upgrade_required",
                         "rate_limited",
-                        "internal"
+                        "internal",
+                        "service_unavailable"
                       ]
                     },
                     "detail": {
@@ -826,7 +832,8 @@
                         "rule_breach",
                         "app_upgrade_required",
                         "rate_limited",
-                        "internal"
+                        "internal",
+                        "service_unavailable"
                       ]
                     },
                     "detail": {
@@ -957,7 +964,8 @@
                         "rule_breach",
                         "app_upgrade_required",
                         "rate_limited",
-                        "internal"
+                        "internal",
+                        "service_unavailable"
                       ]
                     },
                     "detail": {
@@ -1056,7 +1064,8 @@
                         "rule_breach",
                         "app_upgrade_required",
                         "rate_limited",
-                        "internal"
+                        "internal",
+                        "service_unavailable"
                       ]
                     },
                     "detail": {
@@ -1192,7 +1201,8 @@
                         "rule_breach",
                         "app_upgrade_required",
                         "rate_limited",
-                        "internal"
+                        "internal",
+                        "service_unavailable"
                       ]
                     },
                     "detail": {
@@ -1323,7 +1333,8 @@
                         "rule_breach",
                         "app_upgrade_required",
                         "rate_limited",
-                        "internal"
+                        "internal",
+                        "service_unavailable"
                       ]
                     },
                     "detail": {
@@ -1473,7 +1484,8 @@
                         "rule_breach",
                         "app_upgrade_required",
                         "rate_limited",
-                        "internal"
+                        "internal",
+                        "service_unavailable"
                       ]
                     },
                     "detail": {
@@ -1572,7 +1584,8 @@
                         "rule_breach",
                         "app_upgrade_required",
                         "rate_limited",
-                        "internal"
+                        "internal",
+                        "service_unavailable"
                       ]
                     },
                     "detail": {
@@ -1671,7 +1684,8 @@
                         "rule_breach",
                         "app_upgrade_required",
                         "rate_limited",
-                        "internal"
+                        "internal",
+                        "service_unavailable"
                       ]
                     },
                     "detail": {
