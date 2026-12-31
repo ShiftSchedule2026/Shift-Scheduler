@@ -136,7 +136,7 @@ describe('R0-27 docs/runbooks/provider-outage.md', () => {
   });
 });
 
-// These need the monitor's account and live staging. The steps and the results are in
+// These need the HetrixTools account and live staging. The steps and the results are in
 // docs/runbooks/alerts.md (Uptime monitor and status page). They stay "todo", never "passed".
 describe('R0-27 live checks, done by hand', () => {
   it.todo('R0-27.AC1 the status page is live and shows the API and the web app as up');

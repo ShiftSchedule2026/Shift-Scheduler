@@ -52,8 +52,8 @@ people work.
 
 Whoever can open one of these accounts can read or replace its secrets.
 
-- **When someone leaves, remove them from:** GitHub, Railway, Neon, Resend, Brevo, Cloudflare, PostHog, Slack and the
-  uptime monitor (`alerts.md`).
+- **When someone leaves, remove them from:** GitHub, Railway, Neon, Resend, Brevo, Cloudflare, PostHog, Slack and
+  HetrixTools (`alerts.md`).
 - **Then look for what outlives them:** personal access tokens and deploy keys in GitHub, API tokens and SSH keys in
   Railway, API keys in Neon, Resend, Brevo, Cloudflare and PostHog. Delete any that nobody can explain.
 

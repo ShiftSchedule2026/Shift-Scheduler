@@ -24,8 +24,8 @@ What people see and what to do when a company we depend on is down (R0-27, OPS-0
 
 NFR-REL-07: customers get the first update within 1 hour.
 
-- **Where:** the status page's dashboard. Its address, and how to post, are in `alerts.md`, Uptime monitor and status
-  page. It runs outside Railway, so it stays up when we are down.
+- **Where:** in HetrixTools, as an announcement on the status page. How, and the page's address: `alerts.md`, Uptime
+  monitor and status page. It runs outside Railway, so it stays up when we are down.
 - **When:** first within 1 hour, then every hour while it lasts, and once more when it is over.
 - **What to say:** what does not work, what still works, and when the next update comes. Never a customer's name, and no
   guess at the cause.

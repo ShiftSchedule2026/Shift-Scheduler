@@ -165,10 +165,11 @@ for i in $(seq 20); do curl -s -o /dev/null -X POST https://<staging-api>/v1/tes
 A service outside Railway checks the API and the web app every minute, alerts both founders, and shows customers a
 public status page (R0-27).
 
-**Not set up yet.** The tool is not picked (`docs/SCOPE.md`, Release 0 checklist). It must check every minute: AC2 allows
-3 minutes from the stop to the alert, and two failed checks in a row take 2 of them. Once it is picked, write here:
+The tool is [HetrixTools](https://hetrixtools.com/uptime-monitor/), on its free plan, picked by the Lane A founder on
+31 December 2026. **Not set up yet.** Once it is, write the address of the status page here.
 
-- the tool, the address of the status page, and the address where updates are posted.
+**Log in to HetrixTools at least once every 90 days.** The free plan asks for it. Put a reminder every 2 months in both
+founders' calendars: a monitor that has stopped raises no alert.
 
 | Checks | Staging | Production, once it exists |
 | --- | --- | --- |
@@ -184,15 +185,24 @@ restarts what fails, so `/health/ready` there would restart a working API whenev
 
 In production the monitor must also notice a worker that has stopped. The ticket that creates production decides how.
 
-**Set it up, once**, by the Lane A founder:
+**Set it up, once**, by the Lane A founder. The steps come from HetrixTools' guides and have not been tried yet, so
+correct them here if a name differs.
 
-1. Create the account. Add the other founder to it, or as someone it alerts.
-2. Add the two checks for staging from the table, every minute. Alert after two failures in a row, and again when it is
-   back up.
-3. Send the alerts to both founders by email, and to the Slack channel `alerts`.
-4. Create a public status page named Okwa with both checks, called "API" and "Web app". Give no Railway address on it.
-5. If the plan allows our own domain, add `status.getokwa.com` in Cloudflare the way the tool says.
-6. Write the addresses above, and do the live checks.
+1. Create a free account.
+2. Make one contact list with both founders' email addresses, and connect the Slack channel `alerts` to it.
+3. [Add a website monitor](https://docs.hetrixtools.com/add-a-website-uptime-monitor/) for each staging check in the
+   table, called "API" and "Web app", with that contact list. Check every **1 minute**, time out after 10 seconds, try 3
+   times, and alert only after **1 minute**. That is the two failed checks in a row, and it leaves time to spare in the
+   3 minutes of AC2.
+4. [Create a public status page](https://docs.hetrixtools.com/create-bulk-report/) named Okwa with both monitors. It must
+   show their names and not their addresses.
+5. Add `status.getokwa.com` as its own domain: HetrixTools shows the DNS record to create in Cloudflare. The free plan
+   includes it, and keeps HetrixTools' name in the page's title and footer.
+6. Write the page's address above, and do the live checks.
+
+**Post an update:** in HetrixTools, open the status page's **Actions** menu and
+[add an announcement](https://docs.hetrixtools.com/add-an-announcement-to-your-bulk-reports/). Pick what is affected.
+What to write, and when: `provider-outage.md`, Post on our status page.
 
 **Live checks.**
 
@@ -205,6 +215,6 @@ In production the monitor must also notice a worker that has stopped. The ticket
 
 | Check | Date | Result |
 | --- | --- | --- |
-| R0-27.AC1 the status page is live | | Waiting for the tool |
-| R0-27.AC2 a stopped API alerts both founders within 3 minutes | | Waiting for the tool |
+| R0-27.AC1 the status page is live | | Waiting for the account |
+| R0-27.AC2 a stopped API alerts both founders within 3 minutes | | Waiting for the account |
 | R0-27.AC4 a committed key fails CI | 31 December 2026 | Passed. `secret-scan` found the made-up key and failed, and its log does not show it: [the pull request](https://github.com/ShiftSchedule2026/Shift-Scheduler/pull/81), closed and never merged |
