@@ -47,7 +47,7 @@ export function Shell({
   defaultNavOpen,
   children,
 }: {
-  /** Shown once a page knows the person's company (R0-15); a switcher joins it with ACC-08. */
+  /** Shown once a page knows the person's company (R0-12); a switcher joins it with ACC-08. */
   company?: string;
   /** The places this person can go. Each arrives with its feature, from Release 1. */
   navigation?: ReactNode;

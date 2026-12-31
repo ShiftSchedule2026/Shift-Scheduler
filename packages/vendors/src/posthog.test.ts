@@ -1,10 +1,11 @@
+import { once } from 'node:events';
 import { createServer, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { gunzipSync } from 'node:zlib';
 import { type EventName, events } from '@app/contracts';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { flags, fakePostHog, track } from './index.js';
-import { createFakePostHog, livePostHog } from './posthog.js';
+import { createFakePostHog, type LiveOptions, livePostHog } from './posthog.js';
 import { sendCatalogueEvents } from './send-catalogue-events.js';
 
 const harbourGuard = '7b0c1a52-6a4e-4a0e-9b53-0d6f2a4c8e11';
@@ -20,9 +21,8 @@ class PostHogStub {
   /** The companies `example-flag` is on for. */
   readonly on = new Set<string>();
   mode: 'answer' | 'hang' | 'stall' | 'fail' = 'answer';
-  /** How long an answer takes, in milliseconds. */
-  delay = 0;
-  private readonly server: Server = createServer((request, response) => {
+  private held = Promise.resolve();
+  readonly server: Server = createServer((request, response) => {
     const chunks: Buffer[] = [];
     request.on('data', (chunk: Buffer) => chunks.push(chunk));
     request.on('end', () => {
@@ -50,9 +50,16 @@ class PostHogStub {
                 (body['batch'] as Body[]).map(({ uuid }) => [String(uuid), { result: 'ok' }]),
               ),
             });
-      setTimeout(() => response.end(answer), this.delay);
+      void this.held.then(() => response.end(answer));
     });
   });
+
+  /** Keeps back every answer from now on, until the test calls what this returns. */
+  hold(): () => void {
+    let answer = () => {};
+    this.held = new Promise((resolve) => (answer = resolve));
+    return answer;
+  }
 
   async start(): Promise<string> {
     await new Promise<void>((resolve) => this.server.listen(0, '127.0.0.1', resolve));
@@ -86,11 +93,21 @@ beforeEach(async () => {
 });
 
 afterEach(async () => {
+  vi.useRealTimers();
   await stub.stop();
   vi.restoreAllMocks();
 });
 
-const live = () => livePostHog({ key: 'phc_example', host });
+const live = (options?: Pick<LiveOptions, 'flagsWaitMs'>) =>
+  livePostHog({ key: 'phc_example', host, ...options });
+
+/** For tests of what PostHog answers: only its own 3-second limit can end the wait first. */
+const patient = { flagsWaitMs: 60_000 };
+/** For tests of a late answer: the wait is over long before the stub is told to answer. */
+const impatient = { flagsWaitMs: 1 };
+
+/** Time then passes only when the test says so, however busy the computer is. */
+const stopTheClock = () => vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
 
 describe('R0-28 feature flags', () => {
   it('R0-28.AC4 a flag is off, then on for one company and no other', async () => {
@@ -105,7 +122,7 @@ describe('R0-28 feature flags', () => {
 
   it('R0-28.AC4 PostHog is asked about the company by id, and its answer decides', async () => {
     stub.on.add(harbourGuard);
-    const { flags } = live();
+    const { flags } = live(patient);
     expect(await flags.isOn('example-flag', { companyId: harbourGuard })).toBe(true);
     expect(await flags.isOn('example-flag', { companyId: meadowbrook })).toBe(false);
     expect(await flags.isOn('no-such-flag', { companyId: harbourGuard })).toBe(false);
@@ -116,7 +133,7 @@ describe('R0-28 feature flags', () => {
   });
 
   it('R0-28.AC4 reading a flag asks once per company and sends no event', async () => {
-    const posthog = live();
+    const posthog = live(patient);
     for (let read = 0; read < 3; read++) {
       await posthog.flags.isOn('example-flag', { companyId: harbourGuard });
     }
@@ -126,89 +143,92 @@ describe('R0-28 feature flags', () => {
 
   it('R0-28.AC4 an answer that comes too late for one read is kept for the next', async () => {
     stub.on.add(harbourGuard);
-    stub.delay = 700;
-    const { flags } = live();
+    const answer = stub.hold();
+    const { flags } = live(impatient);
     const isOn = () => flags.isOn('example-flag', { companyId: harbourGuard });
-    const started = performance.now();
     expect(await isOn()).toBe(false);
-    expect(performance.now() - started).toBeLessThan(500);
+    answer();
     await vi.waitFor(async () => expect(await isOn()).toBe(true), 2_000);
     expect(stub.flagCalls).toHaveLength(1);
   });
 
   it('R0-28.AC4 a flag that is on stays on while the next answer is late', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
-    try {
-      stub.on.add(harbourGuard);
-      const { flags } = live();
-      const isOn = () => flags.isOn('example-flag', { companyId: harbourGuard });
-      expect(await isOn()).toBe(true);
-      vi.setSystemTime(Date.now() + 61_000);
-      stub.on.clear();
-      stub.delay = 700;
-      expect(await isOn()).toBe(true);
-      await vi.waitFor(async () => expect(await isOn()).toBe(false), 2_000);
-      expect(stub.flagCalls).toHaveLength(2);
-    } finally {
-      vi.useRealTimers();
-    }
+    stub.on.add(harbourGuard);
+    const { flags } = live(impatient);
+    const isOn = () => flags.isOn('example-flag', { companyId: harbourGuard });
+    await vi.waitFor(async () => expect(await isOn()).toBe(true), 2_000);
+    vi.setSystemTime(Date.now() + 61_000);
+    stub.on.clear();
+    const answer = stub.hold();
+    expect(await isOn()).toBe(true);
+    answer();
+    await vi.waitFor(async () => expect(await isOn()).toBe(false), 2_000);
+    expect(stub.flagCalls).toHaveLength(2);
   });
 
   it.each(['hang', 'stall', 'fail'] as const)(
     'R0-28.AC5 a flag that was on goes off when PostHog does %s',
     async (mode) => {
-      vi.useFakeTimers({ toFake: ['Date'] });
-      try {
-        stub.on.add(harbourGuard);
-        const { flags } = live();
-        const isOn = () => flags.isOn('example-flag', { companyId: harbourGuard });
-        expect(await isOn()).toBe(true);
-        vi.setSystemTime(Date.now() + 61_000);
-        stub.mode = mode;
-        await vi.waitFor(async () => expect(await isOn()).toBe(false), 4_000);
-      } finally {
-        vi.useRealTimers();
-      }
+      stopTheClock();
+      stub.on.add(harbourGuard);
+      const { flags } = live();
+      const isOn = () => flags.isOn('example-flag', { companyId: harbourGuard });
+      expect(await isOn()).toBe(true);
+      vi.setSystemTime(Date.now() + 61_000);
+      stub.mode = mode;
+      const asked = once(stub.server, 'request');
+      const read = isOn();
+      await asked;
+      await vi.advanceTimersByTimeAsync(3_000);
+      await read;
+      expect(await isOn()).toBe(false);
     },
   );
 
-  it('R0-28.AC5 in fake mode set to fail, every flag is off within 500 milliseconds', async () => {
+  it('R0-28.AC5 in fake mode set to fail, every flag is off after 400 milliseconds', async () => {
+    stopTheClock();
     const posthog = createFakePostHog();
     posthog.turnOn('example-flag', { companyId: harbourGuard });
     posthog.unreachable = true;
-    const started = performance.now();
-    expect(await posthog.flags.isOn('example-flag', { companyId: harbourGuard })).toBe(false);
-    expect(performance.now() - started).toBeLessThan(500);
+    const read = vi.fn<(on: boolean) => void>();
+    void posthog.flags.isOn('example-flag', { companyId: harbourGuard }).then(read);
+    await vi.advanceTimersByTimeAsync(399);
+    expect(read).not.toHaveBeenCalled();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(read).toHaveBeenCalledExactlyOnceWith(false);
   });
 
   it.each(['hang', 'stall', 'fail'] as const)(
     'R0-28.AC5 a request that reads many flags waits 500 milliseconds at most when PostHog does %s',
     async (mode) => {
+      stopTheClock();
       stub.on.add(harbourGuard);
       stub.mode = mode;
       const { flags } = live();
-      const started = performance.now();
-      for (const flag of ['example-flag', 'second-flag', 'third-flag']) {
-        expect(await flags.isOn(flag, { companyId: harbourGuard })).toBe(false);
-      }
-      expect(performance.now() - started).toBeLessThan(500);
+      const asked = once(stub.server, 'request');
+      const read: boolean[] = [];
+      void (async () => {
+        for (const flag of ['example-flag', 'second-flag', 'third-flag']) {
+          read.push(await flags.isOn(flag, { companyId: harbourGuard }));
+        }
+      })();
+      await asked;
+      await vi.advanceTimersByTimeAsync(500);
+      expect(read).toEqual([false, false, false]);
     },
   );
 
   it('R0-28.AC5 asks again soon after a failure', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
-    try {
-      stub.on.add(harbourGuard);
-      stub.mode = 'fail';
-      const { flags } = live();
-      const isOn = () => flags.isOn('example-flag', { companyId: harbourGuard });
-      expect(await isOn()).toBe(false);
-      stub.mode = 'answer';
-      vi.setSystemTime(Date.now() + 11_000);
-      expect(await isOn()).toBe(true);
-    } finally {
-      vi.useRealTimers();
-    }
+    stub.on.add(harbourGuard);
+    stub.mode = 'fail';
+    const { flags } = live(patient);
+    const isOn = () => flags.isOn('example-flag', { companyId: harbourGuard });
+    expect(await isOn()).toBe(false);
+    stub.mode = 'answer';
+    vi.setSystemTime(Date.now() + 11_000);
+    expect(await isOn()).toBe(true);
   });
 });
 

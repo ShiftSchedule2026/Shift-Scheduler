@@ -67,6 +67,16 @@ Pricing for Cloudflare R2 has not been checked yet. The check is on the Release 
 
 If either fails, this choice opens again. Google then needs its written answer on stored pins first.
 
+## How the web app and the API share a sign-in
+
+**The web app passes every `/v1` call from the browser on to the API.** The browser talks to the web app's address only, so the session cookie belongs to that address. Decided 31 December 2026 by the Lane A founder; R0-12 builds it.
+
+- **Why:** a cookie goes only to the address that set it. The web server needs it to know the person and company. Staging's web app and API are also on two addresses that browsers treat as different sites, so nobody would stay signed in there.
+- **Not chosen:** the web app and the API each on their own address under the product's domain, which leaves the web server without the cookie; or one cookie for that whole domain, which sends everyone's session to every address on it.
+- **Cost:** each call takes one more step, and the web app must tell the API the caller's real address, which rate limits and the security log need.
+
+The API still makes every access check itself, and the phone apps (Release 5) call it directly. What to watch while building is in `docs/tickets/R0-12.md`, under Decided.
+
 ## Rules every change follows
 
 1. **Vendors behind wrappers.** Email, SMS, push, maps, payments and file storage are each called from one module in the API (`sendEmail`, `sendSms`, `sendPush` and so on). No feature imports a vendor's library. Each wrapper holds the cost limits, logging, retries and a fake mode for tests.
