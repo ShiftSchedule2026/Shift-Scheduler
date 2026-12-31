@@ -36,7 +36,10 @@ const keepFailureMs = 10_000;
 const seconds = (ms: number) => `${ms / 1000} seconds`;
 
 /** Asks once for all of a company's flags, so a request that reads several waits only once. */
-function keptFlags(load: (companyId: string) => Promise<ReadonlySet<string>>): Flags {
+function keptFlags(
+  load: (companyId: string) => Promise<ReadonlySet<string>>,
+  waitMs = flagsWaitMs,
+): Flags {
   const kept = new Map<string, { until: number; on: Promise<ReadonlySet<string>> }>();
 
   const ask = (companyId: string) => {
@@ -55,7 +58,7 @@ function keptFlags(load: (companyId: string) => Promise<ReadonlySet<string>>): F
     );
     const entry = {
       until: Date.now() + keepMs,
-      on: withinTime(answer, flagsWaitMs).catch(() => last),
+      on: withinTime(answer, waitMs).catch(() => last),
     };
     void answer.then(() => (entry.on = answer));
     kept.set(companyId, entry);
@@ -84,12 +87,15 @@ export interface LiveOptions {
   key: string;
   /** Only tests use another one. */
   host?: string;
+  /** How long a read waits for PostHog's answer. Only tests use another one. */
+  flagsWaitMs?: number;
 }
 
 /** PostHog's EU cloud. */
 export function livePostHog({
   key,
   host = 'https://eu.i.posthog.com',
+  flagsWaitMs: waitMs,
 }: LiveOptions): PostHogWrapper {
   const client = new PostHog(key, {
     host,
@@ -125,7 +131,7 @@ export function livePostHog({
       return new Set(
         answer.keys.filter((flag) => answer.isEnabled(flag, { sendFeatureFlagEvents: false })),
       );
-    }),
+    }, waitMs),
     flush: async () => {
       failure = undefined;
       await client.flush();
