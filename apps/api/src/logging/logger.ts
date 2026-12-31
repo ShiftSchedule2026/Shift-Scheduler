@@ -10,7 +10,7 @@ export type LogSink = (line: string) => void;
 export interface LogContext {
   /** `req_…`, or `job_…` in the worker. */
   requestId: string;
-  /** Set once R0-15 resolves the company for the request. */
+  /** Set by `AccessGuard`, once it is known that the caller belongs to the company. */
   companyCode?: string;
 }
 

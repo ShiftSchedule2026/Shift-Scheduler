@@ -12,6 +12,7 @@ import { Controller, Delete, Module, Param, Patch, Post } from '@nestjs/common';
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
+import { Public } from '../access/access.js';
 import { createApp } from '../app.js';
 import { Endpoint } from '../http/endpoint.js';
 import { listRoutes } from '../http/routes.js';
@@ -136,6 +137,7 @@ describe('R0-19 the integrity job', () => {
 
 /** Test-only routes: one that records its change, and one whose author forgot. */
 @Controller('test-members')
+@Public()
 class MembersController {
   @Patch(':id')
   @Endpoint({ params: z.object({ id: idSchema }), response: z.object({ id: idSchema }) })

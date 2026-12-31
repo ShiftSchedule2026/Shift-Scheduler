@@ -35,7 +35,7 @@ These suites guard the failures that would end a customer relationship. They are
 
 | Suite | What it proves | How |
 | --- | --- | --- |
-| Tenant isolation | No request can read or change another company's data | For every route in the API's route list, call it as the seed security company with the care company's record ids; expect `404` every time. New routes are picked up from the route list |
+| Tenant isolation | No request can read or change another company's data | For every route in the API's route list, call it as the seed security company with the care company's record ids; expect `404` every time. New routes are picked up from the route list. A route's ticket adds a care company record for it to the lists in `apps/api/src/access/suites.test.ts` |
 | Policy coverage | Every company table is protected by the database | Reads the database catalogue: each table with `company_id` has `FORCE ROW LEVEL SECURITY` and its policy |
 | Permission matrix | Each role can do exactly what PRD section 3 allows | One table-driven test per row of the matrix, for every role, including a manager trying another site's records (`404`, and the attempt logged) |
 | No self-approval | Nobody approves, corrects or verifies their own record | Own requests, clock times, timesheets and qualification checks, each refused |

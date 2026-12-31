@@ -83,7 +83,7 @@ export type SignedOutResponse = z.infer<typeof signedOutResponseSchema>;
 
 /**
  * What `security_event` records. `sign_in` is the password, and `sign_in_code` the emailed code that
- * follows it on a new device.
+ * follows it on a new device. `access` is a call for a company or record out of the person's reach.
  */
 export const securityEvents = [
   'sign_up',
@@ -91,11 +91,13 @@ export const securityEvents = [
   'sign_in_code',
   'password_reset',
   'sign_out',
+  'access',
 ] as const;
 export type SecurityEventName = (typeof securityEvents)[number];
 
 /**
- * `refused` never got as far as the password: too many tries came before it. The database check is
+ * `refused` never got as far as the password: too many tries came before it. It is also the outcome of
+ * every `access`. The database check is
  * made from this list, so a change here needs a migration.
  */
 export const securityOutcomes = ['success', 'failure', 'refused'] as const;

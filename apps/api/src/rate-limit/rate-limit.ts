@@ -2,6 +2,7 @@ import type { IncomingMessage } from 'node:http';
 import type { CountHit } from '@app/db';
 import type { CanActivate, ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
+import { callerOf } from '../access/caller.js';
 import { ApiProblem } from '../http/problem.js';
 import { type RateLimitClass, rateLimits } from './limits.js';
 
@@ -38,7 +39,7 @@ export function rateLimiter(countHit: CountHit): LimitRate {
  */
 export const RateLimit = Reflector.createDecorator<RateLimitClass | 'none'>();
 
-/** Limits every endpoint by its class. R0-15 passes the signed-in person in place of the IP. */
+/** Limits every endpoint by its class. `PersonGuard` runs first, so it knows who is signed in. */
 export class RateLimitGuard implements CanActivate {
   private readonly reflector = new Reflector();
 
@@ -53,7 +54,7 @@ export class RateLimitGuard implements CanActivate {
       'default';
     if (name !== 'none') {
       const req = context.switchToHttp().getRequest<IncomingMessage>();
-      await this.limitRate(name, { ip: this.clientIp(req) });
+      await this.limitRate(name, callerOf(req).person ?? { ip: this.clientIp(req) });
     }
     return true;
   }
