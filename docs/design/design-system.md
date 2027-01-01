@@ -306,6 +306,8 @@ The backgrounds each one may sit on are in its `$description` and in the pairs t
 | `color-chart-grid` | `color-neutral-300` | The dots behind a chart (decision 118). Decorative, on raised. |
 | `color-chart-axis` | `color-neutral-600` | Axis text and ticks. On raised. |
 | `color-chart-target` | `color-neutral-900` | Solid line for a target or contracted amount. Labelled. On raised. |
+| `color-chart-filled` | `color-primary-300` | Places filled and days worked: columns and squares in cover charts, and the squares of a week. On raised. The same is always in words. |
+| `color-chart-empty-text` | `color-warning-950` | How many places are empty, on the amber square of a cover chart, `color-status-warning-border`. |
 | `color-print-text` | `color-neutral-950` | All printed text, on white paper. |
 | `color-print-line` | `color-neutral-500` | Printed grid lines, solid outline of a published shift and dashed outline of a draft. |
 | `color-print-background` | `color-neutral-0` | Every printed fill. Paper stays white. |
@@ -402,6 +404,7 @@ Three series at most, from cobalt and slate only, so a chart colour can never be
 | `color-chart-series-compare` | Second series, such as last period. On raised. | 3.95 | 31.0 | 28.2 |
 | `color-chart-series-extra` | Third and last series. On raised. | 13.41 | 20.8 | 20.5 |
 
+- Cover by day, cover by [site] and a week's seven squares fill with `color-chart-filled` (decisions 120 and 137). It is 1.84:1 on white, under the 3:1 of a series, so the number is always in words too. An empty place is `color-status-warning-border` with its number in `color-chart-empty-text`.
 - Label lines and bars directly. A legend comes second.
 - Estimated figures (COV-03) use the main series with a dashed outline and no fill, because dashes mean "not confirmed". A target is a solid labelled line.
 - Four or more series means two charts or a table.
@@ -409,7 +412,7 @@ Three series at most, from cobalt and slate only, so a chart colour can never be
 
 ### Allowed pairs, with measured contrast
 
-Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for control borders, icons, dots and focus rings. Lowest text result: **4.96**. Lowest mark result: **3.19**. Measured on 434 pairs.
+Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for control borders, icons, dots and focus rings. Lowest text result: **4.96**. Lowest mark result: **3.19**. Measured on 435 pairs.
 
 **Text and links**
 
@@ -559,6 +562,7 @@ Only these pairs are allowed. WCAG 2.2 AA is the pass mark: 4.5 for text, 3 for 
 | Series, extra | `color-chart-series-extra` | 3 | surface-raised **13.41** |
 | Axis text | `color-chart-axis` | 4.5 | surface-raised **6.00** |
 | Target line | `color-chart-target` | 3 | surface-raised **13.16** |
+| Number of empty places | `color-chart-empty-text` | 4.5 | status-warning-border **8.98** |
 | Printed text | `color-print-text` | 4.5 | print-background **16.67** |
 | Printed line | `color-print-line` | 3 | print-background **3.95** |
 
@@ -1050,8 +1054,8 @@ Disabled controls that people need to understand use `aria-disabled="true"` and 
 | Can go here | `color-drag-target-background` on every valid cell |
 | Will land here | The cell under the pointer adds a 2 px solid `color-drag-target-border` |
 | Can't go here | `color-drag-invalid-background` with `color-drag-invalid-hatch`. Under the pointer: the `error` icon, a short reason and a `not-allowed` cursor |
-| Dropped | Settles over `duration-drag-settle` with `ease-move` |
-| Refused or cancelled | Returns to where it was over `duration-drag-settle`. A toast gives the reason if it was refused |
+| Dropped | Settles over `duration-drag-settle` with `ease-enter` (decision 110) |
+| Refused or cancelled | Returns to where it was over `duration-drag-settle`, or at once with Escape. A toast gives the reason if it was refused |
 | Reorder line | 2 px `color-drag-drop-line` |
 
 Hatch: a `border-width-hairline` line every `size-schedule-hatch-period`, at 135 degrees, with `repeating-linear-gradient`. The coverage strip's Not measured hatch is the same.
@@ -1112,6 +1116,8 @@ Remix Icon 4.9.1, the line and fill drawings, on a 24 px grid (decision 112). On
 | `person_add` | Assign to a worker | Menu, action sheet | `user-add-line` |
 | `call_split` | Split between workers. Release 2 | Menu, action sheet | `split-cells-horizontal` |
 | `person_remove` | Release to open shifts | Menu, action sheet | `user-minus-line` |
+| `undo` | Take back the last change | Icon button in the schedule's header | `arrow-go-back-line` |
+| `publish` | Publish | Bulk bar | `upload-2-line` |
 | `delete` | Delete | Menu, action sheet | `delete-bin-line` |
 | `refresh` | Load again, or try again | Button, banner, popover, error state | `refresh-line` |
 | `change_circle` | Has changes that aren't published | Shift chip, day header | `draft-line` |
@@ -1386,11 +1392,12 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft borde
 | 107 | What can be done with the ticked rows sits in a dark bar | Asked for by the designer on 29 December 2026, from a picture they gave. It floats over the middle of the table's foot, so the headings stay readable while rows are ticked. A ticked row is a light grey, `color-surface-row-selected`. The bar holds only what Release 1 allows: inviting several people. Bulk edit of [shifts] is SCH-20, v1.1. The designer approved how it looks the same day. |
 | 108 | Fields, checkboxes and radios have a soft outline, under 3:1 | Chosen by the designer on 29 December 2026, for the code as well as Figma, knowing it goes against PRD 18.6 NFR-A11Y-01. It replaces decision 49. `color-field-border-default` is slate 200, 1.44 on white, as the Figma library has it. Under the pointer it is slate 400 (2.57), disabled it is slate 200, and a warning is amber 500. Focus, an open list and errors keep their strong outlines. The cost: WCAG 1.4.11 asks for 3:1 where the outline is what shows the box is there, so people with low vision may miss an empty field or an unticked box, and the audit before launch will very likely list it. Slate 450 stays in the scale as the lightest step that passes, so going back is one line |
 | 109 | Secondary buttons and the plain message box have a lighter outline | Chosen by the designer on 29 December 2026: they made both lighter in the Figma library, and the tokens now match. `color-button-secondary-border` is slate 100, 1.21 on white (it was slate 200), for secondary and bordered icon buttons. Under the pointer it stays slate 400. `color-status-neutral-border`, round the offline message in a dialog or sheet, is slate 100 (it was slate 300). Neither needs 3:1: a label or an icon shows it is a button, and the message has its icon, text and fill |
+| 110 | While a [shift] is being placed, only the places that can take it stand out | Drawn on 29 December 2026 for SCH-08 and SCH-09, and approved by the designer on 1 January 2027. The days that can take it are blue. The rest stay white, and a person with no such day has a grey name and tag. The hatch and the reason show only under the pointer, so the week stays calm. A place that can't take it refuses it, with the reason; there's no warning to accept. When it lands it settles over `duration-drag-settle` with `ease-enter`, not `ease-move`, because it answers the user letting go. By key, and when Escape stops it, nothing moves. |
 | 111 | The typeface is Geist | Chosen by the designer on 29 December 2026, in place of Manrope. Vercel's open typeface (SIL Open Font License 1.1), self-hosted from @fontsource-variable/geist 6.0.1. Sizes, weights and line heights stay the same. Measured before the change: times and headings are within about 1 per cent of Manrope's width, and the tightest shift needs 98.7 of its 100 px. Polish letters are there. The cost: tabular digits get a little wider with weight, where Manrope's didn't (section 2) |
 | 112 | Icons are Remix Icon | Chosen by the designer on 29 December 2026, who pasted the set into the Figma library. It replaces Material Symbols Rounded. Decision 89 holds: outlined, and filled only when selected. Our icon names stay, so nothing that uses one had to change. Remix has one line weight, so the heavier drawing at 16 px is gone. Its licence (Remix Icon License 1.0) allows use in a product and in a design system, but not as a logo, and not as an icon pack of its own. Some matches aren't one to one: Move is a four-way arrow in place of a folder, Not measured is a dash in a circle, Has changes is a page with a pencil, Completed is a ticked sheet, and Your role can't open this is a shield |
 | 113 | Screens use medium where they used semibold | Asked for by the designer on 29 December 2026, because semibold looked too heavy. Titles, names, times, buttons, badges, table headers and selected labels are medium 500. The schedule's two time styles went from 600 to 500. Size and colour rank the text now, not weight. Selected items keep their other marks: the bar under a tab, the filled icon in the tab bar, the thumb of a segmented control, the check in a list, the dot on an unread row. Semibold and bold stay in the scale, but no screen uses semibold. Two things stay as they were: the Sign in with Microsoft label, which Microsoft sets, and print. The tightest shift now needs 97.3 of its 100 px |
 | 114 | Lists and reports fill the page | Asked for by the designer on 30 December 2026, who saw an empty strip at the right of the list of officers on a wide screen. Lists stopped at `size-layout-page-max` (1280) while the page's title bar ran on, so any window wider than about 1570 px had a gap. Now every list, table, dashboard and detail page runs from the page header's left edge to its right edge, like the schedule. Only pages of forms and settings keep a widest size, so a field isn't stretched. |
-| 115 | A switch between views shows its choice one way | Asked for by the designer on 30 December 2026. The chosen part is white and raised with dark text. The blue outline and blue text are gone. Blue stays for actions, links, the current menu item and data. In the shared CSS; the Figma library follows next |
+| 115 | A switch between views shows its choice one way | Asked for by the designer on 30 December 2026. The chosen part is white and raised with dark text. The blue outline and blue text are gone. Blue stays for actions, links, the current menu item and data. In the shared CSS; the Figma library was changed the same way on 1 January 2027 |
 | 116 | A card on the white page is `color-neutral-50` | Asked for by the designer on 30 December 2026: "a lighter shade of gray". #FAFAFA, the same as the frame around the page, with no outline. Never darker |
 | 117 | A name in a list row takes one line | From the worst-data pass on the dashboard, 30 December 2026. It ends in an ellipsis, and the whole name is in a tooltip and for a screen reader, so every row keeps its height. The [company]'s name in the menu takes two lines at most. Numbers, dates and times are never cut. On a phone or a touch screen, where a finger can't open a tooltip, a name may take a second line, and the rows there may differ by that line |
 | 118 | A chart's grid is small dots, not lines | Asked for by the designer on 30 December 2026, from a dashboard they like, because it looks cleaner. Dots are `color-neutral-300`, about 13 px apart. A row runs level with each figure up the side, and no dot is half hidden by a column. There is no line under the columns. The small lines in the figure cards have no grid |
@@ -1412,6 +1419,7 @@ Decided by the designer on 14 December 2026: Manrope, 11 px captions, soft borde
 | 134 | Two people with the same name show their code | Same test. "Mohammed Ali PE-0040", only where names match |
 | 135 | Initials skip Jr, Sr, II, III, IV and letters after a name, and an emoji in front | Same test. They are always capitals |
 | 136 | The dashboard's switch always says "By site" | The designer's choice, 30 December 2026. It keeps the rule that a renamed label never goes inside a segmented control. Everywhere else on the dashboard a [company]'s own word for [site] shows |
+| 137 | The blue of filled places and the number on amber have names | Approved by the designer on 1 January 2027. `color-chart-filled` is primary 300 and `color-chart-empty-text` is warning 950, 8.98 to 1 on its amber square. Nothing looks different. Both were palette steps used directly, which a component may not do, and Figma could only hold them as plain values |
 
 **Decisions 100 to 107 are in the tokens, components.md, the component CSS, the prototypes and the Figma library since 29 December 2026.** The designer approved them that day.
 

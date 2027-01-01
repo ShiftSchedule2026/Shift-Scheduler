@@ -979,6 +979,16 @@
         "$type": "color",
         "$value": "{color.neutral.900}",
         "$description": "Solid line for a target or contracted amount. Labelled. On raised."
+      },
+      "filled": {
+        "$type": "color",
+        "$value": "{color.primary.300}",
+        "$description": "Places filled and days worked: columns and squares in cover charts, and the squares of a week. On raised. The same is always in words."
+      },
+      "empty-text": {
+        "$type": "color",
+        "$value": "{color.warning.950}",
+        "$description": "How many places are empty, on the amber square of a cover chart, `color-status-warning-border`."
       }
     },
     "print": {
