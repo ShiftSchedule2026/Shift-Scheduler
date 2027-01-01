@@ -18,6 +18,7 @@ import { API_PREFIX, UNPREFIXED, listRoutes } from './http/routes.js';
 import { securityHeaders } from './http/security-headers.js';
 import { JsonLogger, type LogSink } from './logging/logger.js';
 import { RateLimitGuard, rateLimiter } from './rate-limit/rate-limit.js';
+import { SafeWrites } from './safe-writes/safe-writes.js';
 import { OriginGuard } from './sign-in/origin.guard.js';
 import { SignInModule } from './sign-in/sign-in.module.js';
 import { SignIn } from './sign-in/sign-in.js';
@@ -95,6 +96,7 @@ export async function createApp(
       refused,
     ),
   );
-  app.useGlobalInterceptors(refused, new ResponseCheck(logger));
+  // The transaction of a write is inside the log of refused access, which has to outlive it.
+  app.useGlobalInterceptors(refused, new SafeWrites(), new ResponseCheck(logger));
   return app;
 }

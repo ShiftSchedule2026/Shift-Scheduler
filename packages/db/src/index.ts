@@ -39,6 +39,7 @@ export {
   setNotificationState,
   takeQueuedNotification,
 } from './notification-queries.js';
+export { type SavedVersion, saveVersion } from './save-version.js';
 export {
   auditEvent,
   company,

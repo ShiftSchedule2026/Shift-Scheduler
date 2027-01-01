@@ -49,6 +49,8 @@ export function problemType(code: ProblemCode): string {
 export interface ApiProblemOptions {
   detail?: string;
   issues?: ProblemIssue[];
+  /** With `version_conflict`: the record as it is now, as the endpoint returns it. */
+  current?: Record<string, unknown>;
   /** Sent as the `Retry-After` header. */
   retryAfterSeconds?: number;
 }
@@ -75,6 +77,7 @@ export class ApiProblem extends Error {
       ...(this.options.detail === undefined ? {} : { detail: this.options.detail }),
       requestId,
       ...(this.options.issues === undefined ? {} : { issues: this.options.issues }),
+      ...(this.options.current === undefined ? {} : { current: this.options.current }),
     };
   }
 }
