@@ -166,15 +166,15 @@ A service outside Railway checks the API and the web app every minute, alerts bo
 public status page (R0-27).
 
 The tool is [HetrixTools](https://hetrixtools.com/uptime-monitor/), on its free plan, picked by the Lane A founder on
-31 December 2026. **Not set up yet.** Once it is, write the address of the status page here.
+31 December 2026 and set up on 1 January 2027. **The status page is <https://status.getokwa.com>.**
 
 **Log in to HetrixTools at least once every 90 days.** The free plan asks for it. Put a reminder every 2 months in both
 founders' calendars: a monitor that has stopped raises no alert.
 
 | Checks | Staging | Production, once it exists |
 | --- | --- | --- |
-| API | `https://<API address>/health`, must answer `200` | `https://<API address>/health/ready`, must answer `200` |
-| Web app | `https://<web address>/`, must answer `200` | The same |
+| API | `https://api-staging.getokwa.com/health`, must answer `200` | `https://<API address>/health/ready`, must answer `200` |
+| Web app | `https://web-staging.getokwa.com/`, must answer `200` | `https://<web address>/`, must answer `200` |
 
 **Never point a staging check at `/health/ready`.** It asks the database, so a check every minute would keep Neon awake.
 The free plan's 100 hours would last about 17 days, and then Neon turns the database off. So on staging the monitor does
@@ -185,20 +185,24 @@ restarts what fails, so `/health/ready` there would restart a working API whenev
 
 In production the monitor must also notice a worker that has stopped. The ticket that creates production decides how.
 
-**Set it up, once**, by the Lane A founder. The steps come from HetrixTools' guides and have not been tried yet, so
-correct them here if a name differs.
+**How it is set up**, in the Lane A founder's account. To do it again:
 
 1. Create a free account.
-2. Make one contact list with both founders' email addresses, and connect the Slack channel `alerts` to it.
-3. [Add a website monitor](https://docs.hetrixtools.com/add-a-website-uptime-monitor/) for each staging check in the
-   table, called "API" and "Web app", with that contact list. Check every **1 minute**, time out after 10 seconds, try 3
-   times, and alert only after **1 minute**. That is the two failed checks in a row, and it leaves time to spare in the
-   3 minutes of AC2.
-4. [Create a public status page](https://docs.hetrixtools.com/create-bulk-report/) named Okwa with both monitors. It must
-   show their names and not their addresses.
-5. Add `status.getokwa.com` as its own domain: HetrixTools shows the DNS record to create in Cloudflare. The free plan
-   includes it, and keeps HetrixTools' name in the page's title and footer.
-6. Write the page's address above, and do the live checks.
+2. **Slack.** Add Slack's **Incoming Webhooks** to the private channel `alerts` and copy its webhook URL. It is a secret:
+   anyone who has it can post there. Slack calls this kind of webhook legacy and may remove it one day.
+3. **Contact Lists**, `Default Contact`. Under **Slack / Discord / Mattermost / RocketChat**, paste the webhook URL and
+   enter `#alerts`. The free plan takes one email address, the Lane A founder's. **The Lane B founder is alerted only
+   through Slack**, so both founders keep Slack on their phone, with notifications on for every message in `alerts`.
+4. **Uptime Monitors > Add Monitor > Website**, one for each staging check in the table, called "API" and "Web app". Check
+   every **1 minute** from Amsterdam, London, Frankfurt and Warsaw, time out after 10 seconds, try 3 times, accept only
+   `200`, alert after **1 minute**, and keep the target private. HetrixTools refuses `up.railway.app` addresses, so
+   staging has its own on `getokwa.com` (`environments.md`).
+5. **Status Pages > Create Status Page**, named Okwa, type Uptime, with both monitors.
+6. **The page's own address.** In Cloudflare, a `CNAME` from `status` to `reports.hetrixtools.com`, **DNS only**. In
+   HetrixTools, **Account > White Label > Add White Label Domain**. It demands a logo, a favicon and a website link. We
+   have no logo yet, so both pictures are the plain name. Then, in the status page's **Actions** menu, **Set White Label
+   landing page**. The free plan keeps HetrixTools' name in the page's title and footer.
+7. Do the live checks.
 
 **Post an update:** in HetrixTools, open the status page's **Actions** menu and
 [add an announcement](https://docs.hetrixtools.com/add-an-announcement-to-your-bulk-reports/). Pick what is affected.
@@ -215,6 +219,6 @@ What to write, and when: `provider-outage.md`, Post on our status page.
 
 | Check | Date | Result |
 | --- | --- | --- |
-| R0-27.AC1 the status page is live | | Waiting for the account |
-| R0-27.AC2 a stopped API alerts both founders within 3 minutes | | Waiting for the account |
+| R0-27.AC1 the status page is live | 1 January 2027 | Passed. Opened signed in to nothing, it shows the API and the web app as up, by name only |
+| R0-27.AC2 a stopped API alerts both founders within 3 minutes | 1 January 2027 | Passed in Slack, where both founders are in `alerts`. The alert came about 2 minutes 25 seconds after the API stopped, and the page showed it down. About a minute after the API answered again, Slack said it was up and the page showed it up. Waiting: both founders confirm that their phone showed it |
 | R0-27.AC4 a committed key fails CI | 31 December 2026 | Passed. `secret-scan` found the made-up key and failed, and its log does not show it: [the pull request](https://github.com/ShiftSchedule2026/Shift-Scheduler/pull/81), closed and never merged |

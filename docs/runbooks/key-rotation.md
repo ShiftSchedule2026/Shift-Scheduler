@@ -28,6 +28,7 @@ Change one, check it, then change the next. Railway collects changes and applies
 | `BREVO_API_KEY` | Railway, `worker` > **Variables**. Not created yet | Lane A founder | Brevo: create a key, replace it, deploy, then delete the old key | Deploy `worker`, if it is on |
 | `BREVO_WEBHOOK_TOKEN` | Railway, `api` > **Variables**. Not created yet | Lane A founder | Make up a long random token. Replace it here and in Brevo's webhook, one right after the other | Deploy `api` |
 | `RESEND_FULL_ACCESS_KEY` | Nowhere. Made for one check, then deleted | Lane A founder | Resend: check that no key with full access is left | Nothing |
+| The webhook URL of the Slack channel `alerts` | HetrixTools, **Contact Lists** > `Default Contact`. Anyone who has it can post in the channel | Lane A founder | Slack: add a second Incoming Webhooks integration to the channel. Paste its URL in HetrixTools, press **Send test notification**, then remove the old integration | Nothing |
 | `SEED_PASSWORD`, the private password of the test people on staging | Where both founders agreed to keep it, never here | Either founder | `pnpm db:seed` never changes a login that is already there. Reset the password of each login, by email | Nothing |
 
 R0-26 adds the backup's encryption key and the keys of Cloudflare R2 to this table. Keep an old encryption key for 35

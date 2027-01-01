@@ -5,7 +5,7 @@ Where the product runs, how staging is set up, and the checks that only live sta
 | Environment | Web address | API address | Database | Vendors | Who can change it |
 | --- | --- | --- | --- | --- | --- |
 | Local | `http://localhost:3000` | `http://localhost:3001` | Postgres 18 from `compose.yaml`, seed data | Fake | Each founder, on their own machine |
-| Staging | `https://web-staging-55772e26.up.railway.app` | `https://api-staging-ca0ee18b.up.railway.app` | Neon project `shift-scheduler-staging`, branch `staging`, Frankfurt. Seed data only | Test | Code: both founders, by merging to `main`. Settings: the Lane A founder, who owns the Railway and Neon accounts |
+| Staging | `https://web-staging.getokwa.com` | `https://api-staging.getokwa.com` | Neon project `shift-scheduler-staging`, branch `staging`, Frankfurt. Seed data only | Test | Code: both founders, by merging to `main`. Settings: the Lane A founder, who owns the Railway and Neon accounts |
 | Production | Not created yet: before the first pilot, in its own ticket | Not created yet | Its own Neon project. Never copied to the others (OPS-04) | Real | Both founders, by merging; no change by hand (NFR-MNT-03) |
 
 ## How a change reaches staging
@@ -51,7 +51,13 @@ Each app checks its variables when it starts, and stops with the name of any tha
 | `NODE_ENV` | All | Not set on Railway: the Docker images set `production`, on staging too. `pnpm db:seed` refuses to run with it |
 | `DATABASE_MIGRATE_URL` | CI only | GitHub, environment `staging`. Secret. Never on Railway: the API refuses to start with it |
 
-Set these by hand: the generated domain on `api` and `web`, and automatic deploys off on `worker`.
+Set these by hand: the domains on `api` and `web`, and automatic deploys off on `worker`.
+
+**Staging's addresses** are custom domains since 1 January 2027, because the uptime monitor refuses `up.railway.app`
+(`alerts.md`). Each one is added in Railway under **Settings > Networking**, port 8080, and needs the two records Railway
+shows, a `CNAME` and a `TXT`, in Cloudflare. Keep the `CNAME` **DNS only**: through Cloudflare's proxy, the API would
+count every caller as the same few addresses. The generated `up.railway.app` addresses still answer, but use the new
+ones: `RAILWAY_PUBLIC_DOMAIN` now gives those, so the API refuses the web app's calls from the old address.
 
 Read the list before you confirm. A setting made by hand that the file leaves out shows as `→ null`: applying turns
 it off. Say no, and add it to the file first. **Wait for CI** (`checkSuites`) was one until 25 December 2026.
@@ -218,8 +224,8 @@ public one:
 
 ```bash
 (
-  site=https://web-staging-55772e26.up.railway.app
-  auth=https://api-staging-ca0ee18b.up.railway.app/v1/auth
+  site=https://web-staging.getokwa.com
+  auth=https://api-staging.getokwa.com/v1/auth
   cookies=$(mktemp)
   read -rs "inbox?The inbox's address, then Enter: "; echo
   read -rs "password?The private password, then Enter: "; echo
