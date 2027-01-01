@@ -811,7 +811,10 @@ Later states, so the end slot has room for them: Cover requested (icon `person_s
 - Click opens the shift in the side panel. Right click, or the menu key, opens the shift menu.
 - Drag starts after the pointer moves 4 px. Alt or Option copies. With a finger in a tablet browser, hold for 300 ms, then move to drag, or let go to select.
 - Command or Control and click adds to the selection. Shift and click selects a range.
-- A chip never changes place without moving there: it settles over `duration-drag-settle` with `ease-move`.
+- A chip dropped with the pointer never changes place without moving there: it settles over `duration-drag-settle` with `ease-enter` (decision 110). It lands at the size and in the state it has there, and is scrolled into view first. Anything new, such as another drag or Undo, finishes the settling at once. By key, and when Escape stops a drag, it's simply there.
+- While one is dragged, only the days that can take it are tinted, and the row under the pointer isn't shaded. The hatch and the reason show only under the pointer (decision 110).
+- Near an edge the grid scrolls, at the same speed on every screen. One picked up near an edge doesn't scroll the grid until it's pulled 12 px further that way.
+- After a drop, its tooltip waits until the pointer moves.
 - A failed save puts it back and says why. Two managers on one shift: see Dialog (SCH-15).
 - Chips, cells and row headers can't be text-selected, so Shift and click and dragging never paint a selection. Names and times can be copied from the side panel.
 

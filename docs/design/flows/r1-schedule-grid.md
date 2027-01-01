@@ -4,7 +4,7 @@
 
 **Status.** First version. On 23 December the designer chose a header in one row (section 3). On 21 December 2026 the designer agreed the recommended answers to questions 1, 2, 7 and 8. Both founders answered questions 1 to 6, 9 and 10 in December 2026, as recommended but for question 10: **the time zone always shows beside the dates**, and the pictures and the prototype show it. The parts of the grid follow [components.md](../components.md) sections 16 to 20 and 36. Five parts of the header have no spec there yet, so they are **proposals** here: the site switcher, the period navigator, the dates with their calendar, the position filter and the options (section 3). Section 8 lists the questions, each with the answer the prototype shows.
 
-**Changed 28 December 2026, from the user's review.** A calmer week: taller rows, lines across only, drafts hollow instead of dashed (section 4). Places nobody holds are one count for each day, no longer a stack of [shifts] that pushed everyone else down. A foot that never scrolls away holds the totals for each day and what the fills mean (section 6). The cost: ten people show at 1440 by 900 where 14 did.
+**Changed 28 December 2026, from the designer's review.** A calmer week: taller rows, lines across only, drafts hollow instead of dashed (section 4). Places nobody holds are one count for each day, no longer a stack of [shifts] that pushed everyone else down. A foot that never scrolls away holds the totals for each day and what the fills mean (section 6). The cost: ten people show at 1440 by 900 where 14 did.
 
 **Prototype:** the designer has a clickable version of every state here, as one HTML file.
 
