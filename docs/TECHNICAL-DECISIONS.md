@@ -120,7 +120,7 @@ CLAUDE.md
 | Staging | Main branch, always deployed | Seed data; real vendors in test mode |
 | Production | Pilots and customers | Real data; two API instances in one EU region; Neon point-in-time restore plus a nightly encrypted dump to R2 kept 35 days, restore tested every quarter |
 
-Secrets live in the hosting platform's settings, never in the repository. The one exception is the address migrations use (`DATABASE_MIGRATE_URL`): the API must never have it, so it is a GitHub Actions secret that only the migrate job reads.
+Secrets live in the hosting platform's settings, never in the repository. The one that lives elsewhere is the address migrations use (`DATABASE_MIGRATE_URL`): the API must never have it, so it is a GitHub Actions secret that only the migrate job reads. One secret also has a second copy: the key that encrypts the backups is in the founders' password manager too, because without it no backup can be read (R0-26).
 
 ## Database migrations
 

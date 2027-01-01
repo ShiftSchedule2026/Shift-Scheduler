@@ -23,7 +23,7 @@ Checked on 1 January 2027 in Neon's own pages: [plans](https://neon.com/docs/int
 | Plan | Window | Used by |
 | --- | --- | --- |
 | Free | 6 hours, and at most 1 GB of changes | Staging, read from the project's settings on 1 January 2027 |
-| Launch | 1 day, until it is set to up to 7 days | Proposed for production, set to 7 days (`docs/tickets/R0-26.md`) |
+| Launch | 1 day, until it is set to up to 7 days | Production, once it exists, set to 7 days (`docs/tickets/R0-26.md`) |
 | Scale | 1 day, until it is set to up to 30 days | |
 
 NFR-REL-02 allows 15 minutes of lost data. The window holds every change up to now, so each of these plans covers the
@@ -89,7 +89,8 @@ customer's data reaches a laptop. You need Railway's command-line tool and an SS
 
 **If Railway is down too,** run the same image on a laptop. Build it with the command at the top of
 `apps/api/Dockerfile`, start it with `docker run --rm -it api sh`, and give it each variable of `restoreEnvSchema`
-(`apps/api/src/env.ts`) as in step 5. The keys then have to come from a copy outside Railway.
+(`apps/api/src/env.ts`) as in step 5. The encryption key is in the
+founders' password manager. For R2, make new keys in Cloudflare (`environments.md`, Backups).
 
 ## Switch to the restored database
 

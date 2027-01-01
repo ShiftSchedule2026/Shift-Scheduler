@@ -114,7 +114,7 @@ Each is written in its ticket under **Decisions needed**, with a proposal. Both 
 | R0-21 | Nullable company on `message_log` for emailed sign-in codes; Brevo instead of Plivo for SMS; SMS limits and sender name | In the contract's pull request |
 | R0-23 | Preset plural and clock-out labels | In the pull request |
 | R0-24 | Date-time library | In the pull request |
-| R0-26 | The role `pg_dump` signs in as; staging's worker at night; production's Neon plan; a second copy of the encryption key | Before the live checks. Production's plan: when production is created |
+| R0-26 | The role `pg_dump` signs in as; staging's worker at night; production's Neon plan; a second copy of the encryption key | Decided 1 January 2027 (Lane A founder) |
 | R0-30 | The inbox for the seed people's emails on staging, and where the private password is kept | Before staging is seeded |
 
 ## Release 1: Run a rota

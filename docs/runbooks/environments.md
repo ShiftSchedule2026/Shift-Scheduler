@@ -47,7 +47,7 @@ Each app checks its variables when it starts, and stops with the name of any tha
 | `DATABASE_AUTH_URL` | API | Railway, `api` service, Variables. Secret. Must sign in as `app_auth` |
 | `BETTER_AUTH_SECRET` | API | Railway, `api` service, Variables, set by hand. Secret, at least 32 characters: `openssl rand -base64 32`. Another one for each environment. A new one signs everyone out and ends every code sent before it |
 | `BACKUP_DATABASE_URL` | Worker | Railway, `worker`, set by hand. Secret. Must sign in as `app_backup`, which reads every company: the API refuses to start with it. See Backups |
-| `BACKUP_ENCRYPTION_KEY` | Worker | Railway, `worker`, set by hand. Secret: `openssl rand -base64 32`. Without it no backup can be read again |
+| `BACKUP_ENCRYPTION_KEY` | Worker | Railway, `worker`, set by hand. Secret: `openssl rand -base64 32`. Without it no backup can be read again, so the founders' password manager has a copy |
 | `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | Worker | Railway, `worker`, set by hand. Secret |
 | `R2_ENDPOINT`, `R2_BUCKET` | Worker | Railway, `worker`, set by hand. Not secret. The address must be the one for the EU |
 | `RESTORE_DATABASE_URL` | None | Never on Railway or in a file. Typed in for one restore: `restore.md` |
@@ -98,6 +98,8 @@ restore one: `restore.md`. Until all six settings are there, the job fails each 
 3. **Its address.** On `worker`, `R2_BUCKET` is the bucket's name and `R2_ENDPOINT` is
    `https://<account id>.eu.r2.cloudflarestorage.com`.
 4. **The encryption key.** Make one with `openssl rand -base64 32` and put it on `worker` as `BACKUP_ENCRYPTION_KEY`.
+   **Save the same key in the founders' password manager**, with the environment and today's date. If Railway is ever lost,
+   that copy is the only way to read the backups.
 5. **The database address.** Make the role `app_backup` (`restore.md`, The nightly backup). In Neon press **Connect**,
    choose that role, and turn **Connection pooling** off. In the address, change `sslmode=require` to
    `sslmode=verify-full`. Put it on `worker` as `BACKUP_DATABASE_URL`.
