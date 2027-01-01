@@ -1310,6 +1310,7 @@ Proposed defaults, to be confirmed by a lawyer. Each company can change them wit
 | Absence type and notes | 1 year after the absence | Type and notes removed; the dates stay |
 | Qualification documents | 90 days after expiry or the worker leaving | Deleted |
 | Notification content | 90 days | Deleted; delivery record stays |
+| Answers kept so that a repeated request does its work once | 24 hours, until the next daily clean-up | Deleted |
 | Audit log and support session records | 2 years | Deleted |
 | Security events: sign-ups, sign-ins, password resets, sign-outs and refused attempts to open another company's or site's records, with their IP address (D46) | 90 days | Deleted |
 | Deactivated worker profile | 12 months | Anonymised |

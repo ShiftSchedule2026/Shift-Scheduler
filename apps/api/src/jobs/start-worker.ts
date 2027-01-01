@@ -1,6 +1,6 @@
-import { createHash } from 'node:crypto';
 import {
   countJobs,
+  idFrom,
   openCompanyIds,
   queueOptions,
   type Transaction,
@@ -181,10 +181,4 @@ function withoutMessage(error: unknown, jobId: string): Error {
   kept.name = error.name;
   kept.stack = [`${kept.name}: ${kept.message}`, ...frames].join('\n');
   return typeof code === 'string' && /^\w{1,50}$/.test(code) ? Object.assign(kept, { code }) : kept;
-}
-
-/** The same UUID each time for the same two ids. */
-function idFrom(...ids: string[]): string {
-  const hex = createHash('sha256').update(ids.join()).digest('hex');
-  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-8${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
 }

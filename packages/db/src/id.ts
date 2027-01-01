@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 
 let lastMs = 0;
 let sequence = 0;
@@ -20,4 +20,13 @@ export function newId(): string {
   const time = lastMs.toString(16).padStart(12, '0');
   const count = sequence.toString(16).padStart(3, '0');
   return `${time.slice(0, 8)}-${time.slice(8)}-7${count}-${randomUUID().slice(19)}`;
+}
+
+/**
+ * The same UUID (version 8) each time for the same parts, and another for any others. For a record
+ * that must get the same id when its work is tried again.
+ */
+export function idFrom(...parts: string[]): string {
+  const hex = createHash('sha256').update(parts.join()).digest('hex');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-8${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
 }

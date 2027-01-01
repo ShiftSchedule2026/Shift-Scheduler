@@ -6,6 +6,7 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import type { z } from 'zod';
+import { VALIDATE_ONLY } from '../safe-writes/safe-writes.js';
 import { ZodValidationPipe } from './zod-validation.pipe.js';
 
 /** An endpoint's contract. Every schema comes from `@app/contracts`. */
@@ -38,8 +39,17 @@ class EndpointPipe implements PipeTransform {
         `${this.handler} reads a ${metadata.type} that @Endpoint cannot check: declare its schema, and take the whole object, not one field.`,
       );
     }
-    return new ZodValidationPipe(schema).transform(value, metadata);
+    return new ZodValidationPipe(schema).transform(
+      metadata.type === 'query' ? withoutValidateOnly(value) : value,
+      metadata,
+    );
   }
+}
+
+/** `SafeWrites` has dealt with it, so no endpoint has to declare it. */
+function withoutValidateOnly(query: unknown): unknown {
+  const fields = Object.entries(query as Record<string, unknown>);
+  return Object.fromEntries(fields.filter(([name]) => name !== VALIDATE_ONLY));
 }
 
 /**
