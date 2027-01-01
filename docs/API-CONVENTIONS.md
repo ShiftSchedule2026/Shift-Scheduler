@@ -154,11 +154,13 @@ These show the conventions applied to Release 1; each ticket defines its own end
 | `POST /v1/sites`; `PATCH`, `DELETE /v1/sites/{id}` | `setup.sites` | `DELETE` archives |
 | `GET /v1/clients` | `schedule.view` | A manager gets only the names of their own sites' clients, without contact details |
 | `POST /v1/clients`; `PATCH`, `DELETE /v1/clients/{id}` | `setup.clients` | Refused with `validation_failed` while the client layer is off |
-| `GET`, `POST /v1/positions` | `setup.positions` |  |
+| `GET /v1/positions` | `schedule.view` | A manager gets every position, and only their own sites among those that use it |
+| `POST /v1/positions`; `PATCH`, `DELETE /v1/positions/{id}` | `setup.positions` | `DELETE` archives |
 | `GET`, `POST /v1/people`; `PATCH /v1/people/{membershipId}` | `people.edit` | Membership and worker profile together |
 | `POST /v1/people/{membershipId}/invites` | `people.edit` | Sends by email or SMS; `Idempotency-Key` required |
 | `POST /v1/invites/accept` | Signed in | Token in the body; no company header |
-| `GET`, `POST /v1/qualification-types` | `setup.qualifications` | Hidden when the module is off |
+| `GET /v1/qualification-types` | `schedule.view` | A manager gets every type. Hidden when the module is off |
+| `POST /v1/qualification-types` | `setup.qualifications` | Hidden when the module is off |
 | `POST /v1/people/{membershipId}/qualifications` | Worker for own, `people.edit` for others | A worker's upload arrives as `awaiting_check` |
 | `POST /v1/qualifications/{id}/verify` | `people.edit` | Refused on one's own record |
 | `GET`, `POST /v1/shift-templates` | `schedule.edit` |  |
