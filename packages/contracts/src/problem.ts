@@ -42,5 +42,7 @@ export const problemSchema = z.object({
   detail: z.string().optional(),
   requestId: z.string(),
   issues: z.array(problemIssueSchema).optional(),
+  /** With `version_conflict` only: the record as it is now, in the shape the endpoint returns it. */
+  current: z.record(z.string(), z.unknown()).optional(),
 });
 export type Problem = z.infer<typeof problemSchema>;
