@@ -89,6 +89,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [
@@ -189,6 +196,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [
@@ -298,6 +312,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [
@@ -429,6 +450,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [
@@ -549,6 +577,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [
@@ -682,6 +717,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [
@@ -794,6 +836,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [
@@ -959,6 +1008,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [
@@ -1091,6 +1147,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [
@@ -1191,6 +1254,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [
@@ -1328,6 +1398,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [
@@ -1460,6 +1537,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [
@@ -1611,6 +1695,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [
@@ -1711,6 +1802,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [
@@ -1811,6 +1909,13 @@
                           "message"
                         ]
                       }
+                    },
+                    "current": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string"
+                      },
+                      "additionalProperties": {}
                     }
                   },
                   "required": [

@@ -75,7 +75,7 @@ Every error has the same shape, Problem Details (RFC 9457) as `application/probl
 | 401 | `not_signed_in` | No session, or it has expired |
 | 403 | `forbidden` | The record is in the caller's scope but their role cannot do this |
 | 404 | `not_found` | No such record, or outside the caller's company or scope |
-| 409 | `version_conflict` | The record changed since the caller loaded it |
+| 409 | `version_conflict` | The record changed since the caller loaded it; `current` is the record as it is now, in the shape the endpoint returns it |
 | 409 | `idempotency_conflict` | The same idempotency key was reused with a different body |
 | 410 | `invite_expired` | The invite was used, revoked or is past 7 days |
 | 413 | `payload_too_large` | The request body is over 1 MB; files go through signed upload links, never the API body |
