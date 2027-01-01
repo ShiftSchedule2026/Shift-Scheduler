@@ -34,7 +34,7 @@ export interface ShiftChipProps extends Omit<ComponentProps<'button'>, 'aria-lab
 }
 
 const draft = cx(
-  'border-shift-draft-border bg-shift-draft-background-default [border-style:var(--border-style-unconfirmed)]',
+  'border-shift-draft-border bg-shift-draft-background-default [border-style:var(--border-style-confirmed)]',
   'hover:bg-shift-draft-background-hover active:bg-shift-draft-background-hover',
 );
 const looks: Record<ShiftState, string> = {

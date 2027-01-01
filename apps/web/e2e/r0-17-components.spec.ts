@@ -382,6 +382,9 @@ test('R0-17.AC6 a shift says its position and state without colour', async ({ pa
       text: (button as HTMLElement).innerText,
       icons: button.querySelectorAll('svg').length,
       dashed: getComputedStyle(button).borderStyle === 'dashed',
+      outlined: !/^(transparent|rgba\(.*, 0\))$|\/ 0\)$/.test(
+        getComputedStyle(button).borderTopColor,
+      ),
       struck: getComputedStyle(button).textDecorationLine === 'line-through',
     })),
   );
@@ -389,11 +392,13 @@ test('R0-17.AC6 a shift says its position and state without colour', async ({ pa
     expect(text, name).toMatch(/Door supervisor|Spa|Night porter|Senior residential care worker/);
   }
   const of = (state: string) => looks.filter((look) => look.state === state);
-  expect(of('draft').every((look) => look.dashed && /draft/.test(look.name))).toBe(true);
-  expect(of('changed').every((look) => look.dashed && look.icons === 1)).toBe(true);
+  // A draft has a solid outline (design-system decision 94). Dashes mean something isn't there yet.
+  expect(looks.filter((look) => look.dashed)).toEqual([]);
+  expect(of('draft').every((look) => look.outlined && /draft/.test(look.name))).toBe(true);
+  expect(of('changed').every((look) => look.outlined && look.icons === 1)).toBe(true);
   expect(of('removed').every((look) => look.struck && look.icons === 1)).toBe(true);
-  expect(of('locked').every((look) => !look.dashed && look.icons === 1)).toBe(true);
-  expect(of('published').every((look) => !look.dashed)).toBe(true);
+  expect(of('locked').every((look) => look.icons === 1)).toBe(true);
+  expect(of('published').every((look) => !look.outlined)).toBe(true);
   // A problem is an icon and a word.
   const problems = looks.filter((look) => /Licence|Needs review/.test(look.text));
   expect(problems).toHaveLength(3);
