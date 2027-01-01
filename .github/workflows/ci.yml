@@ -102,6 +102,10 @@ jobs:
         env:
           API_IMAGE: api
           WEB_IMAGE: web
+      # A backup made and restored by that image (R0-26).
+      - run: pnpm vitest run tests/r0-26-container.test.ts
+        env:
+          API_IMAGE: api
 
   # After adding the contract-migration label or an approval, re-run this job: it reads both live.
   migration-safety:

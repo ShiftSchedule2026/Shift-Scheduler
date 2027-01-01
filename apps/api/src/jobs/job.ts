@@ -55,7 +55,7 @@ export interface CompanyJob<Payload extends CompanyPayload> extends JobBase<Payl
   onLastFailure?: InCompany<Payload>;
 }
 
-/** For work that belongs to no single company, such as the nightly backup. */
+/** For work that belongs to no single company, such as the backup. */
 export interface PlatformJob<Payload extends z.ZodObject> extends JobBase<Payload> {
   scope: 'platform';
   /** Gets no transaction. It can run again after a crash, so it must be safe to repeat. */

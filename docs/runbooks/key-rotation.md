@@ -28,11 +28,11 @@ Change one, check it, then change the next. Railway collects changes and applies
 | `BREVO_API_KEY` | Railway, `worker` > **Variables**. Not created yet | Lane A founder | Brevo: create a key, replace it, deploy, then delete the old key | Deploy `worker`, if it is on |
 | `BREVO_WEBHOOK_TOKEN` | Railway, `api` > **Variables**. Not created yet | Lane A founder | Make up a long random token. Replace it here and in Brevo's webhook, one right after the other | Deploy `api` |
 | `RESEND_FULL_ACCESS_KEY` | Nowhere. Made for one check, then deleted | Lane A founder | Resend: check that no key with full access is left | Nothing |
+| `BACKUP_DATABASE_URL` | Railway, `worker` > **Variables**. It holds the password of `app_backup`, which can read every company | Lane A founder | Database passwords, below. Then make a backup by hand (`restore.md`, Run it now) | Deploy `worker`, if it is on |
+| `BACKUP_ENCRYPTION_KEY` | Railway, `worker` > **Variables**, and a copy in the founders' password manager | Lane A founder | Make one with `openssl rand -base64 32`, replace the value, save it in the password manager too, and make a backup by hand. **Keep the old key in the password manager for 35 days**, with its dates: the backups made with it cannot be read without it. Write the date of the change under Record | Deploy `worker`, if it is on |
+| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | Railway, `worker` > **Variables** | Lane A founder | Cloudflare: create a second token for the same bucket (`environments.md`, Backups). Replace both values, deploy, make a backup by hand, then delete the old token | Deploy `worker`, if it is on |
 | The webhook URL of the Slack channel `alerts` | HetrixTools, **Contact Lists** > `Default Contact`. Anyone who has it can post in the channel | Lane A founder | Slack: add a second Incoming Webhooks integration to the channel. Paste its URL in HetrixTools, press **Send test notification**, then remove the old integration | Nothing |
 | `SEED_PASSWORD`, the private password of the test people on staging | Where both founders agreed to keep it, never here | Either founder | `pnpm db:seed` never changes a login that is already there. Reset the password of each login, by email | Nothing |
-
-R0-26 adds the backup's encryption key and the keys of Cloudflare R2 to this table. Keep an old encryption key for 35
-days after the change: the backups made with it need it.
 
 ### Database passwords
 
@@ -40,8 +40,8 @@ The API cannot open new connections between steps 2 and 4, so people see errors 
 people work.
 
 1. In Railway or GitHub, open the variable, ready to edit.
-2. In Neon, open the project, choose the branch `staging`, then **Roles**. On the role (`app_api`, `app_auth` or
-   `app_owner`) choose **Reset password** and copy the new one. The role keeps its rights.
+2. In Neon, open the project, choose the branch `staging`, then **Roles**. On the role (`app_api`, `app_auth`,
+   `app_backup` or `app_owner`) choose **Reset password** and copy the new one. The role keeps its rights.
 3. In the address, replace only the password: the part between the second `:` and the `@`. Keep the host as it is.
 4. Save it and restart what the table says. For `app_api`, change `worker` too if it is on.
 5. Check it: `https://<API address>/health/ready` answers `{"status":"ok"}`, which proves `app_api`. A sign-in proves
@@ -61,7 +61,8 @@ Whoever can open one of these accounts can read or replace its secrets.
 ## Not secrets
 
 They are on Railway beside the secrets, but need no rotation: `POSTHOG_KEY` is public, because every browser gets it.
-`EMAIL_FROM_ADDRESS` and `SMS_SENDER_NAME` are on every message.
+`EMAIL_FROM_ADDRESS` and `SMS_SENDER_NAME` are on every message. `R2_ENDPOINT` and `R2_BUCKET` say where the backups
+are, and open nothing without the keys.
 
 ## Record
 

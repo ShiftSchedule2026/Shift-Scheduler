@@ -74,7 +74,7 @@ The database. Nearly everything needs it.
 - **What we see:** the `error-rate` alert, and `/health/ready` answers `503`. `/health` still answers `200`.
 - **What to do:** wait, and do not restart the API: it connects again by itself. On staging, first check in Neon whether
   the free plan's hours are used up: then the database stays off until the next billing period. If data is lost or
-  damaged, stop and restore it (R0-26 writes `restore.md`). When it is back, check that `/health/ready` answers `200`,
+  damaged, stop and restore it (`restore.md`). When it is back, check that `/health/ready` answers `200`,
   sign in, and look for `job-failed` alerts.
 - **Its status page:** <https://neonstatus.com/>
 
@@ -92,11 +92,12 @@ It runs the API, the web app and the background jobs.
 
 ## Cloudflare R2
 
-Files. Backups go there from R0-26 on, and uploaded documents from Release 1. Not in use yet. Cloudflare also runs the
+Files. The nightly backups go there (R0-26), and uploaded documents from Release 1. Cloudflare also runs the
 DNS of `getokwa.com`.
 
 - **What users see:** nothing, while only backups are there. Later, documents do not open or upload. If Cloudflare's DNS
   is down too, addresses on `getokwa.com` do not open.
 - **What we see:** a `job-failed` alert from the nightly backup.
-- **What to do:** wait. When it is back, run the backup again, so that no night is missing.
+- **What to do:** wait. When it is back, run the backup again, so that no night is
+  missing (`restore.md`, Run it now).
 - **Its status page:** <https://www.cloudflarestatus.com/>

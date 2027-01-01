@@ -14,7 +14,7 @@ RUN pnpm turbo run build --filter=@app/api
 RUN pnpm --filter @app/api deploy --prod /out
 
 FROM node
-# pg_dump for the nightly backup (R0-26), the same major version as Neon.
+# pg_dump for the backup (R0-26), the same major version as Neon.
 RUN apk add --no-cache postgresql18-client
 ENV NODE_ENV=production
 WORKDIR /app

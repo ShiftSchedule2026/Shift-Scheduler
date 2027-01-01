@@ -33,6 +33,9 @@ export const envSchema = z.object({
   BETTER_AUTH_SECRET: text.min(32, 'must be at least 32 characters'),
   DATABASE_MIGRATE_URL: migrationsOnly,
   DATABASE_ADMIN_URL: migrationsOnly,
+  BACKUP_DATABASE_URL: z
+    .undefined('is for the worker only and must not be set for the API')
+    .optional(),
   // Without a provider's key, its messages stay in memory (packages/vendors).
   RESEND_API_KEY: text.optional(),
   EMAIL_FROM_ADDRESS: z.email('must be an email address').optional(),
@@ -85,6 +88,34 @@ export const workerEnvSchema = envSchema
   .extend({ WEB_ORIGINS: envSchema.shape.WEB_ORIGINS.optional() })
   .superRefine(needSenders)
   .superRefine(needWebAddress);
+
+// pg_dump and pg_restore need one connection to themselves, which Neon's pooled address does not give.
+const directAddress = text
+  .refine(isPostgres, 'must be a postgres:// address')
+  .refine((value) => !value.includes('-pooler.'), 'must be the address without connection pooling');
+
+/**
+ * What the backup needs (R0-26). The job checks it, not the worker's start: a wrong value
+ * then fails the backup and alerts, and the other jobs run on.
+ */
+export const backupEnvSchema = z.object({
+  // Reads every company's rows, to copy them all, and can change none (docs/runbooks/restore.md).
+  BACKUP_DATABASE_URL: directAddress.refine(
+    (value) => URL.parse(value)?.username === 'app_backup',
+    'must sign in as app_backup, which can change nothing',
+  ),
+  BACKUP_ENCRYPTION_KEY: text,
+  R2_ENDPOINT: text.regex(
+    /^https:\/\/[0-9a-f]{32}\.eu\.r2\.cloudflarestorage\.com$/,
+    'must be https://<account id>.eu.r2.cloudflarestorage.com, the address of buckets kept in the EU',
+  ),
+  R2_BUCKET: text,
+  R2_ACCESS_KEY_ID: text,
+  R2_SECRET_ACCESS_KEY: text,
+});
+
+/** What restoring a backup needs besides: the owner's address of the branch to restore into. */
+export const restoreEnvSchema = backupEnvSchema.extend({ RESTORE_DATABASE_URL: directAddress });
 
 /** The environment does not fit its schema. The message names each variable, never its value. */
 export class InvalidEnv extends Error {}
