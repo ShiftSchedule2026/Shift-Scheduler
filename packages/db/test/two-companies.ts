@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { companySettingsSchema } from '@app/contracts';
 import {
   auditEvent,
+  idempotencyKey,
   insertCompany,
   membership,
   messageLog,
@@ -78,6 +79,16 @@ export const auditEntry = (
   ...values,
 });
 
+/** The stored answer to a call Chidi Okafor made in this company. */
+export const storedAnswer = (companyId: string): typeof idempotencyKey.$inferInsert => ({
+  companyId,
+  personId: chidi,
+  key: newId(),
+  requestHash: '0'.repeat(64),
+  status: 201,
+  response: { id: newId() },
+});
+
 /** An email waiting to be sent to one of the company's people. */
 export const queuedEmail = (companyId: string, membershipId: string) => ({
   companyId,
@@ -117,6 +128,7 @@ export async function createTwoCompanies(withCompany: WithCompany): Promise<void
     ]);
     await tx.insert(messageLog).values(sentEmail(harbourGuard.id));
     await tx.insert(auditEvent).values(auditEntry(harbourGuard.id));
+    await tx.insert(idempotencyKey).values(storedAnswer(harbourGuard.id));
     await tx.insert(notification).values(queuedEmail(harbourGuard.id, atHarbour));
   });
   await withCompany({ companyId: meadowbrookCare.id, personId: null }, async (tx) => {
@@ -133,6 +145,7 @@ export async function createTwoCompanies(withCompany: WithCompany): Promise<void
     ]);
     await tx.insert(messageLog).values(sentEmail(meadowbrookCare.id));
     await tx.insert(auditEvent).values(auditEntry(meadowbrookCare.id));
+    await tx.insert(idempotencyKey).values(storedAnswer(meadowbrookCare.id));
     await tx.insert(notification).values(queuedEmail(meadowbrookCare.id, atMeadowbrook));
   });
 }

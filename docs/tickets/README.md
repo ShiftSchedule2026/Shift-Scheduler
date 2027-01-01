@@ -108,7 +108,7 @@ Each is written in its ticket under **Decisions needed**, with a proposal. Both 
 | R0-12 | How the web app and the API share a sign-in | Decided 31 December 2026: the web app passes the calls on to the API (Lane A founder) |
 | R0-12 | Which company opens for someone in two | Decided 31 December 2026: the first in their list, until the switcher (Lane A founder) |
 | R0-14 | OpenAPI generator | In the pull request |
-| R0-16 | New `idempotency_key` table, with a nullable company for sign-up | In the pull request |
+| R0-16 | New `idempotency_key` table. Its company is never null: sign-up works out the new company's id from the person and the key | Decided 1 January 2027 by the Lane A founder; the other's yes is needed in the pull request |
 | R0-19 | `prev_hash` and `hash` columns on `audit_event`, and `sensitive_fields` for AC8. Both agreed | In the contract's pull request |
 | R0-20 | Who creates pg-boss's tables; how a job lists every open company; the worker on staging and when to pay for Neon | In the pull request |
 | R0-21 | Nullable company on `message_log` for emailed sign-in codes; Brevo instead of Plivo for SMS; SMS limits and sender name | In the contract's pull request |

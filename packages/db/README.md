@@ -38,6 +38,7 @@ const people = await withCompany({ companyId, personId }, (tx) => tx.select().fr
 - A call for the same company and person inside another joins its transaction, and an error in
   either undoes both. Any other nesting is refused.
 - To create a company, pass its new id to `withCompany` and call `insertCompany` inside.
+- A save of a record with a `version` goes through `saveVersion`, which refuses a stale one.
 - `await` every query. One sent after the call has ended is refused.
 - `audit_event` is written through `audit.record` in `apps/api`, last in the transaction: a trigger
   chains each entry, and the company's other changes wait there until the transaction ends.

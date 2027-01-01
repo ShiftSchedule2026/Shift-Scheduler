@@ -67,7 +67,7 @@ Inside the company boundary (row-level security on company_id)
   Setup:       client, site, site_manager, position, site_position, shift_template,
                qualification_type, position_qualification, qualification, custom_field_definition
   Scheduling:  shift, assignment, schedule_revision, shift_version
-  Services:    audit_event, notification, message_log, import_batch, import_mapping, file
+  Services:    audit_event, notification, message_log, idempotency_key, import_batch, import_mapping, file
   Release 2:   request, absence, availability_pattern, availability_exception, rule_set, notification_preference
   Release 3:   clock_event, pay_period, timesheet, export_template, calendar_connection, calendar_event_link
   Release 4:   contract, staffing_requirement, cover_request, cover_offer
@@ -81,7 +81,7 @@ Logins and platform tables sit outside the company boundary; everything a compan
 
 ## Every table in version 1.0
 
-Version 1.0 needs 56 tables: 34 arrive in Releases 0 and 1 and are specified to the column below; the rest are named here so Release 1 does not paint them into a corner.
+Version 1.0 needs 57 tables: 35 arrive in Releases 0 and 1 and are specified to the column below; the rest are named here so Release 1 does not paint them into a corner.
 
 | Table | Holds | Tenancy | Release |
 | --- | --- | --- | --- |
@@ -113,6 +113,7 @@ Version 1.0 needs 56 tables: 34 arrive in Releases 0 and 1 and are specified to 
 | `notification` | One message to one person on one channel, with its delivery state | Company | 0 |
 | `message_log` | Every email and SMS sent, with provider id and cost | Company, or none for a person's own messages | 0 |
 | `audit_event` | Append-only record of every change | Company | 1 |
+| `idempotency_key` | The answer to each call that carried an `Idempotency-Key`, for its retries | Company | 0 |
 | `import_batch` | One import: files, mapping, counts, undo window | Company | 1 |
 | `import_mapping` | Saved column mappings, including the ready-made ones | Company | 1 |
 | `file` | Uploaded documents stored in Cloudflare R2 | Company | 1 |
@@ -439,6 +440,22 @@ One row per email or SMS handed to a provider, written by the vendor wrappers. `
 | `address_undeliverable` | `boolean` | This failure marked the address: an email's first hard failure, an SMS's second in a row to that number in that company. Moves to the profile in Release 1 |
 | `segments` | `integer null` | SMS only |
 | `cost_minor`, `currency` | `integer null`, `char(3) null` | Always set for SMS, from our own price list, rounded up. Feeds the SMS allowance and the SMS spend report |
+
+### idempotency\_key
+
+One row per call that carried an `Idempotency-Key` and succeeded, written in the transaction that did its work. A call that failed leaves none, so its key can be used again (R0-16).
+
+| Column | Type | Rules |
+| --- | --- | --- |
+| `person_id` | `uuid` | Whose key it is |
+| `key` | `uuid` | Made by the app. Unique with `company_id` and `person_id` |
+| `request_hash` | `text` | SHA-256 of the method, the address with its query, and the body. Another one with the same key is refused |
+| `status` | `integer` | The HTTP status of the answer |
+| `response` | `json null` | The answer's body, as it was sent. Not `jsonb`, which reorders fields. It can hold personal data |
+
+`app_api` can add, read and delete rows, never change one. A daily job deletes those older than 24 hours, company by company, so a row lives for 48 hours at most while its company is open. It is a receipt, not a business record, so it is not audited.
+
+`company_id` is never null, sign-up included: the API works out the new company's id from the person and the key, so a retry looks in the company the first try created.
 
 ### import\_batch
 

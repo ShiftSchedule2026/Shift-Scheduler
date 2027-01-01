@@ -2,6 +2,7 @@ import { type INestApplicationContext, RequestMethod } from '@nestjs/common';
 import { HTTP_CODE_METADATA, METHOD_METADATA, PATH_METADATA } from '@nestjs/common/constants.js';
 import { MetadataScanner, ModulesContainer } from '@nestjs/core';
 import { type Access, accessOf } from '../access/access.js';
+import { isIdempotent } from '../safe-writes/idempotent.js';
 import { type EndpointSchemas, schemasOf } from './endpoint.js';
 
 /** Every endpoint lives under this prefix, except the ones in `UNPREFIXED`. */
@@ -18,6 +19,8 @@ export interface Route {
   schemas: EndpointSchemas | undefined;
   /** Undefined when neither the handler nor its controller says it once. No such app starts. */
   access: Access | undefined;
+  /** Whether it needs an `Idempotency-Key`. */
+  idempotent: boolean;
 }
 
 function pathsOf(target: object): string[] {
@@ -52,6 +55,7 @@ export function listRoutes(app: INestApplicationContext): Route[] {
             status,
             schemas: schemasOf(handler),
             access: accessOf(handler, controller),
+            idempotent: isIdempotent(handler),
           };
         }),
       );
