@@ -395,7 +395,7 @@ Publishing isn't undone, because people have been told.
 
 | State | What the person sees |
 |---|---|
-| A [shift]: under the pointer, picked, picked up, left behind, landing | Tick box; blue outline and tick; lifted, following the pointer; outlined, with grey text; settles in 200 ms |
+| A [shift]: under the pointer, picked, picked up, left behind, landing | Tick box; blue outline and tick; lifted, following the pointer; a dashed outline, with grey text; settles in 200 ms |
 | A place: it can go, it can't, it will, it's here now | Section 12 |
 | Placing in another week | The bar stays. The week loads as always |
 | Changed by someone else while moving | The move is refused on saving, and the week refreshes (SCH-15) |
