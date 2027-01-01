@@ -86,8 +86,8 @@ While it is off, the API still queues jobs. They wait up to 14 days and run when
 
 ## Backups
 
-The worker stores an encrypted copy of the database in Cloudflare R2 every hour (R0-26). How it works, and how to
-restore one: `restore.md`. Until all six settings are there, the job fails each hour and alerts.
+The worker stores an encrypted copy of the database in Cloudflare R2 every night (R0-26). How it works, and how to
+restore one: `restore.md`. Until all six settings are there, the job fails each night and alerts.
 
 **Set up, once for each environment**, by the Lane A founder:
 
@@ -98,7 +98,7 @@ restore one: `restore.md`. Until all six settings are there, the job fails each 
 3. **Its address.** On `worker`, `R2_BUCKET` is the bucket's name and `R2_ENDPOINT` is
    `https://<account id>.eu.r2.cloudflarestorage.com`.
 4. **The encryption key.** Make one with `openssl rand -base64 32` and put it on `worker` as `BACKUP_ENCRYPTION_KEY`.
-5. **The database address.** Make the role `app_backup` (`restore.md`, The hourly backup). In Neon press **Connect**,
+5. **The database address.** Make the role `app_backup` (`restore.md`, The nightly backup). In Neon press **Connect**,
    choose that role, and turn **Connection pooling** off. In the address, change `sslmode=require` to
    `sslmode=verify-full`. Put it on `worker` as `BACKUP_DATABASE_URL`.
 6. Turn the worker on (above), then make the first backup by hand (`restore.md`, Run it now).

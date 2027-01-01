@@ -92,9 +92,9 @@ describe.skipIf(!image)('R0-26 a backup restored by the image', { timeout: 240_0
     };
     // One process, because the fake bucket is in its memory.
     const script = `
-      const { databaseBackup } = await import('/app/dist/backups/database-backup.job.js');
+      const { nightlyBackup } = await import('/app/dist/backups/nightly-backup.job.js');
       const { restoreBackup } = await import('/app/dist/backups/restore-backup.js');
-      await databaseBackup.run({});
+      await nightlyBackup.run({});
       console.log((await restoreBackup(process.env)).join('\\n'));`;
     const said = run('docker', [
       ...['run', '--rm', '--network', `container:${postgres}`],

@@ -12,7 +12,7 @@ import { apiEnvSchema, readEnv } from '../env.js';
 import { enqueue } from '../jobs/enqueue.js';
 import { startWorker } from '../jobs/start-worker.js';
 import { JsonLogger } from '../logging/logger.js';
-import { databaseBackup } from './database-backup.job.js';
+import { nightlyBackup } from './nightly-backup.job.js';
 
 const password = 'hunter2-hunter2';
 const secrets = {
@@ -28,7 +28,7 @@ const settings = {
   RAILWAY_ENVIRONMENT_NAME: 'staging',
 };
 const hidden = [password, ...Object.values(secrets)];
-const thisHour = () => new Date().toISOString().slice(0, 13);
+const today = () => new Date().toISOString().slice(0, 10);
 
 let folder: string;
 /** Puts a stand-in for pg_dump first in the PATH. It notes how it was called. */
@@ -62,16 +62,16 @@ afterEach(() => {
   rmSync(folder, { recursive: true });
 });
 
-describe('R0-26 the hourly backup', () => {
-  it('R0-26.AC1 is a job of the whole platform that runs every hour', () => {
-    expect(databaseBackup).toMatchObject({ scope: 'platform', schedule: '0 * * * *' });
+describe('R0-26 the nightly backup', () => {
+  it('R0-26.AC1 is a job of the whole platform that runs every night', () => {
+    expect(nightlyBackup).toMatchObject({ scope: 'platform', schedule: '0 2 * * *' });
   });
 
   it('R0-26.AC4 stores the dump and logs its size and how long it took', async () => {
     standIn('printf "PGDMP the dump"');
-    await databaseBackup.run({});
+    await nightlyBackup.run({});
 
-    const name = `staging/backup-${thisHour()}.dump.enc`;
+    const name = `staging/backup-${today()}.dump.enc`;
     const [object] = [...fakeBackups.objects.values()];
     expect([...fakeBackups.objects.keys()]).toEqual([name]);
     expect(lines()).toEqual([
@@ -87,57 +87,57 @@ describe('R0-26 the hourly backup', () => {
   });
 
   it('R0-26.AC3 deletes the old ones only once the new one is stored', async () => {
-    const old = 'staging/backup-2026-01-01T02.dump.enc';
+    const old = 'staging/backup-2026-01-01.dump.enc';
     fakeBackups.objects.set(old, Buffer.from('x'));
     standIn('exit 1');
-    await expect(databaseBackup.run({})).rejects.toThrow();
+    await expect(nightlyBackup.run({})).rejects.toThrow();
     expect([...fakeBackups.objects.keys()]).toEqual([old]);
 
     standIn('printf "PGDMP"');
-    await databaseBackup.run({});
-    expect([...fakeBackups.objects.keys()]).toEqual([`staging/backup-${thisHour()}.dump.enc`]);
+    await nightlyBackup.run({});
+    expect([...fakeBackups.objects.keys()]).toEqual([`staging/backup-${today()}.dump.enc`]);
   });
 
   it('R0-26.AC4 fails, and stores nothing, when pg_dump fails after part of the dump', async () => {
     standIn('printf "PGDMP half"; echo "pg_dump: error: connection lost" >&2; exit 1');
-    await expect(databaseBackup.run({})).rejects.toThrow(
+    await expect(nightlyBackup.run({})).rejects.toThrow(
       'pg_dump stopped with 1: pg_dump: error: connection lost',
     );
     vi.stubEnv('PATH', join(folder, 'empty'));
-    await expect(databaseBackup.run({})).rejects.toThrow('ENOENT');
+    await expect(nightlyBackup.run({})).rejects.toThrow('ENOENT');
     expect(fakeBackups.objects.size).toBe(0);
   });
 
   it('R0-26.AC4 fails when the upload fails', async () => {
     standIn('printf "PGDMP"');
     fakeBackups.failing = true;
-    await expect(databaseBackup.run({})).rejects.toThrow('The fake bucket is down.');
+    await expect(nightlyBackup.run({})).rejects.toThrow('The fake bucket is down.');
   });
 
   it('R0-26.AC4 fails on a host that lacks a setting, and is skipped on a laptop', async () => {
     standIn('printf "PGDMP"');
     for (const name of Object.keys(settings).filter((each) => !each.startsWith('RAILWAY'))) {
       vi.stubEnv(name, '');
-      await expect(databaseBackup.run({}), name).rejects.toThrow(`${name} is missing.`);
+      await expect(nightlyBackup.run({}), name).rejects.toThrow(`${name} is missing.`);
       vi.stubEnv(name, settings[name as keyof typeof settings]);
     }
     vi.stubEnv('R2_ENDPOINT', `https://${'0a'.repeat(16)}.r2.cloudflarestorage.com`);
-    await expect(databaseBackup.run({})).rejects.toThrow('R2_ENDPOINT must be');
+    await expect(nightlyBackup.run({})).rejects.toThrow('R2_ENDPOINT must be');
 
     vi.stubEnv('RAILWAY_ENVIRONMENT_NAME', '');
-    await databaseBackup.run({});
+    await nightlyBackup.run({});
     expect(fakeBackups.objects.size).toBe(0);
     expect(lines()).toEqual([expect.objectContaining({ msg: 'Backup skipped: not on a host' })]);
   });
 
   it('R0-26.AC7 keeps every secret out of the payload, the command, the log and the errors', async () => {
-    expect(databaseBackup.payload.shape).toEqual({});
+    expect(nightlyBackup.payload.shape).toEqual({});
     standIn('printf "PGDMP"');
-    await databaseBackup.run({});
+    await nightlyBackup.run({});
     const args = readFileSync(join(folder, 'args'), 'utf8');
     const given = readFileSync(join(folder, 'env'), 'utf8');
     standIn('echo "pg_dump: error: no" >&2; exit 1');
-    const error = await databaseBackup.run({}).catch((reason: unknown) => reason as Error);
+    const error = await nightlyBackup.run({}).catch((reason: unknown) => reason as Error);
 
     expect(args).toContain('app_backup@db.example.test');
     // pg_dump reads the password from its environment, and gets no other secret.
@@ -171,21 +171,21 @@ describe.skipIf(noDatabase)('R0-26 in a running worker', { timeout: 40_000 }, ()
     await createTwoCompanies(withCompany);
     standIn('echo "pg_dump: error: no" >&2; exit 1');
     // So that the test does not wait hours for the last try.
-    vi.spyOn(databaseBackup.retry, 'limit', 'get').mockReturnValue(0);
+    vi.spyOn(nightlyBackup.retry, 'limit', 'get').mockReturnValue(0);
     const worker = await startWorker({
       logger: new JsonLogger(() => undefined, 'worker'),
       pollingIntervalSeconds: 0.5,
       countIntervalSeconds: 0.5,
     });
     await withCompany({ companyId: harbourGuard.id, personId: null }, (tx) =>
-      enqueue(tx, databaseBackup, {}),
+      enqueue(tx, nightlyBackup, {}),
     );
     await vi.waitFor(async () => {
       await fakeMonitoring.flush();
       expect(fakeMonitoring.alerts).toContainEqual(
         expect.objectContaining({
           alert: 'job-failed',
-          message: expect.stringContaining('"database-backup"') as string,
+          message: expect.stringContaining('"nightly-backup"') as string,
         }),
       );
     }, 15_000);
@@ -193,7 +193,7 @@ describe.skipIf(noDatabase)('R0-26 in a running worker', { timeout: 40_000 }, ()
 
     const jobs = await rows<{ state: string }>(
       await database.connect(database.env['DATABASE_URL']),
-      `select state, data, output from pgboss.job where name = 'database-backup'`,
+      `select state, data, output from pgboss.job where name = 'nightly-backup'`,
     );
     expect(jobs.map(({ state }) => state)).toEqual(['failed']);
     for (const secret of hidden) expect(JSON.stringify(jobs)).not.toContain(secret);
@@ -202,7 +202,7 @@ describe.skipIf(noDatabase)('R0-26 in a running worker', { timeout: 40_000 }, ()
 
 it('R0-26.AC2 the job’s dump is read back with the key from the settings', async () => {
   standIn('printf "PGDMP the dump"');
-  await databaseBackup.run({});
+  await nightlyBackup.run({});
   let text = '';
   await readBackup(async (source) => {
     for await (const part of source) text += Buffer.from(part).toString();

@@ -22,11 +22,11 @@ const read = async (...[bucket, encryptionKey, date]: [Bucket, string, string?])
 };
 
 describe('R0-26 a stored backup', () => {
-  it('R0-26.AC1 is named after the environment, the date and the hour in UTC', async () => {
+  it('R0-26.AC1 is named after the environment and the date in UTC', async () => {
     const fake = createFakeBackups();
     const late = new Date('2027-01-31T23:30:00-05:00');
     const stored = await store(fake.bucket, key()).storeBackup(Readable.from([dump]), late);
-    expect(stored.name).toBe('staging/backup-2027-02-01T04.dump.enc');
+    expect(stored.name).toBe('staging/backup-2027-02-01.dump.enc');
     expect([...fake.objects.keys()]).toEqual([stored.name]);
     expect(stored.bytes).toBe(fake.objects.get(stored.name)?.length);
   });
@@ -80,16 +80,15 @@ describe('R0-26 a stored backup', () => {
     expect(fake.objects.size).toBe(0);
   });
 
-  it('R0-26.AC5 is the newest one, unless a day or an hour is given', async () => {
+  it('R0-26.AC5 is the newest one, unless a date is given', async () => {
     const fake = createFakeBackups();
     const right = key();
-    for (const hour of ['2027-01-30T09', '2027-01-31T02', '2027-01-30T23', '2027-01-30T10']) {
-      const at = new Date(`${hour}:00:00Z`);
-      await store(fake.bucket, right).storeBackup(Readable.from([hour]), at);
+    for (const day of ['2027-01-30', '2027-01-31', '2027-01-29']) {
+      const at = new Date(`${day}T02:00:00Z`);
+      await store(fake.bucket, right).storeBackup(Readable.from([day]), at);
     }
-    expect(await read(fake.bucket, right)).toBe('2027-01-31T02');
-    expect(await read(fake.bucket, right, '2027-01-30')).toBe('2027-01-30T23');
-    expect(await read(fake.bucket, right, '2027-01-30T09')).toBe('2027-01-30T09');
+    expect(await read(fake.bucket, right)).toBe('2027-01-31');
+    expect(await read(fake.bucket, right, '2027-01-29')).toBe('2027-01-29');
     await expect(read(fake.bucket, right, '2027-01-01')).rejects.toThrow('no backup of 2027-01-01');
     await expect(read(createFakeBackups().bucket, right)).rejects.toThrow('no backup');
   });
@@ -102,7 +101,7 @@ describe('R0-26 old backups', () => {
 
   it('R0-26.AC3 are deleted after 35 days: one of 34 or 35 days stays, one of 36 goes', async () => {
     const fake = createFakeBackups();
-    const name = (days: number) => `staging/backup-${daysAgo(days)}T23.dump.enc`;
+    const name = (days: number) => `staging/backup-${daysAgo(days)}.dump.enc`;
     for (const days of [0, 34, 35, 36, 400]) fake.objects.set(name(days), Buffer.from('x'));
 
     const deleted = await store(fake.bucket, key()).deleteOldBackups(now);
@@ -110,23 +109,12 @@ describe('R0-26 old backups', () => {
     expect([...fake.objects.keys()]).toEqual([name(0), name(34), name(35)]);
   });
 
-  it('R0-26.AC3 stay, each hour of today and yesterday, then only the last of each day', async () => {
-    const fake = createFakeBackups();
-    const name = (days: number, hour: string) => `staging/backup-${daysAgo(days)}T${hour}.dump.enc`;
-    const kept = [name(2, '22'), name(1, '00'), name(1, '23'), name(0, '01'), name(0, '02')];
-    for (const each of [name(2, '00'), name(2, '21'), ...kept]) {
-      fake.objects.set(each, Buffer.from('x'));
-    }
-    await store(fake.bucket, key()).deleteOldBackups(now);
-    expect([...fake.objects.keys()]).toEqual(kept);
-  });
-
   it('R0-26.AC3 leaves everything that is not a backup of this environment', async () => {
     const fake = createFakeBackups();
     const others = [
-      `production/backup-${daysAgo(100)}T02.dump.enc`,
+      `production/backup-${daysAgo(100)}.dump.enc`,
       `staging/notes-${daysAgo(100)}.txt`,
-      `staging/backup-${daysAgo(100)}T02.dump.enc.copy`,
+      `staging/backup-${daysAgo(100)}.dump.enc.copy`,
     ];
     for (const name of others) fake.objects.set(name, Buffer.from('x'));
     expect(await store(fake.bucket, key()).deleteOldBackups(now)).toEqual([]);

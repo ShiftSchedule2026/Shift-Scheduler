@@ -10,13 +10,13 @@ new Neon project and a data copy.
 
 ## Addresses
 
-| Variable               | Signs in as        | Used by                                                                          |
-| ---------------------- | ------------------ | -------------------------------------------------------------------------------- |
-| `DATABASE_URL`         | `app_api`          | The API and jobs. Owns nothing, so policies apply                                |
-| `DATABASE_AUTH_URL`    | `app_auth`         | The sign-in module only: logins and security events                              |
-| `DATABASE_MIGRATE_URL` | `app_owner`        | `pnpm db:migrate`. Owns the tables                                               |
-| `DATABASE_ADMIN_URL`   | the server's admin | `pnpm db:migrate`, once per database, to create roles                            |
-| `BACKUP_DATABASE_URL`  | `app_backup`       | The worker's hourly backup. Reads every row, past the policies, and changes none |
+| Variable               | Signs in as        | Used by                                                                           |
+| ---------------------- | ------------------ | --------------------------------------------------------------------------------- |
+| `DATABASE_URL`         | `app_api`          | The API and jobs. Owns nothing, so policies apply                                 |
+| `DATABASE_AUTH_URL`    | `app_auth`         | The sign-in module only: logins and security events                               |
+| `DATABASE_MIGRATE_URL` | `app_owner`        | `pnpm db:migrate`. Owns the tables                                                |
+| `DATABASE_ADMIN_URL`   | the server's admin | `pnpm db:migrate`, once per database, to create roles                             |
+| `BACKUP_DATABASE_URL`  | `app_backup`       | The worker's nightly backup. Reads every row, past the policies, and changes none |
 
 The API refuses to start when any of the last three is set. Locally they live in
 `.env.migrate`, which only `pnpm db:migrate` reads.

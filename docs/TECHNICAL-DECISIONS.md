@@ -118,7 +118,7 @@ CLAUDE.md
 | Local | Each founder's machine | Seed data; vendors in fake mode |
 | Preview | One per pull request, from Release 1 | Seed data; a Neon branch per pull request |
 | Staging | Main branch, always deployed | Seed data; real vendors in test mode |
-| Production | Pilots and customers | Real data; two API instances in one EU region; Neon point-in-time restore plus an hourly encrypted dump to R2, one a day kept for 35 days, restore tested every quarter |
+| Production | Pilots and customers | Real data; two API instances in one EU region; Neon point-in-time restore plus a nightly encrypted dump to R2 kept 35 days, restore tested every quarter |
 
 Secrets live in the hosting platform's settings, never in the repository. The one exception is the address migrations use (`DATABASE_MIGRATE_URL`): the API must never have it, so it is a GitHub Actions secret that only the migrate job reads.
 
@@ -153,19 +153,19 @@ Building (Releases 0 to 2) costs about $5 to $10 a month, mostly hosting, while 
 | Expo | 30 builds a month | If we need faster or more builds |
 | Resend | 3,000 emails a month, 100 a day | First pilot: about $20 a month |
 | Brevo | None for SMS | Per message, from credits bought in advance: about $0.04 in the UK, about $0.06 in Ireland. Its terms say credits last 12 months |
-| Cloudflare R2 | 10 GB stored, 1M writes and 10M reads a month; downloads and deletes are always free | Past 10 GB: $0.0185 per GB a month. About 82 backups are kept. Staging's, about 0.1 MB each, cost nothing |
+| Cloudflare R2 | 10 GB stored, 1M writes and 10M reads a month; downloads and deletes are always free | Past 10 GB: $0.0185 per GB a month. 36 backups are kept. Staging's, about 0.1 MB each, cost nothing |
 | HetrixTools | 15 monitors, checked every minute | Not expected. Paid plans start at $9.95 a month |
 | Stripe | No monthly fee | A share of each payment, from Release 6 |
 
-**What hourly backups add in production** is mostly moving the data, not keeping it: every copy reads the whole database again. An estimate for 720 copies a month, with the dump compressed to a quarter:
+**What the nightly backup costs in production** is almost nothing. The same copy made every hour would not be: each one reads the whole database again, so most of the price is for moving data. An estimate, with the dump compressed to a quarter:
 
-| Data in the database | Neon, past 500 GB sent a month ($0.09 per GB) | Railway, sending to R2 ($0.05 per GB) | R2 | Hourly, a month | Nightly, a month |
-| --- | --- | --- | --- | --- | --- |
-| 0.1 GB | $0 | $1 | $0 | about $1 | about $0 |
-| 1 GB | $20 | $9 | $0 | about $29 | about $0.40 |
-| 10 GB | $603 | $90 | $4 | about $700 | about $5 |
+| Data in the database | Nightly, a month | Hourly, a month |
+| --- | --- | --- |
+| 0.1 GB | about $0 | about $1 |
+| 1 GB | about $0.40 | about $29 |
+| 10 GB | about $5 | about $700 |
 
-**Look at this again when the data passes 0.5 GB** (PRD D48). Neon's 500 GB are also used by everything the API reads.
+It counts Neon's price for data sent past 500 GB a month ($0.09 per GB), Railway's for sending to R2 ($0.05 per GB), and R2's storage. So the backup stays nightly (PRD D48).
 
 SMS is the cost that grows with every worker. The PRD's notification rules keep it down: no SMS sign-in codes (D34), push and email first, and an SMS allowance in each plan.
 
