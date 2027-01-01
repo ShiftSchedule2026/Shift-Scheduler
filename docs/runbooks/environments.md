@@ -46,6 +46,11 @@ Each app checks its variables when it starts, and stops with the name of any tha
 | `DATABASE_URL` | API, worker | Railway, `api` service, Variables. Secret. On `worker` only while testing jobs: see The worker |
 | `DATABASE_AUTH_URL` | API | Railway, `api` service, Variables. Secret. Must sign in as `app_auth` |
 | `BETTER_AUTH_SECRET` | API | Railway, `api` service, Variables, set by hand. Secret, at least 32 characters: `openssl rand -base64 32`. Another one for each environment. A new one signs everyone out and ends every code sent before it |
+| `BACKUP_DATABASE_URL` | Worker | Railway, `worker`, set by hand. Secret. Must sign in as `app_backup`, which reads every company: the API refuses to start with it. See Backups |
+| `BACKUP_ENCRYPTION_KEY` | Worker | Railway, `worker`, set by hand. Secret: `openssl rand -base64 32`. Without it no backup can be read again |
+| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | Worker | Railway, `worker`, set by hand. Secret |
+| `R2_ENDPOINT`, `R2_BUCKET` | Worker | Railway, `worker`, set by hand. Not secret. The address must be the one for the EU |
+| `RESTORE_DATABASE_URL` | None | Never on Railway or in a file. Typed in for one restore: `restore.md` |
 | `PRODUCTION_DATABASE_HOST` | None | Not on Railway. The host name of production's database, in `.env` on each laptop once production exists: `pnpm db:seed` refuses it (R0-08) |
 | `SEED_PASSWORD`, `SEED_INBOX` | None | Never on Railway or in a file. Typed in for one run of `pnpm db:seed`: see Seed staging |
 | `NODE_ENV` | All | Not set on Railway: the Docker images set `production`, on staging too. `pnpm db:seed` refuses to run with it |
@@ -78,6 +83,25 @@ While it is off, the API still queues jobs. They wait up to 14 days and run when
   With `POSTHOG_KEY` set too, it also reports errors and raises job alerts (`alerts.md`).
 - **Turn it off:** remove the deployment, then delete `DATABASE_URL` from `worker`. Without the address no later
   deploy can wake the database.
+
+## Backups
+
+The worker stores an encrypted copy of the database in Cloudflare R2 every night (R0-26). How it works, and how to
+restore one: `restore.md`. Until all six settings are there, the job fails each night and alerts.
+
+**Set up, once for each environment**, by the Lane A founder:
+
+1. **The bucket.** In Cloudflare, **R2 object storage > Create bucket**, named `okwa-backups-staging`. Under the
+   location, choose to **specify a jurisdiction: European Union**. It cannot be changed later. Leave public access off.
+2. **Its keys.** On R2's overview, **API Tokens > Manage > Create Account API token**: **Object Read & Write**, for this
+   bucket only. Cloudflare shows the two keys once. Put them on `worker` as `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`.
+3. **Its address.** On `worker`, `R2_BUCKET` is the bucket's name and `R2_ENDPOINT` is
+   `https://<account id>.eu.r2.cloudflarestorage.com`.
+4. **The encryption key.** Make one with `openssl rand -base64 32` and put it on `worker` as `BACKUP_ENCRYPTION_KEY`.
+5. **The database address.** Make the role `app_backup` (`restore.md`, The nightly backup). In Neon press **Connect**,
+   choose that role, and turn **Connection pooling** off. In the address, change `sslmode=require` to
+   `sslmode=verify-full`. Put it on `worker` as `BACKUP_DATABASE_URL`.
+6. Turn the worker on (above), then make the first backup by hand (`restore.md`, Run it now).
 
 ## Email and SMS
 

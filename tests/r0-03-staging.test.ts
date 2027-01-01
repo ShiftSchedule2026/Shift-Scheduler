@@ -90,10 +90,16 @@ describe('R0-03 deploys', () => {
       'worker/EMAIL_FROM_ADDRESS',
       'worker/BREVO_API_KEY',
       'worker/SMS_SENDER_NAME',
+      'worker/BACKUP_DATABASE_URL',
+      'worker/BACKUP_ENCRYPTION_KEY',
+      'worker/R2_ENDPOINT',
+      'worker/R2_BUCKET',
+      'worker/R2_ACCESS_KEY_ID',
+      'worker/R2_SECRET_ACCESS_KEY',
     ]);
     for (const name of ['api', 'web', 'worker']) {
       expect(JSON.stringify(await service(name))).not.toMatch(
-        /DATABASE|SECRET|POSTHOG|RESEND|BREVO/,
+        /DATABASE|SECRET|POSTHOG|RESEND|BREVO|BACKUP|R2_/,
       );
     }
   });

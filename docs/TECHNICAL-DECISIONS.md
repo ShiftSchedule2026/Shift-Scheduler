@@ -41,8 +41,6 @@ The rules below are repeated in CLAUDE.md at the root of the repository, which b
 | Testing | Vitest and Playwright | Unit and integration tests; end-to-end tests on the web app |
 | Domain and DNS | Cloudflare |  |
 
-Pricing for Cloudflare R2 has not been checked yet. The check is on the Release 0 checklist in SCOPE.md.
-
 ## Maps provider
 
 **Mapbox, subject to the test below.** Decided 24 December 2026. The reasons were checked on 23 December 2026 against each provider's own pages. This is a reading of the terms, not legal advice.
@@ -155,6 +153,7 @@ Building (Releases 0 to 2) costs about $5 to $10 a month, mostly hosting, while 
 | Expo | 30 builds a month | If we need faster or more builds |
 | Resend | 3,000 emails a month, 100 a day | First pilot: about $20 a month |
 | Brevo | None for SMS | Per message, from credits bought in advance: about $0.04 in the UK, about $0.06 in Ireland. Its terms say credits last 12 months |
+| Cloudflare R2 | 10 GB stored, 1M writes and 10M reads a month; downloads and deletes are always free | Past 10 GB: $0.0185 per GB a month. 36 backups of staging, about 0.1 MB each, cost nothing. Backups of 1 GB each would cost about $0.50 a month |
 | HetrixTools | 15 monitors, checked every minute | Not expected. Paid plans start at $9.95 a month |
 | Stripe | No monthly fee | A share of each payment, from Release 6 |
 
@@ -162,7 +161,7 @@ SMS is the cost that grows with every worker. The PRD's notification rules keep 
 
 SOC 2 tooling and audits are not bought until a customer asks for them. Until then we write the policies, run access reviews and keep evidence ourselves.
 
-Prices checked on 13 December 2026: [Neon](https://neon.com/faqs/free-plan-limits-and-quotas), [PostHog](https://posthog.com/pricing), [Expo](https://expo.dev/pricing), [Resend](https://resend.com/pricing), [Railway](https://blog.railway.com/p/best-cloud-hosting-platforms-2026). SMS prices checked on 23 December 2026: [Brevo](https://www.brevo.com/features/sms-marketing/), [Brevo's terms](https://www.brevo.com/legal/termsofuse/), [Twilio UK](https://www.twilio.com/en-us/sms/pricing/gb), [Twilio Ireland](https://www.twilio.com/en-us/sms/pricing/ie), [Plivo's minimum](https://www.plivo.com/docs/messaging/sms-availability). HetrixTools checked on 31 December 2026: [its plans](https://hetrixtools.com/pricing/uptime-monitor/).
+Prices checked on 13 December 2026: [Neon](https://neon.com/faqs/free-plan-limits-and-quotas), [PostHog](https://posthog.com/pricing), [Expo](https://expo.dev/pricing), [Resend](https://resend.com/pricing), [Railway](https://blog.railway.com/p/best-cloud-hosting-platforms-2026). SMS prices checked on 23 December 2026: [Brevo](https://www.brevo.com/features/sms-marketing/), [Brevo's terms](https://www.brevo.com/legal/termsofuse/), [Twilio UK](https://www.twilio.com/en-us/sms/pricing/gb), [Twilio Ireland](https://www.twilio.com/en-us/sms/pricing/ie), [Plivo's minimum](https://www.plivo.com/docs/messaging/sms-availability). Cloudflare R2 checked on 1 January 2027, the day its storage price rose from $0.015: [its pricing](https://developers.cloudflare.com/r2/pricing/). HetrixTools checked on 31 December 2026: [its plans](https://hetrixtools.com/pricing/uptime-monitor/).
 
 ## When to revisit a choice
 
