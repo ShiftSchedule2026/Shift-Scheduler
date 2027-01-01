@@ -220,5 +220,5 @@ What to write, and when: `provider-outage.md`, Post on our status page.
 | Check | Date | Result |
 | --- | --- | --- |
 | R0-27.AC1 the status page is live | 1 January 2027 | Passed. Opened signed in to nothing, it shows the API and the web app as up, by name only |
-| R0-27.AC2 a stopped API alerts both founders within 3 minutes | 1 January 2027 | Passed in Slack, where both founders are in `alerts`. The alert came about 2 minutes 25 seconds after the API stopped, and the page showed it down. About a minute after the API answered again, Slack said it was up and the page showed it up. Waiting: both founders confirm that their phone showed it |
+| R0-27.AC2 a stopped API alerts both founders within 3 minutes | 1 January 2027 | Passed. Both founders got it in the Slack channel `alerts`, and both phones showed it. It came about 2 minutes 25 seconds after the API stopped, and the page showed it down. About a minute after the API answered again, Slack said it was up and the page showed it up. |
 | R0-27.AC4 a committed key fails CI | 31 December 2026 | Passed. `secret-scan` found the made-up key and failed, and its log does not show it: [the pull request](https://github.com/ShiftSchedule2026/Shift-Scheduler/pull/81), closed and never merged |
