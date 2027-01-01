@@ -13,7 +13,13 @@ export {
 } from './company-context.js';
 export { companyTable } from './company-table.js';
 export { type CountHit, countHit } from './count-hit.js';
-export { newId } from './id.js';
+export { idFrom, newId } from './id.js';
+export {
+  type StoredAnswer,
+  deleteOldAnswers,
+  findAnswer,
+  storeAnswer,
+} from './idempotency-queries.js';
 export {
   type JobCounts,
   type WorkerQueueOptions,
@@ -44,6 +50,7 @@ export {
   auditEvent,
   company,
   companyCounter,
+  idempotencyKey,
   membership,
   messageLog,
   notification,

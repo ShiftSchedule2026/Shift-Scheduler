@@ -148,7 +148,9 @@ describe.skipIf(noDatabase)('R0-15 suites over every route', { timeout: 60_000 }
         access?.kind !== 'company' || allowed(access.permission, 'owner') ? 'owner' : 'worker';
       const address = path.replace('/v1/', '').replaceAll(/:\w+/g, id ?? '');
       const search = query ? `?${new URLSearchParams(query).toString()}` : '';
-      const { status } = await someone[role].call(method, address + search, body, inHarbour);
+      // Ignored by a route that needs none.
+      const headers = { ...inHarbour, 'Idempotency-Key': newId() };
+      const { status } = await someone[role].call(method, address + search, body, headers);
       if (status !== 404) problems.push(`${nameOf(route)}: answered ${status}, not 404`);
     }
     return problems;

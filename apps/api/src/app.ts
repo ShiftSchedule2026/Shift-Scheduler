@@ -18,6 +18,7 @@ import { API_PREFIX, UNPREFIXED, listRoutes } from './http/routes.js';
 import { securityHeaders } from './http/security-headers.js';
 import { JsonLogger, type LogSink } from './logging/logger.js';
 import { RateLimitGuard, rateLimiter } from './rate-limit/rate-limit.js';
+import { refuseUnkeepable } from './safe-writes/idempotent.js';
 import { SafeWrites } from './safe-writes/safe-writes.js';
 import { OriginGuard } from './sign-in/origin.guard.js';
 import { SignInModule } from './sign-in/sign-in.module.js';
@@ -46,7 +47,7 @@ export interface CreateAppOptions {
  * JSON logs, security headers, CORS for the web app, a JSON body limit, the
  * `/v1` prefix, the origin check, who may call, a rate limit on every endpoint, one Problem
  * Details filter and one response check. Does not listen, and refuses to start with a route that
- * does not say who may call it.
+ * does not say who may call it, or that cannot keep the idempotency keys it asks for.
  */
 export async function createApp(
   env: Env,
@@ -72,7 +73,9 @@ export async function createApp(
     logger,
   });
 
-  refuseUndecided(listRoutes(app));
+  const routes = listRoutes(app);
+  refuseUndecided(routes);
+  refuseUnkeepable(routes);
 
   app.disable('x-powered-by');
   app.use(requestContext(logger));

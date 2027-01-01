@@ -20,6 +20,7 @@
   "validation": {
     "unknownField": "This field is not allowed",
     "company": "Say which company this is for, by its id",
+    "idempotencyKey": "Send a new UUID with each new request, and the same one when you try again",
     "validateOnly": "Use true or false, and only on a call that saves something for a company",
     "cursor": "This page link no longer works. Go back to the first page"
   },

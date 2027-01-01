@@ -95,14 +95,14 @@ Rule checks (eligibility, working time, availability, minimum notice) give each 
 - **Warning:** the change is saved. Writes that run checks return `{ "data": <record>, "warnings": [ … ] }` so the app can show them.
 - **Block:** `422` with each finding in `issues`. Nothing is saved.
 - **Overridable block:** a caller whose role allows overriding resends the same request with `"override": { "reason": "…" }`. The change saves, and the override and reason go to the audit log.
-- **Checking without saving:** forms call the same endpoint with `?validateOnly=true` while the user types, and get the same findings without a save.
+- **Checking without saving:** forms call the same endpoint with `?validateOnly=true` while the user types, and get the same findings without a save. It works on every write in a company, and the endpoint does nothing for it: the API undoes the transaction. It needs no `Idempotency-Key`. Any other call that asks for it gets `400`, so a check is never saved by mistake.
 
 ## Safe writes
 
 Phones drop signal, people double-tap, and two managers edit the same rota. These four rules keep every write correct anyway.
 
-1. **Edit conflicts.** Every editable record carries `version`. A `PATCH` must send the `version` it loaded; if the record has moved on, the API answers `409 version_conflict` with the current record, and the app shows "This shift changed since you opened it" with a refresh.
-2. **Retries.** Any `POST` that creates a record, sends a message, publishes or runs a bulk action requires an `Idempotency-Key` header, a UUID made by the app. The API keeps each key with its request and response for 24 hours: the same key and body get the original response back without doing the work twice; the same key with a different body gets `409 idempotency_conflict`.
+1. **Edit conflicts.** Every editable record carries `version`. A `PATCH` must send the `version` it loaded (`saveVersion`, then `savedOrConflict`); if the record has moved on, the API answers `409 version_conflict` with the current record, and the app shows "This shift changed since you opened it" with a refresh.
+2. **Retries.** Any `POST` that creates a record, sends a message, publishes or runs a bulk action requires an `Idempotency-Key` header, a UUID made by the app. The API keeps each key with its request and response for 24 hours: the same key and body get the original response back without doing the work twice; the same key with a different body, or sent to a different address, gets `409 idempotency_conflict`. An endpoint says so with `@Idempotent()`. A key belongs to one person in one company. Only an answer that succeeded is kept, so a refused call can be put right and sent again with its key. Two calls at once do the work once: the second waits for the first.
 3. **Offline clock-ins.** The app creates each clock event's `id` itself (UUID version 7) and records `occurredAt` from the device. `POST /v1/clock-events` treats a repeated `id` as the same event, and the server adds `receivedAt`. What a late or out-of-order event means for the shift is decided by the PRD's attendance rules (section 9); the API only guarantees each event lands exactly once.
 4. **No half-done work.** One request is one database transaction. Emails, SMS, push, calendar updates and cover waves are written as jobs in the same transaction and sent after it commits, so a failed save never sends a message and a sent message always matches saved data.
 
