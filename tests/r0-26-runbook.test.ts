@@ -7,7 +7,7 @@ const section = (heading: string) =>
   runbook.split(/^## /m).find((part) => part.startsWith(`${heading}\n`)) ?? '';
 
 describe('R0-26 docs/runbooks/restore.md', () => {
-  it.each(["From Neon's history", 'From the nightly backup'])(
+  it.each(["From Neon's history", 'From a backup in R2'])(
     'R0-26.AC5 gives numbered steps for a restore, %s, into a separate branch',
     (heading) => {
       const text = section(heading);
@@ -19,7 +19,7 @@ describe('R0-26 docs/runbooks/restore.md', () => {
   it('R0-26.AC5 names only commands that are in the image', () => {
     const files = [...runbook.matchAll(/node dist\/(\S+)\.js/g)].map(([, name]) => name ?? '');
     expect(new Set(files)).toEqual(
-      new Set(['backups/restore-backup', 'backups/nightly-backup.job']),
+      new Set(['backups/restore-backup', 'backups/database-backup.job']),
     );
     for (const name of files) expect(readText(`apps/api/src/${name}.ts`)).toContain('import.meta');
   });
@@ -60,9 +60,7 @@ describe('R0-26 the secrets of the backup', () => {
 // These need the R2 bucket, staging's worker and Neon. The steps and the results are in
 // docs/runbooks/restore.md (Live checks and Rehearsals). They stay "todo", never "passed".
 describe('R0-26 live checks, done by hand', () => {
-  it.todo(
-    'R0-26.AC1 a backup reaches R2 every night, in a bucket that answers nobody without keys',
-  );
+  it.todo('R0-26.AC1 a backup reaches R2 every hour, in a bucket that answers nobody without keys');
   it.todo(
     'R0-26.AC6 a backup and a past moment are restored into a separate Neon branch, and timed',
   );

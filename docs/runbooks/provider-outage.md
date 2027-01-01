@@ -92,12 +92,11 @@ It runs the API, the web app and the background jobs.
 
 ## Cloudflare R2
 
-Files. The nightly backups go there (R0-26), and uploaded documents from Release 1. Cloudflare also runs the
+Files. The hourly backups go there (R0-26), and uploaded documents from Release 1. Cloudflare also runs the
 DNS of `getokwa.com`.
 
 - **What users see:** nothing, while only backups are there. Later, documents do not open or upload. If Cloudflare's DNS
   is down too, addresses on `getokwa.com` do not open.
-- **What we see:** a `job-failed` alert from the nightly backup.
-- **What to do:** wait. When it is back, run the backup again, so that no night is
-  missing (`restore.md`, Run it now).
+- **What we see:** a `job-failed` alert each hour, from `database-backup`.
+- **What to do:** wait. The next hour's backup runs by itself. Until then the newest copy outside Neon gets older.
 - **Its status page:** <https://www.cloudflarestatus.com/>

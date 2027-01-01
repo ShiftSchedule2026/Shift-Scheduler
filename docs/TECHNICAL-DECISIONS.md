@@ -118,7 +118,7 @@ CLAUDE.md
 | Local | Each founder's machine | Seed data; vendors in fake mode |
 | Preview | One per pull request, from Release 1 | Seed data; a Neon branch per pull request |
 | Staging | Main branch, always deployed | Seed data; real vendors in test mode |
-| Production | Pilots and customers | Real data; two API instances in one EU region; Neon point-in-time restore plus a nightly encrypted dump to R2 kept 35 days, restore tested every quarter |
+| Production | Pilots and customers | Real data; two API instances in one EU region; Neon point-in-time restore plus an hourly encrypted dump to R2, one a day kept for 35 days, restore tested every quarter |
 
 Secrets live in the hosting platform's settings, never in the repository. The one exception is the address migrations use (`DATABASE_MIGRATE_URL`): the API must never have it, so it is a GitHub Actions secret that only the migrate job reads.
 
@@ -153,15 +153,25 @@ Building (Releases 0 to 2) costs about $5 to $10 a month, mostly hosting, while 
 | Expo | 30 builds a month | If we need faster or more builds |
 | Resend | 3,000 emails a month, 100 a day | First pilot: about $20 a month |
 | Brevo | None for SMS | Per message, from credits bought in advance: about $0.04 in the UK, about $0.06 in Ireland. Its terms say credits last 12 months |
-| Cloudflare R2 | 10 GB stored, 1M writes and 10M reads a month; downloads and deletes are always free | Past 10 GB: $0.0185 per GB a month. 36 backups of staging, about 0.1 MB each, cost nothing. Backups of 1 GB each would cost about $0.50 a month |
+| Cloudflare R2 | 10 GB stored, 1M writes and 10M reads a month; downloads and deletes are always free | Past 10 GB: $0.0185 per GB a month. About 82 backups are kept. Staging's, about 0.1 MB each, cost nothing |
 | HetrixTools | 15 monitors, checked every minute | Not expected. Paid plans start at $9.95 a month |
 | Stripe | No monthly fee | A share of each payment, from Release 6 |
+
+**What hourly backups add in production** is mostly moving the data, not keeping it: every copy reads the whole database again. An estimate for 720 copies a month, with the dump compressed to a quarter:
+
+| Data in the database | Neon, past 500 GB sent a month ($0.09 per GB) | Railway, sending to R2 ($0.05 per GB) | R2 | Hourly, a month | Nightly, a month |
+| --- | --- | --- | --- | --- | --- |
+| 0.1 GB | $0 | $1 | $0 | about $1 | about $0 |
+| 1 GB | $20 | $9 | $0 | about $29 | about $0.40 |
+| 10 GB | $603 | $90 | $4 | about $700 | about $5 |
+
+**Look at this again when the data passes 0.5 GB** (PRD D48). Neon's 500 GB are also used by everything the API reads.
 
 SMS is the cost that grows with every worker. The PRD's notification rules keep it down: no SMS sign-in codes (D34), push and email first, and an SMS allowance in each plan.
 
 SOC 2 tooling and audits are not bought until a customer asks for them. Until then we write the policies, run access reviews and keep evidence ourselves.
 
-Prices checked on 13 December 2026: [Neon](https://neon.com/faqs/free-plan-limits-and-quotas), [PostHog](https://posthog.com/pricing), [Expo](https://expo.dev/pricing), [Resend](https://resend.com/pricing), [Railway](https://blog.railway.com/p/best-cloud-hosting-platforms-2026). SMS prices checked on 23 December 2026: [Brevo](https://www.brevo.com/features/sms-marketing/), [Brevo's terms](https://www.brevo.com/legal/termsofuse/), [Twilio UK](https://www.twilio.com/en-us/sms/pricing/gb), [Twilio Ireland](https://www.twilio.com/en-us/sms/pricing/ie), [Plivo's minimum](https://www.plivo.com/docs/messaging/sms-availability). Cloudflare R2 checked on 1 January 2027, the day its storage price rose from $0.015: [its pricing](https://developers.cloudflare.com/r2/pricing/). HetrixTools checked on 31 December 2026: [its plans](https://hetrixtools.com/pricing/uptime-monitor/).
+Prices checked on 13 December 2026: [Neon](https://neon.com/faqs/free-plan-limits-and-quotas), [PostHog](https://posthog.com/pricing), [Expo](https://expo.dev/pricing), [Resend](https://resend.com/pricing), [Railway](https://blog.railway.com/p/best-cloud-hosting-platforms-2026). SMS prices checked on 23 December 2026: [Brevo](https://www.brevo.com/features/sms-marketing/), [Brevo's terms](https://www.brevo.com/legal/termsofuse/), [Twilio UK](https://www.twilio.com/en-us/sms/pricing/gb), [Twilio Ireland](https://www.twilio.com/en-us/sms/pricing/ie), [Plivo's minimum](https://www.plivo.com/docs/messaging/sms-availability). Cloudflare R2 checked on 1 January 2027, the day its storage price rose from $0.015: [its pricing](https://developers.cloudflare.com/r2/pricing/). Data sent, the same day: [Neon](https://neon.com/docs/introduction/network-transfer), [Railway](https://docs.railway.com/reference/pricing/plans). HetrixTools checked on 31 December 2026: [its plans](https://hetrixtools.com/pricing/uptime-monitor/).
 
 ## When to revisit a choice
 

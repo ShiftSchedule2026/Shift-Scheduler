@@ -9,11 +9,11 @@ Never paste a password, a key or a database address into a chat, a ticket or a s
 
 ## Which copy
 
-| | Neon's own history | The nightly backup in Cloudflare R2 |
+| | Neon's own history | The hourly backup in Cloudflare R2 |
 | --- | --- | --- |
 | Use it when | Data was deleted or damaged, and Neon works | Neon or its project is gone, or the damage is older than Neon's history |
-| How far back | Any moment in the restore window (below) | 35 days, one copy a night, made at 02:00 UTC |
-| What is lost | What was saved after the moment you choose | Up to a day: everything saved since that copy |
+| How far back | Any moment in the restore window (below) | Every hour of today and yesterday, then the last copy of each day for 35 days, in UTC |
+| What is lost | What was saved after the moment you choose | About an hour: everything saved since that copy |
 
 ### Neon's restore window
 
@@ -27,8 +27,8 @@ Checked on 1 January 2027 in Neon's own pages: [plans](https://neon.com/docs/int
 | Scale | 1 day, until it is set to up to 30 days | |
 
 NFR-REL-02 allows 15 minutes of lost data. The window holds every change up to now, so each of these plans covers the
-last 15 minutes. That is true only while Neon itself has our data: if Neon loses it, the nightly backup is all there is,
-and up to a day is lost.
+last 15 minutes. That is true only while Neon itself has our data: if Neon loses it, the hourly backup is all there is,
+and about an hour is lost (PRD D48).
 
 **To set the window:** in Neon, **Settings > Postgres > History window**, then **Save**. It counts for the whole project.
 
@@ -42,7 +42,7 @@ and up to a day is lost.
 5. Note the time again, and write both in the table under Rehearsals.
 6. If this is real, go on with Switch to the restored database.
 
-## From the nightly backup
+## From a backup in R2
 
 This runs inside the `worker` on Railway. It has the keys and the right version of Postgres's tools, so no key and no
 customer's data reaches a laptop. You need Railway's command-line tool and an SSH key that Railway knows
@@ -74,11 +74,12 @@ customer's data reaches a laptop. You need Railway's command-line tool and an SS
    node dist/backups/restore-backup.js
    ```
 
-   For another night, add its date: `node dist/backups/restore-backup.js 2027-01-31`.
+   For the last one of another day, add the date: `node dist/backups/restore-backup.js 2027-01-31`. For one hour of today or
+   yesterday, add the hour in UTC too: `2027-01-31T14`.
 
    It makes a second database on the branch, `restored`, and never touches the one that is there. It refuses the live
    database's address. At the end it says how long it took, and compares the number of rows of every table in the two.
-7. **Read the comparison.** The branch is as new as the moment you made it, and the backup is from 02:00 UTC. So tables
+7. **Read the comparison.** The branch is as new as the moment you made it, and the backup is from the start of the hour. So tables
    that changed since then are `DIFFERENT`. Explain each one: on a quiet staging they are only the tables of the jobs
    (`pgboss.`), sign-ins (`auth_`, `security_event`, `remembered_device`) and `rate_limit`.
    In a new project there is nothing to compare with: there, read the numbers under `restored`.
@@ -96,8 +97,9 @@ customer's data reaches a laptop. You need Railway's command-line tool and an SS
 Only when it is real. First post on the status page (`provider-outage.md`).
 
 1. In Railway, remove the deployments of `worker` and `api`. What people save from now on would be lost.
-2. Each address keeps its role and its password, because a branch copies them. Change the host to the new branch's, and
-   keep `-pooler` in it where it was. After a restore from R2, change the database's name to `restored` too.
+2. In each address, change the host to the new branch's, and keep `-pooler` in it where it was. **The passwords:** a
+   branch of staging keeps them. A branch of a protected branch, as in production, gets new ones: on the new branch, reset
+   the password of `app_api`, `app_auth` and `app_backup`, and put those in. After a restore from R2, change the database's name to `restored` too.
    Change `DATABASE_URL`, `DATABASE_AUTH_URL` and `BACKUP_DATABASE_URL` in Railway.
 3. GitHub never shows `DATABASE_MIGRATE_URL`. Reset the password of `app_owner` on the new branch, and write the address
    again (`key-rotation.md`, Database passwords).
@@ -106,19 +108,19 @@ Only when it is real. First post on the status page (`provider-outage.md`).
 5. Deploy `api`, check that `/health/ready` answers `200`, and sign in. Then deploy `worker`.
 6. Keep the damaged branch until the cause is known.
 
-## The nightly backup
+## The hourly backup
 
-The job `nightly-backup` runs at 02:00 UTC while the worker is on. It encrypts the dump before it leaves the worker,
-stores it as `<environment>/backup-<date>.dump.enc`, then deletes those over 35 days old. While backups fail, it deletes
-none. Its settings: `environments.md`, Backups.
+The job `database-backup` runs at the start of every hour while the worker is on. It encrypts the dump before it leaves the worker,
+stores it as `<environment>/backup-<date>T<hour>.dump.enc`, in UTC, then deletes the older ones: it keeps every copy of today
+and yesterday, and the last one of each day for 35 days. While backups fail, it deletes none. Its settings: `environments.md`, Backups.
 
 - **It worked:** the worker's log says `Backup stored`, with its `object`, `bytes` and `seconds`.
-- **It failed:** it is tried 4 more times in two and a half hours. Then both founders get the alert `job-failed`.
-  The log line `Job failed` says why.
-- **Run it now**, for a night that was missed or to try it. A second backup of the same day replaces the first:
+- **It failed:** it is tried twice more, within about 20 minutes. Then both founders get the alert `job-failed`, and the
+  next hour starts again. The log line `Job failed` says why.
+- **Run it now**, before a risky change or to try it. A second backup of the same hour replaces the first:
 
   ```bash
-  railway ssh --service worker node dist/backups/nightly-backup.job.js
+  railway ssh --service worker node dist/backups/database-backup.job.js
   ```
 
 - **It has 8 minutes to read the database and 5 to upload.** Staging's 10 MB take seconds. When the database grows past
@@ -136,22 +138,22 @@ Then give it a password under **Roles > app_backup > Reset password**, so that n
 
 ## Live checks
 
-1. **The nightly job (R0-26.AC1).** Leave the worker on for three nights. Each morning, Cloudflare shows a new object in
-   the bucket, named with the environment and the date.
+1. **The hourly job (R0-26.AC1).** Leave the worker on for a day and a night. Cloudflare then shows an object in the bucket
+   for every hour, named with the environment, the date and the hour.
 2. **The bucket is private (R0-26.AC1).** In the bucket's **Settings**, public access is off and there is no custom domain.
    Then ask for a backup without any key. Any answer but `200` is right:
 
    ```bash
-   curl -s -o /dev/null -w '%{http_code}\n' https://<account id>.eu.r2.cloudflarestorage.com/<bucket>/staging/backup-<date>.dump.enc
+   curl -s -o /dev/null -w '%{http_code}\n' https://<account id>.eu.r2.cloudflarestorage.com/<bucket>/staging/backup-<date>T<hour>.dump.enc
    ```
 
-3. **Both restores (R0-26.AC6).** Follow From Neon's history and From the nightly backup, and time each.
+3. **Both restores (R0-26.AC6).** Follow From Neon's history and From a backup in R2, and time each.
 4. **Production's plan (R0-26.AC8).** When production exists, read its window in Neon and write it under Neon's restore
    window.
 
 | Check | Date | Result |
 | --- | --- | --- |
-| R0-26.AC1 a backup every night | | Waiting |
+| R0-26.AC1 a backup every hour | | Waiting |
 | R0-26.AC1 the bucket is private | | Waiting |
 | R0-26.AC8 production's restore window | | Waiting: production does not exist yet |
 
@@ -161,5 +163,5 @@ Before the pilots, then every quarter (`docs/TESTING.md`).
 
 | Date | From | Who | Time it took | Rows compared with the source |
 | --- | --- | --- | --- | --- |
-| | The nightly backup (R0-26.AC6) | | | Waiting |
+| | A backup in R2 (R0-26.AC6) | | | Waiting |
 | | Neon's history (R0-26.AC6) | | | Waiting |

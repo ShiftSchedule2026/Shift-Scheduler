@@ -95,7 +95,7 @@ const directAddress = text
   .refine((value) => !value.includes('-pooler.'), 'must be the address without connection pooling');
 
 /**
- * What the nightly backup needs (R0-26). The job checks it, not the worker's start: a wrong value
+ * What the backup needs (R0-26). The job checks it, not the worker's start: a wrong value
  * then fails the backup and alerts, and the other jobs run on.
  */
 export const backupEnvSchema = z.object({

@@ -40,7 +40,7 @@ The thresholds are in `apps/api/src/alerts/thresholds.ts`, except for `new-error
 - **Threshold:** 1 job that ran out of tries.
 - **Usually means:** something the job needs has been down for all its tries, or the job has a bug.
 - **Check first:** the job's last `Job failed` line in the `worker` logs. The failed job is kept for 7 days.
-  For `nightly-backup`, run it again once the cause is gone (`restore.md`).
+  For `database-backup`, the next hour tries again by itself. If the alerts go on, no copy is being made.
 
 ### failed-sign-ins
 

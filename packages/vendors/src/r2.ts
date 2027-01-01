@@ -98,7 +98,7 @@ export function r2({ endpoint, bucket, ...keys }: Options): Bucket {
       if (!body) throw new Error('R2 answered with nothing.');
       return body;
     },
-    // One answer names up to 1,000 objects, and a bucket holds about 36 for each environment.
+    // One answer names up to 1,000 objects, and an environment has about 82.
     list: async (prefix) => {
       const answer = await call('GET', `?list-type=2&prefix=${encodeURIComponent(prefix)}`);
       return [...(await answer.text()).matchAll(/<Key>([^<]+)<\/Key>/g)].map(
