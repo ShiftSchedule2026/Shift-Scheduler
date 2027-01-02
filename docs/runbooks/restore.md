@@ -55,7 +55,7 @@ customer's data reaches a laptop. You need Railway's command-line tool and an SS
    Switch to the restored database, which needs it.
 3. **Copy its address.** On the new branch press **Connect**, choose the role `neondb_owner` and the database `neondb`,
    and turn **Connection pooling** off.
-4. **Open a shell in the worker:**
+4. **Open a shell in the worker:** in Railway, `worker` > **Console**, or on a laptop:
 
    ```bash
    railway ssh --service worker
@@ -76,7 +76,9 @@ customer's data reaches a laptop. You need Railway's command-line tool and an SS
 
    For another night, add its date: `node dist/backups/restore-backup.js 2027-01-31`.
 
-   It makes a second database on the branch, `restored`, and never touches the one that is there. It refuses the live
+   It makes a second database on the branch, `restored`, and never touches the one that is there. It leaves out the
+   default rights that Neon's own administrator, `cloud_admin`, sets in every database: only Neon may set them, and they
+   count for none of our tables. It refuses the live
    database's address. At the end it says how long it took, and compares the number of rows of every table in the two.
 7. **Read the comparison.** The branch is as new as the moment you made it, and the backup is from 02:00 UTC. So tables
    that changed since then are `DIFFERENT`. Explain each one: on a quiet staging they are only the tables of the jobs
@@ -133,9 +135,15 @@ Neon's SQL Editor, on the live branch:
 ```sql
 create role app_backup login bypassrls;
 grant pg_read_all_data to app_backup;
+do $$
+begin
+  execute format('alter role app_backup password %L', gen_random_uuid() || '-Aa1!-' || gen_random_uuid());
+end
+$$;
 ```
 
-Then give it a password under **Roles > app_backup > Reset password**, so that none is ever in the editor's history.
+The last part gives it a password that nobody sees: Neon can only reset a password that exists. Then reload **Roles**, and
+take the real one from **app_backup > Reset password**, so that it is never in the editor's history.
 
 ## Live checks
 

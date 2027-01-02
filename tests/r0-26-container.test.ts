@@ -60,6 +60,17 @@ describe.skipIf(!image)('R0-26 a backup restored by the image', { timeout: 240_0
        grant pg_read_all_data to neondb_owner with admin option;
        create database neondb owner neondb_owner;`,
     );
+    // Neon puts these in every database. Only its own administrator may make them again.
+    sql(
+      'postgres',
+      'neondb',
+      `create role cloud_admin superuser;
+       create role neon_superuser;
+       alter default privileges for role cloud_admin in schema public
+         grant all on tables to neon_superuser with grant option;
+       alter default privileges for role cloud_admin in schema public
+         grant all on sequences to neon_superuser with grant option;`,
+    );
     const port = run('docker', ['port', postgres, '5432']).split(':').at(-1) ?? '';
     const address = (role: string, password = role) =>
       `postgres://${role}:${password}@127.0.0.1:${port}/neondb`;
