@@ -26,6 +26,8 @@ export function postgresTool(
     },
     timeout: timeoutMinutes * 60_000,
   });
+  // Node throws away what nobody has read when the tool ends, unless something listens like this.
+  child.stdout.on('readable', () => undefined);
   let said = '';
   child.stderr.on('data', (text) => (said = `${said}${String(text)}`.slice(-500)));
   const closed = once(child, 'close') as Promise<[number | null, string | null]>;
