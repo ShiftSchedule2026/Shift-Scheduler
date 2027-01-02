@@ -22,8 +22,8 @@ type Bytes = AsyncIterable<Uint8Array>;
 
 /**
  * Signature of `storeBackup`: encrypts the dump and stores it under this environment and the date
- * of `at`, in UTC. A second one of the same day takes the place of the first. If `dump` throws,
- * nothing is stored.
+ * of `at`, in UTC. A second one of the same day takes the place of the first. If `dump` throws
+ * or is empty, nothing is stored.
  */
 export type StoreBackup = (dump: Bytes, at: Date) => Promise<{ name: string; bytes: number }>;
 
@@ -85,6 +85,8 @@ export function backupStore({ bucket, environment, key }: Options) {
         },
         createWriteStream(file, { mode: 0o600 }),
       );
+      // It would take the place of a good one.
+      if (bytes === nonceBytes + tagBytes) throw new Error('The dump is empty.');
       await bucket.put(name, await openAsBlob(file), hash.digest('hex'));
       return { name, bytes };
     });

@@ -2,6 +2,8 @@ import { randomBytes } from 'node:crypto';
 import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { text as readAll } from 'node:stream/consumers';
+import { setTimeout as wait } from 'node:timers/promises';
 import { withCompany } from '@app/db';
 import { createTestDatabase, noDatabase, rows } from '@app/db/test/test-database';
 import { createTwoCompanies, harbourGuard } from '@app/db/test/two-companies';
@@ -13,6 +15,7 @@ import { enqueue } from '../jobs/enqueue.js';
 import { startWorker } from '../jobs/start-worker.js';
 import { JsonLogger } from '../logging/logger.js';
 import { nightlyBackup } from './nightly-backup.job.js';
+import { postgresTool } from './postgres-tool.js';
 
 const password = 'hunter2-hunter2';
 const secrets = {
@@ -96,6 +99,19 @@ describe('R0-26 the nightly backup', () => {
     standIn('printf "PGDMP"');
     await nightlyBackup.run({});
     expect([...fakeBackups.objects.keys()]).toEqual([`staging/backup-${today()}.dump.enc`]);
+  });
+
+  it('R0-26.AC4 loses nothing of a dump that is done before anyone reads it', async () => {
+    standIn('printf "PGDMP the dump"');
+    const dump = postgresTool('pg_dump', secrets.BACKUP_DATABASE_URL, []);
+    await wait(500);
+    expect(await readAll(dump.output())).toBe('PGDMP the dump');
+  });
+
+  it('R0-26.AC4 fails, and stores nothing, when pg_dump gives nothing', async () => {
+    standIn('exit 0');
+    await expect(nightlyBackup.run({})).rejects.toThrow('The dump is empty.');
+    expect(fakeBackups.objects.size).toBe(0);
   });
 
   it('R0-26.AC4 fails, and stores nothing, when pg_dump fails after part of the dump', async () => {
