@@ -1,3 +1,6 @@
+import { mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { pipeline } from 'node:stream/promises';
 import { text } from 'node:stream/consumers';
 import { readBackup } from '@app/vendors/backups';
@@ -26,6 +29,33 @@ async function psql(address: string, ...commands: string[]): Promise<string> {
   return text(run.output());
 }
 
+/** Neon's own administrator sets these in every database, and nobody else may. They touch no table of ours. */
+const isNeons = (entry: string) => / DEFAULT ACL .* cloud_admin$/.test(entry);
+
+/** Restores the dump that `open` reads into the database at `address`, without what is Neon's own. */
+async function restoreDump(open: () => AsyncIterable<Uint8Array>, address: string) {
+  const list = postgresTool('pg_restore', null, ['--list']);
+  const [entries] = await Promise.all([
+    text(list.output()),
+    // It stops reading after the list, at the start of the dump.
+    pipeline(open(), list.stdin).catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== 'EPIPE') throw error;
+    }),
+  ]);
+  const ours = entries.split('\n').filter((entry) => !isNeons(entry));
+
+  const folder = await mkdtemp(join(tmpdir(), 'restore-'));
+  try {
+    const file = join(folder, 'list');
+    await writeFile(file, ours.join('\n'));
+    const args = ['--exit-on-error', `--use-list=${file}`];
+    const restore = postgresTool('pg_restore', address, args, 120);
+    await Promise.all([pipeline(open(), restore.stdin), text(restore.output())]);
+  } finally {
+    await rm(folder, { recursive: true });
+  }
+}
+
 /**
  * Restores a backup into a new database, `restored`, on a separate branch, beside the database the
  * branch came with, and compares the rows of every table in the two. Returns what it found as lines.
@@ -52,10 +82,7 @@ export async function restoreBackup(env: NodeJS.ProcessEnv, date?: string): Prom
     'grant create on database restored to app_owner',
     'grant usage, create on schema public to app_owner',
   );
-  const name = await readBackup(async (dump) => {
-    const restore = postgresTool('pg_restore', target.href, ['--exit-on-error'], 120);
-    await Promise.all([pipeline(dump, restore.stdin), text(restore.output())]);
-  }, date);
+  const name = await readBackup((open) => restoreDump(open, target.href), date);
   const seconds = Math.round((Date.now() - start) / 1000);
 
   const counts = async (address: string) =>

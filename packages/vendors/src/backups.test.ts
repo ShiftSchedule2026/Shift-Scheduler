@@ -15,8 +15,8 @@ const store = (bucket: Bucket, encryptionKey: string) =>
   backupStore({ bucket, environment: 'staging', key: encryptionKey });
 const read = async (...[bucket, encryptionKey, date]: [Bucket, string, string?]) => {
   const parts: Uint8Array[] = [];
-  await store(bucket, encryptionKey).readBackup(async (source) => {
-    for await (const part of source) parts.push(part);
+  await store(bucket, encryptionKey).readBackup(async (open) => {
+    for await (const part of open()) parts.push(part);
   }, date);
   return Buffer.concat(parts).toString();
 };
@@ -64,8 +64,8 @@ describe('R0-26 a stored backup', () => {
     const parts = [large.subarray(0, 5), large.subarray(5, 2_000_000), large.subarray(2_000_000)];
     await store(fake.bucket, right).storeBackup(Readable.from(parts), night);
     let whole = Buffer.alloc(0);
-    await store(fake.bucket, right).readBackup(async (source) => {
-      whole = await buffer(source);
+    await store(fake.bucket, right).readBackup(async (open) => {
+      whole = await buffer(open());
     });
     expect(whole.equals(large)).toBe(true);
   });

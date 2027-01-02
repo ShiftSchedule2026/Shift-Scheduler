@@ -204,8 +204,8 @@ it('R0-26.AC2 the job’s dump is read back with the key from the settings', asy
   standIn('printf "PGDMP the dump"');
   await nightlyBackup.run({});
   let text = '';
-  await readBackup(async (source) => {
-    for await (const part of source) text += Buffer.from(part).toString();
+  await readBackup(async (open) => {
+    for await (const part of open()) text += Buffer.from(part).toString();
   });
   expect(text).toBe('PGDMP the dump');
 });

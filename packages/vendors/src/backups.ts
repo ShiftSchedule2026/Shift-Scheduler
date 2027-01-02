@@ -32,9 +32,13 @@ export type DeleteOldBackups = (now: Date) => Promise<string[]>;
 
 /**
  * Signature of `readBackup`: gives `use` the dump of `date`, such as 2027-01-31, or the newest. It
- * is checked first, so `use` never sees one that is damaged. Returns the backup's name.
+ * is checked first, so `use` never sees one that is damaged. Each call of `open` reads it from the
+ * start. Returns the backup's name.
  */
-export type ReadBackup = (use: (dump: Bytes) => Promise<void>, date?: string) => Promise<string>;
+export type ReadBackup = (
+  use: (open: () => Bytes) => Promise<void>,
+  date?: string,
+) => Promise<string>;
 
 interface Options {
   bucket: Bucket;
@@ -103,7 +107,7 @@ export function backupStore({ bucket, environment, key }: Options) {
       await pipeline(await bucket.get(found.name), createWriteStream(file, { mode: 0o600 }));
       // Read twice: only its end proves that the rest is right.
       for await (const part of decrypted(file, secret)) void part;
-      await use(decrypted(file, secret));
+      await use(() => decrypted(file, secret));
     });
     return found.name;
   };
